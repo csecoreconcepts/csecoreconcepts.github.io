@@ -1,0 +1,181 @@
+{
+"module": 37,
+"sections": [
+{
+"id": "how-to-use-this-module",
+"title": "How to use this module",
+"html": "<p>This applies <span class=\"see\">→ Module <a href=\"@@M36@@\">36</a></span> and <span class=\"see\">→ Module <a href=\"@@M18@@\">18</a></span> to <span class=\"see\">→ Module <a href=\"@@M20@@\">20</a></span>; <span class=\"see\">→ Module <a href=\"@@M38@@\">38</a></span> assembles these blocks into designs. Code here is C++ where it is a likely interview coding question.</p>\n<div class=\"scroll\"><table><thead><tr><th>You are asked...</th><th>Go to</th></tr></thead><tbody><tr><td>back-of-envelope numbers</td><td>Estimation</td></tr><tr><td>load balancer</td><td>Spreading load</td></tr><tr><td>caching, LRU</td><td>Caching</td></tr><tr><td>read scaling, sharding</td><td>Scaling data</td></tr><tr><td>queues and streams</td><td>Asynchrony</td></tr><tr><td>rate limiter</td><td>Protecting the system</td></tr><tr><td>bloom filter, search index</td><td>Special structures</td></tr><tr><td>microservices</td><td>Shape of the system</td></tr></tbody></table></div>",
+"interview": [],
+"subs": [],
+"lists": []
+},
+{
+"id": "estimation",
+"title": "Estimation",
+"html": "<p>Estimate to choose a design, not to be exact. Useful anchors: a day is about 86,400 s (say 10^5); 1 million requests a day is about 12 per second.</p>\n<figure class=\"code\" data-lang=\"python\" data-run><figcaption><b>A social app with stated assumptions</b><span>estimate.py</span></figcaption><pre tabindex=\"0\"><code>users, per_user_posts, reads_per_post = <span class=\"mi\">10_000_000</span>, <span class=\"mi\">2</span>, <span class=\"mi\">100</span>     <span class=\"c1\"># assumptions</span>\nwrites = users * per_user_posts\nreads = writes * reads_per_post\n<span class=\"nb\">print</span>(<span class=\"sa\">f</span><span class=\"s2\">\"writes: </span><span class=\"si\">{</span>writes/<span class=\"mi\">86400</span><span class=\"si\">:</span><span class=\"s2\">8,.0f</span><span class=\"si\">}</span><span class=\"s2\"> per s average, about </span><span class=\"si\">{</span><span class=\"mi\">3</span>*writes/<span class=\"mi\">86400</span><span class=\"si\">:</span><span class=\"s2\">,.0f</span><span class=\"si\">}</span><span class=\"s2\"> at peak (x3)\"</span>)\n<span class=\"nb\">print</span>(<span class=\"sa\">f</span><span class=\"s2\">\"reads : </span><span class=\"si\">{</span>reads/<span class=\"mi\">86400</span><span class=\"si\">:</span><span class=\"s2\">8,.0f</span><span class=\"si\">}</span><span class=\"s2\"> per s average, about </span><span class=\"si\">{</span><span class=\"mi\">3</span>*reads/<span class=\"mi\">86400</span><span class=\"si\">:</span><span class=\"s2\">,.0f</span><span class=\"si\">}</span><span class=\"s2\"> at peak\"</span>)\nsize = <span class=\"mi\">1_000</span>                                                    <span class=\"c1\"># bytes per post</span>\nyear = writes * size * <span class=\"mi\">365</span>\n<span class=\"nb\">print</span>(<span class=\"sa\">f</span><span class=\"s2\">\"storage: </span><span class=\"si\">{</span>year/<span class=\"mf\">1e12</span><span class=\"si\">:</span><span class=\"s2\">.1f</span><span class=\"si\">}</span><span class=\"s2\"> TB a year, </span><span class=\"si\">{</span><span class=\"mi\">3</span>*year/<span class=\"mf\">1e12</span><span class=\"si\">:</span><span class=\"s2\">.1f</span><span class=\"si\">}</span><span class=\"s2\"> TB with 3 copies\"</span>)</code></pre><div class=\"out\"><b>Real output</b><pre tabindex=\"0\">writes:      231 per s average, about 694 at peak (x3)\nreads :   23,148 per s average, about 69,444 at peak\nstorage: 7.3 TB a year, 21.9 TB with 3 copies</pre></div></figure>\n<p>Reads outnumber writes a hundredfold here: that points to caching and read replicas.</p>\n<div class=\"scroll\"><table><thead><tr><th>Operation</th><th>Rough order</th></tr></thead><tbody><tr><td>memory access</td><td>100 ns</td></tr><tr><td>SSD random read</td><td>100 µs</td></tr><tr><td>round trip in one data centre</td><td>0.5 ms</td></tr><tr><td>round trip across continents</td><td>150 ms</td></tr></tbody></table></div>\n<div class=\"scroll\"><table><thead><tr><th>Availability</th><th>Down per year</th></tr></thead><tbody><tr><td>99%</td><td>3.7 days</td></tr><tr><td>99.9%</td><td>8.8 hours</td></tr><tr><td>99.99%</td><td>53 minutes</td></tr></tbody></table></div>",
+"interview": [],
+"subs": [],
+"lists": []
+},
+{
+"id": "spreading-load",
+"title": "Spreading load",
+"html": "<p><b>Vertical</b> scaling buys a bigger machine; <b>horizontal</b> adds machines. Horizontal needs <b>stateless</b> servers: session and files live elsewhere.</p>\n<figure class=\"fig k\"><ol class=\"chain\"><li>client</li><li>DNS</li><li>CDN</li><li>load balancer</li><li>app servers</li><li>cache</li><li>database</li></ol><figcaption>The usual path.</figcaption></figure>\n<p>Balancers work at layer 4 (connections) or layer 7 (paths, headers). Methods: round robin, least connections, hashing. Health checks remove bad servers; the balancer itself needs a standby. A <b>CDN</b> serves static files near users. An <b>API gateway</b> adds auth, limits and routing.</p>",
+"interview": [],
+"subs": [],
+"lists": []
+},
+{
+"id": "caching",
+"title": "Caching",
+"html": "<div class=\"scroll\"><table><thead><tr><th>Policy</th><th>Writes</th><th>Risk</th></tr></thead><tbody><tr><td>cache-aside</td><td>app updates DB, deletes key</td><td>stale window</td></tr><tr><td>write-through</td><td>cache and DB together</td><td>slower writes</td></tr><tr><td>write-back</td><td>cache first, DB later</td><td>loss on crash</td></tr></tbody></table></div>\n<p>Evict by <b>LRU</b>, LFU or TTL.</p>\n<figure class=\"code\" data-lang=\"cpp\" data-run><figcaption><b>LRU cache in O(1): a hash map plus a doubly linked list</b><span>lru.cpp</span></figcaption><pre tabindex=\"0\"><code><span class=\"cp\">#include</span> <span class=\"cpf\">&lt;cstdio&gt;</span>\n<span class=\"cp\">#include</span> <span class=\"cpf\">&lt;list&gt;</span>\n<span class=\"cp\">#include</span> <span class=\"cpf\">&lt;unordered_map&gt;</span>\n<span class=\"k\">class</span> <span class=\"nc\">LRU</span> {\n    <span class=\"kt\">size_t</span> cap;\n    std::list&lt;std::pair&lt;<span class=\"kt\">int</span>,<span class=\"kt\">int</span>&gt;&gt; order;                         <span class=\"c1\">// front = newest</span>\n    std::unordered_map&lt;<span class=\"kt\">int</span>, <span class=\"k\">decltype</span>(order)::iterator&gt; at;\n<span class=\"k\">public</span>:\n    <span class=\"k\">explicit</span> LRU(<span class=\"kt\">size_t</span> c) : cap(c) {}\n    <span class=\"kt\">int</span> get(<span class=\"kt\">int</span> k) {\n        <span class=\"k\">auto</span> it = at.find(k);\n        <span class=\"k\">if</span> (it == at.end()) <span class=\"k\">return</span> <span class=\"mi\">-1</span>;\n        order.splice(order.begin(), order, it-&gt;second);          <span class=\"c1\">// O(1) move to front</span>\n        <span class=\"k\">return</span> it-&gt;second-&gt;second;\n    }\n    <span class=\"kt\">void</span> put(<span class=\"kt\">int</span> k, <span class=\"kt\">int</span> v) {\n        <span class=\"k\">if</span> (get(k) != <span class=\"mi\">-1</span>) { order.front().second = v; <span class=\"k\">return</span>; }\n        <span class=\"k\">if</span> (order.size() == cap) { at.erase(order.back().first); order.pop_back(); }\n        order.emplace_front(k, v); at[k] = order.begin();\n    }\n};\n<span class=\"kt\">int</span> <span class=\"nf\">main</span>() {                                                     <span class=\"c1\">// values are non-negative</span>\n    LRU c(<span class=\"mi\">2</span>);\n    c.put(<span class=\"mi\">1</span>, <span class=\"mi\">10</span>); c.put(<span class=\"mi\">2</span>, <span class=\"mi\">20</span>); c.get(<span class=\"mi\">1</span>); c.put(<span class=\"mi\">3</span>, <span class=\"mi\">30</span>);\n    std::printf(<span class=\"s\">\"get1=%d get2=%d get3=%d</span><span class=\"se\">\\n</span><span class=\"s\">\"</span>, c.get(<span class=\"mi\">1</span>), c.get(<span class=\"mi\">2</span>), c.get(<span class=\"mi\">3</span>));\n}</code></pre><div class=\"out\"><b>Real output</b><pre tabindex=\"0\">get1=10 get2=-1 get3=30</pre></div></figure>\n<p>Key 2 was evicted because 1 had just been read. This is a classic interview question; explain why <code>list::splice</code> keeps iterators valid.</p>\n<p>Watch <b>stampedes</b> (many misses together), <b>hot keys</b> and requests for keys that do not exist (cache the absence, or use a bloom filter).</p>",
+"interview": [],
+"subs": [],
+"lists": []
+},
+{
+"id": "scaling-data",
+"title": "Scaling data",
+"html": "<figure class=\"fig k\"><ol class=\"chain\"><li>index and tune</li><li>bigger machine</li><li>cache</li><li>read replicas</li><li>partition tables</li><li>shard</li></ol><figcaption>The order to try things.</figcaption></figure>\n<p>Sharding is last because joins, transactions and rebalancing get hard (<span class=\"see\">→ Module <a href=\"@@M36@@\">36</a></span>). Store files in <b>object storage</b> and only their address in the database.</p>",
+"interview": [],
+"subs": [],
+"lists": []
+},
+{
+"id": "asynchrony",
+"title": "Asynchrony",
+"html": "<div class=\"scroll\"><table><thead><tr><th></th><th>Queue</th><th>Log or stream</th></tr></thead><tbody><tr><td>example</td><td>SQS, RabbitMQ</td><td>Kafka</td></tr><tr><td>message after reading</td><td>removed</td><td>kept for a period</td></tr><tr><td>consumers</td><td>share the work</td><td>groups read independently</td></tr></tbody></table></div>\n<p>Queues absorb bursts and decouple services. Watch <b>lag</b>; if producers stay faster than consumers, apply <b>backpressure</b>.</p>\n<div class=\"box cricket k\"><b>Cricket</b><p>A queue is the players’ dugout: batters wait their turn, and the pitch only ever holds two.</p></div>",
+"interview": [],
+"subs": [],
+"lists": []
+},
+{
+"id": "protecting-the-system",
+"title": "Protecting the system",
+"html": "<figure class=\"code\" data-lang=\"cpp\" data-run><figcaption><b>A token bucket rate limiter</b><span>bucket.cpp</span></figcaption><pre tabindex=\"0\"><code><span class=\"cp\">#include</span> <span class=\"cpf\">&lt;algorithm&gt;</span>\n<span class=\"cp\">#include</span> <span class=\"cpf\">&lt;cstdio&gt;</span>\n<span class=\"k\">struct</span> <span class=\"nc\">Bucket</span> {\n    <span class=\"kt\">double</span> cap, rate, tokens, last = <span class=\"mi\">0</span>;\n    <span class=\"kt\">bool</span> <span class=\"nf\">allow</span>(<span class=\"kt\">double</span> now) {\n        tokens = std::min(cap, tokens + (now - last) * rate); last = now;\n        <span class=\"k\">if</span> (tokens &lt; <span class=\"mi\">1</span>) <span class=\"k\">return</span> <span class=\"nb\">false</span>;\n        tokens -= <span class=\"mi\">1</span>; <span class=\"k\">return</span> <span class=\"nb\">true</span>;\n    }\n};\n<span class=\"kt\">int</span> <span class=\"nf\">main</span>() {\n    Bucket b{<span class=\"mi\">5</span>, <span class=\"mi\">1</span>, <span class=\"mi\">5</span>};                                           <span class=\"c1\">// burst 5, refill 1 per second</span>\n    <span class=\"kt\">int</span> ok = <span class=\"mi\">0</span>; <span class=\"k\">for</span> (<span class=\"kt\">int</span> i = <span class=\"mi\">0</span>; i &lt; <span class=\"mi\">8</span>; ++i) ok += b.allow(<span class=\"mi\">0</span>);\n    std::printf(<span class=\"s\">\"burst of 8 at t=0 : %d allowed</span><span class=\"se\">\\n</span><span class=\"s\">\"</span>, ok);\n    ok = <span class=\"mi\">0</span>; <span class=\"k\">for</span> (<span class=\"kt\">int</span> i = <span class=\"mi\">0</span>; i &lt; <span class=\"mi\">8</span>; ++i) ok += b.allow(<span class=\"mi\">3</span>);\n    std::printf(<span class=\"s\">\"burst of 8 at t=3 : %d allowed</span><span class=\"se\">\\n</span><span class=\"s\">\"</span>, ok);\n}</code></pre><div class=\"out\"><b>Real output</b><pre tabindex=\"0\">burst of 8 at t=0 : 5 allowed\nburst of 8 at t=3 : 3 allowed</pre></div></figure>\n<p>A burst of five passed, then three more after three seconds of refill. Across many servers, keep the bucket in a shared store and update it atomically. Also shed load, time out and break circuits (<span class=\"see\">→ Module <a href=\"@@M31@@\">31</a></span>).</p>",
+"interview": [],
+"subs": [],
+"lists": []
+},
+{
+"id": "special-structures",
+"title": "Special structures",
+"html": "<figure class=\"code\" data-lang=\"cpp\" data-run><figcaption><b>A bloom filter: ten bits per item, seven hashes</b><span>bloom.cpp</span></figcaption><pre tabindex=\"0\"><code><span class=\"cp\">#include</span> <span class=\"cpf\">&lt;bitset&gt;</span>\n<span class=\"cp\">#include</span> <span class=\"cpf\">&lt;cstdio&gt;</span>\n<span class=\"cp\">#include</span> <span class=\"cpf\">&lt;functional&gt;</span>\n<span class=\"cp\">#include</span> <span class=\"cpf\">&lt;string&gt;</span>\n<span class=\"k\">constexpr</span> <span class=\"kt\">size_t</span> M = <span class=\"mi\">10000</span>; <span class=\"k\">constexpr</span> <span class=\"kt\">int</span> K = <span class=\"mi\">7</span>;\nstd::bitset&lt;M&gt; bits;\n<span class=\"kt\">size_t</span> <span class=\"nf\">slot</span>(<span class=\"k\">const</span> std::string&amp; s, <span class=\"kt\">int</span> i) { <span class=\"k\">return</span> std::hash&lt;std::string&gt;{}(s + <span class=\"kt\">char</span>(<span class=\"sc\">'A'</span> + i)) % M; }\n<span class=\"kt\">void</span> <span class=\"nf\">add</span>(<span class=\"k\">const</span> std::string&amp; s) { <span class=\"k\">for</span> (<span class=\"kt\">int</span> i = <span class=\"mi\">0</span>; i &lt; K; ++i) bits.set(slot(s, i)); }\n<span class=\"kt\">bool</span> <span class=\"nf\">maybe</span>(<span class=\"k\">const</span> std::string&amp; s) {\n    <span class=\"k\">for</span> (<span class=\"kt\">int</span> i = <span class=\"mi\">0</span>; i &lt; K; ++i) <span class=\"k\">if</span> (!bits.test(slot(s, i))) <span class=\"k\">return</span> <span class=\"nb\">false</span>;\n    <span class=\"k\">return</span> <span class=\"nb\">true</span>;\n}\n<span class=\"kt\">int</span> <span class=\"nf\">main</span>() {\n    <span class=\"k\">for</span> (<span class=\"kt\">int</span> i = <span class=\"mi\">0</span>; i &lt; <span class=\"mi\">1000</span>; ++i) add(<span class=\"s\">\"url\"</span> + std::to_string(i));\n    <span class=\"kt\">int</span> missed = <span class=\"mi\">0</span>, falsePos = <span class=\"mi\">0</span>;\n    <span class=\"k\">for</span> (<span class=\"kt\">int</span> i = <span class=\"mi\">0</span>; i &lt; <span class=\"mi\">1000</span>; ++i) missed += !maybe(<span class=\"s\">\"url\"</span> + std::to_string(i));\n    <span class=\"k\">for</span> (<span class=\"kt\">int</span> i = <span class=\"mi\">0</span>; i &lt; <span class=\"mi\">100000</span>; ++i) falsePos += maybe(<span class=\"s\">\"other\"</span> + std::to_string(i));\n    std::printf(<span class=\"s\">\"added keys reported absent: %d</span><span class=\"se\">\\n</span><span class=\"s\">false positives: %.2f%%</span><span class=\"se\">\\n</span><span class=\"s\">\"</span>, missed, falsePos / <span class=\"mf\">1000.0</span>);\n}</code></pre><div class=\"out\"><b>Real output</b><pre tabindex=\"0\">added keys reported absent: 0\nfalse positives: 0.77%</pre></div></figure>\n<p>It never says “absent” for something added, and is occasionally wrong the other way. Use it to skip pointless lookups. The plain version cannot delete.</p>\n<p><b>Full-text search</b> uses an <b>inverted index</b>: word to the documents containing it.</p>\n<figure class=\"code\" data-lang=\"python\" data-run><figcaption><b>A tiny index ranked by term frequency and rarity</b><span>search.py</span></figcaption><pre tabindex=\"0\"><code><span class=\"kn\">import</span> <span class=\"nn\">math</span>, <span class=\"nn\">re</span>\ndocs = {<span class=\"mi\">1</span>: <span class=\"s2\">\"virat kohli hits a century\"</span>, <span class=\"mi\">2</span>: <span class=\"s2\">\"rohit sharma century in the final\"</span>,\n        <span class=\"mi\">3</span>: <span class=\"s2\">\"the final over decides the match\"</span>}\nindex = {}\n<span class=\"k\">for</span> d, text <span class=\"ow\">in</span> docs.items():\n    <span class=\"k\">for</span> w <span class=\"ow\">in</span> re.findall(<span class=\"sa\">r</span><span class=\"s2\">\"\\w+\"</span>, text): index.setdefault(w, {}).setdefault(d, <span class=\"mi\">0</span>); index[w][d] += <span class=\"mi\">1</span>\n<span class=\"k\">def</span> <span class=\"nf\">search</span>(q):\n    score = {}\n    <span class=\"k\">for</span> w <span class=\"ow\">in</span> q.split():\n        <span class=\"k\">for</span> d, tf <span class=\"ow\">in</span> index.get(w, {}).items():\n            score[d] = score.get(d, <span class=\"mi\">0</span>) + tf * math.log(<span class=\"nb\">len</span>(docs) / <span class=\"nb\">len</span>(index[w]))\n    <span class=\"k\">return</span> <span class=\"nb\">sorted</span>(score.items(), key=<span class=\"k\">lambda</span> x: -x[<span class=\"mi\">1</span>])\n<span class=\"nb\">print</span>(<span class=\"s2\">\"century -&gt;\"</span>, <span class=\"nb\">sorted</span>(index[<span class=\"s2\">\"century\"</span>]))\n<span class=\"k\">for</span> d, s <span class=\"ow\">in</span> search(<span class=\"s2\">\"kohli century final\"</span>): <span class=\"nb\">print</span>(<span class=\"sa\">f</span><span class=\"s2\">\"doc </span><span class=\"si\">{</span>d<span class=\"si\">}</span><span class=\"s2\">: </span><span class=\"si\">{</span>s<span class=\"si\">:</span><span class=\"s2\">.2f</span><span class=\"si\">}</span><span class=\"s2\">\"</span>)</code></pre><div class=\"out\"><b>Real output</b><pre tabindex=\"0\">century -&gt; [1, 2]\ndoc 1: 1.50\ndoc 2: 0.81\ndoc 3: 0.41</pre></div></figure>\n<p>Real engines (Elasticsearch, OpenSearch) add stemming, BM25 and sharding. <b>Geospatial</b> search uses geohashes or R-trees; <b>tries</b> serve autocomplete.</p>",
+"interview": [],
+"subs": [],
+"lists": []
+},
+{
+"id": "observability",
+"title": "Observability",
+"html": "<p>Metrics, logs and traces (<span class=\"see\">→ Module <a href=\"@@M31@@\">31</a></span>). Set a <b>service level objective</b> (say 99.9% of requests under 300 ms) and spend the error budget deliberately.</p>",
+"interview": [],
+"subs": [],
+"lists": []
+},
+{
+"id": "shape-of-the-system",
+"title": "Shape of the system",
+"html": "<div class=\"scroll\"><table><thead><tr><th></th><th>Monolith</th><th>Microservices</th></tr></thead><tbody><tr><td>deploy</td><td>one unit</td><td>independently</td></tr><tr><td>calls</td><td>function calls</td><td>network, can fail</td></tr><tr><td>data</td><td>one database</td><td>each service owns its data</td></tr><tr><td>good when</td><td>small team, early</td><td>many teams, different scaling</td></tr></tbody></table></div>\n<p>Start with a <b>well-modular monolith</b>; split when a real pressure appears.</p>\n<div class=\"box interview k\"><b>Say this in an interview</b><blockquote>I start simple, find the bottleneck from estimates and measurements, and add one building block for a stated reason.</blockquote><p class=\"next\"><b>Expect next:</b> What does your choice cost? What fails first at ten times the load?</p></div>\n<div class=\"weapon k\"><h4>When to use it: Cache</h4><dl><div class=\"w0\"><dt>Use when</dt><dd>read-heavy and tolerant of slight staleness</dd></div><div class=\"w1\"><dt>Skip when</dt><dd>writes dominate</dd></div><div class=\"w2\"><dt>Breaks when</dt><dd>hot key, stampede</dd></div><div class=\"w3\"><dt>Never forget</dt><dd>have a plan for misses</dd></div><div class=\"w4\"><dt>Related</dt><dd>Modules <a href=\"@@M30@@\">30</a>, <a href=\"@@M36@@\">36</a>, <a href=\"@@M38@@\">38</a></dd></div></dl></div>",
+"interview": [
+[
+"I start simple, find the bottleneck from estimates and measurements, and add one building block for a stated reason.",
+"What does your choice cost? What fails first at ten times the load?"
+]
+],
+"subs": [],
+"lists": []
+},
+{
+"id": "interview-questions-answered",
+"title": "Interview questions, answered",
+"html": "<h3 id=\"interview-questions-answered-where-would-you-cache\">Where would you cache?</h3>\n<p>Browser, CDN, application, and database buffer; nearest to the user that can still be invalidated correctly.</p>\n<h3 id=\"interview-questions-answered-why-stateless-servers\">Why stateless servers?</h3>\n<p>Any server can take any request, so adding and replacing them is easy.</p>\n<h3 id=\"interview-questions-answered-kafka-or-a-queue\">Kafka or a queue?</h3>\n<p>A log if several consumers need replay or ordering by key; a queue for simple work distribution.</p>",
+"interview": [],
+"subs": [
+[
+"interview-questions-answered-where-would-you-cache",
+"Where would you cache?"
+],
+[
+"interview-questions-answered-why-stateless-servers",
+"Why stateless servers?"
+],
+[
+"interview-questions-answered-kafka-or-a-queue",
+"Kafka or a queue?"
+]
+],
+"lists": []
+},
+{
+"id": "worked-problems",
+"title": "Worked problems",
+"html": "<p><b>P1. 100 million requests a day.</b> About 1,200 per second average; plan for several times that at peak.</p>\n<p><b>P2. Database CPU at 90% from reads.</b> Find the query, index it, then cache; add a replica if still needed.</p>\n<p><b>P3. One user floods the API.</b> Per-user token bucket, answer 429.</p>",
+"interview": [],
+"subs": [],
+"lists": []
+},
+{
+"id": "one-page-rule-sheet",
+"title": "One-page rule sheet",
+"html": "<div class=\"scroll\"><table class=\"keyed\"><tbody><tr><th scope=\"row\">First</th><td>requirements and numbers.</td></tr><tr><th scope=\"row\">Servers</th><td>stateless.</td></tr><tr><th scope=\"row\">Static</th><td>CDN.</td></tr><tr><th scope=\"row\">Cache</th><td>with an invalidation plan.</td></tr><tr><th scope=\"row\">Shard</th><td>last.</td></tr><tr><th scope=\"row\">Slow work</th><td>queue.</td></tr><tr><th scope=\"row\">Abuse</th><td>rate limit.</td></tr><tr><th scope=\"row\">Files</th><td>object storage.</td></tr><tr><th scope=\"row\">Services</th><td>split for a reason.</td></tr><tr><th scope=\"row\">Measure</th><td>before and after.</td></tr></tbody></table></div>",
+"interview": [],
+"subs": [],
+"lists": []
+},
+{
+"id": "self-test",
+"title": "Self-test",
+"html": "<ol><li>Requests per second in 10 million a day?</li><li>Downtime per year at 99.9%?</li><li>Which cache policy can lose writes?</li><li>Structures behind O(1) LRU?</li><li>Can a bloom filter give false negatives?</li><li>What is backpressure?</li><li>L4 versus L7?</li><li>What is an inverted index?</li><li>What limits bursts yet allows some?</li><li>Main cost of microservices?</li></ol>\n<h3 id=\"self-test-key\">Key</h3>\n<ol><li>About 116.</li><li>About 8.8 hours.</li><li>Write-back.</li><li>Hash map and doubly linked list.</li><li>Not the standard one without deletion.</li><li>Slowing producers when consumers lag.</li><li>Connections versus request content.</li><li>Term to documents.</li><li>Token bucket.</li><li>Network failures and operations.</li></ol>",
+"interview": [],
+"subs": [
+[
+"self-test-key",
+"Key"
+]
+],
+"lists": [
+[
+"Requests per second in 10 million a day?",
+"Downtime per year at 99.9%?",
+"Which cache policy can lose writes?",
+"Structures behind O(1) LRU?",
+"Can a bloom filter give false negatives?",
+"What is backpressure?",
+"L4 versus L7?",
+"What is an inverted index?",
+"What limits bursts yet allows some?",
+"Main cost of microservices?"
+],
+[
+"About 116.",
+"About 8.8 hours.",
+"Write-back.",
+"Hash map and doubly linked list.",
+"Not the standard one without deletion.",
+"Slowing producers when consumers lag.",
+"Connections versus request content.",
+"Term to documents.",
+"Token bucket.",
+"Network failures and operations."
+]
+]
+},
+{
+"id": "mini-project",
+"title": "Mini project",
+"html": "<p>Put a <b>cache, rate limiter and queue</b> in front of LinkVault and load test it.</p>\n<p><b>Stretch goals:</b> (1) report p95 before and after; (2) implement the LRU and token bucket in C++ with tests; (3) add search; (4) write the capacity estimate.</p>",
+"interview": [],
+"subs": [],
+"lists": []
+},
+{
+"id": "where-this-plugs-into-the-series",
+"title": "Where this plugs into the series",
+"html": "<div class=\"scroll\"><table><thead><tr><th>Idea here</th><th>Becomes</th><th>Volume</th></tr></thead><tbody><tr><td>These blocks</td><td>worked designs</td><td>38</td></tr><tr><td>Shards, quorums</td><td>distributed systems</td><td>36</td></tr><tr><td>Caches, queues</td><td>backends</td><td>30, 31</td></tr><tr><td>The path</td><td>one request</td><td>39</td></tr></tbody></table></div>",
+"interview": [],
+"subs": [],
+"lists": []
+}
+]
+}

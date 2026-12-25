@@ -1,0 +1,2968 @@
+[
+ {
+  "id": "v01-01",
+  "module": 1,
+  "subject": "start",
+  "number": 1,
+  "topic": "Introduction",
+  "hook": "Computer Science in One Map",
+  "lead": "Two loops do the same work, but one is far slower. Why? The answer shows how computer science fits together.",
+  "learn": "Follow one click down through every layer and back, meet the ideas that repeat everywhere, and choose what to study first for interviews.",
+  "sections": [
+   "the-layers",
+   "ideas-that-repeat",
+   "reading-routes",
+   "all-modules"
+  ],
+  "quiz": [
+   [
+    "Which layer sits between your program and the hardware?",
+    "The operating system."
+   ],
+   [
+    "Name one idea that appears in the CPU, in DNS and in a web app.",
+    "Caching: keep a copy close to where it is used."
+   ]
+  ],
+  "youtube": ""
+ },
+ {
+  "id": "v02-01",
+  "module": 2,
+  "subject": "maths",
+  "number": 1,
+  "topic": "Logic and proof",
+  "hook": "Logic and Proof for Coding Interviews",
+  "lead": "Testing shows your code works for some inputs. A proof shows it works for all of them.",
+  "learn": "Learn what \"if p then q\" really means, four ways to prove or disprove a claim, why induction is recursion read backwards, and how a loop invariant proves binary search correct.",
+  "sections": [
+   "logic",
+   "proof"
+  ],
+  "quiz": [
+   [
+    "Is the converse always true when the statement is true?",
+    "No."
+   ],
+   [
+    "Contrapositive of \"if the cache is warm, the request is fast\"?",
+    "If the request is not fast, the cache is not warm."
+   ]
+  ],
+  "youtube": ""
+ },
+ {
+  "id": "v02-02",
+  "module": 2,
+  "subject": "maths",
+  "number": 2,
+  "topic": "Counting",
+  "hook": "Counting: Will Brute Force Fit?",
+  "lead": "How big is the search space? That number tells you which algorithm to use.",
+  "learn": "Learn permutations and combinations through a cricket team, the pigeonhole principle and hash collisions, why comparison sorting needs n log n, and how to choose an algorithm from the input limit.",
+  "sections": [
+   "counting"
+  ],
+  "quiz": [
+   [
+    "How many shortest paths go 3 right and 3 down on a grid?",
+    "C(6, 3) = 20."
+   ],
+   [
+    "How many arrangements does BANANA have?",
+    "6! / (3! × 2!) = 60."
+   ]
+  ],
+  "youtube": ""
+ },
+ {
+  "id": "v02-03",
+  "module": 2,
+  "subject": "maths",
+  "number": 3,
+  "topic": "Growth and Big-O",
+  "hook": "Big-O, Logs and Recurrences Made Visual",
+  "lead": "Big-O does not mean \"worst case\". So what does it mean?",
+  "learn": "Learn logarithms as repeated halving, what O, Omega and Theta really say, how to test growth by doubling the input, and how to find the cost of recursive code.",
+  "sections": [
+   "logarithms-and-sums",
+   "asymptotic-notation",
+   "recurrences"
+  ],
+  "quiz": [
+   [
+    "A loop doubles i up to n, and inside it another loop runs i times. Cost?",
+    "Theta(n), not n log n."
+   ],
+   [
+    "T(n) = 4T(n/2) + n?",
+    "Theta of n squared."
+   ]
+  ],
+  "youtube": ""
+ },
+ {
+  "id": "v02-04",
+  "module": 2,
+  "subject": "maths",
+  "number": 4,
+  "topic": "Probability",
+  "hook": "Probability for Programmers",
+  "lead": "In a room of just 23 people, there's a better than even chance that two share a birthday. The same maths explains hash collisions.",
+  "learn": "Learn why a good spam filter can still be wrong most of the time, how expectation works, why one popular way to shuffle is unfair, and how to sample from an endless stream.",
+  "sections": [
+   "probability",
+   "probability-tools-for-code"
+  ],
+  "quiz": [
+   [
+    "Expected rolls of a die until the first 6?",
+    "6."
+   ],
+   [
+    "Why can't 27 paths be shared equally by 6 orders?",
+    "27 is not divisible by 6."
+   ]
+  ],
+  "youtube": ""
+ },
+ {
+  "id": "v02-05",
+  "module": 2,
+  "subject": "maths",
+  "number": 5,
+  "topic": "Numbers and bits",
+  "hook": "Why 0.1 + 0.2 Isn't 0.3",
+  "lead": "Your computer can't store 0.1 exactly. That small fact causes real bugs.",
+  "learn": "Learn how negative numbers are stored, useful bit tricks, how to avoid overflow in C++, why money shouldn't be stored as a float, and how modular arithmetic works.",
+  "sections": [
+   "binary-integers",
+   "floating-point",
+   "modular-arithmetic"
+  ],
+  "quiz": [
+   [
+    "What is -128 negated in 8 bits?",
+    "Still -128."
+   ],
+   [
+    "Which is safe for money: float or integer?",
+    "Integer."
+   ]
+  ],
+  "youtube": ""
+ },
+ {
+  "id": "v02-06",
+  "module": 2,
+  "subject": "maths",
+  "number": 6,
+  "topic": "Bloom filter project",
+  "hook": "Build a Bloom Filter: All the Maths in One Project",
+  "lead": "How can an app say \"I've never seen this link\" without checking its database?",
+  "learn": "Build a Bloom filter and watch logic, counting, growth, probability and bits come together in one project. This is the finale of Maths for CS.",
+  "sections": [
+   "graphs-the-minimum-you-need",
+   "mini-project-a-bloom-filter-lab"
+  ],
+  "quiz": [
+   [
+    "Can a basic Bloom filter wrongly say \"definitely not\"?",
+    "No."
+   ],
+   [
+    "A test is 99% accurate both ways, 1 in 1000 items is defective, and one tests positive. How likely is it defective?",
+    "About 9%."
+   ]
+  ],
+  "youtube": ""
+ },
+ {
+  "id": "v03-01",
+  "module": 3,
+  "subject": "dsa",
+  "number": 1,
+  "topic": "Arrays and hash tables",
+  "hook": "Why Is push_back O(1)? Arrays and Hash Tables",
+  "lead": "One push_back can copy the whole array. So why do we call it O(1)?",
+  "learn": "Learn how to count cost honestly, how arrays sit in memory, what amortised really means, and how hash tables work, including the day they become slow.",
+  "sections": [
+   "counting-cost-honestly",
+   "hash-tables"
+  ],
+  "quiz": [
+   [
+    "What is the worst single push?",
+    "O(n)."
+   ],
+   [
+    "When is a hash lookup O(n)?",
+    "When many keys share a bucket."
+   ]
+  ],
+  "youtube": ""
+ },
+ {
+  "id": "v03-02",
+  "module": 3,
+  "subject": "dsa",
+  "number": 2,
+  "topic": "Prefix sums and hashing",
+  "hook": "Prefix Sums and Two Sum",
+  "lead": "Find the sum of any range without a loop.",
+  "learn": "Learn prefix sums, the trick for counting subarrays with sum k even when numbers are negative, difference arrays for fast range updates, and why the order of steps matters in Two Sum.",
+  "sections": [
+   "prefix-sums-and-difference-arrays",
+   "hashing-patterns"
+  ],
+  "quiz": [
+   [
+    "What breaks if {0: 1} is missing?",
+    "Subarrays starting at index 0 are lost."
+   ],
+   [
+    "Cost of q range updates on n items?",
+    "O(n + q)."
+   ]
+  ],
+  "youtube": ""
+ },
+ {
+  "id": "v03-03",
+  "module": 3,
+  "subject": "dsa",
+  "number": 3,
+  "topic": "Two pointers",
+  "hook": "Two Pointers: Which One Moves?",
+  "lead": "Two pointers, one sorted array. Which one moves, and why is it safe to throw a number away forever?",
+  "learn": "Learn the reason behind the pattern, then use it on 3Sum, container with most water, trapping rain water and the Dutch national flag.",
+  "sections": [
+   "two-pointers"
+  ],
+  "quiz": [
+   [
+    "When should you not use two pointers?",
+    "When data is unsorted and original indices matter; use hashing."
+   ]
+  ],
+  "youtube": ""
+ },
+ {
+  "id": "v03-04",
+  "module": 3,
+  "subject": "dsa",
+  "number": 4,
+  "topic": "Sliding window",
+  "hook": "Sliding Window: Never Restart",
+  "lead": "A loop inside a loop that is still O(n). How?",
+  "learn": "Learn the sliding window template, solve longest substring without repeats and minimum window, and see exactly when this pattern gives the wrong answer.",
+  "sections": [
+   "sliding-window"
+  ],
+  "quiz": [
+   [
+    "Is the inner while loop quadratic?",
+    "No, the left end only moves forward."
+   ]
+  ],
+  "youtube": ""
+ },
+ {
+  "id": "v03-05",
+  "module": 3,
+  "subject": "dsa",
+  "number": 5,
+  "topic": "Kadane and one-pass scans",
+  "hook": "Kadane and Other One-Pass Tricks",
+  "lead": "Extend the run, or start again? That one question solves maximum subarray in a single pass.",
+  "learn": "Learn Kadane and the bug that catches most people, majority vote, product except self without division, and next permutation.",
+  "sections": [
+   "running-state-scans",
+   "in-place-index-tricks"
+  ],
+  "quiz": [
+   [
+    "Kadane on -3 -1 -2?",
+    "-1."
+   ]
+  ],
+  "youtube": ""
+ },
+ {
+  "id": "v03-06",
+  "module": 3,
+  "subject": "dsa",
+  "number": 6,
+  "topic": "Binary search",
+  "hook": "Binary Search Without an Array",
+  "lead": "Binary search does not need an array. It needs a question whose answers go NO, NO, YES, YES.",
+  "learn": "Learn one template that avoids infinite loops, then use it for bounds, searching on the answer and rotated arrays.",
+  "sections": [
+   "binary-search"
+  ],
+  "quiz": [
+   [
+    "What must be true of the yes/no question?",
+    "Once yes, always yes."
+   ],
+   [
+    "What causes an infinite loop?",
+    "lo = mid with mid rounded down."
+   ]
+  ],
+  "youtube": ""
+ },
+ {
+  "id": "v03-07",
+  "module": 3,
+  "subject": "dsa",
+  "number": 7,
+  "topic": "Matrices and strings",
+  "hook": "Rotate, Spiral, Palindrome: Matrices and Strings",
+  "lead": "Rotate a grid by 90 degrees without using a second one.",
+  "learn": "Learn matrix rotation, spiral order and staircase search, then the string costs people forget, the longest palindrome and grouping anagrams.",
+  "sections": [
+   "matrices",
+   "strings"
+  ],
+  "quiz": [
+   [
+    "How many centres does a string of length 5 have?",
+    "9."
+   ]
+  ],
+  "youtube": ""
+ },
+ {
+  "id": "v03-08",
+  "module": 3,
+  "subject": "dsa",
+  "number": 8,
+  "topic": "Sorting",
+  "hook": "Sorting: Pick a Pivot",
+  "lead": "The same 2,000 sorted numbers: one quicksort made about 26,000 comparisons, another made 1,999,000.",
+  "learn": "Learn insertion, merge and quick sort through real counts, what stable means, how radix sort beats n log n, and how to find the kth smallest without sorting everything.",
+  "sections": [
+   "sorting"
+  ],
+  "quiz": [
+   [
+    "Which of merge, quick and heap sort is stable?",
+    "Merge."
+   ],
+   [
+    "What does C++ std::sort use?",
+    "Introsort, a hybrid."
+   ]
+  ],
+  "youtube": ""
+ },
+ {
+  "id": "v03-09",
+  "module": 3,
+  "subject": "dsa",
+  "number": 9,
+  "topic": "Intervals",
+  "hook": "Intervals: How Many Rooms?",
+  "lead": "Five meetings. How many rooms do you need?",
+  "learn": "Learn the three interval questions interviewers ask: merge overlaps, count rooms, and fit in the most meetings. Then see why the greedy choice is safe.",
+  "sections": [
+   "proving-an-array-algorithm",
+   "intervals"
+  ],
+  "quiz": [
+   [
+    "Merge sorts by what?",
+    "Start."
+   ],
+   [
+    "Most meetings sorts by what?",
+    "End."
+   ]
+  ],
+  "youtube": ""
+ },
+ {
+  "id": "v03-10",
+  "module": 3,
+  "subject": "dsa",
+  "number": 10,
+  "topic": "Interview method and rate limiter",
+  "hook": "Solve a Problem You Have Never Seen",
+  "lead": "A question you have never seen, and 35 minutes. What do you do first?",
+  "learn": "Learn a method for any coding interview, a chart for choosing the pattern, and build a rate limiter that brings the whole arrays part together.",
+  "sections": [
+   "four-harder-problems-explained",
+   "stl-toolkit",
+   "the-35-minute-method",
+   "mini-project-a-sliding-window-rate-limiter"
+  ],
+  "quiz": [
+   [
+    "Longest contiguous piece with a rule?",
+    "Window."
+   ],
+   [
+    "Smallest value that works?",
+    "Binary search on the answer."
+   ],
+   [
+    "Range sums?",
+    "Prefix sums."
+   ]
+  ],
+  "youtube": ""
+ },
+ {
+  "id": "v04-01",
+  "module": 4,
+  "subject": "dsa",
+  "number": 11,
+  "topic": "Linked lists",
+  "hook": "Linked Lists: Same Big-O, 40x Slower",
+  "lead": "Two lists, the same O(n) loop, and one is about 40 times slower. Why?",
+  "learn": "Learn how linked lists work, how to reverse one, how the fast and slow pointer trick finds a cycle, and why real hardware prefers arrays.",
+  "sections": [
+   "linked-lists"
+  ],
+  "quiz": [
+   [
+    "When is a list the right choice?",
+    "When you already hold the node, as in an LRU cache."
+   ],
+   [
+    "Why check fast and fast.next?",
+    "To avoid stepping past the end."
+   ]
+  ],
+  "youtube": ""
+ },
+ {
+  "id": "v04-02",
+  "module": 4,
+  "subject": "dsa",
+  "number": 12,
+  "topic": "Stacks and monotonic stacks",
+  "hook": "Stacks and the Monotonic Stack Trick",
+  "lead": "One stack trick solves next greater element, largest rectangle and sliding window maximum.",
+  "learn": "Learn stacks from bracket matching to the monotonic stack, and why a loop inside a loop is still O(n).",
+  "sections": [
+   "stacks"
+  ],
+  "quiz": [
+   [
+    "Why is it O(n)?",
+    "Each item is pushed once and popped at most once."
+   ],
+   [
+    "Why store indices, not values?",
+    "To know distances and widths."
+   ]
+  ],
+  "youtube": ""
+ },
+ {
+  "id": "v04-03",
+  "module": 4,
+  "subject": "dsa",
+  "number": 13,
+  "topic": "Queues and tree traversal",
+  "hook": "Queues and Trees: Four Ways to Walk a Tree",
+  "lead": "The same tree, read in four different orders. Each one is useful for something else.",
+  "learn": "Learn queues and ring buffers, the four tree traversals, and the one recursion pattern that solves most tree questions.",
+  "sections": [
+   "queues",
+   "trees-and-traversal"
+  ],
+  "quiz": [
+   [
+    "Which traversal gives a BST in sorted order?",
+    "In-order."
+   ],
+   [
+    "Space used by recursive traversal?",
+    "O(height)."
+   ]
+  ],
+  "youtube": ""
+ },
+ {
+  "id": "v04-04",
+  "module": 4,
+  "subject": "dsa",
+  "number": 14,
+  "topic": "Binary search trees",
+  "hook": "Sorted Input Breaks Your Tree: BST and AVL",
+  "lead": "Insert 100,000 sorted keys and a simple tree becomes 100,000 levels deep. A balanced one stays at 17.",
+  "learn": "Learn search, insert and delete in a BST, the validation bug many people write, and how rotations keep a tree balanced.",
+  "sections": [
+   "binary-search-trees"
+  ],
+  "quiz": [
+   [
+    "Why does sorted input hurt a plain BST?",
+    "It becomes a linked list."
+   ],
+   [
+    "When do you prefer a tree to a hash map?",
+    "When you need order, ranges or nearest keys."
+   ]
+  ],
+  "youtube": ""
+ },
+ {
+  "id": "v04-05",
+  "module": 4,
+  "subject": "dsa",
+  "number": 15,
+  "topic": "Heaps",
+  "hook": "Heaps: Top K, Running Median and Priority Queues",
+  "lead": "You don't need to sort a million numbers to find the best ten.",
+  "learn": "Learn how a heap lives inside a plain array, why building one is linear, and the three heap patterns interviewers ask for.",
+  "sections": [
+   "heaps-and-priority-queues"
+  ],
+  "quiz": [
+   [
+    "Why a min-heap for the k largest?",
+    "Its top is the weakest of the best, easy to replace."
+   ],
+   [
+    "Can a heap search for any item quickly?",
+    "No."
+   ]
+  ],
+  "youtube": ""
+ },
+ {
+  "id": "v04-06",
+  "module": 4,
+  "subject": "dsa",
+  "number": 16,
+  "topic": "Tries, range trees and LRU",
+  "hook": "Tries, Fenwick Trees and the LRU Cache",
+  "lead": "Autocomplete, fast range sums, and the cache design question asked everywhere.",
+  "learn": "Learn tries for prefixes, Fenwick and segment trees for changing data, and how a hash map plus a linked list makes an O(1) LRU cache.",
+  "sections": [
+   "tries",
+   "range-queries-fenwick-and-segment-trees",
+   "lru-cache"
+  ],
+  "quiz": [
+   [
+    "Why doubly linked?",
+    "To unlink a node in O(1)."
+   ],
+   [
+    "When is LRU a bad policy?",
+    "After one full scan that flushes it."
+   ]
+  ],
+  "youtube": ""
+ },
+ {
+  "id": "v05-01",
+  "module": 5,
+  "subject": "dsa",
+  "number": 17,
+  "topic": "Graphs and BFS",
+  "hook": "Graphs and BFS: Shortest Path in a Maze",
+  "lead": "A maze, a puzzle and a friend network are the same problem.",
+  "learn": "Learn how to see a graph in a question, how to store one, and why breadth-first search always finds the fewest steps.",
+  "sections": [
+   "what-a-graph-is",
+   "breadth-first-search"
+  ],
+  "quiz": [
+   [
+    "When do you mark a vertex?",
+    "When you add it to the queue."
+   ],
+   [
+    "When is BFS wrong?",
+    "When edges have different costs."
+   ]
+  ],
+  "youtube": ""
+ },
+ {
+  "id": "v05-02",
+  "module": 5,
+  "subject": "dsa",
+  "number": 18,
+  "topic": "DFS and topological sort",
+  "hook": "DFS, Cycles and Topological Sort",
+  "lead": "Your build tool, your course plan and your package manager all solve this problem.",
+  "learn": "Learn depth-first search, how three colours find a cycle, and how topological sort puts dependencies in a safe order.",
+  "sections": [
+   "depth-first-search",
+   "topological-sort"
+  ],
+  "quiz": [
+   [
+    "When does a topological order exist?",
+    "Exactly when there is no cycle."
+   ],
+   [
+    "Danger of recursive DFS on a very long chain?",
+    "Stack overflow."
+   ]
+  ],
+  "youtube": ""
+ },
+ {
+  "id": "v05-03",
+  "module": 5,
+  "subject": "dsa",
+  "number": 19,
+  "topic": "Dijkstra and Bellman-Ford",
+  "hook": "Dijkstra, and the Edge That Breaks It",
+  "lead": "Dijkstra is correct, fast, and wrong the moment one edge is negative.",
+  "learn": "Watch Dijkstra settle each vertex, learn why it works, see exactly how a negative edge breaks it, and when to use Bellman-Ford or Floyd-Warshall.",
+  "sections": [
+   "dijkstras-algorithm",
+   "bellmanford-and-floydwarshall"
+  ],
+  "quiz": [
+   [
+    "Why skip stale heap entries?",
+    "The vertex already has a final, smaller distance."
+   ],
+   [
+    "All weights equal?",
+    "Use plain BFS."
+   ]
+  ],
+  "youtube": ""
+ },
+ {
+  "id": "v05-04",
+  "module": 5,
+  "subject": "dsa",
+  "number": 20,
+  "topic": "Union-find and spanning trees",
+  "hook": "Union-Find and Minimum Spanning Trees",
+  "lead": "One small rule cut the average search from 10,020 hops to 1.",
+  "learn": "Learn union-find, then use it to connect every village with the least cable: Kruskal, Prim and the cut property.",
+  "sections": [
+   "union-find-disjoint-sets",
+   "minimum-spanning-trees"
+  ],
+  "quiz": [
+   [
+    "Is a spanning tree the same as shortest paths?",
+    "No."
+   ],
+   [
+    "What does Kruskal use to reject a cycle?",
+    "Union-find."
+   ]
+  ],
+  "youtube": ""
+ },
+ {
+  "id": "v05-05",
+  "module": 5,
+  "subject": "dsa",
+  "number": 21,
+  "topic": "A star and special shortest paths",
+  "hook": "A* Search: 10x Less Work, Same Path",
+  "lead": "Dijkstra looked at 31,701 cells. A* found an equally short path after 2,931.",
+  "learn": "Learn 0-1 BFS, shortest and longest paths on a DAG, and how a good guess makes A* fast without losing the best answer.",
+  "sections": [
+   "shortest-paths-three-special-cases"
+  ],
+  "quiz": [
+   [
+    "When is A* sure to be optimal?",
+    "When the estimate never exceeds the true remaining cost."
+   ],
+   [
+    "What is A* with an estimate of 0?",
+    "Dijkstra."
+   ]
+  ],
+  "youtube": ""
+ },
+ {
+  "id": "v05-06",
+  "module": 5,
+  "subject": "dsa",
+  "number": 22,
+  "topic": "Flow, Euler paths and strong components",
+  "hook": "Max Flow, Euler Paths and Strong Components",
+  "lead": "Pipes, one-stroke puzzles and friend circles: three graph ideas worth knowing by name.",
+  "learn": "Learn maximum flow and minimum cut, when a graph can be drawn without lifting the pen, and how to find strongly connected groups and bridges.",
+  "sections": [
+   "maximum-flow",
+   "eulerian-paths",
+   "strongly-connected-components-and-bridges"
+  ],
+  "quiz": [
+   [
+    "What does bipartite matching reduce to?",
+    "Maximum flow with capacity 1."
+   ],
+   [
+    "What is a bridge?",
+    "An edge whose removal splits the graph."
+   ]
+  ],
+  "youtube": ""
+ },
+ {
+  "id": "v06-01",
+  "module": 6,
+  "subject": "dsa",
+  "number": 23,
+  "topic": "Recursion and backtracking",
+  "hook": "Recursion and Backtracking: 19 Million to 2,000",
+  "lead": "Same puzzle, same 92 answers. One version visits 19 million positions, the other about 2,000.",
+  "learn": "Learn to think recursively, read the cost of a recursion, and use backtracking with early pruning on subsets, permutations and N-queens.",
+  "sections": [
+   "how-to-think-recursively",
+   "backtracking"
+  ],
+  "quiz": [
+   [
+    "What must you do after exploring a choice?",
+    "Undo it."
+   ],
+   [
+    "Only the count is needed and subproblems repeat?",
+    "Use dynamic programming."
+   ]
+  ],
+  "youtube": ""
+ },
+ {
+  "id": "v06-02",
+  "module": 6,
+  "subject": "dsa",
+  "number": 24,
+  "topic": "Greedy",
+  "hook": "Greedy Algorithms: The Sensible Rule That Fails",
+  "lead": "Three rules sound sensible. Two of them are wrong. Can you tell which?",
+  "learn": "Learn when greedy is safe, how to prove it with an exchange argument, where coin change breaks it, and how Huffman coding shrinks a file.",
+  "sections": [
+   "when-greed-works",
+   "classic-greedy-problems"
+  ],
+  "quiz": [
+   [
+    "What do you try before proving a greedy rule?",
+    "A counterexample."
+   ],
+   [
+    "Weighted intervals: still greedy?",
+    "No, use dynamic programming."
+   ]
+  ],
+  "youtube": ""
+ },
+ {
+  "id": "v06-03",
+  "module": 6,
+  "subject": "dsa",
+  "number": 25,
+  "topic": "Dynamic programming basics",
+  "hook": "Dynamic Programming: 2.7 Million Calls to 59",
+  "lead": "fib(30) took 2.7 million calls. With memory it took 59. That is dynamic programming.",
+  "learn": "Learn the five questions to ask before writing any DP, then solve house robber, coin counting and a stock problem.",
+  "sections": [
+   "the-idea",
+   "one-dimensional-dp",
+   "how-to-find-the-state"
+  ],
+  "quiz": [
+   [
+    "Which two properties does DP need?",
+    "Optimal substructure and overlapping subproblems."
+   ],
+   [
+    "What if the recurrence needs something not in the state?",
+    "Add it to the state."
+   ]
+  ],
+  "youtube": ""
+ },
+ {
+  "id": "v06-04",
+  "module": 6,
+  "subject": "dsa",
+  "number": 26,
+  "topic": "Knapsack and edit distance",
+  "hook": "Knapsack and Edit Distance Explained",
+  "lead": "One loop direction decides whether you can take an item once or for ever.",
+  "learn": "Learn the knapsack table, the loop-direction bug that hides in small tests, edit distance between two words, and how diff tools compare files.",
+  "sections": [
+   "knapsack",
+   "dp-on-two-sequences"
+  ],
+  "quiz": [
+   [
+    "Why downward for 0/1 knapsack?",
+    "So each item is used at most once."
+   ],
+   [
+    "Is O(nW) polynomial?",
+    "No, it is pseudo-polynomial."
+   ]
+  ],
+  "youtube": ""
+ },
+ {
+  "id": "v06-05",
+  "module": 6,
+  "subject": "dsa",
+  "number": 27,
+  "topic": "Advanced DP",
+  "hook": "LIS, Interval, Tree and Bitmask DP",
+  "lead": "The same answer, 276, in 485 ms or in 0.7 ms.",
+  "learn": "Learn the fast longest increasing subsequence, then four DP families: intervals, trees, bitmasks and digits, and how to recognise each one.",
+  "sections": [
+   "longest-increasing-subsequence",
+   "interval-dp",
+   "dp-on-trees",
+   "bitmask-dp",
+   "digit-dp"
+  ],
+  "quiz": [
+   [
+    "Is the tails array the actual subsequence?",
+    "Generally no, only its length is right."
+   ],
+   [
+    "When is a bitmask state right?",
+    "A small set visited in any order."
+   ]
+  ],
+  "youtube": ""
+ },
+ {
+  "id": "v06-06",
+  "module": 6,
+  "subject": "dsa",
+  "number": 28,
+  "topic": "String matching and hard problems",
+  "hook": "KMP, Rolling Hash and NP-Hard Problems",
+  "lead": "99 million comparisons, or 299,000. The trick is never re-reading what you already know.",
+  "learn": "Learn KMP and its prefix function, rolling hashes, and how to tell when a problem probably has no fast solution.",
+  "sections": [
+   "knuthmorrispratt",
+   "rolling-hash-rabinkarp",
+   "when-no-fast-method-is-known"
+  ],
+  "quiz": [
+   [
+    "Must you verify a rolling hash match?",
+    "Yes, or accept a small chance of error."
+   ],
+   [
+    "Is every problem in P also in NP?",
+    "Yes."
+   ]
+  ],
+  "youtube": ""
+ },
+ {
+  "id": "v07-01",
+  "module": 7,
+  "subject": "hardware",
+  "number": 1,
+  "topic": "Bits, gates and adders",
+  "hook": "From NAND to Addition: How Computers Calculate",
+  "lead": "Every calculation your computer makes can be built from a single kind of gate.",
+  "learn": "Learn how bits store negative numbers, how NAND makes every other gate, and how gates add numbers.",
+  "sections": [
+   "numbers-as-bits",
+   "boolean-algebra",
+   "gates",
+   "arithmetic-circuits"
+  ],
+  "quiz": [
+   [
+    "How does an adder subtract?",
+    "Invert, add one, then add."
+   ],
+   [
+    "Why is NAND called universal?",
+    "Every logic function can be built from it."
+   ]
+  ],
+  "youtube": ""
+ },
+ {
+  "id": "v07-02",
+  "module": 7,
+  "subject": "hardware",
+  "number": 2,
+  "topic": "Memory, clocks and state machines",
+  "hook": "How Hardware Remembers: Latches, Clocks and State",
+  "lead": "Gates have no memory. So how does a computer remember a single bit?",
+  "learn": "Learn latches, flip-flops and registers, what limits a clock's speed, and how state machines recognise patterns.",
+  "sections": [
+   "state-latches-and-flip-flops",
+   "timing-what-limits-the-clock",
+   "finite-state-machines",
+   "more-building-blocks",
+   "trading-time-for-hardware",
+   "detecting-and-correcting-bit-errors",
+   "glitches-and-clocking-discipline"
+  ],
+  "quiz": [
+   [
+    "Why does splitting logic in two not double the clock?",
+    "The register overhead repeats."
+   ],
+   [
+    "What is a state?",
+    "The summary of the past that the future needs."
+   ]
+  ],
+  "youtube": ""
+ },
+ {
+  "id": "v07-03",
+  "module": 7,
+  "subject": "hardware",
+  "number": 3,
+  "topic": "A tiny CPU",
+  "hook": "Inside a CPU: Fetch, Decode, Execute",
+  "lead": "A CPU repeats three steps, billions of times a second.",
+  "learn": "Learn the parts of a processor, follow one instruction through it, and see how interrupts let the outside world get its attention.",
+  "sections": [
+   "the-parts-of-a-cpu",
+   "the-instruction-cycle",
+   "the-whole-machine",
+   "control-hardwired-and-microcoded",
+   "interrupts-and-i-o"
+  ],
+  "quiz": [
+   [
+    "What does the program counter hold?",
+    "The address of the next instruction."
+   ],
+   [
+    "What does an ALU do?",
+    "Computes results; a multiplexer picks one."
+   ]
+  ],
+  "youtube": ""
+ },
+ {
+  "id": "v08-01",
+  "module": 8,
+  "subject": "hardware",
+  "number": 4,
+  "topic": "Numbers and assembly",
+  "hook": "What Your C++ Becomes: Floats and Assembly",
+  "lead": "0.1 + 0.2 is not 0.3, and your for loop is a handful of machine instructions. Look underneath.",
+  "learn": "Learn how floating point stores a number, the bugs it causes, and how to read the assembly your C++ turns into.",
+  "sections": [
+   "numbers-floating-point",
+   "instruction-sets-and-assembly"
+  ],
+  "quiz": [
+   [
+    "How should you store money?",
+    "As integers in the smallest unit."
+   ],
+   [
+    "Is NaN equal to itself?",
+    "No."
+   ]
+  ],
+  "youtube": ""
+ },
+ {
+  "id": "v08-02",
+  "module": 8,
+  "subject": "hardware",
+  "number": 5,
+  "topic": "Pipelines and branch prediction",
+  "hook": "Why Sorted Data Runs 14x Faster",
+  "lead": "The same loop, the same numbers, the same answer. Sorting first made it 14 times faster.",
+  "learn": "Learn how a CPU overlaps instructions, guesses the future, and works out of order.",
+  "sections": [
+   "pipelines",
+   "branch-prediction",
+   "out-of-order-and-superscalar-execution",
+   "data-level-parallelism-simd"
+  ],
+  "quiz": [
+   [
+    "100 instructions, five stages, no hazards: how many cycles?",
+    "104."
+   ],
+   [
+    "What does a misprediction cost?",
+    "The work done on the wrong path is discarded."
+   ]
+  ],
+  "youtube": ""
+ },
+ {
+  "id": "v08-03",
+  "module": 8,
+  "subject": "hardware",
+  "number": 6,
+  "topic": "Caches and false sharing",
+  "hook": "CPU Caches: Same Loop, 6.6x Slower",
+  "lead": "Swap two loop variables and the same program runs almost 7 times slower.",
+  "learn": "Learn the memory hierarchy, why locality matters, how a cache is organised, and how two threads can slow each other down without sharing anything.",
+  "sections": [
+   "the-hierarchy-and-locality",
+   "how-a-cache-is-organised",
+   "coherence-and-false-sharing",
+   "virtual-memory-and-many-processors"
+  ],
+  "quiz": [
+   [
+    "Average time with 1 ns hits, 3% misses and a 100 ns penalty?",
+    "4 ns."
+   ],
+   [
+    "How do you fix false sharing?",
+    "Put the variables on separate cache lines."
+   ]
+  ],
+  "youtube": ""
+ },
+ {
+  "id": "v09-01",
+  "module": 9,
+  "subject": "hardware",
+  "number": 7,
+  "topic": "Disks, SSDs and RAID",
+  "hook": "Hard Disks, SSDs and RAID Explained",
+  "lead": "Lose a disk and RAID rebuilds it. Delete a file and RAID deletes it everywhere.",
+  "learn": "Learn how disks and SSDs really work, why small random reads are slow, and what each RAID level protects.",
+  "sections": [
+   "the-orders-of-magnitude",
+   "hard-disks",
+   "ssds-and-nvme",
+   "raid"
+  ],
+  "quiz": [
+   [
+    "Four 4 TB disks in RAID 5: usable space?",
+    "12 TB."
+   ],
+   [
+    "How many disks can RAID 6 lose?",
+    "Two."
+   ]
+  ],
+  "youtube": ""
+ },
+ {
+  "id": "v09-02",
+  "module": 9,
+  "subject": "hardware",
+  "number": 8,
+  "topic": "Interrupts, DMA and GPUs",
+  "hook": "How Data Moves: Interrupts, DMA and GPUs",
+  "lead": "Your write \"succeeded\". The data may still not be on the disk.",
+  "learn": "Learn how devices move data without the CPU, why durability is expensive, and what a GPU is good and bad at.",
+  "sections": [
+   "buses-interrupts-and-dma",
+   "buffering-and-durability",
+   "gpus",
+   "power-and-latency-budgets"
+  ],
+  "quiz": [
+   [
+    "What does fsync do?",
+    "Asks for the data to reach the device."
+   ],
+   [
+    "Why do databases group commits?",
+    "One sync covers many transactions."
+   ]
+  ],
+  "youtube": ""
+ },
+ {
+  "id": "v10-01",
+  "module": 10,
+  "subject": "hardware",
+  "number": 9,
+  "topic": "Compiling, linking and running",
+  "hook": "What Happens When You Press Compile",
+  "lead": "\"Undefined reference\" is not a compile error. Knowing why saves hours.",
+  "learn": "Follow code from source file to running program: preprocessor, compiler, linker, loader, then bytecode and JIT.",
+  "sections": [
+   "the-build-pipeline",
+   "linking-and-loading",
+   "ways-to-execute"
+  ],
+  "quiz": [
+   [
+    "A function defined in a header and included twice may cause what?",
+    "Multiple definition."
+   ],
+   [
+    "What does a JIT do?",
+    "Compiles hot code while running."
+   ]
+  ],
+  "youtube": ""
+ },
+ {
+  "id": "v10-02",
+  "module": 10,
+  "subject": "hardware",
+  "number": 10,
+  "topic": "Stack, heap and garbage collection",
+  "hook": "Stack, Heap and Garbage Collection",
+  "lead": "Two objects point at each other and nobody else needs them. One collector never frees them.",
+  "learn": "Learn how a program's memory is laid out, why returning a pointer to a local is a bug, and how garbage collectors decide what to delete.",
+  "sections": [
+   "memory-of-a-process",
+   "garbage-collection"
+  ],
+  "quiz": [
+   [
+    "Why do cycles defeat reference counting?",
+    "Their counts never reach zero."
+   ],
+   [
+    "Which is faster to allocate, stack or heap?",
+    "Stack."
+   ]
+  ],
+  "youtube": ""
+ },
+ {
+  "id": "v10-03",
+  "module": 10,
+  "subject": "hardware",
+  "number": 11,
+  "topic": "Automata and what cannot be computed",
+  "hook": "Regex, Parsers and the Unsolvable Problem",
+  "lead": "One small regex can freeze a server. And one simple question can never be answered by any program.",
+  "learn": "Learn finite automata, why regex cannot match nested brackets, how parsers work, and the halting problem.",
+  "sections": [
+   "automata-and-regular-expressions",
+   "grammars-and-parsing",
+   "computability-and-complexity"
+  ],
+  "quiz": [
+   [
+    "Is \"equal numbers of 0s and 1s\" regular?",
+    "No."
+   ],
+   [
+    "Does the halting problem mean we can never prove a program stops?",
+    "No, only that no method works for every program."
+   ]
+  ],
+  "youtube": ""
+ },
+ {
+  "id": "v11-01",
+  "module": 11,
+  "subject": "os",
+  "number": 1,
+  "topic": "Processes and threads",
+  "hook": "Processes, Threads and fork()",
+  "lead": "Three fork() calls in a row. How many processes do you have?",
+  "learn": "Learn what the kernel does, how processes and threads differ, how fork and exec work, and what each one costs.",
+  "sections": [
+   "what-an-operating-system-does",
+   "processes-and-threads",
+   "creating-processes",
+   "context-switches"
+  ],
+  "quiz": [
+   [
+    "What is a zombie?",
+    "A finished process its parent has not waited for."
+   ],
+   [
+    "What makes fork cheap?",
+    "Copy-on-write."
+   ]
+  ],
+  "youtube": ""
+ },
+ {
+  "id": "v11-02",
+  "module": 11,
+  "subject": "os",
+  "number": 2,
+  "topic": "CPU scheduling",
+  "hook": "CPU Scheduling: Who Runs Next?",
+  "lead": "Four jobs, one CPU. The order you choose cuts the waiting time almost in half.",
+  "learn": "Learn FCFS, SJF, SRTF, round robin and feedback queues on the same example, and what real systems do.",
+  "sections": [
+   "goals-and-measures",
+   "the-classic-algorithms"
+  ],
+  "quiz": [
+   [
+    "Which policy gives the lowest average waiting time?",
+    "SRTF."
+   ],
+   [
+    "What if the round robin slice is huge?",
+    "It becomes FCFS."
+   ]
+  ],
+  "youtube": ""
+ },
+ {
+  "id": "v11-03",
+  "module": 11,
+  "subject": "os",
+  "number": 3,
+  "topic": "IPC, containers and priority inversion",
+  "hook": "How Containers Work, and Other OS Secrets",
+  "lead": "A container is not a small virtual machine. It's a normal process with a restricted view.",
+  "learn": "Learn how processes talk, how to stop one politely, what containers really are, and the bug where a low priority task blocks a high one.",
+  "sections": [
+   "inter-process-communication",
+   "containers-from-inside",
+   "booting",
+   "interrupt-handling",
+   "priority-inversion",
+   "real-time-scheduling",
+   "many-cores",
+   "seeing-it-on-a-linux-machine"
+  ],
+  "quiz": [
+   [
+    "Does a container have its own kernel?",
+    "No."
+   ],
+   [
+    "Fastest way to share large data?",
+    "Shared memory, with synchronisation."
+   ]
+  ],
+  "youtube": ""
+ },
+ {
+  "id": "v12-01",
+  "module": 12,
+  "subject": "os",
+  "number": 4,
+  "topic": "Virtual memory",
+  "hook": "Virtual Memory: Every Address Is a Lie",
+  "lead": "The address your pointer prints is not where the data is.",
+  "learn": "Learn paging, how an address is translated, what the TLB does, and why the first touch of memory is slow.",
+  "sections": [
+   "why-virtual-addresses",
+   "paging",
+   "demand-paging"
+  ],
+  "quiz": [
+   [
+    "32-bit addresses with 8 KB pages: how many offset bits?",
+    "13."
+   ],
+   [
+    "Is every page fault an error?",
+    "No, most are normal."
+   ]
+  ],
+  "youtube": ""
+ },
+ {
+  "id": "v12-02",
+  "module": 12,
+  "subject": "os",
+  "number": 5,
+  "topic": "Page replacement",
+  "hook": "More Memory, More Faults? Page Replacement",
+  "lead": "Give FIFO an extra frame and it gets worse. Really.",
+  "learn": "Learn FIFO, LRU, the optimal policy and clock on one example, plus thrashing and how malloc finds memory.",
+  "sections": [
+   "page-replacement",
+   "allocating-memory"
+  ],
+  "quiz": [
+   [
+    "Can the optimal policy be built?",
+    "No, it needs the future."
+   ],
+   [
+    "Does LRU suffer from Belady's anomaly?",
+    "No."
+   ]
+  ],
+  "youtube": ""
+ },
+ {
+  "id": "v12-03",
+  "module": 12,
+  "subject": "os",
+  "number": 6,
+  "topic": "Files, journaling and epoll",
+  "hook": "Files, Crashes and 10,000 Connections",
+  "lead": "You deleted a huge log file and the disk is still full. Here's why.",
+  "learn": "Learn inodes and links, how journaling survives a power cut, and how one thread serves thousands of connections.",
+  "sections": [
+   "file-systems",
+   "crashes-and-journaling",
+   "i-o-models"
+  ],
+  "quiz": [
+   [
+    "What happens to a symbolic link when its target is deleted?",
+    "It dangles."
+   ],
+   [
+    "Why does epoll scale better than select?",
+    "It reports only the ready ones."
+   ]
+  ],
+  "youtube": ""
+ },
+ {
+  "id": "v13-01",
+  "module": 13,
+  "subject": "os",
+  "number": 7,
+  "topic": "Race conditions and locks",
+  "hook": "Race Conditions: Where Did 903,207 Go?",
+  "lead": "Four threads add one, a million times each. The total should be 4,000,000. It wasn't.",
+  "learn": "Learn what a race condition is, how mutexes, condition variables and semaphores fix it, and the check-then-act bug that hides in safe-looking code.",
+  "sections": [
+   "race-conditions",
+   "locks",
+   "condition-variables",
+   "semaphores"
+  ],
+  "quiz": [
+   [
+    "Does volatile make C++ code thread-safe?",
+    "No."
+   ],
+   [
+    "Why recheck the condition after waking?",
+    "Wake-ups can be spurious or stolen."
+   ]
+  ],
+  "youtube": ""
+ },
+ {
+  "id": "v13-02",
+  "module": 13,
+  "subject": "os",
+  "number": 8,
+  "topic": "Deadlock",
+  "hook": "Deadlock: Four Conditions and One Fix",
+  "lead": "Thread 1 waits for thread 2. Thread 2 waits for thread 1. Forever.",
+  "learn": "Learn the four conditions for deadlock, the simple rule that prevents it, the banker's algorithm, and the dining philosophers.",
+  "sections": [
+   "deadlock",
+   "classic-problems"
+  ],
+  "quiz": [
+   [
+    "Three processes need up to 2 units each. How many units make deadlock impossible?",
+    "4."
+   ],
+   [
+    "Name one way to break circular wait.",
+    "A global lock order."
+   ]
+  ],
+  "youtube": ""
+ },
+ {
+  "id": "v13-03",
+  "module": 13,
+  "subject": "os",
+  "number": 9,
+  "topic": "Atomics, pools and async",
+  "hook": "Async, Thread Pools and Amdahl's Law",
+  "lead": "Three waits took 0.6 seconds one after another, and 0.2 together. One wrong call made it 0.6 again.",
+  "learn": "Learn when async helps, how big a thread pool should be, what release and acquire mean, and why adding cores stops helping.",
+  "sections": [
+   "memory-ordering",
+   "thread-pools-and-parallel-work",
+   "asynchronous-code"
+  ],
+  "quiz": [
+   [
+    "25% serial work on 4 cores: speed-up?",
+    "About 2.29."
+   ],
+   [
+    "Can async code still have race-like bugs?",
+    "Yes, across an await."
+   ]
+  ],
+  "youtube": ""
+ },
+ {
+  "id": "v14-01",
+  "module": 14,
+  "subject": "networks",
+  "number": 1,
+  "topic": "IP addresses, routing and NAT",
+  "hook": "IP Addresses, Subnets and NAT Made Simple",
+  "lead": "Your laptop's address is probably the same as your neighbour's. So how does the internet find you?",
+  "learn": "Learn the network layers, how to calculate a subnet in your head, how routers choose a path, and what NAT and ARP do.",
+  "sections": [
+   "layers",
+   "ip-addresses-and-subnets",
+   "routing",
+   "local-delivery-and-address-translation"
+  ],
+  "quiz": [
+   [
+    "How many usable hosts in a /27?",
+    "30."
+   ],
+   [
+    "500 hosts need which prefix?",
+    "/23."
+   ]
+  ],
+  "youtube": ""
+ },
+ {
+  "id": "v14-02",
+  "module": 14,
+  "subject": "networks",
+  "number": 2,
+  "topic": "TCP",
+  "hook": "TCP: How the Internet Never Loses Your Data",
+  "lead": "The network loses, repeats and reorders your data. TCP hides all of it.",
+  "learn": "Learn the three-way handshake, sequence numbers, flow control against congestion control, and the bug everyone hits with TCP messages.",
+  "sections": [
+   "tcp"
+  ],
+  "quiz": [
+   [
+    "How do you mark message ends in TCP?",
+    "A length prefix or a delimiter."
+   ],
+   [
+    "What does TIME_WAIT protect?",
+    "Late segments and the last ACK."
+   ]
+  ],
+  "youtube": ""
+ },
+ {
+  "id": "v14-03",
+  "module": 14,
+  "subject": "networks",
+  "number": 3,
+  "topic": "UDP, DNS and sockets",
+  "hook": "UDP, DNS and Sockets: The First 50 Milliseconds",
+  "lead": "Before any page loads, your computer has to ask where it lives.",
+  "learn": "Learn when to choose UDP over TCP, what QUIC is, how a DNS lookup travels, and what happens inside a server socket.",
+  "sections": [
+   "udp-and-quic",
+   "dns",
+   "sockets"
+  ],
+  "quiz": [
+   [
+    "Which protocol does DNS mostly use?",
+    "UDP, falling back to TCP."
+   ],
+   [
+    "What tells two clients on port 443 apart?",
+    "Their own address and port."
+   ]
+  ],
+  "youtube": ""
+ },
+ {
+  "id": "v15-01",
+  "module": 15,
+  "subject": "networks",
+  "number": 4,
+  "topic": "HTTP and caching",
+  "hook": "HTTP Explained: Methods, Status Codes and Caching",
+  "lead": "The fastest request is the one you never send.",
+  "learn": "Learn what a request really looks like, which methods are safe to retry, what 401, 403, 502 and 504 mean, and how caching works.",
+  "sections": [
+   "messages",
+   "http-semantics",
+   "versions-of-http",
+   "caching"
+  ],
+  "quiz": [
+   [
+    "Does no-cache mean never store?",
+    "No, it means check before using."
+   ],
+   [
+    "Is DELETE idempotent?",
+    "Yes."
+   ]
+  ],
+  "youtube": ""
+ },
+ {
+  "id": "v15-02",
+  "module": 15,
+  "subject": "networks",
+  "number": 5,
+  "topic": "TLS, load balancers and live updates",
+  "hook": "HTTPS, Load Balancers and CDNs",
+  "lead": "Add one server the wrong way and 80% of your cache is useless.",
+  "learn": "Learn how HTTPS proves who you're talking to, how load balancers share work, why consistent hashing matters, and how servers push live updates.",
+  "sections": [
+   "tls",
+   "certificates",
+   "in-between",
+   "pushing-data-to-the-client"
+  ],
+  "quiz": [
+   [
+    "What does a certificate bind?",
+    "A name to a public key."
+   ],
+   [
+    "Chat app: which technique?",
+    "WebSocket."
+   ]
+  ],
+  "youtube": ""
+ },
+ {
+  "id": "v16-01",
+  "module": 16,
+  "subject": "security",
+  "number": 1,
+  "topic": "Hashes, MACs and passwords",
+  "hook": "Hashing Is Not Encryption",
+  "lead": "Never encrypt passwords. And never hash them with a fast hash either.",
+  "learn": "Learn what a hash guarantees, how a MAC proves a message was not changed, and how passwords should really be stored.",
+  "sections": [
+   "what-we-are-protecting",
+   "hashes",
+   "macs",
+   "password-hashing"
+  ],
+  "quiz": [
+   [
+    "Two users, same password, different salts: same record?",
+    "No."
+   ],
+   [
+    "What does HMAC need that a hash does not?",
+    "A secret key."
+   ]
+  ],
+  "youtube": ""
+ },
+ {
+  "id": "v16-02",
+  "module": 16,
+  "subject": "security",
+  "number": 2,
+  "topic": "Encryption, keys and trust",
+  "hook": "Encryption: How Strangers Share a Secret",
+  "lead": "Two strangers agree on a secret while everyone is listening.",
+  "learn": "Learn symmetric encryption, Diffie-Hellman, RSA and signatures, why you need certificates, and the mistakes that break real systems.",
+  "sections": [
+   "symmetric-encryption",
+   "public-key-cryptography",
+   "pki",
+   "randomness",
+   "misuse"
+  ],
+  "quiz": [
+   [
+    "Which mode should you never use?",
+    "ECB."
+   ],
+   [
+    "Why use both kinds of encryption?",
+    "Public-key to agree on a key, symmetric for the data."
+   ]
+  ],
+  "youtube": ""
+ },
+ {
+  "id": "v17-01",
+  "module": 17,
+  "subject": "security",
+  "number": 3,
+  "topic": "Attacks on a network and their defences",
+  "hook": "How Networks Are Attacked, and How to Defend",
+  "lead": "Local networks were built on trust. Any machine can claim to be the gateway.",
+  "learn": "A defender's tour, layer by layer: ARP and DNS spoofing, SYN floods and downgrade attacks, and the control that stops each one.",
+  "sections": [
+   "threat-modelling",
+   "link-layer",
+   "internet-layer-and-routing",
+   "names",
+   "transport-and-tls"
+  ],
+  "quiz": [
+   [
+    "What limits how far one hacked machine can reach?",
+    "Segmentation."
+   ],
+   [
+    "What stops a poisoned DNS answer from faking your bank?",
+    "The certificate check."
+   ]
+  ],
+  "youtube": ""
+ },
+ {
+  "id": "v17-02",
+  "module": 17,
+  "subject": "security",
+  "number": 4,
+  "topic": "Firewalls, detection and zero trust",
+  "hook": "Firewalls, Detection and Zero Trust",
+  "lead": "10,000 requests arrived in a flood. 59 got through.",
+  "learn": "Learn how firewall rules are read, how attacks are detected in logs, how a token bucket stops a flood, and what zero trust means.",
+  "sections": [
+   "firewalls",
+   "detection",
+   "secure-access",
+   "denial-of-service",
+   "zero-trust"
+  ],
+  "quiz": [
+   [
+    "\"Allow port 22\" is placed after \"deny all\". What happens?",
+    "It never matches."
+   ],
+   [
+    "Rate 5, burst 10, 10 seconds: at most how many requests?",
+    "60."
+   ]
+  ],
+  "youtube": ""
+ },
+ {
+  "id": "v17-03",
+  "module": 17,
+  "subject": "security",
+  "number": 5,
+  "topic": "Email, Kerberos and incident response",
+  "hook": "Phishing, Packets and Incident Response",
+  "lead": "Plain email lets anyone write any sender. Three small records fix most of that.",
+  "learn": "Learn SPF, DKIM and DMARC, how Kerberos avoids sending passwords, how to read a packet, and what to do when something goes wrong.",
+  "sections": [
+   "email-authentication",
+   "ipsec-wireguard-and-tls-tunnels",
+   "authentication-on-a-network-kerberos",
+   "reading-a-packet",
+   "incident-response",
+   "checklist-for-a-small-web-application"
+  ],
+  "quiz": [
+   [
+    "Which record is a signature?",
+    "DKIM."
+   ],
+   [
+    "What should happen before an incident?",
+    "Practise the plan."
+   ]
+  ],
+  "youtube": ""
+ },
+ {
+  "id": "v18-01",
+  "module": 18,
+  "subject": "databases",
+  "number": 1,
+  "topic": "SQL joins, grouping and NULL",
+  "hook": "SQL: Joins, GROUP BY and the NULL Trap",
+  "lead": "Ask for every row where x is not 1, and SQL quietly leaves one out.",
+  "learn": "Learn keys, the real order SQL runs in, every join, WHERE against HAVING, and the NULL trap that breaks NOT IN.",
+  "sections": [
+   "the-relational-model",
+   "order-of-evaluation",
+   "joins",
+   "grouping-and-aggregates",
+   "null-and-three-valued-logic"
+  ],
+  "quiz": [
+   [
+    "How do you test for NULL?",
+    "IS NULL."
+   ],
+   [
+    "Why can a join make a SUM too big?",
+    "It can repeat rows."
+   ]
+  ],
+  "youtube": ""
+ },
+ {
+  "id": "v18-02",
+  "module": 18,
+  "subject": "databases",
+  "number": 2,
+  "topic": "Window functions and SQL interviews",
+  "hook": "SQL Window Functions and Interview Questions",
+  "lead": "Two players are tied at third. Is the next one fourth or fifth?",
+  "learn": "Learn window functions with one clear example, then solve the SQL questions interviewers ask most.",
+  "sections": [
+   "subqueries-and-set-operations",
+   "window-functions",
+   "interview-problems"
+  ],
+  "quiz": [
+   [
+    "Nth highest salary with ties: which function?",
+    "DENSE_RANK."
+   ],
+   [
+    "Does EXISTS care what the subquery selects?",
+    "No, only whether a row exists."
+   ]
+  ],
+  "youtube": ""
+ },
+ {
+  "id": "v18-03",
+  "module": 18,
+  "subject": "databases",
+  "number": 3,
+  "topic": "Normalisation and schema design",
+  "hook": "Database Design: Store Every Fact Once",
+  "lead": "Change a team's name in one row, forget another, and your database now disagrees with itself.",
+  "learn": "Learn why duplicated data breaks, the normal forms in plain words, how to design tables, and how to call SQL safely from code.",
+  "sections": [
+   "normalisation",
+   "schema-design",
+   "sql-from-a-program"
+  ],
+  "quiz": [
+   [
+    "Employee to department to floor breaks which form?",
+    "3NF."
+   ],
+   [
+    "Students and courses: how many tables?",
+    "Three."
+   ]
+  ],
+  "youtube": ""
+ },
+ {
+  "id": "v19-01",
+  "module": 19,
+  "subject": "databases",
+  "number": 4,
+  "topic": "Indexes and B+ trees",
+  "hook": "Database Indexes: 1 Billion Rows, 4 Steps",
+  "lead": "Finding one row in a billion takes about four steps. Here's how.",
+  "learn": "Learn how databases store rows in pages, why B+ trees are so shallow, and the rule that decides whether your composite index helps.",
+  "sections": [
+   "pages-and-heaps",
+   "b-tree-indexes",
+   "composite-indexes"
+  ],
+  "quiz": [
+   [
+    "Index (a, b, c) and the query is b = 5. Does it help?",
+    "Not much; a is missing."
+   ],
+   [
+    "Equality or range column first?",
+    "Equality."
+   ]
+  ],
+  "youtube": ""
+ },
+ {
+  "id": "v19-02",
+  "module": 19,
+  "subject": "databases",
+  "number": 5,
+  "topic": "Query plans, joins and LSM trees",
+  "hook": "EXPLAIN: Why Is My Query Slow?",
+  "lead": "The database read about 150,000 rows per worker to keep 163. EXPLAIN shows you.",
+  "learn": "Learn to read a query plan, how joins really run, what an LSM tree does, and a five-step method for slow queries.",
+  "sections": [
+   "reading-query-plans",
+   "hash-and-lsm",
+   "join-algorithms",
+   "the-optimiser",
+   "tuning-method"
+  ],
+  "quiz": [
+   [
+    "Why is OFFSET 100000 slow?",
+    "It reads and discards 100,000 rows."
+   ],
+   [
+    "A few rows with an index on the inner table: which join?",
+    "Nested loop."
+   ]
+  ],
+  "youtube": ""
+ },
+ {
+  "id": "v20-01",
+  "module": 20,
+  "subject": "databases",
+  "number": 6,
+  "topic": "Transactions and isolation",
+  "hook": "Transactions: Where Did the Money Go?",
+  "lead": "Two payments left the same account. The database kept only one.",
+  "learn": "Learn ACID, then watch lost updates, write skew and deadlocks happen on a real database, and learn the fix for each.",
+  "sections": [
+   "acid",
+   "isolation-levels",
+   "anomalies-you-can-reproduce"
+  ],
+  "quiz": [
+   [
+    "What is PostgreSQL's default level?",
+    "Read committed."
+   ],
+   [
+    "Is the C in ACID the C in CAP?",
+    "No."
+   ]
+  ],
+  "youtube": ""
+ },
+ {
+  "id": "v20-02",
+  "module": 20,
+  "subject": "databases",
+  "number": 7,
+  "topic": "MVCC, recovery and NoSQL",
+  "hook": "Crash Recovery, MVCC and When to Use NoSQL",
+  "lead": "Pull the plug in the middle of a write. A good database still knows what it promised.",
+  "learn": "Learn how readers avoid blocking writers, how the log saves you after a crash, and how to choose between SQL and NoSQL.",
+  "sections": [
+   "locking",
+   "mvcc",
+   "serializability",
+   "recovery",
+   "beyond-relational",
+   "distribution-basics"
+  ],
+  "quiz": [
+   [
+    "Is an untested backup a backup?",
+    "Not yet."
+   ],
+   [
+    "Data read together and limited in size: embed or reference?",
+    "Embed."
+   ]
+  ],
+  "youtube": ""
+ },
+ {
+  "id": "v21-01",
+  "module": 21,
+  "subject": "coding",
+  "number": 1,
+  "topic": "OOP and SOLID",
+  "hook": "OOP and SOLID With Real Code",
+  "lead": "In maths a square is a rectangle. In code, that can be a bug.",
+  "learn": "Learn the four ideas of OOP, when to use composition instead of inheritance, and the five SOLID principles with the smell each one fixes.",
+  "sections": [
+   "objects-and-the-four-ideas",
+   "relationships",
+   "solid"
+  ],
+  "quiz": [
+   [
+    "A method with if type == \"pdf\", elif type == \"csv\" in three places breaks which letter?",
+    "O."
+   ],
+   [
+    "Penguin extends Bird but cannot fly: which letter?",
+    "L."
+   ]
+  ],
+  "youtube": ""
+ },
+ {
+  "id": "v21-02",
+  "module": 21,
+  "subject": "coding",
+  "number": 2,
+  "topic": "Design patterns and low-level design",
+  "hook": "Design Patterns and the Parking Lot Interview",
+  "lead": "\"Design a parking lot.\" You have 40 minutes. Where do you start?",
+  "learn": "Learn the design patterns that really come up, then a six-step method for low-level design, used on the classic parking lot.",
+  "sections": [
+   "design-patterns",
+   "low-level-design",
+   "life-cycle",
+   "testing-levels",
+   "code-review",
+   "design-documents"
+  ],
+  "quiz": [
+   [
+    "Undo in an editor: which pattern?",
+    "Command."
+   ],
+   [
+    "What do you do before naming classes?",
+    "Clarify the requirements."
+   ]
+  ],
+  "youtube": ""
+ },
+ {
+  "id": "v22-01",
+  "module": 22,
+  "subject": "coding",
+  "number": 3,
+  "topic": "Pointers, RAII and smart pointers",
+  "hook": "C++ Memory: Pointers, RAII and Smart Pointers",
+  "lead": "Modern C++ code almost never needs to write delete.",
+  "learn": "Learn pointers and references, how RAII cleans up on every path, and when to use unique_ptr, shared_ptr and weak_ptr.",
+  "sections": [
+   "values-pointers-references",
+   "lifetime-and-raii",
+   "smart-pointers"
+  ],
+  "quiz": [
+   [
+    "Two nodes point to each other with shared_ptr. What happens?",
+    "They leak."
+   ],
+   [
+    "Order of destruction?",
+    "Reverse of construction."
+   ]
+  ],
+  "youtube": ""
+ },
+ {
+  "id": "v22-02",
+  "module": 22,
+  "subject": "coding",
+  "number": 4,
+  "topic": "Move semantics, templates and the STL",
+  "hook": "C++ Moves, Templates and STL Traps",
+  "lead": "std::move doesn't move anything. And one missing word can make a vector copy everything.",
+  "learn": "Learn move semantics, why noexcept matters, how virtual calls work, and which STL container to choose.",
+  "sections": [
+   "value-semantics-and-moves",
+   "objects-and-virtual-dispatch",
+   "generic-code",
+   "the-standard-library"
+  ],
+  "quiz": [
+   [
+    "Should you write return std::move(x)?",
+    "No, it can block a better optimisation."
+   ],
+   [
+    "Which container by default?",
+    "vector."
+   ]
+  ],
+  "youtube": ""
+ },
+ {
+  "id": "v22-03",
+  "module": 22,
+  "subject": "coding",
+  "number": 5,
+  "topic": "Undefined behaviour and contest C++",
+  "hook": "C++ Undefined Behaviour and DSA Traps",
+  "lead": "Your program printed the right answer. It was still broken.",
+  "learn": "Learn what undefined behaviour means, how sanitizers catch it, and the C++ habits that save marks in coding tests.",
+  "sections": [
+   "errors",
+   "when-c-breaks",
+   "concurrency-in-brief",
+   "c-for-dsa"
+  ],
+  "quiz": [
+   [
+    "Is <= allowed in a sort comparator?",
+    "No, it must be a strict order."
+   ],
+   [
+    "Is unsigned overflow undefined?",
+    "No, it wraps."
+   ]
+  ],
+  "youtube": ""
+ },
+ {
+  "id": "v23-01",
+  "module": 23,
+  "subject": "coding",
+  "number": 6,
+  "topic": "The Python model",
+  "hook": "Python Traps: Mutable Defaults and Shared Lists",
+  "lead": "Change one list and another one changes too. Python isn't broken.",
+  "learn": "Learn how Python names and objects work, four traps interviewers love, which data structure to use, and why generators save memory.",
+  "sections": [
+   "the-object-model",
+   "core-data-structures",
+   "lazy-iteration"
+  ],
+  "quiz": [
+   [
+    "How do you fix a mutable default?",
+    "Use None and create the list inside."
+   ],
+   [
+    "Can you loop over a generator twice?",
+    "No."
+   ]
+  ],
+  "youtube": ""
+ },
+ {
+  "id": "v23-02",
+  "module": 23,
+  "subject": "coding",
+  "number": 7,
+  "topic": "Classes, the GIL and speed",
+  "hook": "Python Classes, the GIL and Speed",
+  "lead": "Change a list to a set and one lookup became about 1,400 times faster.",
+  "learn": "Learn decorators, data classes, what the GIL does and doesn't stop, and how to make Python fast in the right order.",
+  "sections": [
+   "functions-that-wrap",
+   "classes",
+   "concurrency",
+   "performance",
+   "projects-and-tooling"
+  ],
+  "quiz": [
+   [
+    "Many slow network calls: threads or processes?",
+    "Threads or asyncio."
+   ],
+   [
+    "Heavy computing in pure Python?",
+    "Processes or native libraries."
+   ]
+  ],
+  "youtube": ""
+ },
+ {
+  "id": "v24-01",
+  "module": 24,
+  "subject": "coding",
+  "number": 8,
+  "topic": "Java objects and collections",
+  "hook": "Java: Why 127 == 127 but 128 != 128",
+  "lead": "Two boxed numbers with the same value. One pair is equal with ==, the other isn't.",
+  "learn": "Learn how Java runs, why == surprises people, the hashCode contract, generics and exceptions, and which collection to use.",
+  "sections": [
+   "running-java",
+   "objects-and-equality",
+   "types",
+   "exceptions",
+   "collections"
+  ],
+  "quiz": [
+   [
+    "Is Java pass by reference?",
+    "No, by value; references are copied."
+   ],
+   [
+    "LRU cache in Java?",
+    "LinkedHashMap in access order."
+   ]
+  ],
+  "youtube": ""
+ },
+ {
+  "id": "v24-02",
+  "module": 24,
+  "subject": "coding",
+  "number": 9,
+  "topic": "Java memory, threads and Spring",
+  "hook": "Java Threads, Garbage Collection and Spring",
+  "lead": "Four threads counted to 400,000. The answer was 399,860.",
+  "learn": "Learn how Java frees memory, how to share data safely, what virtual threads change, and what Spring does for you.",
+  "sections": [
+   "memory-and-garbage-collection",
+   "concurrency",
+   "spring-in-brief"
+  ],
+  "quiz": [
+   [
+    "Can Java leak memory?",
+    "Yes, through forgotten references."
+   ],
+   [
+    "Does volatile make x++ safe?",
+    "No."
+   ]
+  ],
+  "youtube": ""
+ },
+ {
+  "id": "v25-01",
+  "module": 25,
+  "subject": "coding",
+  "number": 10,
+  "topic": "JavaScript values and closures",
+  "hook": "JavaScript: Why [1, 10, 9] Is \"Sorted\"",
+  "lead": "JavaScript sorts 1, 9, 10 into 1, 10, 9. It has a reason.",
+  "learn": "Learn the values that surprise everyone, var against let, closures in one clear example, and what this really means.",
+  "sections": [
+   "values",
+   "scope-and-hoisting",
+   "closures",
+   "this-and-prototypes"
+  ],
+  "quiz": [
+   [
+    "Is an empty array truthy?",
+    "Yes."
+   ],
+   [
+    "How do you sort numbers?",
+    "Pass a comparator."
+   ]
+  ],
+  "youtube": ""
+ },
+ {
+  "id": "v25-02",
+  "module": 25,
+  "subject": "coding",
+  "number": 11,
+  "topic": "Event loop, promises and TypeScript",
+  "hook": "The JavaScript Event Loop, Finally Clear",
+  "lead": "setTimeout with 0 milliseconds still runs last. Can you predict the order?",
+  "learn": "Learn the event loop with one program, promises and their combinators, and what TypeScript can and cannot catch.",
+  "sections": [
+   "the-event-loop",
+   "promises",
+   "modules",
+   "typescript"
+  ],
+  "quiz": [
+   [
+    "setTimeout(f, 0) after a 2-second loop runs when?",
+    "After at least 2 seconds."
+   ],
+   [
+    "One failure must not hide other results: which combinator?",
+    "allSettled."
+   ]
+  ],
+  "youtube": ""
+ },
+ {
+  "id": "v26-01",
+  "module": 26,
+  "subject": "coding",
+  "number": 12,
+  "topic": "Linux and the shell",
+  "hook": "Linux for Developers: Debug a Dead Server",
+  "lead": "The server is down and everyone is waiting. Ask these five questions in order.",
+  "learn": "Learn the shell, pipes, permissions, and a calm step-by-step way to find out why a server isn't answering.",
+  "sections": [
+   "the-shell",
+   "pipes-and-streams",
+   "files-and-permissions",
+   "debugging-a-running-server"
+  ],
+  "quiz": [
+   [
+    "What does chmod 754 give the group?",
+    "Read and execute."
+   ],
+   [
+    "\"Address already in use\": which command?",
+    "ss -ltnp."
+   ]
+  ],
+  "youtube": ""
+ },
+ {
+  "id": "v26-02",
+  "module": 26,
+  "subject": "coding",
+  "number": 13,
+  "topic": "Git from the inside",
+  "hook": "Git From the Inside: Nothing Is Really Lost",
+  "lead": "You ran reset --hard and your work is gone. Probably not.",
+  "learn": "Learn what Git really stores, merge against rebase, and the right undo for every mistake.",
+  "sections": [
+   "how-git-stores-things",
+   "branching",
+   "undoing"
+  ],
+  "quiz": [
+   [
+    "A bad commit is already pushed: revert or reset?",
+    "Revert."
+   ],
+   [
+    "Find the commit that broke something fast?",
+    "git bisect."
+   ]
+  ],
+  "youtube": ""
+ },
+ {
+  "id": "v27-01",
+  "module": 27,
+  "subject": "web",
+  "number": 1,
+  "topic": "HTML and CSS layout",
+  "hook": "HTML and CSS: 200px Wide? It's 250",
+  "lead": "You set the width to 200 pixels. The browser draws 250. Here's why.",
+  "learn": "Learn semantic HTML, forms, the box model, which CSS rule wins, flexbox against grid, and how to make a page everyone can use.",
+  "sections": [
+   "html",
+   "forms",
+   "css-basics",
+   "layout",
+   "accessibility"
+  ],
+  "quiz": [
+   [
+    "Two classes or one id: which wins?",
+    "The id."
+   ],
+   [
+    "Content-box 200px, padding 20px, border 5px: total width?",
+    "250px."
+   ]
+  ],
+  "youtube": ""
+ },
+ {
+  "id": "v27-02",
+  "module": 27,
+  "subject": "web",
+  "number": 2,
+  "topic": "The DOM, events and rendering",
+  "hook": "The DOM: Clicks, Bubbles and Rendering",
+  "lead": "A thousand rows, a delete button in each, and only one listener.",
+  "learn": "Learn how scripts change a page, how events travel, how a browser turns HTML into pixels, and where to store data.",
+  "sections": [
+   "the-dom",
+   "events",
+   "rendering",
+   "storage"
+  ],
+  "quiz": [
+   [
+    "Which event phase runs first?",
+    "Capture."
+   ],
+   [
+    "Is localStorage sent to the server?",
+    "No."
+   ]
+  ],
+  "youtube": ""
+ },
+ {
+  "id": "v28-01",
+  "module": 28,
+  "subject": "web",
+  "number": 3,
+  "topic": "REST APIs with Express",
+  "hook": "Build a REST API: Status Codes and Middleware",
+  "lead": "Delete the same link twice. What should the second answer be?",
+  "learn": "Learn to design REST URLs, choose honest status codes, build a middleware pipeline in Express, and return errors that don't leak secrets.",
+  "sections": [
+   "designing-the-resources",
+   "express",
+   "errors"
+  ],
+  "quiz": [
+   [
+    "What makes an Express error handler special?",
+    "Four arguments."
+   ],
+   [
+    "What if next is never called?",
+    "The request hangs."
+   ]
+  ],
+  "youtube": ""
+ },
+ {
+  "id": "v28-02",
+  "module": 28,
+  "subject": "web",
+  "number": 4,
+  "topic": "Pagination, idempotency, GraphQL and gRPC",
+  "hook": "Charged Twice? Idempotency, Paging and GraphQL",
+  "lead": "The payment timed out, so the user tapped again. Were they charged twice?",
+  "learn": "Learn idempotency keys, cursor pagination, rate limits, and when to choose GraphQL or gRPC over REST.",
+  "sections": [
+   "pagination",
+   "idempotency",
+   "versioning-and-change",
+   "caching-and-concurrency",
+   "rate-limiting",
+   "other-styles",
+   "documentation-and-testing"
+  ],
+  "quiz": [
+   [
+    "Where must a real idempotency key be stored?",
+    "In the database, with the charge."
+   ],
+   [
+    "Which style suits a public API best?",
+    "Usually REST."
+   ]
+  ],
+  "youtube": ""
+ },
+ {
+  "id": "v29-01",
+  "module": 29,
+  "subject": "web",
+  "number": 5,
+  "topic": "Passwords and sessions",
+  "hook": "How Login Really Works",
+  "lead": "A fast hash lets an attacker try 1.7 million passwords a second. A slow one allows 17.",
+  "learn": "Learn how to store passwords, sessions against tokens, what is inside a JWT, and why you should never trust what's written in one until it's checked.",
+  "sections": [
+   "two-questions",
+   "passwords",
+   "sessions-and-tokens",
+   "json-web-tokens"
+  ],
+  "quiz": [
+   [
+    "Is a JWT encrypted?",
+    "Normally no, only signed."
+   ],
+   [
+    "How do you log out a JWT?",
+    "Short life plus a refresh token you can revoke."
+   ]
+  ],
+  "youtube": ""
+ },
+ {
+  "id": "v29-02",
+  "module": 29,
+  "subject": "web",
+  "number": 6,
+  "topic": "OAuth, passkeys and permissions",
+  "hook": "Sign in With Google, Passkeys and Permissions",
+  "lead": "Change one number in the URL and read someone else's invoice. This is one of the most common serious API bugs.",
+  "learn": "Learn how \"Sign in with Google\" works, codes from an app against passkeys, and how to check permissions properly.",
+  "sections": [
+   "oauth-and-openid-connect",
+   "stronger-sign-in",
+   "authorisation"
+  ],
+  "quiz": [
+   [
+    "What does PKCE protect against?",
+    "A stolen authorisation code."
+   ],
+   [
+    "Is hiding a button a permission check?",
+    "No."
+   ]
+  ],
+  "youtube": ""
+ },
+ {
+  "id": "v30-01",
+  "module": 30,
+  "subject": "web",
+  "number": 7,
+  "topic": "PostgreSQL from code",
+  "hook": "51 Queries or 1? Databases From Code",
+  "lead": "The page looks simple. Behind it, the code runs 51 queries.",
+  "learn": "Learn connection pools, the N+1 problem, safe queries, what ORMs hide, and how to change a table without downtime.",
+  "sections": [
+   "choosing",
+   "connections",
+   "querying",
+   "orms",
+   "migrations",
+   "schema-design-habits"
+  ],
+  "quiz": [
+   [
+    "Ten app servers with pools of 20, database limit 100. Problem?",
+    "Yes, they may ask for 200."
+   ],
+   [
+    "Can a parameter be a table name?",
+    "No, use an allow-list."
+   ]
+  ],
+  "youtube": ""
+ },
+ {
+  "id": "v30-02",
+  "module": 30,
+  "subject": "web",
+  "number": 8,
+  "topic": "MongoDB and Redis",
+  "hook": "Redis and MongoDB: When to Use Them",
+  "lead": "Five requests came in. The database was asked only once.",
+  "learn": "Learn when to embed or reference in MongoDB, how a Redis cache works, and the four ways caching goes wrong.",
+  "sections": [
+   "mongodb",
+   "redis"
+  ],
+  "quiz": [
+   [
+    "On a write, what do you do with the cached key?",
+    "Update the database, then delete the key."
+   ],
+   [
+    "Should cached keys live for ever?",
+    "No, give each a lifetime."
+   ]
+  ],
+  "youtube": ""
+ },
+ {
+  "id": "v31-01",
+  "module": 31,
+  "subject": "web",
+  "number": 9,
+  "topic": "Testing and logging",
+  "hook": "Testing and Logging That Actually Help",
+  "lead": "One test passed, one failed, and the failure found a real bug.",
+  "learn": "Learn which tests to write, how to fake the outside world, what to log and what never to log, and a method for debugging.",
+  "sections": [
+   "testing",
+   "logs-metrics-traces",
+   "debugging"
+  ],
+  "quiz": [
+   [
+    "First step in fixing a bug?",
+    "Reproduce it."
+   ],
+   [
+    "Does 100% coverage mean no bugs?",
+    "No."
+   ]
+  ],
+  "youtube": ""
+ },
+ {
+  "id": "v31-02",
+  "module": 31,
+  "subject": "web",
+  "number": 10,
+  "topic": "Queues, retries and circuit breakers",
+  "hook": "Queues, Retries and Circuit Breakers",
+  "lead": "Three layers, three tries each. One slow service just got 27 calls instead of one.",
+  "learn": "Learn to move slow work to a queue, survive a job that runs twice, retry without making things worse, and stop calling a dead service.",
+  "sections": [
+   "queues-and-jobs",
+   "timeouts-and-retries",
+   "protecting-yourself"
+  ],
+  "quiz": [
+   [
+    "Is exactly-once delivery guaranteed end to end?",
+    "In general no; make the consumer safe to repeat."
+   ],
+   [
+    "What do you do after three failures of one message?",
+    "Put it aside in a dead letter queue."
+   ]
+  ],
+  "youtube": ""
+ },
+ {
+  "id": "v32-01",
+  "module": 32,
+  "subject": "web",
+  "number": 11,
+  "topic": "Docker",
+  "hook": "Docker From Scratch",
+  "lead": "Move one line in your Dockerfile and rebuilds stop reinstalling everything.",
+  "learn": "Learn what a container really is, how image layers and caching work, how to write a good Dockerfile, and where secrets belong.",
+  "sections": [
+   "containers",
+   "writing-dockerfiles",
+   "configuration"
+  ],
+  "quiz": [
+   [
+    "Where should data live?",
+    "In a volume or a database."
+   ],
+   [
+    "Should the container run as root?",
+    "No."
+   ]
+  ],
+  "youtube": ""
+ },
+ {
+  "id": "v32-02",
+  "module": 32,
+  "subject": "web",
+  "number": 12,
+  "topic": "CI/CD, cloud and rollbacks",
+  "hook": "Ship It Safely: CI/CD, Cloud and Rollbacks",
+  "lead": "Version 2 is broken and users are waiting. How fast can you go back?",
+  "learn": "Learn what a pipeline should do, cloud services in plain words, and how to release without fear.",
+  "sections": [
+   "pipelines",
+   "cloud-basics",
+   "releases-and-rollback"
+  ],
+  "quiz": [
+   [
+    "Why build only once?",
+    "What you tested is what you ship."
+   ],
+   [
+    "What must database changes be during a release?",
+    "Backward compatible."
+   ]
+  ],
+  "youtube": ""
+ },
+ {
+  "id": "v33-01",
+  "module": 33,
+  "subject": "web",
+  "number": 13,
+  "topic": "React rendering, state and effects",
+  "hook": "React State: Why 1 + 1 + 1 = 1",
+  "lead": "Call setN(n + 1) three times and the count goes up by one.",
+  "learn": "Learn how React renders, why state is a snapshot, when effects run, and the key mistake that moves your user's text to the wrong row.",
+  "sections": [
+   "rendering",
+   "state",
+   "effects",
+   "keys"
+  ],
+  "quiz": [
+   [
+    "When does cleanup run?",
+    "Before the next effect and when the component goes away."
+   ],
+   [
+    "Computing a value from state: is an effect needed?",
+    "No."
+   ]
+  ],
+  "youtube": ""
+ },
+ {
+  "id": "v33-02",
+  "module": 33,
+  "subject": "web",
+  "number": 14,
+  "topic": "Data fetching and MERN end to end",
+  "hook": "MERN: One Click From React to the Database",
+  "lead": "You type fast, and the results shown belong to an older search.",
+  "learn": "Learn to fetch data without races, choose between CSR, SSR and static pages, make React faster, and follow one click through the whole MERN stack.",
+  "sections": [
+   "data-fetching",
+   "rendering-strategies",
+   "performance",
+   "mern-end-to-end"
+  ],
+  "quiz": [
+   [
+    "Who has the final say on valid data?",
+    "The server."
+   ],
+   [
+    "Why abort a request?",
+    "So a stale answer cannot win."
+   ]
+  ],
+  "youtube": ""
+ },
+ {
+  "id": "v34-01",
+  "module": 34,
+  "subject": "security",
+  "number": 6,
+  "topic": "XSS, CSRF and CORS",
+  "hook": "XSS, CSRF and CORS Without the Confusion",
+  "lead": "XSS, CSRF and CORS sound alike. They're three different things.",
+  "learn": "A defender's guide to browser security: what each one means, how each problem happens, and the fix that stops it.",
+  "sections": [
+   "one-idea",
+   "same-origin-and-cors",
+   "cross-site-scripting",
+   "cross-site-request-forgery"
+  ],
+  "quiz": [
+   [
+    "Does CORS stop CSRF?",
+    "Not reliably."
+   ],
+   [
+    "Does HTTPS prevent XSS?",
+    "No."
+   ]
+  ],
+  "youtube": ""
+ },
+ {
+  "id": "v34-02",
+  "module": 34,
+  "subject": "security",
+  "number": 7,
+  "topic": "Injection, access control and SSRF",
+  "hook": "Injection, SSRF and Broken Access Control",
+  "lead": "Five addresses were given to a server to fetch. Only one was safe.",
+  "learn": "A defender's guide to server security: injection, access control, SSRF, uploads, headers and dependencies, with a guard for each.",
+  "sections": [
+   "injection",
+   "access-control",
+   "server-side-traps",
+   "headers-and-transport",
+   "dependencies-and-secrets",
+   "the-checklist"
+  ],
+  "quiz": [
+   [
+    "../../etc/passwd as a file name: what stops it?",
+    "Resolve the path and check it stays inside the folder."
+   ],
+   [
+    "Is checking in the browser enough?",
+    "No."
+   ]
+  ],
+  "youtube": ""
+ },
+ {
+  "id": "v35-01",
+  "module": 35,
+  "subject": "security",
+  "number": 8,
+  "topic": "Permissions, isolation and memory safety",
+  "hook": "System Security: Permissions to Buffer Overflows",
+  "lead": "One number decides whether every user on the machine can read your password file.",
+  "learn": "A defender's guide: least privilege, file permissions, how isolation layers compare, and how to prevent memory bugs in C++.",
+  "sections": [
+   "principles",
+   "permissions",
+   "isolation",
+   "memory-safety"
+  ],
+  "quiz": [
+   [
+    "Container or VM for untrusted code?",
+    "A VM or a hardened sandbox."
+   ],
+   [
+    "What does mode 600 allow?",
+    "Only the owner may read and write."
+   ]
+  ],
+  "youtube": ""
+ },
+ {
+  "id": "v35-02",
+  "module": 35,
+  "subject": "security",
+  "number": 9,
+  "topic": "Cloud identity, supply chain and response",
+  "hook": "Cloud Security: Leaked Keys and IAM",
+  "lead": "Your cloud key is on GitHub. You have minutes. What comes first?",
+  "learn": "Learn to keep secrets safe, how cloud permissions are decided, how attacks arrive through packages, and what to do in the first minutes.",
+  "sections": [
+   "secrets",
+   "cloud-identity",
+   "supply-chain",
+   "logging",
+   "response",
+   "threat-modelling"
+  ],
+  "quiz": [
+   [
+    "An allow and a deny both match. Result?",
+    "Deny."
+   ],
+   [
+    "Roles or stored keys for machines?",
+    "Roles with temporary credentials."
+   ]
+  ],
+  "youtube": ""
+ },
+ {
+  "id": "v36-01",
+  "module": 36,
+  "subject": "system-design",
+  "number": 1,
+  "topic": "Replication, sharding and CAP",
+  "hook": "Distributed Systems: 80% or 18% of Your Data",
+  "lead": "You add a fifth server. How much data has to move?",
+  "learn": "Learn why distributed systems are hard, how copies fall behind, how data is split, and what CAP really says.",
+  "sections": [
+   "what-goes-wrong",
+   "replication",
+   "partitioning",
+   "consistency"
+  ],
+  "quiz": [
+   [
+    "N = 5, W = 2, R = 3. Can a read miss a write?",
+    "Yes."
+   ],
+   [
+    "Best shard key for chat?",
+    "The conversation id."
+   ]
+  ],
+  "youtube": ""
+ },
+ {
+  "id": "v36-02",
+  "module": 36,
+  "subject": "system-design",
+  "number": 2,
+  "topic": "Clocks, consensus and sagas",
+  "hook": "Who Is the Leader? Consensus and Sagas",
+  "lead": "Two of five servers are gone. The rest keep working. Lose one more and they must stop.",
+  "learn": "Learn why clocks lie, how machines elect a leader, why locks need tokens, and how to undo a booking across services.",
+  "sections": [
+   "time-and-order",
+   "consensus",
+   "leases-and-locks",
+   "distributed-transactions",
+   "messaging-semantics"
+  ],
+  "quiz": [
+   [
+    "Why use 5 servers and not 4?",
+    "Four survive only one failure, like three."
+   ],
+   [
+    "Two-phase commit's weakness?",
+    "It can block if the coordinator fails."
+   ]
+  ],
+  "youtube": ""
+ },
+ {
+  "id": "v37-01",
+  "module": 37,
+  "subject": "system-design",
+  "number": 3,
+  "topic": "Estimation, scaling and caching",
+  "hook": "System Design Basics: Estimate, Scale, Cache",
+  "lead": "10 million users. How many requests a second is that? Do it in your head.",
+  "learn": "Learn quick estimates, the path every request takes, how to build an LRU cache, and the right order to scale a database.",
+  "sections": [
+   "estimation",
+   "spreading-load",
+   "caching",
+   "scaling-data"
+  ],
+  "quiz": [
+   [
+    "100 million requests a day is about how many per second?",
+    "About 1,200."
+   ],
+   [
+    "Which cache policy can lose writes?",
+    "Write-back."
+   ]
+  ],
+  "youtube": ""
+ },
+ {
+  "id": "v37-02",
+  "module": 37,
+  "subject": "system-design",
+  "number": 4,
+  "topic": "Queues, rate limits, bloom filters and search",
+  "hook": "Rate Limiters, Bloom Filters and Search",
+  "lead": "Eight requests at once. Five pass, three don't. Build the rule that decides.",
+  "learn": "Learn queues against streams, a token bucket in C++, how a search engine finds words, and when to split into microservices.",
+  "sections": [
+   "asynchrony",
+   "protecting-the-system",
+   "special-structures",
+   "observability",
+   "shape-of-the-system"
+  ],
+  "quiz": [
+   [
+    "What does backpressure do?",
+    "Slows the producers."
+   ],
+   [
+    "Main price of microservices?",
+    "The network and running them."
+   ]
+  ],
+  "youtube": ""
+ },
+ {
+  "id": "v38-01",
+  "module": 38,
+  "subject": "system-design",
+  "number": 5,
+  "topic": "URL shortener and news feed",
+  "hook": "Design a URL Shortener and a News Feed",
+  "lead": "One account posts five times and creates 25 million feed updates.",
+  "learn": "Learn a 45-minute plan for design interviews, then use it on a URL shortener and a news feed.",
+  "sections": [
+   "the-interview-method",
+   "design-1-url-shortener",
+   "design-2-news-feed"
+  ],
+  "quiz": [
+   [
+    "First step in a design interview?",
+    "Clarify the requirements."
+   ],
+   [
+    "Why not always push?",
+    "Huge accounts make it too expensive."
+   ]
+  ],
+  "youtube": ""
+ },
+ {
+  "id": "v38-02",
+  "module": 38,
+  "subject": "system-design",
+  "number": 6,
+  "topic": "Chat and payments",
+  "hook": "Design WhatsApp-Style Chat and Payments",
+  "lead": "A message sent twice should appear once. A payment sent twice must charge once.",
+  "learn": "Learn to design chat with ordering and offline sync, and payments with a ledger that never loses a rupee.",
+  "sections": [
+   "design-3-chat",
+   "design-4-payments"
+  ],
+  "quiz": [
+   [
+    "When may the server say \"received\"?",
+    "After the message is safely stored."
+   ],
+   [
+    "Do you edit an old ledger entry?",
+    "No, add a new one."
+   ]
+  ],
+  "youtube": ""
+ },
+ {
+  "id": "v38-03",
+  "module": 38,
+  "subject": "system-design",
+  "number": 7,
+  "topic": "File storage and rate limiter service",
+  "hook": "Design Dropbox-Style File Storage",
+  "lead": "You changed one word in a file. Only one piece of six needs uploading.",
+  "learn": "Learn to design file storage with chunks and sync, a rate limiter shared by many servers, and answers to the follow-up questions.",
+  "sections": [
+   "design-5-file-storage",
+   "design-6-rate-limiter-service",
+   "common-deep-dives"
+  ],
+  "quiz": [
+   [
+    "What fixes the shifting problem?",
+    "Pieces cut by content, not by size."
+   ],
+   [
+    "If a login limiter breaks, open or closed?",
+    "Lean closed."
+   ]
+  ],
+  "youtube": ""
+ },
+ {
+  "id": "v39-01",
+  "module": 39,
+  "subject": "system-design",
+  "number": 8,
+  "topic": "One request, end to end",
+  "hook": "What Happens When You Type a URL?",
+  "lead": "You press Enter. In under a second, almost everything in computer science happens.",
+  "learn": "Follow one request from the address bar to the database and back, with real timings, and learn to answer the most famous interview question.",
+  "sections": [
+   "the-whole-path",
+   "a-real-trace",
+   "inside-the-database",
+   "finding-the-slow-part",
+   "when-each-step-fails"
+  ],
+  "quiz": [
+   [
+    "What comes after TCP for an HTTPS site (HTTP/1.1 or 2)?",
+    "TLS."
+   ],
+   [
+    "The database takes 1.9 of 2 seconds. What do you fix?",
+    "The query."
+   ]
+  ],
+  "youtube": ""
+ },
+ {
+  "id": "v40-01",
+  "module": 40,
+  "subject": "interviews",
+  "number": 1,
+  "topic": "The coding round",
+  "hook": "How to Solve Coding Interviews Out Loud",
+  "lead": "Most people start coding too early. Do these four things first.",
+  "learn": "Learn the order that works in a coding round, how to talk while you think, how to answer theory questions, and a balance puzzle.",
+  "sections": [
+   "the-coding-round",
+   "answering-theory-questions",
+   "puzzles-and-aptitude"
+  ],
+  "quiz": [
+   [
+    "What do you say when stuck?",
+    "What you are trying, and the simple solution."
+   ],
+   [
+    "Average speed of 30 and 60 km/h over equal distances?",
+    "40."
+   ]
+  ],
+  "youtube": ""
+ },
+ {
+  "id": "v40-02",
+  "module": 40,
+  "subject": "interviews",
+  "number": 2,
+  "topic": "Projects, behavioural and plans",
+  "hook": "Project Stories, HR Questions and Study Plans",
+  "lead": "\"Tell me about your project.\" Most answers lose the interviewer in thirty seconds.",
+  "learn": "Learn to tell a project story, answer behavioural questions with STAR, choose a 1, 4 or 12 week plan, and write a résumé you can defend.",
+  "sections": [
+   "project-stories",
+   "your-thesis-or-final-year-project",
+   "behavioural",
+   "study-plans",
+   "resume"
+  ],
+  "quiz": [
+   [
+    "Should you claim a speed-up you never measured?",
+    "No."
+   ],
+   [
+    "What belongs in a mistake log?",
+    "The problem, what you missed, the rule."
+   ]
+  ],
+  "youtube": ""
+ }
+]

@@ -1,0 +1,181 @@
+{
+"module": 36,
+"sections": [
+{
+"id": "how-to-use-this-module",
+"title": "How to use this module",
+"html": "<p>Networks are <span class=\"see\">→ Module <a href=\"@@M13@@\">13</a></span> to <span class=\"see\">→ Module <a href=\"@@M15@@\">15</a></span>, transactions <span class=\"see\">→ Module <a href=\"@@M18@@\">18</a></span>, and this theory is applied in <span class=\"see\">→ Module <a href=\"@@M37@@\">37</a></span> and <span class=\"see\">→ Module <a href=\"@@M38@@\">38</a></span>. The programs here are <b>small simulations of the ideas</b>, not real clusters.</p>\n<div class=\"scroll\"><table><thead><tr><th>You are asked...</th><th>Go to</th></tr></thead><tbody><tr><td>why is it hard</td><td>What goes wrong</td></tr><tr><td>replicas and lag</td><td>Replication</td></tr><tr><td>sharding, consistent hashing</td><td>Partitioning</td></tr><tr><td>CAP, consistency models</td><td>Consistency</td></tr><tr><td>ordering events</td><td>Time and order</td></tr><tr><td>Raft, leader election</td><td>Consensus</td></tr><tr><td>transaction across services</td><td>Distributed transactions</td></tr></tbody></table></div>",
+"interview": [],
+"subs": [],
+"lists": []
+},
+{
+"id": "what-goes-wrong",
+"title": "What goes wrong",
+"html": "<p>Messages are lost, delayed, duplicated or reordered; machines crash or pause; clocks drift. The key difficulty: <b>a slow node and a dead node look the same</b>.</p>",
+"interview": [],
+"subs": [],
+"lists": []
+},
+{
+"id": "replication",
+"title": "Replication",
+"html": "<p>Keep copies for availability, durability and read scale.</p>\n<div class=\"scroll\"><table><thead><tr><th>Style</th><th>Writes go to</th><th>Trade</th></tr></thead><tbody><tr><td>single leader</td><td>one node</td><td>simple; failover needed</td></tr><tr><td>multi-leader</td><td>several</td><td>conflicts</td></tr><tr><td>leaderless</td><td>many, by quorum</td><td>tunable; repair needed</td></tr></tbody></table></div>\n<p><b>Synchronous</b> replication waits for followers (safer, slower); <b>asynchronous</b> does not (faster, can lose recent writes). Lag breaks <b>read your own writes</b>: read from the leader after a write, or track versions.</p>\n<p>With N copies, W acknowledgements and R reads, <b>R + W <span class=\"katex\"><span class=\"katex-mathml\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mo>&gt;</mo></mrow><annotation encoding=\"application/x-tex\">&gt;</annotation></semantics></math></span><span class=\"katex-html\" aria-hidden=\"true\"><span class=\"katex-base\"><span class=\"katex-strut\" style=\"height:0.5782em;vertical-align:-0.0391em;\"></span><span class=\"mrel\">&gt;</span></span></span></span> N</b> makes every read set overlap every write set.</p>\n<figure class=\"code\" data-lang=\"python\" data-run><figcaption><b>Checking every combination of nodes</b><span>quorum.py</span></figcaption><pre tabindex=\"0\"><code><span class=\"kn\">from</span> <span class=\"nn\">itertools</span> <span class=\"kn\">import</span> combinations\n<span class=\"k\">def</span> <span class=\"nf\">stale_possible</span>(n, w, r):\n    nodes = <span class=\"nb\">range</span>(n)                       <span class=\"c1\"># can a read set miss the whole write set?</span>\n    <span class=\"k\">return</span> <span class=\"nb\">any</span>(<span class=\"ow\">not</span> <span class=\"nb\">set</span>(ws) &amp; <span class=\"nb\">set</span>(rs) <span class=\"k\">for</span> ws <span class=\"ow\">in</span> combinations(nodes, w) <span class=\"k\">for</span> rs <span class=\"ow\">in</span> combinations(nodes, r))\n<span class=\"k\">for</span> n, w, r <span class=\"ow\">in</span> ((<span class=\"mi\">3</span>, <span class=\"mi\">2</span>, <span class=\"mi\">2</span>), (<span class=\"mi\">3</span>, <span class=\"mi\">1</span>, <span class=\"mi\">1</span>), (<span class=\"mi\">3</span>, <span class=\"mi\">3</span>, <span class=\"mi\">1</span>), (<span class=\"mi\">5</span>, <span class=\"mi\">3</span>, <span class=\"mi\">3</span>), (<span class=\"mi\">5</span>, <span class=\"mi\">2</span>, <span class=\"mi\">3</span>)):\n    <span class=\"nb\">print</span>(<span class=\"sa\">f</span><span class=\"s2\">\"N=</span><span class=\"si\">{</span>n<span class=\"si\">}</span><span class=\"s2\"> W=</span><span class=\"si\">{</span>w<span class=\"si\">}</span><span class=\"s2\"> R=</span><span class=\"si\">{</span>r<span class=\"si\">}</span><span class=\"s2\">  R+W&gt;N: </span><span class=\"si\">{</span><span class=\"nb\">str</span>(r + w &gt; n)<span class=\"si\">:</span><span class=\"s2\">5</span><span class=\"si\">}</span><span class=\"s2\">  a read can miss the write: </span><span class=\"si\">{</span>stale_possible(n, w, r)<span class=\"si\">}</span><span class=\"s2\">\"</span>)</code></pre><div class=\"out\"><b>Real output</b><pre tabindex=\"0\">N=3 W=2 R=2  R+W&gt;N: True   a read can miss the write: False\nN=3 W=1 R=1  R+W&gt;N: False  a read can miss the write: True\nN=3 W=3 R=1  R+W&gt;N: True   a read can miss the write: False\nN=5 W=3 R=3  R+W&gt;N: True   a read can miss the write: False\nN=5 W=2 R=3  R+W&gt;N: False  a read can miss the write: True</pre></div></figure>\n<p>Overlap alone does not give a perfectly consistent system: concurrent writes, partial failures and relaxed quorums still need versions and repair.</p>",
+"interview": [],
+"subs": [],
+"lists": []
+},
+{
+"id": "partitioning",
+"title": "Partitioning",
+"html": "<p>Split data so each node holds part. By <b>range</b> (scans are easy, hot spots likely) or by <b>hash</b> (even, no range scans).</p>\n<figure class=\"code\" data-lang=\"cpp\" data-run><figcaption><b>Adding a fifth node: modulo against a consistent-hash ring</b><span>ring.cpp</span></figcaption><pre tabindex=\"0\"><code><span class=\"cp\">#include</span> <span class=\"cpf\">&lt;cstdio&gt;</span>\n<span class=\"cp\">#include</span> <span class=\"cpf\">&lt;map&gt;</span>\n<span class=\"cp\">#include</span> <span class=\"cpf\">&lt;string&gt;</span>\n<span class=\"cp\">#include</span> <span class=\"cpf\">&lt;cstdint&gt;</span>\n<span class=\"kt\">uint64_t</span> <span class=\"nf\">hashOf</span>(<span class=\"k\">const</span> std::string&amp; s) {             <span class=\"c1\">// FNV-1a with a final mix</span>\n    <span class=\"kt\">uint64_t</span> h = <span class=\"mi\">1469598103934665603ULL</span>;\n    <span class=\"k\">for</span> (<span class=\"kt\">unsigned</span> <span class=\"kt\">char</span> c : s) { h ^= c; h *= <span class=\"mi\">1099511628211ULL</span>; }\n    h ^= h &gt;&gt; <span class=\"mi\">33</span>; h *= <span class=\"mh\">0xff51afd7ed558ccdULL</span>; h ^= h &gt;&gt; <span class=\"mi\">33</span>;\n    <span class=\"k\">return</span> h;\n}\n<span class=\"k\">using</span> Ring = std::map&lt;<span class=\"kt\">uint64_t</span>, <span class=\"kt\">int</span>&gt;;\nRing <span class=\"nf\">build</span>(<span class=\"kt\">int</span> nodes, <span class=\"kt\">int</span> points) {\n    Ring r;\n    <span class=\"k\">for</span> (<span class=\"kt\">int</span> n = <span class=\"mi\">0</span>; n &lt; nodes; ++n)\n        <span class=\"k\">for</span> (<span class=\"kt\">int</span> v = <span class=\"mi\">0</span>; v &lt; points; ++v)\n            r[hashOf(<span class=\"s\">\"node\"</span> + std::to_string(n) + <span class=\"s\">\"#\"</span> + std::to_string(v))] = n;\n    <span class=\"k\">return</span> r;\n}\n<span class=\"kt\">int</span> <span class=\"nf\">owner</span>(<span class=\"k\">const</span> Ring&amp; r, <span class=\"kt\">uint64_t</span> h) {\n    <span class=\"k\">auto</span> it = r.lower_bound(h);                      <span class=\"c1\">// next point clockwise</span>\n    <span class=\"k\">return</span> it == r.end() ? r.begin()-&gt;second : it-&gt;second;\n}\n<span class=\"kt\">int</span> <span class=\"nf\">main</span>() {\n    <span class=\"k\">const</span> <span class=\"kt\">int</span> K = <span class=\"mi\">100000</span>;\n    Ring a = build(<span class=\"mi\">4</span>, <span class=\"mi\">100</span>), b = build(<span class=\"mi\">5</span>, <span class=\"mi\">100</span>);\n    <span class=\"kt\">int</span> modMoved = <span class=\"mi\">0</span>, ringMoved = <span class=\"mi\">0</span>;\n    <span class=\"k\">for</span> (<span class=\"kt\">int</span> i = <span class=\"mi\">0</span>; i &lt; K; ++i) {\n        <span class=\"kt\">uint64_t</span> h = hashOf(<span class=\"s\">\"user\"</span> + std::to_string(i));\n        modMoved  += (h % <span class=\"mi\">4</span>) != (h % <span class=\"mi\">5</span>);\n        ringMoved += owner(a, h) != owner(b, h);\n    }\n    std::printf(<span class=\"s\">\"4 -&gt; 5 nodes, hash mod N : %.1f%% of keys move</span><span class=\"se\">\\n</span><span class=\"s\">\"</span>, <span class=\"mf\">100.0</span> * modMoved / K);\n    std::printf(<span class=\"s\">\"4 -&gt; 5 nodes, ring       : %.1f%% of keys move</span><span class=\"se\">\\n</span><span class=\"s\">\"</span>, <span class=\"mf\">100.0</span> * ringMoved / K);\n}</code></pre><div class=\"out\"><b>Real output</b><pre tabindex=\"0\">4 -&gt; 5 nodes, hash mod N : 80.1% of keys move\n4 -&gt; 5 nodes, ring       : 18.5% of keys move</pre></div></figure>\n<p>Modulo moved about four keys in five; the ring moved about one in five, which is the new node’s share. <b>Virtual nodes</b> even the load. A celebrity key still lands on one node: cache it or split it. Cross-shard joins and transactions are costly, so choose the shard key from the queries.</p>\n<div class=\"box cricket k\"><b>Cricket</b><p>Consistent hashing is bringing a fifth bowler into the attack: he takes some overs from the others; you do not re-allot every over in the match.</p></div>",
+"interview": [],
+"subs": [],
+"lists": []
+},
+{
+"id": "consistency",
+"title": "Consistency",
+"html": "<div class=\"scroll\"><table><thead><tr><th>Model</th><th>Promise</th></tr></thead><tbody><tr><td>linearizable</td><td>behaves like one copy, in real time</td></tr><tr><td>causal</td><td>causes are seen before effects</td></tr><tr><td>read your writes</td><td>you see your own updates</td></tr><tr><td>eventual</td><td>copies converge if writes stop</td></tr></tbody></table></div>\n<p><b>CAP:</b> when a network <b>partition</b> happens, a system must give up either linearizable consistency or availability for the affected requests. It does not say “pick two” at all times. <b>PACELC</b> adds: even without partitions, you trade latency against consistency.</p>\n<div class=\"box interview k\"><b>Say this in an interview</b><blockquote>During a partition a system either refuses some requests to stay consistent or answers with possibly stale data.</blockquote><p class=\"next\"><b>Expect next:</b> Which would a bank choose? A like counter?</p></div>",
+"interview": [
+[
+"During a partition a system either refuses some requests to stay consistent or answers with possibly stale data.",
+"Which would a bank choose? A like counter?"
+]
+],
+"subs": [],
+"lists": []
+},
+{
+"id": "time-and-order",
+"title": "Time and order",
+"html": "<p>Wall clocks on different machines differ, so timestamps can misorder events. A <b>Lamport clock</b> gives an order consistent with causality; <b>vector clocks</b> can also detect concurrency.</p>\n<figure class=\"code\" data-lang=\"python\" data-run><figcaption><b>Two edits that did not see each other</b><span>vclock.py</span></figcaption><pre tabindex=\"0\"><code><span class=\"k\">def</span> <span class=\"nf\">inc</span>(c, n): d = <span class=\"nb\">dict</span>(c); d[n] = d.get(n, <span class=\"mi\">0</span>) + <span class=\"mi\">1</span>; <span class=\"k\">return</span> d\n<span class=\"k\">def</span> <span class=\"nf\">before</span>(a, b): <span class=\"k\">return</span> a != b <span class=\"ow\">and</span> <span class=\"nb\">all</span>(v &lt;= b.get(k, <span class=\"mi\">0</span>) <span class=\"k\">for</span> k, v <span class=\"ow\">in</span> a.items())\n<span class=\"k\">def</span> <span class=\"nf\">relation</span>(a, b):\n    <span class=\"k\">return</span> <span class=\"s2\">\"happened before\"</span> <span class=\"k\">if</span> before(a, b) <span class=\"k\">else</span> <span class=\"s2\">\"after\"</span> <span class=\"k\">if</span> before(b, a) <span class=\"k\">else</span> <span class=\"s2\">\"CONCURRENT\"</span>\nbase = inc({}, <span class=\"s2\">\"A\"</span>)                        <span class=\"c1\"># A writes</span>\nonA = inc(base, <span class=\"s2\">\"A\"</span>)                       <span class=\"c1\"># A edits again</span>\nonB = inc(base, <span class=\"s2\">\"B\"</span>)                       <span class=\"c1\"># B edits its copy without seeing onA</span>\n<span class=\"nb\">print</span>(<span class=\"s2\">\"base vs onA:\"</span>, relation(base, onA))\n<span class=\"nb\">print</span>(<span class=\"s2\">\"onA  vs onB:\"</span>, relation(onA, onB))</code></pre><div class=\"out\"><b>Real output</b><pre tabindex=\"0\">base vs onA: happened before\nonA  vs onB: CONCURRENT</pre></div></figure>\n<p>Concurrent writes need a rule: last writer wins (loses data), merge, keep both, or a <b>CRDT</b> that merges by design.</p>",
+"interview": [],
+"subs": [],
+"lists": []
+},
+{
+"id": "consensus",
+"title": "Consensus",
+"html": "<p>Nodes agree on one value or log despite crashes. <b>Raft</b> elects a leader; the leader appends entries; an entry is committed once a majority stores it. With 2f+1 nodes it survives f crashes.</p>\n<figure class=\"code\" data-lang=\"python\" data-run><figcaption><b>Why a majority matters, in a toy vote</b><span>election.py</span></figcaption><pre tabindex=\"0\"><code><span class=\"kn\">import</span> <span class=\"nn\">random</span>\n<span class=\"k\">def</span> <span class=\"nf\">election</span>(alive, total, seed):\n    rng = random.Random(seed)\n    timeouts = {n: rng.randint(<span class=\"mi\">150</span>, <span class=\"mi\">300</span>) <span class=\"k\">for</span> n <span class=\"ow\">in</span> alive}\n    first = <span class=\"nb\">min</span>(timeouts, key=timeouts.get)\n    votes = <span class=\"nb\">len</span>(alive)                     <span class=\"c1\"># in this model every live node votes for the first</span>\n    ok = votes &gt; total // <span class=\"mi\">2</span>\n    <span class=\"k\">return</span> <span class=\"sa\">f</span><span class=\"s2\">\"candidate </span><span class=\"si\">{</span>first<span class=\"si\">}</span><span class=\"s2\">: </span><span class=\"si\">{</span>votes<span class=\"si\">}</span><span class=\"s2\">/</span><span class=\"si\">{</span>total<span class=\"si\">}</span><span class=\"s2\"> votes -&gt; </span><span class=\"si\">{</span><span class=\"s1\">'leader'</span> <span class=\"k\">if</span> ok <span class=\"k\">else</span> <span class=\"s1\">'no majority'</span><span class=\"si\">}</span><span class=\"s2\">\"</span>\n<span class=\"nb\">print</span>(<span class=\"s2\">\"all five up      :\"</span>, election([<span class=\"mi\">1</span>, <span class=\"mi\">2</span>, <span class=\"mi\">3</span>, <span class=\"mi\">4</span>, <span class=\"mi\">5</span>], <span class=\"mi\">5</span>, <span class=\"mi\">1</span>))\n<span class=\"nb\">print</span>(<span class=\"s2\">\"two down         :\"</span>, election([<span class=\"mi\">1</span>, <span class=\"mi\">3</span>, <span class=\"mi\">5</span>], <span class=\"mi\">5</span>, <span class=\"mi\">1</span>))\n<span class=\"nb\">print</span>(<span class=\"s2\">\"three down       :\"</span>, election([<span class=\"mi\">2</span>, <span class=\"mi\">4</span>], <span class=\"mi\">5</span>, <span class=\"mi\">1</span>))</code></pre><div class=\"out\"><b>Real output</b><pre tabindex=\"0\">all five up      : candidate 3: 5/5 votes -&gt; leader\ntwo down         : candidate 5: 3/5 votes -&gt; leader\nthree down       : candidate 2: 2/5 votes -&gt; no majority</pre></div></figure>\n<p>Two groups cannot both hold a majority, which prevents <b>split brain</b>. Real Raft also has terms, one vote per term and a log freshness check, all omitted here. Use etcd, ZooKeeper or Consul rather than writing your own.</p>\n<div class=\"scroll\"><table><thead><tr><th>Nodes</th><th>Majority</th><th>Failures tolerated</th></tr></thead><tbody><tr><td>3</td><td>2</td><td>1</td></tr><tr><td>4</td><td>3</td><td>1</td></tr><tr><td>5</td><td>3</td><td>2</td></tr></tbody></table></div>",
+"interview": [],
+"subs": [],
+"lists": []
+},
+{
+"id": "leases-and-locks",
+"title": "Leases and locks",
+"html": "<p>A lock with a timeout can expire while its holder is paused, so two believe they hold it. Use a <b>fencing token</b>: an increasing number that the storage checks.</p>",
+"interview": [],
+"subs": [],
+"lists": []
+},
+{
+"id": "distributed-transactions",
+"title": "Distributed transactions",
+"html": "<p><b>Two-phase commit:</b> a coordinator asks all to <em>prepare</em>, then to <em>commit</em>. Participants can block if the coordinator fails. A <b>saga</b> splits the work into local transactions with <b>compensating</b> actions.</p>\n<figure class=\"code\" data-lang=\"python\" data-run><figcaption><b>The last step fails, earlier ones are undone</b><span>saga.py</span></figcaption><pre tabindex=\"0\"><code>log = []\n<span class=\"k\">def</span> <span class=\"nf\">step</span>(name, fail=<span class=\"kc\">False</span>):\n    <span class=\"k\">if</span> fail: <span class=\"k\">raise</span> <span class=\"ne\">RuntimeError</span>(name + <span class=\"s2\">\" failed\"</span>)\n    log.append(<span class=\"s2\">\"did \"</span> + name)\n<span class=\"k\">def</span> <span class=\"nf\">saga</span>(fail_at):\n    log.clear(); done = []\n    plan = [(<span class=\"s2\">\"reserve seat\"</span>, <span class=\"s2\">\"release seat\"</span>), (<span class=\"s2\">\"charge card\"</span>, <span class=\"s2\">\"refund card\"</span>), (<span class=\"s2\">\"send ticket\"</span>, <span class=\"kc\">None</span>)]\n    <span class=\"k\">try</span>:\n        <span class=\"k\">for</span> name, undo <span class=\"ow\">in</span> plan:\n            step(name, name == fail_at); done.append(undo)\n    <span class=\"k\">except</span> <span class=\"ne\">RuntimeError</span> <span class=\"k\">as</span> e:\n        log.append(<span class=\"nb\">str</span>(e))\n        <span class=\"k\">for</span> undo <span class=\"ow\">in</span> <span class=\"nb\">reversed</span>(done):\n            <span class=\"k\">if</span> undo: step(undo)\n    <span class=\"k\">return</span> log\n<span class=\"k\">for</span> line <span class=\"ow\">in</span> saga(<span class=\"s2\">\"send ticket\"</span>): <span class=\"nb\">print</span>(line)</code></pre><div class=\"out\"><b>Real output</b><pre tabindex=\"0\">did reserve seat\ndid charge card\nsend ticket failed\ndid refund card\ndid release seat</pre></div></figure>\n<p>Compensation is not rollback: others may have seen the intermediate state, and compensations must be retryable and idempotent (<span class=\"see\">→ Module <a href=\"@@M31@@\">31</a></span>).</p>",
+"interview": [],
+"subs": [],
+"lists": []
+},
+{
+"id": "messaging-semantics",
+"title": "Messaging semantics",
+"html": "<p>At most once, at least once, effectively once (at least once with deduplication). A partitioned log such as Kafka keeps order <b>within a partition</b> only.</p>\n<div class=\"weapon k\"><h4>When to use it: Quorum replication</h4><dl><div class=\"w0\"><dt>Use when</dt><dd>must stay available with node loss</dd></div><div class=\"w1\"><dt>Skip when</dt><dd>you need multi-key transactions</dd></div><div class=\"w2\"><dt>Breaks when</dt><dd>assuming overlap means linearizable</dd></div><div class=\"w3\"><dt>Never forget</dt><dd>a slow node looks dead</dd></div><div class=\"w4\"><dt>Related</dt><dd>Modules <a href=\"@@M37@@\">37</a>, <a href=\"@@M38@@\">38</a></dd></div></dl></div>",
+"interview": [],
+"subs": [],
+"lists": []
+},
+{
+"id": "interview-questions-answered",
+"title": "Interview questions, answered",
+"html": "<h3 id=\"interview-questions-answered-why-an-odd-number-of-nodes\">Why an odd number of nodes?</h3>\n<p>An extra even node raises the majority without tolerating one more failure.</p>\n<h3 id=\"interview-questions-answered-sharding-versus-replication\">Sharding versus replication?</h3>\n<p>Sharding splits data for capacity; replication copies it for availability and reads. Real systems do both.</p>\n<h3 id=\"interview-questions-answered-can-a-lock-service-alone-make-operations-safe\">Can a lock service alone make operations safe?</h3>\n<p>No; the resource must reject old holders, using fencing.</p>",
+"interview": [],
+"subs": [
+[
+"interview-questions-answered-why-an-odd-number-of-nodes",
+"Why an odd number of nodes?"
+],
+[
+"interview-questions-answered-sharding-versus-replication",
+"Sharding versus replication?"
+],
+[
+"interview-questions-answered-can-a-lock-service-alone-make-operations-safe",
+"Can a lock service alone make operations safe?"
+]
+],
+"lists": []
+},
+{
+"id": "worked-problems",
+"title": "Worked problems",
+"html": "<p><b>P1. User updates a profile and sees the old one.</b> Read from a lagging replica: read your writes from the leader briefly.</p>\n<p><b>P2. Five nodes split 3 and 2.</b> The side with 3 continues; the side with 2 refuses writes.</p>\n<p><b>P3. Choose a shard key for chat.</b> Conversation id: messages of one chat stay together and ordered.</p>",
+"interview": [],
+"subs": [],
+"lists": []
+},
+{
+"id": "one-page-rule-sheet",
+"title": "One-page rule sheet",
+"html": "<div class=\"scroll\"><table class=\"keyed\"><tbody><tr><th scope=\"row\">Network</th><td>unreliable.</td></tr><tr><th scope=\"row\">Slow vs dead</th><td>indistinguishable.</td></tr><tr><th scope=\"row\">Quorum</th><td>R + W <span class=\"katex\"><span class=\"katex-mathml\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mo>&gt;</mo></mrow><annotation encoding=\"application/x-tex\">&gt;</annotation></semantics></math></span><span class=\"katex-html\" aria-hidden=\"true\"><span class=\"katex-base\"><span class=\"katex-strut\" style=\"height:0.5782em;vertical-align:-0.0391em;\"></span><span class=\"mrel\">&gt;</span></span></span></span> N.</td></tr><tr><th scope=\"row\">Shard key</th><td>from the queries.</td></tr><tr><th scope=\"row\">Hashing</th><td>consistent ring.</td></tr><tr><th scope=\"row\">CAP</th><td>about partitions.</td></tr><tr><th scope=\"row\">Clocks</th><td>do not trust for order.</td></tr><tr><th scope=\"row\">Consensus</th><td>majority.</td></tr><tr><th scope=\"row\">Locks</th><td>fencing tokens.</td></tr><tr><th scope=\"row\">Cross-service</th><td>sagas, idempotent.</td></tr></tbody></table></div>",
+"interview": [],
+"subs": [],
+"lists": []
+},
+{
+"id": "self-test",
+"title": "Self-test",
+"html": "<ol><li>How many failures can 5 Raft nodes survive?</li><li>Is N=3, W=1, R=1 strongly consistent?</li><li>What does a vector clock detect?</li><li>What prevents split brain?</li><li>What moves when a node joins a ring?</li><li>Weakness of 2PC?</li><li>What is a compensating action?</li><li>Order guarantee in a partitioned log?</li><li>What is eventual consistency?</li><li>What is replication lag?</li></ol>\n<h3 id=\"self-test-key\">Key</h3>\n<ol><li>2.</li><li>No.</li><li>Concurrency.</li><li>Majority voting.</li><li>About 1/N of keys.</li><li>Blocking if the coordinator fails.</li><li>An operation that undoes a step’s effect.</li><li>Within a partition.</li><li>Copies converge when writes stop.</li><li>A follower being behind the leader.</li></ol>",
+"interview": [],
+"subs": [
+[
+"self-test-key",
+"Key"
+]
+],
+"lists": [
+[
+"How many failures can 5 Raft nodes survive?",
+"Is N=3, W=1, R=1 strongly consistent?",
+"What does a vector clock detect?",
+"What prevents split brain?",
+"What moves when a node joins a ring?",
+"Weakness of 2PC?",
+"What is a compensating action?",
+"Order guarantee in a partitioned log?",
+"What is eventual consistency?",
+"What is replication lag?"
+],
+[
+"2.",
+"No.",
+"Concurrency.",
+"Majority voting.",
+"About 1/N of keys.",
+"Blocking if the coordinator fails.",
+"An operation that undoes a step’s effect.",
+"Within a partition.",
+"Copies converge when writes stop.",
+"A follower being behind the leader."
+]
+]
+},
+{
+"id": "mini-project",
+"title": "Mini project",
+"html": "<p>Write a <b>replicated key-value store simulator</b> in C++ with N, W, R, random delays and crashes.</p>\n<p><b>Stretch goals:</b> (1) versions and read repair; (2) consistent hashing across groups; (3) a test that finds a stale read when R + W is not above N; (4) add leader election.</p>",
+"interview": [],
+"subs": [],
+"lists": []
+},
+{
+"id": "where-this-plugs-into-the-series",
+"title": "Where this plugs into the series",
+"html": "<div class=\"scroll\"><table><thead><tr><th>Idea here</th><th>Becomes</th><th>Volume</th></tr></thead><tbody><tr><td>Replicas, shards</td><td>scaling</td><td>37</td></tr><tr><td>Sagas, ordering</td><td>worked designs</td><td>38</td></tr><tr><td>Transactions</td><td>databases</td><td>18</td></tr><tr><td>Retries</td><td>reliability</td><td>31</td></tr></tbody></table></div>",
+"interview": [],
+"subs": [],
+"lists": []
+}
+]
+}

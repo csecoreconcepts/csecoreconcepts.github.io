@@ -1,0 +1,182 @@
+{
+"module": 14,
+"sections": [
+{
+"id": "how-to-use-this-module",
+"title": "How to use this module",
+"html": "<p>The bottom of the web. <span class=\"see\">→ Module <a href=\"@@M15@@\">15</a></span> builds HTTP and TLS on top, <span class=\"see\">→ Module <a href=\"@@M17@@\">17</a></span> attacks and defends these layers, and <span class=\"see\">→ Module <a href=\"@@M39@@\">39</a></span> traces one request through all of them. Sockets are system calls (<span class=\"see\">→ Module <a href=\"@@M11@@\">11</a></span>, <span class=\"see\">→ Module <a href=\"@@M12@@\">12</a></span>).</p>\n<div class=\"scroll\"><table><thead><tr><th>You are asked...</th><th>Go to</th></tr></thead><tbody><tr><td>OSI and TCP/IP layers</td><td>Layers</td></tr><tr><td>subnet numericals</td><td>IP addresses</td></tr><tr><td>how a packet finds its way</td><td>Routing</td></tr><tr><td>what NAT and ARP do</td><td>Local delivery, NAT</td></tr><tr><td>three-way handshake, TIME_WAIT</td><td>TCP connections</td></tr><tr><td>flow control versus congestion control</td><td>TCP</td></tr><tr><td>TCP versus UDP</td><td>UDP</td></tr><tr><td>how DNS resolves a name</td><td>DNS</td></tr></tbody></table></div>",
+"interview": [],
+"subs": [],
+"lists": []
+},
+{
+"id": "layers",
+"title": "Layers",
+"html": "<div class=\"scroll\"><table><thead><tr><th>Layer (TCP/IP)</th><th>Job</th><th>Unit</th><th>Address</th><th>Examples</th></tr></thead><tbody><tr><td>application</td><td>meaning of the bytes</td><td>message</td><td>names, URLs</td><td>HTTP, DNS</td></tr><tr><td>transport</td><td>process to process</td><td>segment or datagram</td><td>port</td><td>TCP, UDP</td></tr><tr><td>network</td><td>host to host across networks</td><td>packet</td><td>IP address</td><td>IP, ICMP</td></tr><tr><td>link</td><td>one hop</td><td>frame</td><td>MAC address</td><td>Ethernet, Wi-Fi</td></tr></tbody></table></div>\n<p>The OSI model names seven: physical, data link, network, transport, session, presentation, application. Each layer wraps the one above with its own header (<b>encapsulation</b>).</p>\n<figure class=\"fig k\"><div class=\"plate\"><img src=\"@@FIG@@t075.svg\" alt=\"One frame on the wire. Routers replace the outer header at each hop.\" loading=\"lazy\"></div><figcaption>One frame on the wire. Routers replace the outer header at each hop.</figcaption></figure>\n<p>A <b>switch</b> works at the link layer using MAC addresses; a <b>router</b> works at the network layer using IP addresses.</p>\n<div class=\"box intuition k\"><b>Intuition</b><p>A letter in an envelope in a courier bag on a truck. Each carrier reads only its own label.</p></div>",
+"interview": [],
+"subs": [],
+"lists": []
+},
+{
+"id": "ip-addresses-and-subnets",
+"title": "IP addresses and subnets",
+"html": "<p>An IPv4 address is 32 bits. <b>CIDR</b> <code>/n</code> means the first <span class=\"katex\"><span class=\"katex-mathml\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>n</mi></mrow><annotation encoding=\"application/x-tex\">n</annotation></semantics></math></span><span class=\"katex-html\" aria-hidden=\"true\"><span class=\"katex-base\"><span class=\"katex-strut\" style=\"height:0.4306em;\"></span><span class=\"mord mathnormal\">n</span></span></span></span> bits identify the network. Hosts in a block: <span class=\"katex\"><span class=\"katex-mathml\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><msup><mn>2</mn><mrow><mn>32</mn><mo>−</mo><mi>n</mi></mrow></msup></mrow><annotation encoding=\"application/x-tex\">2^{32-n}</annotation></semantics></math></span><span class=\"katex-html\" aria-hidden=\"true\"><span class=\"katex-base\"><span class=\"katex-strut\" style=\"height:0.8141em;\"></span><span class=\"mord\"><span class=\"mord\">2</span><span class=\"msupsub\"><span class=\"vlist-t\"><span class=\"vlist-r\"><span class=\"vlist\" style=\"height:0.8141em;\"><span style=\"top:-3.063em;margin-right:0.05em;\"><span class=\"pstrut\" style=\"height:2.7em;\"></span><span class=\"katex-sizing reset-size6 size3 mtight\"><span class=\"mord mtight\"><span class=\"mord mtight\">32</span><span class=\"mbin mtight\">−</span><span class=\"mord mathnormal mtight\">n</span></span></span></span></span></span></span></span></span></span></span></span>, minus the network and broadcast addresses.</p>\n<figure class=\"code\" data-lang=\"python\" data-run><figcaption><b>Subnetting and longest-prefix matching</b><span>subnet.py</span></figcaption><pre tabindex=\"0\"><code><span class=\"kn\">import</span> <span class=\"nn\">ipaddress</span> <span class=\"k\">as</span> <span class=\"nn\">ip</span>\nn = ip.ip_network(<span class=\"s2\">\"192.168.10.0/26\"</span>)\n<span class=\"nb\">print</span>(<span class=\"s2\">\"network\"</span>, n.network_address, <span class=\"s2\">\" mask\"</span>, n.netmask, <span class=\"s2\">\" broadcast\"</span>, n.broadcast_address)\n<span class=\"nb\">print</span>(<span class=\"s2\">\"usable hosts:\"</span>, n.num_addresses - <span class=\"mi\">2</span>, <span class=\"sa\">f</span><span class=\"s2\">\"(</span><span class=\"si\">{</span>n[<span class=\"mi\">1</span>]<span class=\"si\">}</span><span class=\"s2\"> to </span><span class=\"si\">{</span>n[-<span class=\"mi\">2</span>]<span class=\"si\">}</span><span class=\"s2\">)\"</span>)\n<span class=\"k\">for</span> s <span class=\"ow\">in</span> ip.ip_network(<span class=\"s2\">\"10.0.0.0/22\"</span>).subnets(new_prefix=<span class=\"mi\">24</span>): <span class=\"nb\">print</span>(<span class=\"s2\">\"  subnet\"</span>, s)\ntable = {<span class=\"s2\">\"0.0.0.0/0\"</span>: <span class=\"s2\">\"ISP\"</span>, <span class=\"s2\">\"10.0.0.0/8\"</span>: <span class=\"s2\">\"core\"</span>, <span class=\"s2\">\"10.1.0.0/16\"</span>: <span class=\"s2\">\"office\"</span>, <span class=\"s2\">\"10.1.2.0/24\"</span>: <span class=\"s2\">\"lab\"</span>}\n<span class=\"k\">for</span> d <span class=\"ow\">in</span> [<span class=\"s2\">\"10.1.2.9\"</span>, <span class=\"s2\">\"10.1.7.1\"</span>, <span class=\"s2\">\"10.200.0.1\"</span>, <span class=\"s2\">\"8.8.8.8\"</span>]:\n    best = <span class=\"nb\">max</span>((ip.ip_network(k) <span class=\"k\">for</span> k <span class=\"ow\">in</span> table <span class=\"k\">if</span> ip.ip_address(d) <span class=\"ow\">in</span> ip.ip_network(k)), key=<span class=\"k\">lambda</span> x: x.prefixlen)\n    <span class=\"nb\">print</span>(<span class=\"sa\">f</span><span class=\"s2\">\"</span><span class=\"si\">{</span>d<span class=\"si\">:</span><span class=\"s2\">&lt;11</span><span class=\"si\">}</span><span class=\"s2\"> -&gt; </span><span class=\"si\">{</span>table[<span class=\"nb\">str</span>(best)]<span class=\"si\">:</span><span class=\"s2\">&lt;7</span><span class=\"si\">}</span><span class=\"s2\"> via </span><span class=\"si\">{</span>best<span class=\"si\">}</span><span class=\"s2\">\"</span>)</code></pre><div class=\"out\"><b>Real output</b><pre tabindex=\"0\">network 192.168.10.0  mask 255.255.255.192  broadcast 192.168.10.63\nusable hosts: 62 (192.168.10.1 to 192.168.10.62)\n  subnet 10.0.0.0/24\n  subnet 10.0.1.0/24\n  subnet 10.0.2.0/24\n  subnet 10.0.3.0/24\n10.1.2.9    -&gt; lab     via 10.1.2.0/24\n10.1.7.1    -&gt; office  via 10.1.0.0/16\n10.200.0.1  -&gt; core    via 10.0.0.0/8\n8.8.8.8     -&gt; ISP     via 0.0.0.0/0</pre></div></figure>\n<p><b>Private</b> ranges, not routed on the internet: <code>10.0.0.0/8</code>, <code>172.16.0.0/12</code>, <code>192.168.0.0/16</code>. <code>127.0.0.0/8</code> is loopback; <code>169.254.0.0/16</code> means no address was assigned.</p>\n<p><b>IPv6</b> has 128-bit addresses, a simpler header, no broadcast, and no need for NAT.</p>\n<div class=\"scroll\"><table><thead><tr><th>IPv4 header field</th><th>Purpose</th></tr></thead><tbody><tr><td>TTL</td><td>decremented per hop, stops loops</td></tr><tr><td>protocol</td><td>which layer above (TCP 6, UDP 17)</td></tr><tr><td>fragment fields</td><td>split packets too large for a link</td></tr><tr><td>checksum</td><td>protects the header only</td></tr></tbody></table></div>\n<p>The largest packet a link carries is its <b>MTU</b> (1500 bytes on Ethernet). <b>Path MTU discovery</b> finds the smallest along the way.</p>",
+"interview": [],
+"subs": [],
+"lists": []
+},
+{
+"id": "routing",
+"title": "Routing",
+"html": "<p>A router looks up the destination and picks the <b>longest matching prefix</b>, as the output above shows, then forwards one hop. No router knows the whole path.</p>\n<div class=\"scroll\"><table><thead><tr><th></th><th>Distance vector (RIP)</th><th>Link state (OSPF)</th><th>Path vector (BGP)</th></tr></thead><tbody><tr><td>each node knows</td><td>distances via neighbours</td><td>the whole map of its area</td><td>paths of networks</td></tr><tr><td>algorithm</td><td>Bellman-Ford</td><td>Dijkstra (<span class=\"see\">→ Module <a href=\"@@M5@@\">5</a></span>)</td><td>policy-based choice</td></tr><tr><td>used</td><td>small, old</td><td>inside an organisation</td><td>between organisations</td></tr></tbody></table></div>\n<p>BGP holds the internet together on largely trusted announcements; mistakes have taken large services offline.</p>\n<p><b>ICMP</b> carries errors and probes: <code>ping</code> uses echo, <code>traceroute</code> sends rising TTLs and collects the “expired” replies.</p>",
+"interview": [],
+"subs": [],
+"lists": []
+},
+{
+"id": "local-delivery-and-address-translation",
+"title": "Local delivery and address translation",
+"html": "<p>On one network, delivery uses MAC addresses. <b>ARP</b> asks “who has this IP?” by broadcast and caches the answer. To reach a remote host, the frame goes to the <b>default gateway’s</b> MAC while the IP destination stays the remote one.</p>\n<p><b>DHCP</b> hands a joining machine its address, mask, gateway and DNS server (discover, offer, request, acknowledge).</p>\n<p><b>NAT</b> lets many private hosts share one public address by rewriting addresses and ports and remembering the mapping.</p>\n<figure class=\"code\" data-lang=\"\"><figcaption><b>Text</b><span></span></figcaption><pre tabindex=\"0\"><code>inside 192.168.1.5:51000  -&gt;  outside 203.0.113.7:40001  -&gt;  server:443</code></pre></figure>\n<p>Unsolicited incoming connections have no mapping, which is why hosting at home needs port forwarding.</p>",
+"interview": [],
+"subs": [],
+"lists": []
+},
+{
+"id": "tcp",
+"title": "TCP",
+"html": "<p><b>IP may lose, duplicate, delay and reorder.</b> TCP gives a reliable, ordered <b>byte stream</b> between two ports. A connection is identified by (source IP, source port, destination IP, destination port).</p>\n<ul><li><b>Sequence numbers</b> count bytes; <b>acknowledgements</b> say the next byte expected.</li><li>Lost data is retransmitted after a timeout, or after three duplicate ACKs (<b>fast retransmit</b>).</li></ul>\n<h3 id=\"tcp-connections\">Connections</h3>\n<figure class=\"fig k\"><div class=\"seq\" style=\"--n:2\"><div class=\"act\"><b>client</b><b>server</b></div><div class=\"msg r\" style=\"--a:0;--b:1\"><span>SYN, seq=x</span><i></i></div><div class=\"msg l\" style=\"--a:0;--b:1\"><span>SYN+ACK, seq=y, ack=x+1</span><i></i></div><div class=\"msg r\" style=\"--a:0;--b:1\"><span>ACK, ack=y+1</span><i></i></div></div><figcaption>Three-way handshake.</figcaption></figure>\n<figure class=\"fig k\"><div class=\"seq\" style=\"--n:2\"><div class=\"act\"><b>A</b><b>B</b></div><div class=\"msg r\" style=\"--a:0;--b:1\"><span>FIN</span><i></i></div><div class=\"msg l\" style=\"--a:0;--b:1\"><span>ACK</span><i></i></div><div class=\"msg l\" style=\"--a:0;--b:1\"><span>FIN</span><i></i></div><div class=\"msg r\" style=\"--a:0;--b:1\"><span>ACK, then TIME_WAIT</span><i></i></div></div><figcaption>Closing: each direction separately.</figcaption></figure>\n<p>Two messages could not confirm that both sides can send <em>and</em> receive. <b>TIME_WAIT</b> (on the side that closes first) lets late segments die and allows the last ACK to be resent. A <b>SYN flood</b> fills the server with half-open connections; <b>SYN cookies</b> avoid storing state (<span class=\"see\">→ Module <a href=\"@@M17@@\">17</a></span>).</p>\n<figure class=\"code\" data-lang=\"python\" data-run><figcaption><b>A stream has no message boundaries; UDP does</b><span>tcp.py</span></figcaption><pre tabindex=\"0\"><code><span class=\"kn\">import</span> <span class=\"nn\">socket</span>, <span class=\"nn\">threading</span>\nsrv = socket.socket(); srv.bind((<span class=\"s2\">\"127.0.0.1\"</span>, <span class=\"mi\">0</span>)); srv.listen()\n<span class=\"k\">def</span> <span class=\"nf\">serve</span>():\n    c, _ = srv.accept()\n    buf = <span class=\"sa\">b</span><span class=\"s2\">\"\"</span>\n    <span class=\"k\">while</span> chunk := c.recv(<span class=\"mi\">4</span>):            <span class=\"c1\"># deliberately tiny reads</span>\n        buf += chunk\n        <span class=\"k\">while</span> <span class=\"sa\">b</span><span class=\"s2\">\"</span><span class=\"se\">\\n</span><span class=\"s2\">\"</span> <span class=\"ow\">in</span> buf:              <span class=\"c1\"># framing is OUR job</span>\n            line, buf = buf.split(<span class=\"sa\">b</span><span class=\"s2\">\"</span><span class=\"se\">\\n</span><span class=\"s2\">\"</span>, <span class=\"mi\">1</span>); c.sendall(<span class=\"sa\">b</span><span class=\"s2\">\"ack \"</span> + line + <span class=\"sa\">b</span><span class=\"s2\">\"</span><span class=\"se\">\\n</span><span class=\"s2\">\"</span>)\n    c.close()\nthreading.Thread(target=serve, daemon=<span class=\"kc\">True</span>).start()\nc = socket.create_connection(srv.getsockname())\n<span class=\"k\">for</span> m <span class=\"ow\">in</span> [<span class=\"sa\">b</span><span class=\"s2\">\"four\"</span>, <span class=\"sa\">b</span><span class=\"s2\">\"six\"</span>, <span class=\"sa\">b</span><span class=\"s2\">\"wicket\"</span>]: c.sendall(m + <span class=\"sa\">b</span><span class=\"s2\">\"</span><span class=\"se\">\\n</span><span class=\"s2\">\"</span>)   <span class=\"c1\"># three sends</span>\nc.shutdown(socket.SHUT_WR)\ndata = <span class=\"sa\">b</span><span class=\"s2\">\"\"</span>.join(<span class=\"nb\">iter</span>(<span class=\"k\">lambda</span>: c.recv(<span class=\"mi\">1024</span>), <span class=\"sa\">b</span><span class=\"s2\">\"\"</span>))\n<span class=\"nb\">print</span>(data.decode(), end=<span class=\"s2\">\"\"</span>)\nu = socket.socket(socket.AF_INET, socket.SOCK_DGRAM); u.bind((<span class=\"s2\">\"127.0.0.1\"</span>, <span class=\"mi\">0</span>))\ns = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)\n<span class=\"k\">for</span> m <span class=\"ow\">in</span> [<span class=\"sa\">b</span><span class=\"s2\">\"four\"</span>, <span class=\"sa\">b</span><span class=\"s2\">\"six\"</span>]: s.sendto(m, u.getsockname())\n<span class=\"nb\">print</span>(<span class=\"s2\">\"UDP keeps message boundaries:\"</span>, u.recvfrom(<span class=\"mi\">100</span>)[<span class=\"mi\">0</span>], u.recvfrom(<span class=\"mi\">100</span>)[<span class=\"mi\">0</span>])</code></pre><div class=\"out\"><b>Real output</b><pre tabindex=\"0\">ack four\nack six\nack wicket\nUDP keeps message boundaries: b'four' b'six'</pre></div></figure>\n<div class=\"box pitfall k\"><b>Pitfall</b><p>TCP does not preserve your <code>send</code> calls. One <code>recv</code> may return half a message or three. Frame messages yourself with a delimiter or a length prefix.</p></div>\n<h3 id=\"tcp-flow-control-and-congestion-control\">Flow control and congestion control</h3>\n<div class=\"scroll\"><table><thead><tr><th></th><th>Flow control</th><th>Congestion control</th></tr></thead><tbody><tr><td>protects</td><td>the receiver</td><td>the network</td></tr><tr><td>signal</td><td>advertised window</td><td>loss, delay, or explicit marks</td></tr><tr><td>variable</td><td>rwnd</td><td>cwnd</td></tr></tbody></table></div>\n<p>The sender may have at most <span class=\"katex\"><span class=\"katex-mathml\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>min</mi><mo>⁡</mo><mo stretchy=\"false\">(</mo><mtext>rwnd</mtext><mo separator=\"true\">,</mo><mtext>cwnd</mtext><mo stretchy=\"false\">)</mo></mrow><annotation encoding=\"application/x-tex\">\\min(\\text{rwnd},\\text{cwnd})</annotation></semantics></math></span><span class=\"katex-html\" aria-hidden=\"true\"><span class=\"katex-base\"><span class=\"katex-strut\" style=\"height:1em;vertical-align:-0.25em;\"></span><span class=\"mop\">min</span><span class=\"mopen\">(</span><span class=\"mord text\"><span class=\"mord\">rwnd</span></span><span class=\"mpunct\">,</span><span class=\"mspace\" style=\"margin-right:0.1667em;\"></span><span class=\"mord text\"><span class=\"mord\">cwnd</span></span><span class=\"mclose\">)</span></span></span></span> bytes unacknowledged.</p>\n<figure class=\"code\" data-lang=\"python\" data-run><figcaption><b>Why long fat links need large windows</b><span>window.py</span></figcaption><pre tabindex=\"0\"><code>size, rtt = <span class=\"mi\">64</span> * <span class=\"mi\">1024</span>, <span class=\"mf\">0.100</span>\n<span class=\"nb\">print</span>(<span class=\"sa\">f</span><span class=\"s2\">\"64 KB window, 100 ms RTT: at most </span><span class=\"si\">{</span>size*<span class=\"mi\">8</span>/rtt/<span class=\"mf\">1e6</span><span class=\"si\">:</span><span class=\"s2\">.1f</span><span class=\"si\">}</span><span class=\"s2\"> Mbit/s\"</span>)\nbw = <span class=\"mf\">1e9</span>\n<span class=\"nb\">print</span>(<span class=\"sa\">f</span><span class=\"s2\">\"bandwidth-delay product of 1 Gbit/s x 100 ms = </span><span class=\"si\">{</span>bw*rtt/<span class=\"mi\">8</span>/<span class=\"mf\">1e6</span><span class=\"si\">:</span><span class=\"s2\">.1f</span><span class=\"si\">}</span><span class=\"s2\"> MB in flight\"</span>)\n<span class=\"k\">for</span> loss <span class=\"ow\">in</span> (<span class=\"mf\">0.0001</span>, <span class=\"mf\">0.01</span>):\n    <span class=\"nb\">print</span>(<span class=\"sa\">f</span><span class=\"s2\">\"loss </span><span class=\"si\">{</span>loss<span class=\"si\">:</span><span class=\"s2\">.2%</span><span class=\"si\">}</span><span class=\"s2\">: Mathis estimate </span><span class=\"si\">{</span><span class=\"mi\">1460</span>*<span class=\"mi\">8</span>/rtt*<span class=\"mf\">1.22</span>/loss**<span class=\"mf\">0.5</span>/<span class=\"mf\">1e6</span><span class=\"si\">:</span><span class=\"s2\">6.2f</span><span class=\"si\">}</span><span class=\"s2\"> Mbit/s\"</span>)</code></pre><div class=\"out\"><b>Real output</b><pre tabindex=\"0\">64 KB window, 100 ms RTT: at most 5.2 Mbit/s\nbandwidth-delay product of 1 Gbit/s x 100 ms = 12.5 MB in flight\nloss 0.01%: Mathis estimate  14.25 Mbit/s\nloss 1.00%: Mathis estimate   1.42 Mbit/s</pre></div></figure>\n<p><b>Slow start</b> doubles the window each round trip up to a threshold; <b>congestion avoidance</b> then adds one segment per round trip; on loss, cut back.</p>\n<figure class=\"code\" data-lang=\"python\" data-run><figcaption><b>A Reno-style window: dup ACKs at round 9, timeout at round 14</b><span>congestion.py</span></figcaption><pre tabindex=\"0\"><code>cwnd, ssthresh, out = <span class=\"mi\">1</span>, <span class=\"mi\">16</span>, []\n<span class=\"k\">for</span> rtt <span class=\"ow\">in</span> <span class=\"nb\">range</span>(<span class=\"mi\">1</span>, <span class=\"mi\">19</span>):\n    out.append(cwnd)\n    <span class=\"k\">if</span> rtt == <span class=\"mi\">9</span>:                      <span class=\"c1\"># three duplicate ACKs</span>\n        ssthresh = cwnd // <span class=\"mi\">2</span>; cwnd = ssthresh\n    <span class=\"k\">elif</span> rtt == <span class=\"mi\">14</span>:                   <span class=\"c1\"># timeout</span>\n        ssthresh = cwnd // <span class=\"mi\">2</span>; cwnd = <span class=\"mi\">1</span>\n    <span class=\"k\">elif</span> cwnd &lt; ssthresh: cwnd = <span class=\"nb\">min</span>(cwnd * <span class=\"mi\">2</span>, ssthresh)   <span class=\"c1\"># slow start</span>\n    <span class=\"k\">else</span>: cwnd += <span class=\"mi\">1</span>                                        <span class=\"c1\"># congestion avoidance</span>\n<span class=\"nb\">print</span>(<span class=\"s2\">\"RTT :\"</span>, <span class=\"s2\">\" \"</span>.join(<span class=\"sa\">f</span><span class=\"s2\">\"</span><span class=\"si\">{</span>i<span class=\"si\">:</span><span class=\"s2\">2d</span><span class=\"si\">}</span><span class=\"s2\">\"</span> <span class=\"k\">for</span> i <span class=\"ow\">in</span> <span class=\"nb\">range</span>(<span class=\"mi\">1</span>, <span class=\"mi\">19</span>)))\n<span class=\"nb\">print</span>(<span class=\"s2\">\"cwnd:\"</span>, <span class=\"s2\">\" \"</span>.join(<span class=\"sa\">f</span><span class=\"s2\">\"</span><span class=\"si\">{</span>v<span class=\"si\">:</span><span class=\"s2\">2d</span><span class=\"si\">}</span><span class=\"s2\">\"</span> <span class=\"k\">for</span> v <span class=\"ow\">in</span> out))</code></pre><div class=\"out\"><b>Real output</b><pre tabindex=\"0\">RTT :  1  2  3  4  5  6  7  8  9 10 11 12 13 14 15 16 17 18\ncwnd:  1  2  4  8 16 17 18 19 20 10 11 12 13 14  1  2  4  7</pre></div></figure>\n<figure class=\"fig k\"><div class=\"plate\"><img src=\"@@FIG@@t076.svg\" alt=\"The sawtooth.\" loading=\"lazy\"></div><figcaption>The sawtooth.</figcaption></figure>\n<p><b>CUBIC</b> (the Linux default) grows along a cubic curve, better for fast long paths; <b>BBR</b> models bandwidth and round-trip time instead of reacting mainly to loss.</p>\n<p><b>Nagle’s algorithm</b> holds small writes to batch them; together with <b>delayed ACK</b> it can add noticeable latency, so interactive protocols set <code>TCP_NODELAY</code>.</p>\n<div class=\"box interview k\"><b>Say this in an interview</b><blockquote>TCP builds a reliable ordered byte stream using sequence numbers, acknowledgements and retransmission; flow control protects the receiver and congestion control protects the network.</blockquote><p class=\"next\"><b>Expect next:</b> Why three-way? What is TIME_WAIT? What is head-of-line blocking? (A lost segment holds back all data behind it.)</p></div>",
+"interview": [
+[
+"TCP builds a reliable ordered byte stream using sequence numbers, acknowledgements and retransmission; flow control protects the receiver and congestion control protects the network.",
+"Why three-way? What is TIME_WAIT? What is head-of-line blocking? (A lost segment holds back all data behind it.)"
+]
+],
+"subs": [
+[
+"tcp-connections",
+"Connections"
+],
+[
+"tcp-flow-control-and-congestion-control",
+"Flow control and congestion control"
+]
+],
+"lists": []
+},
+{
+"id": "udp-and-quic",
+"title": "UDP and QUIC",
+"html": "<p><b>UDP</b> adds ports and a checksum to IP: no connection, no retransmission, no ordering. It suits DNS, voice, video, games, and protocols that do their own reliability. <b>QUIC</b> runs over UDP and provides reliable, encrypted, independent streams (<span class=\"see\">→ Module <a href=\"@@M15@@\">15</a></span>).</p>\n<div class=\"scroll\"><table><thead><tr><th></th><th>TCP</th><th>UDP</th></tr></thead><tbody><tr><td>connection</td><td>yes</td><td>no</td></tr><tr><td>delivery</td><td>reliable, ordered stream</td><td>best effort, separate datagrams</td></tr><tr><td>header</td><td>20 bytes or more</td><td>8 bytes</td></tr></tbody></table></div>\n<div class=\"box cricket k\"><b>Cricket</b><p>TCP is running a quick single with calls and confirmation. UDP is a throw at the stumps: quick, and nobody promises it arrives.</p></div>",
+"interview": [],
+"subs": [],
+"lists": []
+},
+{
+"id": "dns",
+"title": "DNS",
+"html": "<p>DNS maps names to records. It is a distributed, cached tree.</p>\n<figure class=\"fig k\"><div class=\"seq\" style=\"--n:5\"><div class=\"act\"><b>client</b><b>resolver</b><b>root</b><b>TLD</b><b>authoritative</b></div><div class=\"msg r\" style=\"--a:0;--b:1\"><span>www.example.com?</span><i></i></div><div class=\"msg r\" style=\"--a:1;--b:2\"><span>ask</span><i></i></div><div class=\"msg l\" style=\"--a:1;--b:2\"><span>go to .com</span><i></i></div><div class=\"msg r\" style=\"--a:1;--b:3\"><span>ask</span><i></i></div><div class=\"msg l\" style=\"--a:1;--b:3\"><span>go to example.com</span><i></i></div><div class=\"msg r\" style=\"--a:1;--b:4\"><span>ask</span><i></i></div><div class=\"msg l\" style=\"--a:1;--b:4\"><span>address</span><i></i></div><div class=\"msg l\" style=\"--a:0;--b:1\"><span>address</span><i></i></div></div><figcaption>A cold lookup. Caches usually skip most of it.</figcaption></figure>\n<div class=\"scroll\"><table><thead><tr><th>Record</th><th>Meaning</th></tr></thead><tbody><tr><td>A / AAAA</td><td>IPv4 / IPv6 address</td></tr><tr><td>CNAME</td><td>alias to another name</td></tr><tr><td>NS</td><td>which servers are authoritative</td></tr><tr><td>MX</td><td>mail servers</td></tr><tr><td>TXT</td><td>free text (used for verification)</td></tr></tbody></table></div>\n<p>Each answer carries a <b>TTL</b>. Lower it <em>before</em> a planned change of address. DNS mostly uses UDP port 53, falling back to TCP for large answers; DNS over TLS or HTTPS hides queries from the local network, and DNSSEC signs records.</p>",
+"interview": [],
+"subs": [],
+"lists": []
+},
+{
+"id": "sockets",
+"title": "Sockets",
+"html": "<figure class=\"fig k\"><ol class=\"chain\"><li>socket</li><li>bind</li><li>listen</li><li>accept</li><li>recv <br>send</li><li>close</li></ol><figcaption>Server side. The client does socket, connect, send/recv, close.</figcaption></figure>\n<p>A listening socket yields a <b>new</b> socket per accepted connection; all share the server’s port and are told apart by the client’s address and port.</p>\n<div class=\"scroll\"><table><thead><tr><th>Port</th><th>Service</th></tr></thead><tbody><tr><td>22</td><td>SSH</td></tr><tr><td>25</td><td>SMTP</td></tr><tr><td>53</td><td>DNS</td></tr><tr><td>80 / 443</td><td>HTTP / HTTPS</td></tr><tr><td>5432, 27017, 6379</td><td>PostgreSQL, MongoDB, Redis</td></tr></tbody></table></div>\n<div class=\"weapon k\"><h4>When to use it: Debug a network problem</h4><dl><div class=\"w0\"><dt>Use when</dt><dd>work upwards: address, route, DNS, port, TLS, application</dd></div><div class=\"w1\"><dt>Skip when</dt><dd>you have not checked what the client actually resolved</dd></div><div class=\"w2\"><dt>Breaks when</dt><dd>a firewall silently drops, so it looks like a timeout</dd></div><div class=\"w3\"><dt>Never forget</dt><dd>“connection refused” means reachable but nothing listening</dd></div><div class=\"w4\"><dt>Related</dt><dd>Modules <a href=\"@@M15@@\">15</a>, <a href=\"@@M26@@\">26</a></dd></div></dl></div>",
+"interview": [],
+"subs": [],
+"lists": []
+},
+{
+"id": "interview-questions-answered",
+"title": "Interview questions, answered",
+"html": "<h3 id=\"interview-questions-answered-what-happens-if-the-final-ack-of-the-handshake-is-lost\">What happens if the final ACK of the handshake is lost?</h3>\n<p>The server retransmits its SYN+ACK. The client thinks it is connected, and its first data segment carries an ACK that completes the handshake.</p>\n<h3 id=\"interview-questions-answered-why-can-a-server-handle-many-connections-on-one-port\">Why can a server handle many connections on one port?</h3>\n<p>The connection is the four-tuple, not the port.</p>\n<h3 id=\"interview-questions-answered-timeout-versus-refused\">Timeout versus refused?</h3>\n<p>Refused: a reset came back, so the host answered. Timeout: nothing came back, often a firewall or a dead host.</p>",
+"interview": [],
+"subs": [
+[
+"interview-questions-answered-what-happens-if-the-final-ack-of-the-handshake-is-lost",
+"What happens if the final ACK of the handshake is lost?"
+],
+[
+"interview-questions-answered-why-can-a-server-handle-many-connections-on-one-port",
+"Why can a server handle many connections on one port?"
+],
+[
+"interview-questions-answered-timeout-versus-refused",
+"Timeout versus refused?"
+]
+],
+"lists": []
+},
+{
+"id": "worked-problems",
+"title": "Worked problems",
+"html": "<p><b>P1.</b> <code>/27</code> gives 32 addresses, 30 usable.</p>\n<p><b>P2.</b> 500 hosts need 9 host bits, so <code>/23</code> (510 usable).</p>\n<p><b>P3.</b> <code>172.20.5.9/20</code>: the third octet’s top four bits give network <code>172.20.0.0</code>, broadcast <code>172.20.15.255</code>.</p>\n<p><b>P4.</b> Stop-and-wait, 1000-byte packets, 100 Mbit/s, RTT 20 ms: send time 0.08 ms, so utilisation <span class=\"katex\"><span class=\"katex-mathml\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>0.08</mn><mi mathvariant=\"normal\">/</mi><mn>20.08</mn><mo>≈</mo><mn>0.4</mn><mi mathvariant=\"normal\">%</mi></mrow><annotation encoding=\"application/x-tex\">0.08/20.08 \\approx 0.4\\%</annotation></semantics></math></span><span class=\"katex-html\" aria-hidden=\"true\"><span class=\"katex-base\"><span class=\"katex-strut\" style=\"height:1em;vertical-align:-0.25em;\"></span><span class=\"mord\">0.08/20.08</span><span class=\"mspace\" style=\"margin-right:0.2778em;\"></span><span class=\"mrel\">≈</span><span class=\"mspace\" style=\"margin-right:0.2778em;\"></span></span><span class=\"katex-base\"><span class=\"katex-strut\" style=\"height:0.8056em;vertical-align:-0.0556em;\"></span><span class=\"mord\">0.4%</span></span></span></span>. Windows exist to fix this.</p>",
+"interview": [],
+"subs": [],
+"lists": []
+},
+{
+"id": "one-page-rule-sheet",
+"title": "One-page rule sheet",
+"html": "<div class=\"scroll\"><table class=\"keyed\"><tbody><tr><th scope=\"row\">/n</th><td><span class=\"katex\"><span class=\"katex-mathml\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><msup><mn>2</mn><mrow><mn>32</mn><mo>−</mo><mi>n</mi></mrow></msup><mo>−</mo><mn>2</mn></mrow><annotation encoding=\"application/x-tex\">2^{32-n}-2</annotation></semantics></math></span><span class=\"katex-html\" aria-hidden=\"true\"><span class=\"katex-base\"><span class=\"katex-strut\" style=\"height:0.8974em;vertical-align:-0.0833em;\"></span><span class=\"mord\"><span class=\"mord\">2</span><span class=\"msupsub\"><span class=\"vlist-t\"><span class=\"vlist-r\"><span class=\"vlist\" style=\"height:0.8141em;\"><span style=\"top:-3.063em;margin-right:0.05em;\"><span class=\"pstrut\" style=\"height:2.7em;\"></span><span class=\"katex-sizing reset-size6 size3 mtight\"><span class=\"mord mtight\"><span class=\"mord mtight\">32</span><span class=\"mbin mtight\">−</span><span class=\"mord mathnormal mtight\">n</span></span></span></span></span></span></span></span></span><span class=\"mspace\" style=\"margin-right:0.2222em;\"></span><span class=\"mbin\">−</span><span class=\"mspace\" style=\"margin-right:0.2222em;\"></span></span><span class=\"katex-base\"><span class=\"katex-strut\" style=\"height:0.6444em;\"></span><span class=\"mord\">2</span></span></span></span> usable hosts.</td></tr><tr><th scope=\"row\">Routing</th><td>longest prefix, hop by hop.</td></tr><tr><th scope=\"row\">ARP</th><td>IP to MAC on the local link.</td></tr><tr><th scope=\"row\">NAT</th><td>rewrites address and port.</td></tr><tr><th scope=\"row\">TCP</th><td>reliable byte stream; frame it yourself.</td></tr><tr><th scope=\"row\">Handshake</th><td>SYN, SYN-ACK, ACK.</td></tr><tr><th scope=\"row\">rwnd / cwnd</th><td>receiver / network limit.</td></tr><tr><th scope=\"row\">Slow start</th><td>doubles per RTT.</td></tr><tr><th scope=\"row\">UDP</th><td>datagrams, no guarantees.</td></tr><tr><th scope=\"row\">DNS</th><td>cached tree with TTLs.</td></tr><tr><th scope=\"row\">Refused / timeout</th><td>answered / silence.</td></tr></tbody></table></div>",
+"interview": [],
+"subs": [],
+"lists": []
+},
+{
+"id": "self-test",
+"title": "Self-test",
+"html": "<ol><li>Which layer uses ports?</li><li>Usable hosts in a /28?</li><li>Which route wins among several matches?</li><li>What does ARP resolve?</li><li>Why does TCP need a three-way handshake?</li><li>What triggers fast retransmit?</li><li>Which window protects the receiver?</li><li>Does TCP keep message boundaries?</li><li>What is a CNAME?</li><li>What does TTL do in an IP header?</li></ol>\n<h3 id=\"self-test-key\">Key</h3>\n<ol><li>Transport.</li><li>14.</li><li>The longest prefix.</li><li>An IP address to a MAC address.</li><li>Both sides must confirm both directions and agree on sequence numbers.</li><li>Three duplicate ACKs.</li><li>The receive window.</li><li>No.</li><li>An alias to another name.</li><li>Limits hops.</li></ol>",
+"interview": [],
+"subs": [
+[
+"self-test-key",
+"Key"
+]
+],
+"lists": [
+[
+"Which layer uses ports?",
+"Usable hosts in a /28?",
+"Which route wins among several matches?",
+"What does ARP resolve?",
+"Why does TCP need a three-way handshake?",
+"What triggers fast retransmit?",
+"Which window protects the receiver?",
+"Does TCP keep message boundaries?",
+"What is a CNAME?",
+"What does TTL do in an IP header?"
+],
+[
+"Transport.",
+"14.",
+"The longest prefix.",
+"An IP address to a MAC address.",
+"Both sides must confirm both directions and agree on sequence numbers.",
+"Three duplicate ACKs.",
+"The receive window.",
+"No.",
+"An alias to another name.",
+"Limits hops."
+]
+]
+},
+{
+"id": "mini-project",
+"title": "Mini project",
+"html": "<p>Write a <b>chat server</b> over TCP with length-prefixed messages, handling many clients with one thread and <code>epoll</code> or <code>selectors</code>.</p>\n<p><b>Stretch goals:</b> (1) survive a client that sends half a message and stalls; (2) drop slow readers using a bounded output queue; (3) capture your traffic with <code>tcpdump</code> on loopback and label the handshake.</p>",
+"interview": [],
+"subs": [],
+"lists": []
+},
+{
+"id": "where-this-plugs-into-the-series",
+"title": "Where this plugs into the series",
+"html": "<div class=\"scroll\"><table><thead><tr><th>Idea here</th><th>Becomes</th><th>Volume</th></tr></thead><tbody><tr><td>Sockets, ports</td><td>HTTP servers</td><td>15, 28</td></tr><tr><td>DNS</td><td>load balancing, CDNs</td><td>15, 37</td></tr><tr><td>Spoofing, floods</td><td>network defence</td><td>17</td></tr><tr><td>Dijkstra</td><td>OSPF</td><td>5</td></tr><tr><td>Loss and retries</td><td>idempotency</td><td>28, 36</td></tr></tbody></table></div>",
+"interview": [],
+"subs": [],
+"lists": []
+}
+]
+}

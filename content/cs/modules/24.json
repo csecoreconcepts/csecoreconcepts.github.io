@@ -1,0 +1,152 @@
+{
+"module": 24,
+"sections": [
+{
+"id": "how-to-use-this-module",
+"title": "How to use this module",
+"html": "<p>Java questions test the <b>JVM</b>, the <b>collections</b> and <b>concurrency</b>. It shares ideas with C++ (<span class=\"see\">→ Module <a href=\"@@M22@@\">22</a></span>) but manages memory for you (<span class=\"see\">→ Module <a href=\"@@M10@@\">10</a></span>). Concurrency theory is in <span class=\"see\">→ Module <a href=\"@@M13@@\">13</a></span>.</p>\n<div class=\"scroll\"><table><thead><tr><th>You are asked...</th><th>Go to</th></tr></thead><tbody><tr><td>JDK, JRE, JVM, bytecode</td><td>Running Java</td></tr><tr><td>== versus equals, hashCode</td><td>Objects and equality</td></tr><tr><td>pass by value</td><td>Objects and equality</td></tr><tr><td>generics and erasure</td><td>Types</td></tr><tr><td>which collection</td><td>Collections</td></tr><tr><td>how GC works</td><td>Memory and garbage collection</td></tr><tr><td>volatile, synchronized, virtual threads</td><td>Concurrency</td></tr><tr><td>what is Spring doing</td><td>Spring in brief</td></tr></tbody></table></div>",
+"interview": [],
+"subs": [],
+"lists": []
+},
+{
+"id": "running-java",
+"title": "Running Java",
+"html": "<figure class=\"fig k\"><ol class=\"chain\"><li>Main.java</li><li>javac: bytecode (.class)</li><li>class loader and verifier</li><li>interpreter, then JIT compiler</li></ol><figcaption>From source to machine code.</figcaption></figure>\n<p>The <b>JVM</b> executes bytecode; the <b>JRE</b> is the JVM plus libraries; the <b>JDK</b> adds the compiler and tools. The JIT compiles hot methods using what it observed at run time (<span class=\"see\">→ Module <a href=\"@@M10@@\">10</a></span>).</p>",
+"interview": [],
+"subs": [],
+"lists": []
+},
+{
+"id": "objects-and-equality",
+"title": "Objects and equality",
+"html": "<p>Variables of object type hold <b>references</b>. Primitives hold values. Java passes <b>everything by value</b>, including references: a method can change the object, not the caller’s variable.</p>\n<figure class=\"code\" data-lang=\"java\" data-run><figcaption><b>Boxing, strings, overflow, records and removal during iteration</b><span>Basics.java</span></figcaption><pre tabindex=\"0\"><code><span class=\"kn\">import</span> <span class=\"nn\">java.util.*</span>;\n<span class=\"kd\">public</span> <span class=\"kd\">class</span> <span class=\"nc\">Basics</span> {\n    <span class=\"kd\">record</span> <span class=\"nc\">Player</span>(String name, <span class=\"kt\">int</span> runs) {}\n    <span class=\"kd\">public</span> <span class=\"kd\">static</span> <span class=\"kt\">void</span> <span class=\"nf\">main</span>(String[] args) {\n        Integer a = <span class=\"mi\">127</span>, b = <span class=\"mi\">127</span>, c = <span class=\"mi\">128</span>, d = <span class=\"mi\">128</span>;\n        System.<span class=\"na\">out</span>.<span class=\"na\">println</span>(<span class=\"s\">\"boxed 127 == : \"</span> + (a == b) + <span class=\"s\">\"   boxed 128 == : \"</span> + (c == d) + <span class=\"s\">\"   equals: \"</span> + c.<span class=\"na\">equals</span>(d));\n        String s = <span class=\"s\">\"hi\"</span>, t = <span class=\"k\">new</span> String(<span class=\"s\">\"hi\"</span>);\n        System.<span class=\"na\">out</span>.<span class=\"na\">println</span>(<span class=\"s\">\"strings ==: \"</span> + (s == t) + <span class=\"s\">\"  equals: \"</span> + s.<span class=\"na\">equals</span>(t));\n        System.<span class=\"na\">out</span>.<span class=\"na\">println</span>(<span class=\"s\">\"overflow: \"</span> + (Integer.<span class=\"na\">MAX_VALUE</span> + <span class=\"mi\">1</span>) + <span class=\"s\">\"  -7/2=\"</span> + (-<span class=\"mi\">7</span> / <span class=\"mi\">2</span>) + <span class=\"s\">\"  Math.floorMod(-7,2)=\"</span> + Math.<span class=\"na\">floorMod</span>(-<span class=\"mi\">7</span>, <span class=\"mi\">2</span>));\n        <span class=\"kd\">var</span> p = <span class=\"k\">new</span> Player(<span class=\"s\">\"Asha\"</span>, <span class=\"mi\">412</span>);\n        System.<span class=\"na\">out</span>.<span class=\"na\">println</span>(p + <span class=\"s\">\" equals copy: \"</span> + p.<span class=\"na\">equals</span>(<span class=\"k\">new</span> Player(<span class=\"s\">\"Asha\"</span>, <span class=\"mi\">412</span>)));\n        <span class=\"kt\">int</span>[] arr = {<span class=\"mi\">1</span>, <span class=\"mi\">2</span>}; change(arr); System.<span class=\"na\">out</span>.<span class=\"na\">println</span>(<span class=\"s\">\"after change(arr): \"</span> + arr[<span class=\"mi\">0</span>]);\n        <span class=\"kd\">var</span> list = <span class=\"k\">new</span> ArrayList&lt;&gt;(List.<span class=\"na\">of</span>(<span class=\"mi\">1</span>, <span class=\"mi\">2</span>, <span class=\"mi\">3</span>, <span class=\"mi\">4</span>));\n        <span class=\"k\">try</span> { <span class=\"k\">for</span> (Integer x : list) <span class=\"k\">if</span> (x == <span class=\"mi\">2</span>) list.<span class=\"na\">remove</span>(x); }\n        <span class=\"k\">catch</span> (ConcurrentModificationException e) { System.<span class=\"na\">out</span>.<span class=\"na\">println</span>(<span class=\"s\">\"caught ConcurrentModificationException\"</span>); }\n        list.<span class=\"na\">removeIf</span>(x -&gt; x % <span class=\"mi\">2</span> == <span class=\"mi\">0</span>); System.<span class=\"na\">out</span>.<span class=\"na\">println</span>(<span class=\"s\">\"after removeIf: \"</span> + list);\n    }\n    <span class=\"kd\">static</span> <span class=\"kt\">void</span> <span class=\"nf\">change</span>(<span class=\"kt\">int</span>[] x) { x[<span class=\"mi\">0</span>] = <span class=\"mi\">99</span>; x = <span class=\"k\">new</span> <span class=\"kt\">int</span>[]{-<span class=\"mi\">1</span>}; }\n}</code></pre><div class=\"out\"><b>Real output</b><pre tabindex=\"0\">boxed 127 == : true   boxed 128 == : false   equals: true\nstrings ==: false  equals: true\noverflow: -2147483648  -7/2=-3  Math.floorMod(-7,2)=1\nPlayer[name=Asha, runs=412] equals copy: true\nafter change(arr): 99\ncaught ConcurrentModificationException\nafter removeIf: [1, 3]</pre></div></figure>\n<ul><li><code>==</code> compares references for objects. Use <code>equals</code>. Small boxed integers are cached, which makes <code>==</code> appear to work until the numbers grow.</li><li><code>int</code> overflow wraps silently (no undefined behaviour). Use <code>long</code> or <code>Math.addExact</code>.</li><li><b>Records</b> are concise immutable data carriers with <code>equals</code>, <code>hashCode</code> and <code>toString</code>.</li><li><code>final</code> stops reassignment, not mutation of the object. <b>Strings are immutable</b>; build with <code>StringBuilder</code> in loops.</li></ul>\n<figure class=\"code\" data-lang=\"java\" data-run><figcaption><b>The hashCode contract, TreeMap navigation, a priority queue</b><span>Keys.java</span></figcaption><pre tabindex=\"0\"><code><span class=\"kn\">import</span> <span class=\"nn\">java.util.*</span>;\n<span class=\"kd\">public</span> <span class=\"kd\">class</span> <span class=\"nc\">Keys</span> {\n    <span class=\"kd\">static</span> <span class=\"kd\">class</span> <span class=\"nc\">Bad</span> { <span class=\"kd\">final</span> <span class=\"kt\">int</span> id; Bad(<span class=\"kt\">int</span> i) { id = i; }\n        <span class=\"nd\">@Override</span> <span class=\"kd\">public</span> <span class=\"kt\">boolean</span> <span class=\"nf\">equals</span>(Object o) { <span class=\"k\">return</span> o <span class=\"k\">instanceof</span> Bad b &amp;&amp; b.<span class=\"na\">id</span> == id; } }   <span class=\"c1\">// no hashCode</span>\n    <span class=\"kd\">static</span> <span class=\"kd\">class</span> <span class=\"nc\">Good</span> <span class=\"kd\">extends</span> Bad { Good(<span class=\"kt\">int</span> i) { <span class=\"kd\">super</span>(i); } <span class=\"nd\">@Override</span> <span class=\"kd\">public</span> <span class=\"kt\">int</span> <span class=\"nf\">hashCode</span>() { <span class=\"k\">return</span> Integer.<span class=\"na\">hashCode</span>(id); } }\n    <span class=\"kd\">public</span> <span class=\"kd\">static</span> <span class=\"kt\">void</span> <span class=\"nf\">main</span>(String[] args) {\n        <span class=\"kd\">var</span> bad = <span class=\"k\">new</span> HashSet&lt;Bad&gt;(); bad.<span class=\"na\">add</span>(<span class=\"k\">new</span> Bad(<span class=\"mi\">7</span>));\n        <span class=\"kd\">var</span> good = <span class=\"k\">new</span> HashSet&lt;Bad&gt;(); good.<span class=\"na\">add</span>(<span class=\"k\">new</span> Good(<span class=\"mi\">7</span>));\n        System.<span class=\"na\">out</span>.<span class=\"na\">println</span>(<span class=\"s\">\"equals without hashCode, found? \"</span> + bad.<span class=\"na\">contains</span>(<span class=\"k\">new</span> Bad(<span class=\"mi\">7</span>)));\n        System.<span class=\"na\">out</span>.<span class=\"na\">println</span>(<span class=\"s\">\"with hashCode, found?           \"</span> + good.<span class=\"na\">contains</span>(<span class=\"k\">new</span> Good(<span class=\"mi\">7</span>)));\n        <span class=\"kd\">var</span> tm = <span class=\"k\">new</span> TreeMap&lt;&gt;(Map.<span class=\"na\">of</span>(<span class=\"mi\">10</span>, <span class=\"s\">\"a\"</span>, <span class=\"mi\">20</span>, <span class=\"s\">\"b\"</span>, <span class=\"mi\">30</span>, <span class=\"s\">\"c\"</span>));\n        System.<span class=\"na\">out</span>.<span class=\"na\">println</span>(<span class=\"s\">\"floorKey(25)=\"</span> + tm.<span class=\"na\">floorKey</span>(<span class=\"mi\">25</span>) + <span class=\"s\">\" ceilingKey(25)=\"</span> + tm.<span class=\"na\">ceilingKey</span>(<span class=\"mi\">25</span>));\n        <span class=\"kd\">var</span> pq = <span class=\"k\">new</span> PriorityQueue&lt;<span class=\"kt\">int</span>[]&gt;(Comparator.<span class=\"na\">comparingInt</span>(x -&gt; x[<span class=\"mi\">1</span>]));\n        pq.<span class=\"na\">add</span>(<span class=\"k\">new</span> <span class=\"kt\">int</span>[]{<span class=\"mi\">1</span>, <span class=\"mi\">9</span>}); pq.<span class=\"na\">add</span>(<span class=\"k\">new</span> <span class=\"kt\">int</span>[]{<span class=\"mi\">2</span>, <span class=\"mi\">3</span>}); System.<span class=\"na\">out</span>.<span class=\"na\">println</span>(<span class=\"s\">\"min by cost: id \"</span> + pq.<span class=\"na\">peek</span>()[<span class=\"mi\">0</span>]);\n    }\n}</code></pre><div class=\"out\"><b>Real output</b><pre tabindex=\"0\">equals without hashCode, found? false\nwith hashCode, found?           true\nfloorKey(25)=20 ceilingKey(25)=30\nmin by cost: id 2</pre></div></figure>\n<p><b>Contract:</b> equal objects must have equal hash codes. Break it and hash collections silently lose your objects. Keys should not change while stored.</p>\n<div class=\"scroll\"><table><thead><tr><th>Keyword or idea</th><th>Meaning</th></tr></thead><tbody><tr><td>interface</td><td>a contract; may have default methods; many allowed</td></tr><tr><td>abstract class</td><td>partial implementation and state; one allowed</td></tr><tr><td><code>static</code></td><td>belongs to the class</td></tr><tr><td><code>private</code>, (none), <code>protected</code>, <code>public</code></td><td>class, package, package + subclasses, all</td></tr><tr><td><code>sealed</code></td><td>only listed types may extend</td></tr></tbody></table></div>\n<p>Instance methods are virtual by default; <code>static</code> methods and fields are not overridden.</p>",
+"interview": [],
+"subs": [],
+"lists": []
+},
+{
+"id": "types",
+"title": "Types",
+"html": "<p><b>Generics</b> are checked at compile time and then <b>erased</b>: <code>List&lt;String&gt;</code> and <code>List&lt;Integer&gt;</code> are the same class at run time, so no <code>new T[]</code> and no primitives as type arguments. Wildcards: <b>PECS</b>, producer <code>extends</code>, consumer <code>super</code>.</p>",
+"interview": [],
+"subs": [],
+"lists": []
+},
+{
+"id": "exceptions",
+"title": "Exceptions",
+"html": "<p><code>Throwable</code> divides into <code>Error</code> (do not catch) and <code>Exception</code>. <b>Checked</b> exceptions must be declared or handled; <b>unchecked</b> (<code>RuntimeException</code>) signal programming errors. Use <b>try-with-resources</b> to close things reliably. Never swallow an exception.</p>",
+"interview": [],
+"subs": [],
+"lists": []
+},
+{
+"id": "collections",
+"title": "Collections",
+"html": "<div class=\"scroll\"><table><thead><tr><th>Interface</th><th>Usual class</th><th>Backed by</th><th>Cost</th></tr></thead><tbody><tr><td>List</td><td>ArrayList</td><td>array</td><td>get O(1)</td></tr><tr><td>List</td><td>LinkedList</td><td>linked nodes</td><td>rarely worth it</td></tr><tr><td>Set / Map</td><td>HashSet, HashMap</td><td>hash table</td><td>O(1) average</td></tr><tr><td>sorted</td><td>TreeSet, TreeMap</td><td>red-black tree</td><td>O(log n)</td></tr><tr><td>ordered map</td><td>LinkedHashMap</td><td>hash + list</td><td>basis of an LRU cache</td></tr><tr><td>Queue</td><td>ArrayDeque</td><td>circular array</td><td>use for stack and queue</td></tr><tr><td>heap</td><td>PriorityQueue</td><td>binary heap</td><td>O(log n)</td></tr></tbody></table></div>\n<p><code>HashMap</code> resizes when the load factor passes 0.75, and turns a long collision chain into a tree. Modifying a list while iterating it throws <code>ConcurrentModificationException</code>, a best-effort check, not a guarantee.</p>\n<p><b>Streams</b> express pipelines: intermediate operations are lazy, one terminal operation runs them, and a stream is used once.</p>",
+"interview": [],
+"subs": [],
+"lists": []
+},
+{
+"id": "memory-and-garbage-collection",
+"title": "Memory and garbage collection",
+"html": "<p>Each thread has a <b>stack</b> of frames; objects live on the shared <b>heap</b>; class metadata lives in metaspace.</p>\n<p>The collector keeps what is reachable from the roots. It is <b>generational</b>: new objects go to the young generation, survivors are promoted. <b>G1</b> is the usual default; <b>ZGC</b> aims at very short pauses.</p>\n<figure class=\"code\" data-lang=\"java\" data-run><figcaption><b>Weak references, and memory held by a list</b><span>Gc.java</span></figcaption><pre tabindex=\"0\"><code><span class=\"kn\">import</span> <span class=\"nn\">java.lang.ref.WeakReference</span>;\n<span class=\"kn\">import</span> <span class=\"nn\">java.util.*</span>;\n<span class=\"kd\">public</span> <span class=\"kd\">class</span> <span class=\"nc\">Gc</span> {\n    <span class=\"kd\">public</span> <span class=\"kd\">static</span> <span class=\"kt\">void</span> <span class=\"nf\">main</span>(String[] args) {\n        <span class=\"kd\">var</span> strong = <span class=\"k\">new</span> <span class=\"kt\">byte</span>[<span class=\"mi\">1_000_000</span>];\n        <span class=\"kd\">var</span> weak = <span class=\"k\">new</span> WeakReference&lt;&gt;(<span class=\"k\">new</span> <span class=\"kt\">byte</span>[<span class=\"mi\">1_000_000</span>]);\n        <span class=\"kd\">var</span> weakToStrong = <span class=\"k\">new</span> WeakReference&lt;&gt;(strong);\n        System.<span class=\"na\">gc</span>();\n        System.<span class=\"na\">out</span>.<span class=\"na\">println</span>(<span class=\"s\">\"weakly reachable object still there?  \"</span> + (weak.<span class=\"na\">get</span>() != <span class=\"kc\">null</span>));\n        System.<span class=\"na\">out</span>.<span class=\"na\">println</span>(<span class=\"s\">\"object with a strong reference?       \"</span> + (weakToStrong.<span class=\"na\">get</span>() != <span class=\"kc\">null</span>) + <span class=\"s\">\" (\"</span> + strong.<span class=\"na\">length</span> + <span class=\"s\">\")\"</span>);\n        Runtime r = Runtime.<span class=\"na\">getRuntime</span>();\n        List&lt;<span class=\"kt\">byte</span>[]&gt; leak = <span class=\"k\">new</span> ArrayList&lt;&gt;();\n        <span class=\"k\">for</span> (<span class=\"kt\">int</span> i = <span class=\"mi\">0</span>; i &lt; <span class=\"mi\">100</span>; i++) leak.<span class=\"na\">add</span>(<span class=\"k\">new</span> <span class=\"kt\">byte</span>[<span class=\"mi\">1_000_000</span>]);\n        System.<span class=\"na\">gc</span>();\n        System.<span class=\"na\">out</span>.<span class=\"na\">println</span>(<span class=\"s\">\"100 MB held by a list, used heap &gt; 100 MB: \"</span> + (r.<span class=\"na\">totalMemory</span>() - r.<span class=\"na\">freeMemory</span>() &gt; <span class=\"mi\">100_000_000L</span>) + <span class=\"s\">\" (\"</span> + leak.<span class=\"na\">size</span>() + <span class=\"s\">\")\"</span>);\n    }\n}</code></pre><div class=\"out\"><b>Real output</b><pre tabindex=\"0\">weakly reachable object still there?  false\nobject with a strong reference?       true (1000000)\n100 MB held by a list, used heap &gt; 100 MB: true (100)</pre></div></figure>\n<p><code>System.gc()</code> is only a request. A Java <b>leak</b> is an object still referenced but no longer needed: growing caches, listeners never removed, <code>ThreadLocal</code>s in pooled threads. <code>OutOfMemoryError</code> with a heap dump shows who holds what.</p>",
+"interview": [],
+"subs": [],
+"lists": []
+},
+{
+"id": "concurrency",
+"title": "Concurrency",
+"html": "<figure class=\"code\" data-lang=\"java\" data-run><figcaption><b>Four threads, atomics, virtual threads, futures and grouping</b><span>Conc.java</span></figcaption><pre tabindex=\"0\"><code><span class=\"kn\">import</span> <span class=\"nn\">java.util.concurrent.*</span>;\n<span class=\"kn\">import</span> <span class=\"nn\">java.util.concurrent.atomic.*</span>;\n<span class=\"kn\">import</span> <span class=\"nn\">java.util.*</span>;\n<span class=\"kn\">import</span> <span class=\"nn\">java.util.stream.*</span>;\n<span class=\"kd\">public</span> <span class=\"kd\">class</span> <span class=\"nc\">Conc</span> {\n    <span class=\"kd\">static</span> <span class=\"kt\">int</span> plain; <span class=\"kd\">static</span> <span class=\"kt\">int</span> locked;\n    <span class=\"kd\">public</span> <span class=\"kd\">static</span> <span class=\"kt\">void</span> <span class=\"nf\">main</span>(String[] args) <span class=\"kd\">throws</span> Exception {\n        <span class=\"kd\">var</span> atomic = <span class=\"k\">new</span> AtomicInteger(); <span class=\"kd\">var</span> lock = <span class=\"k\">new</span> Object();\n        <span class=\"kd\">var</span> map = <span class=\"k\">new</span> ConcurrentHashMap&lt;String, Integer&gt;();\n        <span class=\"k\">try</span> (<span class=\"kd\">var</span> pool = Executors.<span class=\"na\">newFixedThreadPool</span>(<span class=\"mi\">4</span>)) {\n            <span class=\"k\">for</span> (<span class=\"kt\">int</span> t = <span class=\"mi\">0</span>; t &lt; <span class=\"mi\">4</span>; t++) pool.<span class=\"na\">submit</span>(() -&gt; {\n                <span class=\"k\">for</span> (<span class=\"kt\">int</span> i = <span class=\"mi\">0</span>; i &lt; <span class=\"mi\">100_000</span>; i++) {\n                    plain++; <span class=\"kd\">synchronized</span> (lock) { locked++; } atomic.<span class=\"na\">incrementAndGet</span>(); map.<span class=\"na\">merge</span>(<span class=\"s\">\"k\"</span>, <span class=\"mi\">1</span>, Integer::sum);\n                }\n            });\n        }\n        System.<span class=\"na\">out</span>.<span class=\"na\">println</span>(<span class=\"s\">\"plain \"</span> + plain + <span class=\"s\">\"\\nsynchronized \"</span> + locked + <span class=\"s\">\"\\natomic \"</span> + atomic + <span class=\"s\">\"\\nConcurrentHashMap.merge \"</span> + map.<span class=\"na\">get</span>(<span class=\"s\">\"k\"</span>));\n        <span class=\"k\">try</span> (<span class=\"kd\">var</span> v = Executors.<span class=\"na\">newVirtualThreadPerTaskExecutor</span>()) {\n            <span class=\"kt\">long</span> start = System.<span class=\"na\">nanoTime</span>();\n            IntStream.<span class=\"na\">range</span>(<span class=\"mi\">0</span>, <span class=\"mi\">10_000</span>).<span class=\"na\">forEach</span>(i -&gt; v.<span class=\"na\">submit</span>(() -&gt; { Thread.<span class=\"na\">sleep</span>(<span class=\"mi\">100</span>); <span class=\"k\">return</span> i; }));\n        }\n        System.<span class=\"na\">out</span>.<span class=\"na\">println</span>(<span class=\"s\">\"10000 virtual threads that each slept 100 ms: done\"</span>);\n        <span class=\"kd\">var</span> f = CompletableFuture.<span class=\"na\">supplyAsync</span>(() -&gt; <span class=\"mi\">21</span>).<span class=\"na\">thenApply</span>(x -&gt; x * <span class=\"mi\">2</span>);\n        System.<span class=\"na\">out</span>.<span class=\"na\">println</span>(<span class=\"s\">\"future: \"</span> + f.<span class=\"na\">get</span>());\n        <span class=\"kd\">var</span> byLen = Stream.<span class=\"na\">of</span>(<span class=\"s\">\"cover\"</span>, <span class=\"s\">\"pull\"</span>, <span class=\"s\">\"cut\"</span>, <span class=\"s\">\"drive\"</span>).<span class=\"na\">collect</span>(Collectors.<span class=\"na\">groupingBy</span>(String::length, TreeMap::<span class=\"k\">new</span>, Collectors.<span class=\"na\">toList</span>()));\n        System.<span class=\"na\">out</span>.<span class=\"na\">println</span>(byLen);\n    }\n}</code></pre><div class=\"out\"><b>Real output</b><pre tabindex=\"0\">plain 399860\nsynchronized 400000\natomic 400000\nConcurrentHashMap.merge 400000\n10000 virtual threads that each slept 100 ms: done\nfuture: 42\n{3=[cut], 4=[pull], 5=[cover, drive]}</pre></div></figure>\n<div class=\"scroll\"><table><thead><tr><th>Tool</th><th>Gives</th></tr></thead><tbody><tr><td><code>synchronized</code></td><td>mutual exclusion and visibility</td></tr><tr><td><code>volatile</code></td><td>visibility and ordering, <b>not</b> atomic <code>x++</code></td></tr><tr><td><code>AtomicInteger</code>, <code>LongAdder</code></td><td>lock-free counters</td></tr><tr><td><code>ReentrantLock</code></td><td>try-lock, timeouts, fairness</td></tr><tr><td><code>ConcurrentHashMap</code></td><td>safe map with atomic <code>merge</code>, <code>compute</code></td></tr><tr><td><code>ExecutorService</code></td><td>thread pools</td></tr><tr><td><code>CompletableFuture</code></td><td>compose asynchronous results</td></tr></tbody></table></div>\n<p>The <b>memory model</b> is defined by <em>happens-before</em>: unlocking before locking, a volatile write before its read, starting a thread before its actions. Unlike C++, a data race does not make the program meaningless, but what you read can still be stale or surprising.</p>\n<p><b>Virtual threads</b> (Java 21) are cheap threads scheduled by the JVM, so blocking style scales to many waiting tasks. They do not speed up computation.</p>\n<div class=\"box interview k\"><b>Say this in an interview</b><blockquote>The JVM shares the heap between threads, so I rely on immutability and concurrent collections first, then synchronized or locks; volatile only for visibility of a single variable.</blockquote><p class=\"next\"><b>Expect next:</b> Why is volatile insufficient for a counter? How does ConcurrentHashMap avoid one global lock? wait versus sleep?</p></div>",
+"interview": [
+[
+"The JVM shares the heap between threads, so I rely on immutability and concurrent collections first, then synchronized or locks; volatile only for visibility of a single variable.",
+"Why is volatile insufficient for a counter? How does ConcurrentHashMap avoid one global lock? wait versus sleep?"
+]
+],
+"subs": [],
+"lists": []
+},
+{
+"id": "spring-in-brief",
+"title": "Spring in brief",
+"html": "<p>Spring creates and wires your objects (<b>beans</b>): <b>inversion of control</b> and <b>dependency injection</b> (<span class=\"see\">→ Module <a href=\"@@M21@@\">21</a></span>). Constructor injection is preferred.</p>\n<div class=\"scroll\"><table><thead><tr><th>Annotation</th><th>Role</th></tr></thead><tbody><tr><td><code>@RestController</code>, <code>@GetMapping</code></td><td>HTTP endpoints</td></tr><tr><td><code>@Service</code>, <code>@Repository</code></td><td>business and data layers</td></tr><tr><td><code>@Transactional</code></td><td>wrap a method in a transaction</td></tr></tbody></table></div>\n<div class=\"box pitfall k\"><b>Pitfall</b><p><code>@Transactional</code> works through a proxy, so a method calling another in the <b>same</b> object bypasses it. By default it rolls back on unchecked exceptions only.</p></div>\n<p><b>Spring Boot</b> adds auto-configuration and an embedded server.</p>\n<div class=\"box cricket k\"><b>Cricket</b><p>The garbage collector is the ground staff: they clear what nobody is using between overs, and a good pitch day is one where you barely notice them.</p></div>\n<div class=\"weapon k\"><h4>When to use it: Pick a map</h4><dl><div class=\"w0\"><dt>Use when</dt><dd>HashMap by default; TreeMap for ranges; LinkedHashMap for LRU; ConcurrentHashMap across threads</dd></div><div class=\"w1\"><dt>Skip when</dt><dd>keys are mutable</dd></div><div class=\"w2\"><dt>Breaks when</dt><dd>missing hashCode</dd></div><div class=\"w3\"><dt>Never forget</dt><dd>equals and hashCode together</dd></div><div class=\"w4\"><dt>Related</dt><dd>Modules <a href=\"@@M3@@\">3</a>, <a href=\"@@M13@@\">13</a></dd></div></dl></div>",
+"interview": [],
+"subs": [],
+"lists": []
+},
+{
+"id": "worked-problems",
+"title": "Worked problems",
+"html": "<p><b>P1.</b> <code>List&lt;int&gt;</code> does not compile; use <code>List&lt;Integer&gt;</code> and beware boxing cost.</p>\n<p><b>P2.</b> LRU cache: <code>LinkedHashMap</code> with access order and <code>removeEldestEntry</code>.</p>\n<p><b>P3.</b> Two <code>synchronized</code> methods on the same object exclude each other; a <code>static synchronized</code> method locks the class instead, so it does not exclude them.</p>",
+"interview": [],
+"subs": [],
+"lists": []
+},
+{
+"id": "one-page-rule-sheet",
+"title": "One-page rule sheet",
+"html": "<div class=\"scroll\"><table class=\"keyed\"><tbody><tr><th scope=\"row\">== / equals</th><td>reference / value.</td></tr><tr><th scope=\"row\">hashCode</th><td>equal objects, equal hashes.</td></tr><tr><th scope=\"row\">Pass</th><td>always by value.</td></tr><tr><th scope=\"row\">Generics</th><td>erased at run time.</td></tr><tr><th scope=\"row\">Checked</th><td>declare or handle.</td></tr><tr><th scope=\"row\">GC</th><td>reachability, generational.</td></tr><tr><th scope=\"row\">volatile</th><td>visibility, not atomicity.</td></tr><tr><th scope=\"row\">Virtual threads</th><td>cheap waiting.</td></tr><tr><th scope=\"row\">Transactional</th><td>proxy; self-calls skip it.</td></tr></tbody></table></div>",
+"interview": [],
+"subs": [],
+"lists": []
+},
+{
+"id": "self-test",
+"title": "Self-test",
+"html": "<ol><li>What runs bytecode?</li><li>Why did <code>c == d</code> print false for 128?</li><li>What breaks without hashCode?</li><li>Can a method reassign the caller’s variable?</li><li>What is type erasure?</li><li>Default choice for a stack?</li><li>Does <code>volatile</code> make <code>count++</code> safe?</li><li>What is a Java memory leak?</li><li>What do virtual threads improve?</li><li>What happens to self-invocation with @Transactional?</li></ol>\n<h3 id=\"self-test-key\">Key</h3>\n<ol><li>The JVM.</li><li>Two different boxed objects.</li><li>Hash-based lookup of equal objects.</li><li>No.</li><li>Generic type information is removed after compilation.</li><li>ArrayDeque.</li><li>No.</li><li>Unneeded objects still reachable.</li><li>The number of concurrent waiting tasks.</li><li>The transaction advice is skipped.</li></ol>",
+"interview": [],
+"subs": [
+[
+"self-test-key",
+"Key"
+]
+],
+"lists": [
+[
+"What runs bytecode?",
+"Why did <code>c == d</code> print false for 128?",
+"What breaks without hashCode?",
+"Can a method reassign the caller’s variable?",
+"What is type erasure?",
+"Default choice for a stack?",
+"Does <code>volatile</code> make <code>count++</code> safe?",
+"What is a Java memory leak?",
+"What do virtual threads improve?",
+"What happens to self-invocation with @Transactional?"
+],
+[
+"The JVM.",
+"Two different boxed objects.",
+"Hash-based lookup of equal objects.",
+"No.",
+"Generic type information is removed after compilation.",
+"ArrayDeque.",
+"No.",
+"Unneeded objects still reachable.",
+"The number of concurrent waiting tasks.",
+"The transaction advice is skipped."
+]
+]
+},
+{
+"id": "mini-project",
+"title": "Mini project",
+"html": "<p>Build an <b>LRU cache</b> and a <b>bank transfer</b> service with tests.</p>\n<p><b>Stretch goals:</b> (1) make both thread safe; (2) show a deadlock in transfers, then fix it by ordering; (3) expose them with Spring Boot; (4) take a heap dump and read it.</p>",
+"interview": [],
+"subs": [],
+"lists": []
+},
+{
+"id": "where-this-plugs-into-the-series",
+"title": "Where this plugs into the series",
+"html": "<div class=\"scroll\"><table><thead><tr><th>Idea here</th><th>Becomes</th><th>Volume</th></tr></thead><tbody><tr><td>Collections</td><td>DSA</td><td>3, 4</td></tr><tr><td>Memory model</td><td>concurrency</td><td>13</td></tr><tr><td>JIT, bytecode</td><td>how code runs</td><td>10</td></tr><tr><td>Spring DI</td><td>design patterns</td><td>21</td></tr><tr><td>Transactions</td><td>databases</td><td>20</td></tr></tbody></table></div>",
+"interview": [],
+"subs": [],
+"lists": []
+}
+]
+}

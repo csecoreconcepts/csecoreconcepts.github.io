@@ -1,0 +1,173 @@
+{
+"module": 25,
+"sections": [
+{
+"id": "how-to-use-this-module",
+"title": "How to use this module",
+"html": "<p>JavaScript runs your LinkVault front end and back end. This module is the foundation for <span class=\"see\">→ Module <a href=\"@@M27@@\">27</a></span> (browser), <span class=\"see\">→ Module <a href=\"@@M28@@\">28</a></span> (Node APIs) and <span class=\"see\">→ Module <a href=\"@@M33@@\">33</a></span> (React). Asynchrony connects to <span class=\"see\">→ Module <a href=\"@@M12@@\">12</a></span>, <span class=\"see\">→ Module <a href=\"@@M13@@\">13</a></span>.</p>\n<div class=\"scroll\"><table><thead><tr><th>You are asked...</th><th>Go to</th></tr></thead><tbody><tr><td>types, ==, falsy values</td><td>Values</td></tr><tr><td>var, let, hoisting</td><td>Scope and hoisting</td></tr><tr><td>what is a closure</td><td>Closures</td></tr><tr><td>what is this</td><td>this and prototypes</td></tr><tr><td>output-order questions</td><td>The event loop</td></tr><tr><td>promises and async/await</td><td>Promises</td></tr><tr><td>why TypeScript</td><td>TypeScript</td></tr></tbody></table></div>",
+"interview": [],
+"subs": [],
+"lists": []
+},
+{
+"id": "values",
+"title": "Values",
+"html": "<p>Primitives: <code>string</code>, <code>number</code>, <code>bigint</code>, <code>boolean</code>, <code>undefined</code>, <code>symbol</code>, <code>null</code>. Everything else is an <b>object</b>, held by reference.</p>\n<figure class=\"code\" data-lang=\"javascript\"><figcaption><b>The surprises in one screen</b><span>values.js</span></figcaption><pre tabindex=\"0\"><code><span class=\"nx\">console</span>.<span class=\"nx\">log</span>(<span class=\"ow\">typeof</span> <span class=\"kc\">null</span>, <span class=\"ow\">typeof</span> [], <span class=\"ow\">typeof</span> <span class=\"kc\">undefined</span>, <span class=\"nb\">Array</span>.<span class=\"nx\">isArray</span>([]));\n<span class=\"nx\">console</span>.<span class=\"nx\">log</span>(<span class=\"mf\">0.1</span> + <span class=\"mf\">0.2</span> === <span class=\"mf\">0.3</span>, <span class=\"s2\">\"5\"</span> + <span class=\"mf\">1</span>, <span class=\"s2\">\"5\"</span> - <span class=\"mf\">1</span>, <span class=\"mf\">1</span> == <span class=\"s2\">\"1\"</span>, <span class=\"mf\">1</span> === <span class=\"s2\">\"1\"</span>, <span class=\"kc\">null</span> == <span class=\"kc\">undefined</span>, <span class=\"kc\">NaN</span> === <span class=\"kc\">NaN</span>);\n<span class=\"nx\">console</span>.<span class=\"nx\">log</span>([<span class=\"mf\">10</span>, <span class=\"mf\">9</span>, <span class=\"mf\">1</span>].<span class=\"nx\">sort</span>(), [<span class=\"mf\">10</span>, <span class=\"mf\">9</span>, <span class=\"mf\">1</span>].<span class=\"nx\">sort</span>((<span class=\"nx\">a</span>, <span class=\"nx\">b</span>) =&gt; <span class=\"nx\">a</span> - <span class=\"nx\">b</span>));\n<span class=\"nx\">console</span>.<span class=\"nx\">log</span>(<span class=\"mf\">0</span> || <span class=\"s2\">\"default\"</span>, <span class=\"mf\">0</span> ?? <span class=\"s2\">\"default\"</span>, { <span class=\"nx\">a</span>: <span class=\"kc\">null</span> }.<span class=\"nx\">a</span>?.<span class=\"nx\">b</span>);\n<span class=\"kd\">const</span> <span class=\"nx\">a</span> = { <span class=\"nx\">n</span>: <span class=\"mf\">1</span>, <span class=\"nx\">inner</span>: { <span class=\"nx\">v</span>: <span class=\"mf\">1</span> } }; <span class=\"kd\">const</span> <span class=\"nx\">b</span> = { ...<span class=\"nx\">a</span> }; <span class=\"nx\">b</span>.<span class=\"nx\">n</span> = <span class=\"mf\">2</span>; <span class=\"nx\">b</span>.<span class=\"nx\">inner</span>.<span class=\"nx\">v</span> = <span class=\"mf\">99</span>;\n<span class=\"nx\">console</span>.<span class=\"nx\">log</span>(<span class=\"s2\">\"shallow copy:\"</span>, <span class=\"nx\">a</span>.<span class=\"nx\">n</span>, <span class=\"nx\">a</span>.<span class=\"nx\">inner</span>.<span class=\"nx\">v</span>, <span class=\"s2\">\"| deep:\"</span>, <span class=\"nx\">structuredClone</span>(<span class=\"nx\">a</span>).<span class=\"nx\">inner</span> !== <span class=\"nx\">a</span>.<span class=\"nx\">inner</span>);\n<span class=\"nx\">console</span>.<span class=\"nx\">log</span>(<span class=\"nb\">Number</span>.<span class=\"nx\">MAX_SAFE_INTEGER</span> + <span class=\"mf\">2</span> === <span class=\"nb\">Number</span>.<span class=\"nx\">MAX_SAFE_INTEGER</span> + <span class=\"mf\">1</span>, <span class=\"mi\">2n</span> ** <span class=\"mi\">64n</span>);</code></pre><div class=\"out\"><b>Real output</b><pre tabindex=\"0\">object object undefined true\nfalse 51 4 true false true false\n[ 1, 10, 9 ] [ 1, 9, 10 ]\ndefault 0 undefined\nshallow copy: 1 99 | deep: true\ntrue 18446744073709551616n</pre></div></figure>\n<ul><li>Numbers are 64-bit floats; integers are exact only up to <span class=\"katex\"><span class=\"katex-mathml\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><msup><mn>2</mn><mn>53</mn></msup><mo>−</mo><mn>1</mn></mrow><annotation encoding=\"application/x-tex\">2^{53}-1</annotation></semantics></math></span><span class=\"katex-html\" aria-hidden=\"true\"><span class=\"katex-base\"><span class=\"katex-strut\" style=\"height:0.8974em;vertical-align:-0.0833em;\"></span><span class=\"mord\"><span class=\"mord\">2</span><span class=\"msupsub\"><span class=\"vlist-t\"><span class=\"vlist-r\"><span class=\"vlist\" style=\"height:0.8141em;\"><span style=\"top:-3.063em;margin-right:0.05em;\"><span class=\"pstrut\" style=\"height:2.7em;\"></span><span class=\"katex-sizing reset-size6 size3 mtight\"><span class=\"mord mtight\"><span class=\"mord mtight\">53</span></span></span></span></span></span></span></span></span><span class=\"mspace\" style=\"margin-right:0.2222em;\"></span><span class=\"mbin\">−</span><span class=\"mspace\" style=\"margin-right:0.2222em;\"></span></span><span class=\"katex-base\"><span class=\"katex-strut\" style=\"height:0.6444em;\"></span><span class=\"mord\">1</span></span></span></span>.</li><li>Use <code>===</code>. <code>==</code> converts types first.</li><li><b>Falsy:</b> <code>false, 0, -0, 0n, \"\", null, undefined, NaN</code>. Note <code>[]</code> and <code>{}</code> are truthy.</li><li><code>??</code> falls back only for <code>null</code> or <code>undefined</code>; <code>||</code> for any falsy value.</li><li><code>sort</code> compares as <b>strings</b> unless you pass a comparator.</li><li>Spread copies <b>one level</b>; <code>structuredClone</code> copies deeply.</li></ul>",
+"interview": [],
+"subs": [],
+"lists": []
+},
+{
+"id": "scope-and-hoisting",
+"title": "Scope and hoisting",
+"html": "<div class=\"scroll\"><table><thead><tr><th></th><th>Scope</th><th>Before its line</th><th>Reassign</th></tr></thead><tbody><tr><td><code>var</code></td><td>function</td><td><code>undefined</code></td><td>yes</td></tr><tr><td><code>let</code></td><td>block</td><td>error (dead zone)</td><td>yes</td></tr><tr><td><code>const</code></td><td>block</td><td>error</td><td>no (the object can still change)</td></tr><tr><td>function declaration</td><td>enclosing</td><td>callable</td><td></td></tr></tbody></table></div>",
+"interview": [],
+"subs": [],
+"lists": []
+},
+{
+"id": "closures",
+"title": "Closures",
+"html": "<p>A function keeps access to the variables of the place where it was <b>defined</b>, even after that function returned.</p>\n<figure class=\"code\" data-lang=\"javascript\"><figcaption><b>Private state, the loop trap, hoisting, this, classes</b><span>closures.js</span></figcaption><pre tabindex=\"0\"><code><span class=\"kd\">function</span> <span class=\"nx\">counter</span>() { <span class=\"kd\">let</span> <span class=\"nx\">n</span> = <span class=\"mf\">0</span>; <span class=\"k\">return</span> () =&gt; ++<span class=\"nx\">n</span>; }\n<span class=\"kd\">const</span> <span class=\"nx\">c</span> = <span class=\"nx\">counter</span>(); <span class=\"nx\">console</span>.<span class=\"nx\">log</span>(<span class=\"nx\">c</span>(), <span class=\"nx\">c</span>(), <span class=\"nx\">counter</span>()());\n<span class=\"kd\">var</span> <span class=\"nx\">fs</span> = []; <span class=\"k\">for</span> (<span class=\"kd\">var</span> <span class=\"nx\">i</span> = <span class=\"mf\">0</span>; <span class=\"nx\">i</span> &lt; <span class=\"mf\">3</span>; <span class=\"nx\">i</span>++) <span class=\"nx\">fs</span>.<span class=\"nx\">push</span>(() =&gt; <span class=\"nx\">i</span>); <span class=\"nx\">console</span>.<span class=\"nx\">log</span>(<span class=\"s2\">\"var:\"</span>, <span class=\"nx\">fs</span>.<span class=\"nx\">map</span>(<span class=\"nx\">f</span> =&gt; <span class=\"nx\">f</span>()));\n<span class=\"kd\">let</span> <span class=\"nx\">gs</span> = []; <span class=\"k\">for</span> (<span class=\"kd\">let</span> <span class=\"nx\">j</span> = <span class=\"mf\">0</span>; <span class=\"nx\">j</span> &lt; <span class=\"mf\">3</span>; <span class=\"nx\">j</span>++) <span class=\"nx\">gs</span>.<span class=\"nx\">push</span>(() =&gt; <span class=\"nx\">j</span>); <span class=\"nx\">console</span>.<span class=\"nx\">log</span>(<span class=\"s2\">\"let:\"</span>, <span class=\"nx\">gs</span>.<span class=\"nx\">map</span>(<span class=\"nx\">f</span> =&gt; <span class=\"nx\">f</span>()));\n<span class=\"nx\">console</span>.<span class=\"nx\">log</span>(<span class=\"nx\">hoisted</span>(), <span class=\"ow\">typeof</span> <span class=\"nx\">later</span>); <span class=\"kd\">function</span> <span class=\"nx\">hoisted</span>() { <span class=\"k\">return</span> <span class=\"s2\">\"function hoisted\"</span>; } <span class=\"kd\">var</span> <span class=\"nx\">later</span> = <span class=\"mf\">1</span>;\n<span class=\"k\">try</span> { <span class=\"nx\">early</span>; <span class=\"kd\">let</span> <span class=\"nx\">early</span> = <span class=\"mf\">1</span>; } <span class=\"k\">catch</span> (<span class=\"nx\">e</span>) { <span class=\"nx\">console</span>.<span class=\"nx\">log</span>(<span class=\"nx\">e</span>.<span class=\"kr\">constructor</span>.<span class=\"nx\">name</span>, <span class=\"s2\">\"(temporal dead zone)\"</span>); }\n<span class=\"kd\">const</span> <span class=\"nx\">obj</span> = { <span class=\"nx\">name</span>: <span class=\"s2\">\"Asha\"</span>, <span class=\"nx\">say</span>() { <span class=\"k\">return</span> <span class=\"k\">this</span>?.<span class=\"nx\">name</span>; }, <span class=\"nx\">arrow</span>: () =&gt; <span class=\"ow\">typeof</span> <span class=\"k\">this</span>.<span class=\"nx\">name</span> };\n<span class=\"kd\">const</span> <span class=\"nx\">loose</span> = <span class=\"nx\">obj</span>.<span class=\"nx\">say</span>;\n<span class=\"nx\">console</span>.<span class=\"nx\">log</span>(<span class=\"nx\">obj</span>.<span class=\"nx\">say</span>(), <span class=\"s2\">\"|\"</span>, <span class=\"nx\">loose</span>(), <span class=\"s2\">\"|\"</span>, <span class=\"nx\">obj</span>.<span class=\"nx\">say</span>.<span class=\"nx\">bind</span>({ <span class=\"nx\">name</span>: <span class=\"s2\">\"Dev\"</span> })(), <span class=\"s2\">\"|\"</span>, <span class=\"nx\">obj</span>.<span class=\"nx\">arrow</span>());\n<span class=\"kd\">class</span> <span class=\"nx\">Animal</span> { #secret = <span class=\"mf\">1</span>; <span class=\"nx\">speak</span>() { <span class=\"k\">return</span> <span class=\"s2\">\"...\"</span>; } }\n<span class=\"kd\">class</span> <span class=\"nx\">Dog</span> <span class=\"k\">extends</span> <span class=\"nx\">Animal</span> { <span class=\"nx\">speak</span>() { <span class=\"k\">return</span> <span class=\"s2\">\"woof then \"</span> + <span class=\"k\">super</span>.<span class=\"nx\">speak</span>(); } }\n<span class=\"nx\">console</span>.<span class=\"nx\">log</span>(<span class=\"ow\">new</span> <span class=\"nx\">Dog</span>().<span class=\"nx\">speak</span>(), <span class=\"nb\">Object</span>.<span class=\"nx\">getPrototypeOf</span>(<span class=\"nx\">Dog</span>.<span class=\"nx\">prototype</span>) === <span class=\"nx\">Animal</span>.<span class=\"nx\">prototype</span>);</code></pre><div class=\"out\"><b>Real output</b><pre tabindex=\"0\">1 2 1\nvar: [ 3, 3, 3 ]\nlet: [ 0, 1, 2 ]\nfunction hoisted undefined\nReferenceError (temporal dead zone)\nAsha | undefined | Dev | undefined\nwoof then ... true</pre></div></figure>\n<p><code>var</code> gives one <code>i</code> for the whole loop; <code>let</code> gives a fresh binding per iteration. Closures power private state, callbacks, memoisation and React hooks (<span class=\"see\">→ Module <a href=\"@@M33@@\">33</a></span>); they also keep memory alive as long as the function is reachable.</p>\n<div class=\"box interview k\"><b>Say this in an interview</b><blockquote>A closure is a function together with the variables it captured from its defining scope, which live on as long as the function does.</blockquote><p class=\"next\"><b>Expect next:</b> Use of closures? Why did the var loop print 3? Can closures leak memory?</p></div>",
+"interview": [
+[
+"A closure is a function together with the variables it captured from its defining scope, which live on as long as the function does.",
+"Use of closures? Why did the var loop print 3? Can closures leak memory?"
+]
+],
+"subs": [],
+"lists": []
+},
+{
+"id": "this-and-prototypes",
+"title": "this and prototypes",
+"html": "<p><code>this</code> is decided by <b>how a function is called</b>:</p>\n<div class=\"scroll\"><table><thead><tr><th>Call</th><th><code>this</code></th></tr></thead><tbody><tr><td><code>obj.f()</code></td><td>obj</td></tr><tr><td><code>f()</code></td><td>undefined in strict mode, else the global object</td></tr><tr><td><code>new F()</code></td><td>the new object</td></tr><tr><td><code>f.call(x)</code>, <code>apply</code>, <code>bind</code></td><td>x</td></tr><tr><td>arrow function</td><td>taken from the surrounding scope</td></tr></tbody></table></div>\n<p>Passing <code>obj.method</code> as a callback loses <code>obj</code>: bind it or wrap it in an arrow.</p>\n<p>Objects inherit through a <b>prototype chain</b>: a missing property is looked up on the prototype, then its prototype. <code>class</code> is syntax over this.</p>",
+"interview": [],
+"subs": [],
+"lists": []
+},
+{
+"id": "the-event-loop",
+"title": "The event loop",
+"html": "<p>JavaScript runs your code on <b>one thread</b>. Waiting is delegated to the runtime, which queues a callback when done.</p>\n<figure class=\"fig k\"><ol class=\"chain\"><li>run current script to completion</li><li>run all microtasks (promises)</li><li>render (browser)</li><li>take one macrotask (timer, I/O, click)</li><li>repeat</li></ol><figcaption>The order that answers output questions.</figcaption></figure>\n<figure class=\"code\" data-lang=\"javascript\"><figcaption><b>Predict before reading the output</b><span>loop.js</span></figcaption><pre tabindex=\"0\"><code><span class=\"nx\">console</span>.<span class=\"nx\">log</span>(<span class=\"s2\">\"1 script start\"</span>);\n<span class=\"nx\">setTimeout</span>(() =&gt; <span class=\"nx\">console</span>.<span class=\"nx\">log</span>(<span class=\"s2\">\"5 timeout (macrotask)\"</span>), <span class=\"mf\">0</span>);\n<span class=\"nb\">Promise</span>.<span class=\"nx\">resolve</span>().<span class=\"nx\">then</span>(() =&gt; <span class=\"nx\">console</span>.<span class=\"nx\">log</span>(<span class=\"s2\">\"3 promise (microtask)\"</span>)).<span class=\"nx\">then</span>(() =&gt; <span class=\"nx\">console</span>.<span class=\"nx\">log</span>(<span class=\"s2\">\"4 chained microtask\"</span>));\n(<span class=\"k\">async</span> () =&gt; { <span class=\"k\">await</span> <span class=\"kc\">null</span>; <span class=\"nx\">console</span>.<span class=\"nx\">log</span>(<span class=\"s2\">\"   after await (also a microtask)\"</span>); })();\n<span class=\"nx\">console</span>.<span class=\"nx\">log</span>(<span class=\"s2\">\"2 script end\"</span>);</code></pre><div class=\"out\"><b>Real output</b><pre tabindex=\"0\">1 script start\n2 script end\n3 promise (microtask)\n   after await (also a microtask)\n4 chained microtask\n5 timeout (macrotask)</pre></div></figure>\n<div class=\"box pitfall k\"><b>Pitfall</b><p>A long synchronous loop blocks everything: no clicks, no requests, no timers. Break it up or move it to a worker.</p></div>\n<p>Node adds phases (timers, I/O callbacks, <code>setImmediate</code>) and <code>process.nextTick</code>, which runs before other microtasks in CommonJS code. Node does file and DNS work on a small thread pool and uses the OS’s readiness notification for sockets (<span class=\"see\">→ Module <a href=\"@@M12@@\">12</a></span>).</p>",
+"interview": [],
+"subs": [],
+"lists": []
+},
+{
+"id": "promises",
+"title": "Promises",
+"html": "<p>A <b>promise</b> is pending, then fulfilled or rejected, once. <code>async</code> functions return promises; <code>await</code> pauses that function without blocking the thread.</p>\n<figure class=\"code\" data-lang=\"javascript\"><figcaption><b>Sequential versus concurrent, and the combinators</b><span>promises.mjs</span></figcaption><pre tabindex=\"0\"><code><span class=\"kd\">const</span> <span class=\"nx\">wait</span> = (<span class=\"nx\">ms</span>, <span class=\"nx\">v</span>, <span class=\"nx\">fail</span>) =&gt; <span class=\"ow\">new</span> <span class=\"nb\">Promise</span>((<span class=\"nx\">ok</span>, <span class=\"nx\">no</span>) =&gt; <span class=\"nx\">setTimeout</span>(() =&gt; <span class=\"nx\">fail</span> ? <span class=\"nx\">no</span>(<span class=\"ow\">new</span> <span class=\"ne\">Error</span>(<span class=\"nx\">v</span>)) : <span class=\"nx\">ok</span>(<span class=\"nx\">v</span>), <span class=\"nx\">ms</span>));\n<span class=\"kd\">let</span> <span class=\"nx\">t</span> = <span class=\"nb\">Date</span>.<span class=\"nx\">now</span>(); <span class=\"k\">await</span> <span class=\"nx\">wait</span>(<span class=\"mf\">100</span>, <span class=\"mf\">1</span>); <span class=\"k\">await</span> <span class=\"nx\">wait</span>(<span class=\"mf\">100</span>, <span class=\"mf\">2</span>);\n<span class=\"nx\">console</span>.<span class=\"nx\">log</span>(<span class=\"s2\">\"one by one ~\"</span>, <span class=\"nb\">Math</span>.<span class=\"nx\">round</span>((<span class=\"nb\">Date</span>.<span class=\"nx\">now</span>() - <span class=\"nx\">t</span>) / <span class=\"mf\">100</span>) * <span class=\"mf\">100</span>, <span class=\"s2\">\"ms\"</span>);\n<span class=\"nx\">t</span> = <span class=\"nb\">Date</span>.<span class=\"nx\">now</span>(); <span class=\"k\">await</span> <span class=\"nb\">Promise</span>.<span class=\"nx\">all</span>([<span class=\"nx\">wait</span>(<span class=\"mf\">100</span>, <span class=\"mf\">1</span>), <span class=\"nx\">wait</span>(<span class=\"mf\">100</span>, <span class=\"mf\">2</span>)]);\n<span class=\"nx\">console</span>.<span class=\"nx\">log</span>(<span class=\"s2\">\"together   ~\"</span>, <span class=\"nb\">Math</span>.<span class=\"nx\">round</span>((<span class=\"nb\">Date</span>.<span class=\"nx\">now</span>() - <span class=\"nx\">t</span>) / <span class=\"mf\">100</span>) * <span class=\"mf\">100</span>, <span class=\"s2\">\"ms\"</span>);\n<span class=\"kd\">const</span> <span class=\"nx\">r</span> = <span class=\"k\">await</span> <span class=\"nb\">Promise</span>.<span class=\"nx\">allSettled</span>([<span class=\"nx\">wait</span>(<span class=\"mf\">10</span>, <span class=\"s2\">\"a\"</span>), <span class=\"nx\">wait</span>(<span class=\"mf\">5</span>, <span class=\"s2\">\"boom\"</span>, <span class=\"kc\">true</span>)]);\n<span class=\"nx\">console</span>.<span class=\"nx\">log</span>(<span class=\"nx\">r</span>.<span class=\"nx\">map</span>(<span class=\"nx\">x</span> =&gt; <span class=\"nx\">x</span>.<span class=\"nx\">status</span>));\n<span class=\"k\">try</span> { <span class=\"k\">await</span> <span class=\"nb\">Promise</span>.<span class=\"nx\">all</span>([<span class=\"nx\">wait</span>(<span class=\"mf\">10</span>, <span class=\"s2\">\"a\"</span>), <span class=\"nx\">wait</span>(<span class=\"mf\">5</span>, <span class=\"s2\">\"boom\"</span>, <span class=\"kc\">true</span>)]); } <span class=\"k\">catch</span> (<span class=\"nx\">e</span>) { <span class=\"nx\">console</span>.<span class=\"nx\">log</span>(<span class=\"s2\">\"all rejects:\"</span>, <span class=\"nx\">e</span>.<span class=\"nx\">message</span>); }\n<span class=\"nx\">console</span>.<span class=\"nx\">log</span>(<span class=\"s2\">\"race:\"</span>, <span class=\"k\">await</span> <span class=\"nb\">Promise</span>.<span class=\"nx\">race</span>([<span class=\"nx\">wait</span>(<span class=\"mf\">50</span>, <span class=\"s2\">\"slow\"</span>), <span class=\"nx\">wait</span>(<span class=\"mf\">5</span>, <span class=\"s2\">\"fast\"</span>)]));\n<span class=\"k\">for</span> (<span class=\"kd\">const</span> <span class=\"nx\">x</span> <span class=\"k\">of</span> [<span class=\"mf\">1</span>, <span class=\"mf\">2</span>]) <span class=\"k\">await</span> <span class=\"nx\">wait</span>(<span class=\"mf\">1</span>, <span class=\"nx\">x</span>);\n[<span class=\"mf\">1</span>, <span class=\"mf\">2</span>].<span class=\"nx\">forEach</span>(<span class=\"k\">async</span> <span class=\"nx\">x</span> =&gt; { <span class=\"k\">await</span> <span class=\"nx\">wait</span>(<span class=\"mf\">5</span>, <span class=\"nx\">x</span>); <span class=\"nx\">console</span>.<span class=\"nx\">log</span>(<span class=\"s2\">\"forEach item\"</span>, <span class=\"nx\">x</span>, <span class=\"s2\">\"finished late\"</span>); });\n<span class=\"nx\">console</span>.<span class=\"nx\">log</span>(<span class=\"s2\">\"forEach did not wait\"</span>);</code></pre><div class=\"out\"><b>Real output</b><pre tabindex=\"0\">one by one ~ 200 ms\ntogether   ~ 100 ms\n[ 'fulfilled', 'rejected' ]\nall rejects: boom\nrace: fast\nforEach did not wait\nforEach item 1 finished late\nforEach item 2 finished late</pre></div></figure>\n<div class=\"scroll\"><table><thead><tr><th>Combinator</th><th>Resolves when</th></tr></thead><tbody><tr><td><code>all</code></td><td>all fulfil; rejects on first failure</td></tr><tr><td><code>allSettled</code></td><td>all finish, either way</td></tr><tr><td><code>race</code></td><td>first to settle</td></tr><tr><td><code>any</code></td><td>first to fulfil</td></tr></tbody></table></div>\n<p><code>forEach</code> ignores returned promises. Use <code>for...of</code> to run in order or <code>Promise.all(xs.map(...))</code> to run together, with a limit for large lists. Always handle rejections.</p>",
+"interview": [],
+"subs": [],
+"lists": []
+},
+{
+"id": "modules",
+"title": "Modules",
+"html": "<p><b>ES modules</b> (<code>import</code>, <code>export</code>) are static, support tree shaking and top-level <code>await</code>. <b>CommonJS</b> (<code>require</code>, <code>module.exports</code>) is Node’s older form. Choose with <code>\"type\": \"module\"</code> or the <code>.mjs</code> extension. <code>package.json</code> lists dependencies; the lock file fixes exact versions, so commit it.</p>",
+"interview": [],
+"subs": [],
+"lists": []
+},
+{
+"id": "typescript",
+"title": "TypeScript",
+"html": "<p>TypeScript adds <b>static types</b>, checked before running and then <b>erased</b>.</p>\n<figure class=\"code\" data-lang=\"bash\"><figcaption><b>Three mistakes the compiler catches</b><span>types.sh</span></figcaption><pre tabindex=\"0\"><code><span class=\"nb\">cd</span> <span class=\"s2\">\"</span><span class=\"k\">$(</span>mktemp -d<span class=\"k\">)</span><span class=\"s2\">\"</span>\ncat &gt; t.ts <span class=\"s\">&lt;&lt;'E'</span>\n<span class=\"s\">type Shape = { kind: \"circle\"; r: number } | { kind: \"rect\"; w: number; h: number };</span>\n<span class=\"s\">function area(s: Shape): number {</span>\n<span class=\"s\">  switch (s.kind) {</span>\n<span class=\"s\">    case \"circle\": return 3.14 * s.r * s.r;</span>\n<span class=\"s\">    case \"rect\": return s.w * s.h;</span>\n<span class=\"s\">    default: { const never: never = s; return never; }</span>\n<span class=\"s\">  }</span>\n<span class=\"s\">}</span>\n<span class=\"s\">area({ kind: \"circle\", w: 2 });</span>\n<span class=\"s\">let id: string = 5;</span>\n<span class=\"s\">function first&lt;T&gt;(xs: T[]): T | undefined { return xs[0]; }</span>\n<span class=\"s\">first([1, 2])!.toUpperCase();</span>\n<span class=\"s\">E</span>\nnpx -y -p typescript@5 tsc --strict --noEmit --target es2022 --pretty <span class=\"nb\">false</span> t.ts <span class=\"m\">2</span>&gt;/dev/null | sed -E <span class=\"s1\">'s/^t\\.ts\\(([0-9]+),[0-9]+\\): error /line \\1: /'</span> | cut -c1-90</code></pre><div class=\"out\"><b>Real output</b><pre tabindex=\"0\">line 9: TS2353: Object literal may only specify known properties, and 'w' does not exist i\nline 10: TS2322: Type 'number' is not assignable to type 'string'.\nline 12: TS2339: Property 'toUpperCase' does not exist on type 'number'.</pre></div></figure>\n<ul><li><code>interface</code> or <code>type</code> describe shapes; typing is <b>structural</b>.</li><li><b>Unions</b> plus a tag (<code>kind</code>) let the compiler check every case; assigning to <code>never</code> flags a forgotten one.</li><li><b>Generics</b> keep the relation between input and output types.</li><li>Prefer <code>unknown</code> to <code>any</code>; narrow before use. Turn on <code>strict</code>.</li></ul>\n<div class=\"box pitfall k\"><b>Pitfall</b><p>Types vanish at run time. Data from a request, a file or an API is unchecked until you <b>validate</b> it (for example with a schema library) (<span class=\"see\">→ Module <a href=\"@@M28@@\">28</a></span>).</p></div>\n<div class=\"box cricket k\"><b>Cricket</b><p>The event loop is one umpire handling one decision at a time, with the third umpire reviewing elsewhere and signalling when ready.</p></div>\n<div class=\"weapon k\"><h4>When to use it: Async choice</h4><dl><div class=\"w0\"><dt>Use when</dt><dd>independent work: Promise.all; ordered or rate limited: for...of; CPU heavy: worker</dd></div><div class=\"w1\"><dt>Skip when</dt><dd>no I/O involved</dd></div><div class=\"w2\"><dt>Breaks when</dt><dd>forEach with async</dd></div><div class=\"w3\"><dt>Never forget</dt><dd>await inside a loop is sequential</dd></div><div class=\"w4\"><dt>Related</dt><dd>Modules <a href=\"@@M13@@\">13</a>, <a href=\"@@M28@@\">28</a></dd></div></dl></div>",
+"interview": [],
+"subs": [],
+"lists": []
+},
+{
+"id": "interview-questions-answered",
+"title": "Interview questions, answered",
+"html": "<h3 id=\"interview-questions-answered-null-versus-undefined\">null versus undefined?</h3>\n<p><code>undefined</code>: nothing was assigned. <code>null</code>: deliberately empty.</p>\n<h3 id=\"interview-questions-answered-debounce-versus-throttle\">Debounce versus throttle?</h3>\n<p>Debounce waits for a pause before running; throttle runs at most once per interval.</p>\n<h3 id=\"interview-questions-answered-map-filter-reduce\">map, filter, reduce?</h3>\n<p>Transform each, keep some, fold to one value; none mutates the input array.</p>",
+"interview": [],
+"subs": [
+[
+"interview-questions-answered-null-versus-undefined",
+"null versus undefined?"
+],
+[
+"interview-questions-answered-debounce-versus-throttle",
+"Debounce versus throttle?"
+],
+[
+"interview-questions-answered-map-filter-reduce",
+"map, filter, reduce?"
+]
+],
+"lists": []
+},
+{
+"id": "worked-problems",
+"title": "Worked problems",
+"html": "<p><b>P1.</b> <code>console.log(a); var a = 1;</code> prints <code>undefined</code>.</p>\n<p><b>P2.</b> <code>setTimeout(f, 0)</code> after a 2-second loop runs after at least 2 seconds.</p>\n<p><b>P3.</b> A debounce: <code>const debounce = (f, ms) =&gt; { let t; return (...a) =&gt; { clearTimeout(t); t = setTimeout(() =&gt; f(...a), ms); }; };</code> It is a closure over <code>t</code>.</p>",
+"interview": [],
+"subs": [],
+"lists": []
+},
+{
+"id": "one-page-rule-sheet",
+"title": "One-page rule sheet",
+"html": "<div class=\"scroll\"><table class=\"keyed\"><tbody><tr><th scope=\"row\">===</th><td>no type conversion.</td></tr><tr><th scope=\"row\">??</th><td>only null and undefined.</td></tr><tr><th scope=\"row\">let / const</th><td>block scoped.</td></tr><tr><th scope=\"row\">Closure</th><td>function plus its scope.</td></tr><tr><th scope=\"row\">this</th><td>set by the call.</td></tr><tr><th scope=\"row\">Order</th><td>sync, microtasks, macrotask.</td></tr><tr><th scope=\"row\">Promise.all</th><td>concurrent, fail fast.</td></tr><tr><th scope=\"row\">forEach</th><td>does not await.</td></tr><tr><th scope=\"row\">TS types</th><td>erased; validate input.</td></tr></tbody></table></div>",
+"interview": [],
+"subs": [],
+"lists": []
+},
+{
+"id": "self-test",
+"title": "Self-test",
+"html": "<ol><li>What is <code>typeof null</code>?</li><li>Why does <code>[10,9,1].sort()</code> give 1, 10, 9?</li><li>Which runs first: a resolved promise callback or a zero timeout?</li><li>What does <code>const</code> forbid?</li><li>How does an arrow get <code>this</code>?</li><li>What is the temporal dead zone?</li><li>Does <code>await</code> block the thread?</li><li>Difference between <code>all</code> and <code>allSettled</code>?</li><li>Are TypeScript types checked at run time?</li><li>What is structural typing?</li></ol>\n<h3 id=\"self-test-key\">Key</h3>\n<ol><li>“object”.</li><li>It compares strings.</li><li>The promise callback.</li><li>Rebinding the name.</li><li>From the surrounding scope.</li><li>Before a let or const line, where access throws.</li><li>No, only that function.</li><li>Fail fast versus wait for everything.</li><li>No.</li><li>Compatibility by shape, not by name.</li></ol>",
+"interview": [],
+"subs": [
+[
+"self-test-key",
+"Key"
+]
+],
+"lists": [
+[
+"What is <code>typeof null</code>?",
+"Why does <code>[10,9,1].sort()</code> give 1, 10, 9?",
+"Which runs first: a resolved promise callback or a zero timeout?",
+"What does <code>const</code> forbid?",
+"How does an arrow get <code>this</code>?",
+"What is the temporal dead zone?",
+"Does <code>await</code> block the thread?",
+"Difference between <code>all</code> and <code>allSettled</code>?",
+"Are TypeScript types checked at run time?",
+"What is structural typing?"
+],
+[
+"“object”.",
+"It compares strings.",
+"The promise callback.",
+"Rebinding the name.",
+"From the surrounding scope.",
+"Before a let or const line, where access throws.",
+"No, only that function.",
+"Fail fast versus wait for everything.",
+"No.",
+"Compatibility by shape, not by name."
+]
+]
+},
+{
+"id": "mini-project",
+"title": "Mini project",
+"html": "<p>Write <code>fetchAll(urls, limit)</code>: fetch with at most <code>limit</code> in flight, with retries.</p>\n<p><b>Stretch goals:</b> (1) timeouts with <code>AbortController</code>; (2) exponential back-off with jitter; (3) type it fully in TypeScript; (4) tests with a fake server.</p>",
+"interview": [],
+"subs": [],
+"lists": []
+},
+{
+"id": "where-this-plugs-into-the-series",
+"title": "Where this plugs into the series",
+"html": "<div class=\"scroll\"><table><thead><tr><th>Idea here</th><th>Becomes</th><th>Volume</th></tr></thead><tbody><tr><td>Event loop</td><td>Node APIs</td><td>28</td></tr><tr><td>Closures</td><td>React hooks</td><td>33</td></tr><tr><td>DOM events</td><td>browser</td><td>27</td></tr><tr><td>Validation</td><td>security</td><td>34</td></tr><tr><td>Non-blocking I/O</td><td>OS</td><td>12</td></tr></tbody></table></div>",
+"interview": [],
+"subs": [],
+"lists": []
+}
+]
+}

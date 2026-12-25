@@ -1,0 +1,185 @@
+{
+"module": 18,
+"sections": [
+{
+"id": "how-to-use-this-module",
+"title": "How to use this module",
+"html": "<p>A <b>database</b> keeps data safely and answers questions. This module covers the relational model and SQL; <span class=\"see\">→ Module <a href=\"@@M19@@\">19</a></span> shows how queries are executed and <span class=\"see\">→ Module <a href=\"@@M20@@\">20</a></span> how they stay correct under concurrency. The logic underneath is sets and relations from <span class=\"see\">→ Module <a href=\"@@M2@@\">2</a></span>.</p>\n<div class=\"scroll\"><table><thead><tr><th>You are asked...</th><th>Go to</th></tr></thead><tbody><tr><td>keys and constraints</td><td>The relational model</td></tr><tr><td>join types</td><td>Joins</td></tr><tr><td>group by, having</td><td>Grouping</td></tr><tr><td>NULL traps</td><td>NULL and three-valued logic</td></tr><tr><td>second highest, top per group</td><td>Window functions, Interview problems</td></tr><tr><td>normal forms</td><td>Normalisation</td></tr><tr><td>design a schema</td><td>Schema design</td></tr></tbody></table></div>",
+"interview": [],
+"subs": [],
+"lists": []
+},
+{
+"id": "the-relational-model",
+"title": "The relational model",
+"html": "<p>A <b>relation</b> is a table: rows (tuples) with named, typed columns (attributes). Rows have no inherent order.</p>\n<div class=\"scroll\"><table><thead><tr><th>Term</th><th>Meaning</th></tr></thead><tbody><tr><td>superkey</td><td>columns that identify a row</td></tr><tr><td>candidate key</td><td>a minimal superkey</td></tr><tr><td>primary key</td><td>the chosen candidate key; never NULL</td></tr><tr><td>foreign key</td><td>refers to a key in another table</td></tr><tr><td>surrogate / natural key</td><td>generated id / real-world value</td></tr></tbody></table></div>\n<p><b>Constraints</b> (<code>NOT NULL</code>, <code>UNIQUE</code>, <code>CHECK</code>, <code>PRIMARY KEY</code>, <code>FOREIGN KEY</code>) let the database refuse bad data whatever the application does.</p>\n<h3 id=\"the-relational-model-relational-algebra\">Relational algebra</h3>\n<p>Selection <span class=\"katex\"><span class=\"katex-mathml\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>σ</mi></mrow><annotation encoding=\"application/x-tex\">\\sigma</annotation></semantics></math></span><span class=\"katex-html\" aria-hidden=\"true\"><span class=\"katex-base\"><span class=\"katex-strut\" style=\"height:0.4306em;\"></span><span class=\"mord mathnormal\" style=\"margin-right:0.0359em;\">σ</span></span></span></span> picks rows, projection <span class=\"katex\"><span class=\"katex-mathml\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>π</mi></mrow><annotation encoding=\"application/x-tex\">\\pi</annotation></semantics></math></span><span class=\"katex-html\" aria-hidden=\"true\"><span class=\"katex-base\"><span class=\"katex-strut\" style=\"height:0.4306em;\"></span><span class=\"mord mathnormal\" style=\"margin-right:0.0359em;\">π</span></span></span></span> picks columns, join <span class=\"katex\"><span class=\"katex-mathml\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mo>⋈</mo></mrow><annotation encoding=\"application/x-tex\">\\bowtie</annotation></semantics></math></span><span class=\"katex-html\" aria-hidden=\"true\"><span class=\"katex-base\"><span class=\"katex-strut\" style=\"height:0.51em;vertical-align:-0.005em;\"></span><span class=\"mrel\">⋈</span></span></span></span> combines, plus union, difference and product. SQL is a declarative dress on these, and the optimiser rearranges them (<span class=\"see\">→ Module <a href=\"@@M19@@\">19</a></span>).</p>\n<h3 id=\"the-relational-model-kinds-of-statements\">Kinds of statements</h3>\n<div class=\"scroll\"><table><thead><tr><th>Group</th><th>Statements</th></tr></thead><tbody><tr><td>definition (DDL)</td><td>CREATE, ALTER, DROP, TRUNCATE</td></tr><tr><td>manipulation (DML)</td><td>SELECT, INSERT, UPDATE, DELETE</td></tr><tr><td>control (DCL)</td><td>GRANT, REVOKE</td></tr><tr><td>transactions (TCL)</td><td>COMMIT, ROLLBACK</td></tr></tbody></table></div>\n<div class=\"box pitfall k\"><b>Pitfall</b><p><code>DELETE</code> removes chosen rows and can be rolled back; <code>TRUNCATE</code> empties the table quickly; <code>DROP</code> removes the table itself. Always write the <code>WHERE</code> first, and try it as a <code>SELECT</code>.</p></div>",
+"interview": [],
+"subs": [
+[
+"the-relational-model-relational-algebra",
+"Relational algebra"
+],
+[
+"the-relational-model-kinds-of-statements",
+"Kinds of statements"
+]
+],
+"lists": []
+},
+{
+"id": "order-of-evaluation",
+"title": "Order of evaluation",
+"html": "<figure class=\"fig k\"><ol class=\"chain\"><li>FROM and JOIN</li><li>WHERE</li><li>GROUP BY</li><li>HAVING</li><li>SELECT and window functions</li><li>DISTINCT, ORDER BY, LIMIT</li></ol><figcaption>The logical order, which explains most errors.</figcaption></figure>\n<p>It is why <code>WHERE</code> cannot use an aggregate or a column alias from <code>SELECT</code>, and <code>HAVING</code> can use aggregates.</p>",
+"interview": [],
+"subs": [],
+"lists": []
+},
+{
+"id": "joins",
+"title": "Joins",
+"html": "<div class=\"scroll\"><table><thead><tr><th>Join</th><th>Keeps</th></tr></thead><tbody><tr><td>inner</td><td>matching pairs only</td></tr><tr><td>left (right) outer</td><td>all left (right) rows, NULLs where unmatched</td></tr><tr><td>full outer</td><td>all rows from both</td></tr><tr><td>cross</td><td>every combination</td></tr><tr><td>self</td><td>a table with itself, using two aliases</td></tr></tbody></table></div>\n<figure class=\"code\" data-lang=\"sql\"><figcaption><b>Inner join, anti-join with LEFT JOIN, and grouping</b><span>basics.sql</span></figcaption><pre tabindex=\"0\"><code><span class=\"k\">CREATE</span> <span class=\"k\">TABLE</span> team(id <span class=\"nb\">INTEGER</span> <span class=\"k\">PRIMARY</span> <span class=\"k\">KEY</span>, name <span class=\"nb\">TEXT</span> <span class=\"k\">UNIQUE</span> <span class=\"k\">NOT</span> <span class=\"k\">NULL</span>);\n<span class=\"k\">CREATE</span> <span class=\"k\">TABLE</span> player(id <span class=\"nb\">INTEGER</span> <span class=\"k\">PRIMARY</span> <span class=\"k\">KEY</span>, name <span class=\"nb\">TEXT</span>, team_id <span class=\"nb\">INTEGER</span> <span class=\"k\">REFERENCES</span> team(id), runs <span class=\"nb\">INTEGER</span>);\n<span class=\"k\">INSERT</span> <span class=\"k\">INTO</span> team <span class=\"k\">VALUES</span> (<span class=\"mi\">1</span>,<span class=\"s1\">'Falcons'</span>),(<span class=\"mi\">2</span>,<span class=\"s1\">'Titans'</span>),(<span class=\"mi\">3</span>,<span class=\"s1\">'Comets'</span>);\n<span class=\"k\">INSERT</span> <span class=\"k\">INTO</span> player <span class=\"k\">VALUES</span> (<span class=\"mi\">1</span>,<span class=\"s1\">'Asha'</span>,<span class=\"mi\">1</span>,<span class=\"mi\">412</span>),(<span class=\"mi\">2</span>,<span class=\"s1\">'Bilal'</span>,<span class=\"mi\">1</span>,<span class=\"mi\">388</span>),(<span class=\"mi\">3</span>,<span class=\"s1\">'Chen'</span>,<span class=\"mi\">2</span>,<span class=\"mi\">501</span>),(<span class=\"mi\">4</span>,<span class=\"s1\">'Dev'</span>,<span class=\"mi\">2</span>,<span class=\"mi\">388</span>),(<span class=\"mi\">5</span>,<span class=\"s1\">'Esha'</span>,<span class=\"mi\">2</span>,<span class=\"mi\">97</span>),(<span class=\"mi\">6</span>,<span class=\"s1\">'Farid'</span>,<span class=\"k\">NULL</span>,<span class=\"mi\">350</span>);\n.headers <span class=\"k\">on</span>\n.<span class=\"k\">mode</span> <span class=\"k\">column</span>\n<span class=\"k\">SELECT</span> p.name, t.name <span class=\"k\">AS</span> team <span class=\"k\">FROM</span> player p <span class=\"k\">JOIN</span> team t <span class=\"k\">ON</span> t.id = p.team_id <span class=\"k\">WHERE</span> p.runs &gt; <span class=\"mi\">300</span> <span class=\"k\">ORDER</span> <span class=\"k\">BY</span> p.runs <span class=\"k\">DESC</span>;\n<span class=\"k\">SELECT</span> t.name <span class=\"k\">AS</span> team, p.name <span class=\"k\">FROM</span> team t <span class=\"k\">LEFT</span> <span class=\"k\">JOIN</span> player p <span class=\"k\">ON</span> p.team_id = t.id <span class=\"k\">WHERE</span> p.id <span class=\"k\">IS</span> <span class=\"k\">NULL</span>;\n<span class=\"k\">SELECT</span> t.name <span class=\"k\">AS</span> team, <span class=\"k\">COUNT</span>(*) <span class=\"k\">AS</span> n, <span class=\"k\">SUM</span>(runs) <span class=\"k\">AS</span> total, ROUND(<span class=\"k\">AVG</span>(runs),<span class=\"mi\">1</span>) <span class=\"k\">AS</span> <span class=\"k\">avg</span>\n<span class=\"k\">FROM</span> player p <span class=\"k\">JOIN</span> team t <span class=\"k\">ON</span> t.id = p.team_id <span class=\"k\">GROUP</span> <span class=\"k\">BY</span> t.name <span class=\"k\">HAVING</span> <span class=\"k\">COUNT</span>(*) &gt;= <span class=\"mi\">2</span> <span class=\"k\">ORDER</span> <span class=\"k\">BY</span> total <span class=\"k\">DESC</span>;</code></pre><div class=\"out\"><b>Real output</b><pre tabindex=\"0\">name   team   \n-----  -------\nChen   Titans \nAsha   Falcons\nBilal  Falcons\nDev    Titans \nteam    name\n------  ----\nComets      \nteam     n  total  avg  \n-------  -  -----  -----\nTitans   3  986    328.7\nFalcons  2  800    400.0</pre></div></figure>\n<p>Farid has no team, so the inner join drops him even though his 350 runs pass the filter. The second query finds teams with no players: a <b>left join plus <code>IS NULL</code></b>, or equivalently <code>NOT EXISTS</code>.</p>\n<div class=\"box pitfall k\"><b>Pitfall</b><p>Joining to a table with several matching rows <b>multiplies</b> rows, and a later <code>SUM</code> counts values more than once. Aggregate first, then join. Also, a condition on the right table placed in <code>WHERE</code> turns a left join back into an inner join: put it in <code>ON</code>.</p></div>",
+"interview": [],
+"subs": [],
+"lists": []
+},
+{
+"id": "grouping-and-aggregates",
+"title": "Grouping and aggregates",
+"html": "<p><code>GROUP BY</code> forms one output row per group; every selected column must be grouped or aggregated. <code>WHERE</code> filters rows <b>before</b> grouping, <code>HAVING</code> filters groups <b>after</b>.</p>\n<div class=\"box intuition k\"><b>Intuition</b><p>WHERE is selecting which balls count; HAVING is selecting which bowlers, after their figures are added up.</p></div>",
+"interview": [],
+"subs": [],
+"lists": []
+},
+{
+"id": "null-and-three-valued-logic",
+"title": "NULL and three-valued logic",
+"html": "<p><code>NULL</code> means unknown. Comparisons with it give <b>unknown</b>, and <code>WHERE</code> keeps only true.</p>\n<figure class=\"code\" data-lang=\"sql\"><figcaption><b>Four surprises in one table</b><span>nulls.sql</span></figcaption><pre tabindex=\"0\"><code><span class=\"k\">CREATE</span> <span class=\"k\">TABLE</span> t(x <span class=\"nb\">INTEGER</span>);  <span class=\"k\">INSERT</span> <span class=\"k\">INTO</span> t <span class=\"k\">VALUES</span> (<span class=\"mi\">1</span>),(<span class=\"mi\">2</span>),(<span class=\"k\">NULL</span>);\n.headers <span class=\"k\">on</span>\n.<span class=\"k\">mode</span> <span class=\"k\">column</span>\n<span class=\"k\">SELECT</span> <span class=\"k\">COUNT</span>(*) <span class=\"k\">AS</span> rows_, <span class=\"k\">COUNT</span>(x) <span class=\"k\">AS</span> non_null, <span class=\"k\">AVG</span>(x) <span class=\"k\">AS</span> <span class=\"k\">avg</span> <span class=\"k\">FROM</span> t;\n<span class=\"k\">SELECT</span> <span class=\"k\">COUNT</span>(*) <span class=\"k\">AS</span> x_not_1 <span class=\"k\">FROM</span> t <span class=\"k\">WHERE</span> x &lt;&gt; <span class=\"mi\">1</span>;\n<span class=\"k\">SELECT</span> <span class=\"k\">COUNT</span>(*) <span class=\"k\">AS</span> not_in_with_null <span class=\"k\">FROM</span> (<span class=\"k\">SELECT</span> <span class=\"mi\">3</span> <span class=\"k\">AS</span> y) <span class=\"k\">WHERE</span> y <span class=\"k\">NOT</span> <span class=\"k\">IN</span> (<span class=\"k\">SELECT</span> x <span class=\"k\">FROM</span> t);\n<span class=\"k\">SELECT</span> <span class=\"k\">COUNT</span>(*) <span class=\"k\">AS</span> not_exists <span class=\"k\">FROM</span> (<span class=\"k\">SELECT</span> <span class=\"mi\">3</span> <span class=\"k\">AS</span> y) <span class=\"k\">WHERE</span> <span class=\"k\">NOT</span> <span class=\"k\">EXISTS</span> (<span class=\"k\">SELECT</span> <span class=\"mi\">1</span> <span class=\"k\">FROM</span> t <span class=\"k\">WHERE</span> x = y);</code></pre><div class=\"out\"><b>Real output</b><pre tabindex=\"0\">rows_  non_null  avg\n-----  --------  ---\n3      2         1.5\nx_not_1\n-------\n1      \nnot_in_with_null\n----------------\n0               \nnot_exists\n----------\n1         </pre></div></figure>\n<ul><li><code>COUNT(*)</code> counts rows; <code>COUNT(x)</code> and <code>AVG(x)</code> skip NULL.</li><li><code>x &lt;&gt; 1</code> does not return the NULL row.</li><li><code>NOT IN</code> a list containing NULL returns <b>nothing</b>. Prefer <code>NOT EXISTS</code>.</li><li>Use <code>IS NULL</code>, never <code>= NULL</code>; <code>COALESCE(x, 0)</code> supplies a default.</li></ul>",
+"interview": [],
+"subs": [],
+"lists": []
+},
+{
+"id": "subqueries-and-set-operations",
+"title": "Subqueries and set operations",
+"html": "<p>A subquery may return a value, a list or a table. A <b>correlated</b> subquery refers to the outer row and is logically evaluated per row, though optimisers often rewrite it. <code>EXISTS</code> stops at the first match. <code>UNION</code> removes duplicates; <code>UNION ALL</code> does not and is cheaper. A <b>common table expression</b> (<code>WITH</code>) names a step; <code>WITH RECURSIVE</code> walks trees and graphs. A <b>view</b> is a saved query; a <b>materialised view</b> stores its result and must be refreshed.</p>",
+"interview": [],
+"subs": [],
+"lists": []
+},
+{
+"id": "window-functions",
+"title": "Window functions",
+"html": "<p>An aggregate collapses a group into one row. A <b>window</b> function computes over related rows and keeps every row.</p>\n<figure class=\"code\" data-lang=\"sql\"><figcaption><b>Ranking, top per group, running totals</b><span>window.sql</span></figcaption><pre tabindex=\"0\"><code><span class=\"k\">CREATE</span> <span class=\"k\">TABLE</span> player(name <span class=\"nb\">TEXT</span>, team <span class=\"nb\">TEXT</span>, runs <span class=\"nb\">INTEGER</span>);\n<span class=\"k\">INSERT</span> <span class=\"k\">INTO</span> player <span class=\"k\">VALUES</span> (<span class=\"s1\">'Asha'</span>,<span class=\"s1\">'F'</span>,<span class=\"mi\">412</span>),(<span class=\"s1\">'Bilal'</span>,<span class=\"s1\">'F'</span>,<span class=\"mi\">388</span>),(<span class=\"s1\">'Chen'</span>,<span class=\"s1\">'T'</span>,<span class=\"mi\">501</span>),(<span class=\"s1\">'Dev'</span>,<span class=\"s1\">'T'</span>,<span class=\"mi\">388</span>),(<span class=\"s1\">'Esha'</span>,<span class=\"s1\">'T'</span>,<span class=\"mi\">97</span>);\n<span class=\"k\">CREATE</span> <span class=\"k\">TABLE</span> innings(<span class=\"k\">match</span> <span class=\"nb\">INTEGER</span>, runs <span class=\"nb\">INTEGER</span>);\n<span class=\"k\">INSERT</span> <span class=\"k\">INTO</span> innings <span class=\"k\">VALUES</span> (<span class=\"mi\">1</span>,<span class=\"mi\">30</span>),(<span class=\"mi\">2</span>,<span class=\"mi\">75</span>),(<span class=\"mi\">3</span>,<span class=\"mi\">12</span>),(<span class=\"mi\">4</span>,<span class=\"mi\">101</span>),(<span class=\"mi\">5</span>,<span class=\"mi\">48</span>);\n.headers <span class=\"k\">on</span>\n.<span class=\"k\">mode</span> <span class=\"k\">column</span>\n<span class=\"k\">SELECT</span> name, team, runs,\n  ROW_NUMBER() OVER w <span class=\"k\">AS</span> rownum, RANK() OVER w <span class=\"k\">AS</span> rnk, DENSE_RANK() OVER w <span class=\"k\">AS</span> dense\n<span class=\"k\">FROM</span> player WINDOW w <span class=\"k\">AS</span> (<span class=\"k\">ORDER</span> <span class=\"k\">BY</span> runs <span class=\"k\">DESC</span>);\n<span class=\"c1\">-- top scorer per team</span>\n<span class=\"k\">SELECT</span> team, name, runs <span class=\"k\">FROM</span> (<span class=\"k\">SELECT</span> *, RANK() OVER (PARTITION <span class=\"k\">BY</span> team <span class=\"k\">ORDER</span> <span class=\"k\">BY</span> runs <span class=\"k\">DESC</span>) r <span class=\"k\">FROM</span> player) <span class=\"k\">WHERE</span> r = <span class=\"mi\">1</span>;\n<span class=\"k\">SELECT</span> <span class=\"k\">match</span>, runs, <span class=\"k\">SUM</span>(runs) OVER (<span class=\"k\">ORDER</span> <span class=\"k\">BY</span> <span class=\"k\">match</span>) <span class=\"k\">AS</span> running,\n  runs - LAG(runs) OVER (<span class=\"k\">ORDER</span> <span class=\"k\">BY</span> <span class=\"k\">match</span>) <span class=\"k\">AS</span> change <span class=\"k\">FROM</span> innings;</code></pre><div class=\"out\"><b>Real output</b><pre tabindex=\"0\">name   team  runs  rownum  rnk  dense\n-----  ----  ----  ------  ---  -----\nChen   T     501   1       1    1    \nAsha   F     412   2       2    2    \nBilal  F     388   3       3    3    \nDev    T     388   4       3    3    \nEsha   T     97    5       5    4    \nteam  name  runs\n----  ----  ----\nF     Asha  412 \nT     Chen  501 \nmatch  runs  running  change\n-----  ----  -------  ------\n1      30    30             \n2      75    105      45    \n3      12    117      -63   \n4      101   218      89    \n5      48    266      -53   </pre></div></figure>\n<div class=\"scroll\"><table><thead><tr><th>Function</th><th>Ties</th><th>Gaps after ties</th></tr></thead><tbody><tr><td>ROW_NUMBER</td><td>broken arbitrarily</td><td>no</td></tr><tr><td>RANK</td><td>same number</td><td>yes</td></tr><tr><td>DENSE_RANK</td><td>same number</td><td>no</td></tr></tbody></table></div>\n<p><code>LAG</code> and <code>LEAD</code> look at neighbouring rows; <code>SUM(...) OVER (ORDER BY ...)</code> gives running totals. By default, rows tied in the ordering share the same running total; write <code>ROWS UNBOUNDED PRECEDING</code> for row-by-row.</p>",
+"interview": [],
+"subs": [],
+"lists": []
+},
+{
+"id": "interview-problems",
+"title": "Interview problems",
+"html": "<figure class=\"code\" data-lang=\"sql\"><figcaption><b>Four classics</b><span>interview.sql</span></figcaption><pre tabindex=\"0\"><code><span class=\"k\">CREATE</span> <span class=\"k\">TABLE</span> emp(id <span class=\"nb\">INTEGER</span>, name <span class=\"nb\">TEXT</span>, dept <span class=\"nb\">TEXT</span>, salary <span class=\"nb\">INTEGER</span>, manager_id <span class=\"nb\">INTEGER</span>);\n<span class=\"k\">INSERT</span> <span class=\"k\">INTO</span> emp <span class=\"k\">VALUES</span> (<span class=\"mi\">1</span>,<span class=\"s1\">'Meera'</span>,<span class=\"s1\">'eng'</span>,<span class=\"mi\">90</span>,<span class=\"k\">NULL</span>),(<span class=\"mi\">2</span>,<span class=\"s1\">'Ravi'</span>,<span class=\"s1\">'eng'</span>,<span class=\"mi\">70</span>,<span class=\"mi\">1</span>),(<span class=\"mi\">3</span>,<span class=\"s1\">'Sana'</span>,<span class=\"s1\">'eng'</span>,<span class=\"mi\">95</span>,<span class=\"mi\">1</span>),\n (<span class=\"mi\">4</span>,<span class=\"s1\">'Tom'</span>,<span class=\"s1\">'ops'</span>,<span class=\"mi\">60</span>,<span class=\"k\">NULL</span>),(<span class=\"mi\">5</span>,<span class=\"s1\">'Uma'</span>,<span class=\"s1\">'ops'</span>,<span class=\"mi\">60</span>,<span class=\"mi\">4</span>),(<span class=\"mi\">6</span>,<span class=\"s1\">'Ravi'</span>,<span class=\"s1\">'eng'</span>,<span class=\"mi\">70</span>,<span class=\"mi\">1</span>);\n.headers <span class=\"k\">on</span>\n.<span class=\"k\">mode</span> <span class=\"k\">column</span>\n<span class=\"c1\">-- second highest salary</span>\n<span class=\"k\">SELECT</span> <span class=\"k\">MAX</span>(salary) <span class=\"k\">AS</span> <span class=\"k\">second</span> <span class=\"k\">FROM</span> emp <span class=\"k\">WHERE</span> salary &lt; (<span class=\"k\">SELECT</span> <span class=\"k\">MAX</span>(salary) <span class=\"k\">FROM</span> emp);\n<span class=\"c1\">-- earns more than their manager</span>\n<span class=\"k\">SELECT</span> e.name, e.salary, m.name <span class=\"k\">AS</span> manager, m.salary <span class=\"k\">AS</span> mgr_salary\n<span class=\"k\">FROM</span> emp e <span class=\"k\">JOIN</span> emp m <span class=\"k\">ON</span> m.id = e.manager_id <span class=\"k\">WHERE</span> e.salary &gt; m.salary;\n<span class=\"c1\">-- duplicates</span>\n<span class=\"k\">SELECT</span> name, dept, <span class=\"k\">COUNT</span>(*) <span class=\"k\">AS</span> copies <span class=\"k\">FROM</span> emp <span class=\"k\">GROUP</span> <span class=\"k\">BY</span> name, dept, salary <span class=\"k\">HAVING</span> <span class=\"k\">COUNT</span>(*) &gt; <span class=\"mi\">1</span>;\n<span class=\"c1\">-- everyone under Meera, any depth</span>\n<span class=\"k\">WITH</span> <span class=\"k\">RECURSIVE</span> <span class=\"k\">under</span>(id, name, depth) <span class=\"k\">AS</span> (\n  <span class=\"k\">SELECT</span> id, name, <span class=\"mi\">0</span> <span class=\"k\">FROM</span> emp <span class=\"k\">WHERE</span> name = <span class=\"s1\">'Meera'</span>\n  <span class=\"k\">UNION</span> <span class=\"k\">ALL</span> <span class=\"k\">SELECT</span> e.id, e.name, depth+<span class=\"mi\">1</span> <span class=\"k\">FROM</span> emp e <span class=\"k\">JOIN</span> <span class=\"k\">under</span> u <span class=\"k\">ON</span> e.manager_id = u.id)\n<span class=\"k\">SELECT</span> name, depth <span class=\"k\">FROM</span> <span class=\"k\">under</span> <span class=\"k\">WHERE</span> depth &gt; <span class=\"mi\">0</span>;</code></pre><div class=\"out\"><b>Real output</b><pre tabindex=\"0\">second\n------\n90    \nname  salary  manager  mgr_salary\n----  ------  -------  ----------\nSana  95      Meera    90        \nname  dept  copies\n----  ----  ------\nRavi  eng   2     \nname  depth\n----  -----\nRavi  1    \nSana  1    \nRavi  1    </pre></div></figure>\n<p>The two <code>Ravi</code> rows under Meera are the duplicate found by the third query: real data has these, which is why constraints matter.</p>\n<div class=\"box interview k\"><b>Say this in an interview</b><blockquote>Say what one output row represents first, then choose joins and grouping to produce exactly that; use window functions when you need a group calculation without losing rows.</blockquote><p class=\"next\"><b>Expect next:</b> RANK versus DENSE_RANK? How do you delete duplicates keeping one? Nth highest salary?</p></div>\n<div class=\"weapon k\"><h4>When to use it: Which construct</h4><dl><div class=\"w0\"><dt>Use when</dt><dd>filter rows: WHERE; per group: GROUP BY; keep rows: window; existence: EXISTS</dd></div><div class=\"w1\"><dt>Skip when</dt><dd>a loop in application code would issue one query per row</dd></div><div class=\"w2\"><dt>Breaks when</dt><dd>NULLs and duplicate matches</dd></div><div class=\"w3\"><dt>Never forget</dt><dd>define the grain of the result first</dd></div><div class=\"w4\"><dt>Related</dt><dd>Modules <a href=\"@@M19@@\">19</a>, <a href=\"@@M30@@\">30</a></dd></div></dl></div>",
+"interview": [
+[
+"Say what one output row represents first, then choose joins and grouping to produce exactly that; use window functions when you need a group calculation without losing rows.",
+"RANK versus DENSE_RANK? How do you delete duplicates keeping one? Nth highest salary?"
+]
+],
+"subs": [],
+"lists": []
+},
+{
+"id": "normalisation",
+"title": "Normalisation",
+"html": "<p>Redundancy causes <b>anomalies</b>: update one copy and not another; cannot insert a team with no player; delete the last player and lose the team.</p>\n<p>A <b>functional dependency</b> <span class=\"katex\"><span class=\"katex-mathml\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>X</mi><mo>→</mo><mi>Y</mi></mrow><annotation encoding=\"application/x-tex\">X \\to Y</annotation></semantics></math></span><span class=\"katex-html\" aria-hidden=\"true\"><span class=\"katex-base\"><span class=\"katex-strut\" style=\"height:0.6833em;\"></span><span class=\"mord mathnormal\" style=\"margin-right:0.0785em;\">X</span><span class=\"mspace\" style=\"margin-right:0.2778em;\"></span><span class=\"mrel\">→</span><span class=\"mspace\" style=\"margin-right:0.2778em;\"></span></span><span class=\"katex-base\"><span class=\"katex-strut\" style=\"height:0.6833em;\"></span><span class=\"mord mathnormal\" style=\"margin-right:0.2222em;\">Y</span></span></span></span> means equal <span class=\"katex\"><span class=\"katex-mathml\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>X</mi></mrow><annotation encoding=\"application/x-tex\">X</annotation></semantics></math></span><span class=\"katex-html\" aria-hidden=\"true\"><span class=\"katex-base\"><span class=\"katex-strut\" style=\"height:0.6833em;\"></span><span class=\"mord mathnormal\" style=\"margin-right:0.0785em;\">X</span></span></span></span> forces equal <span class=\"katex\"><span class=\"katex-mathml\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>Y</mi></mrow><annotation encoding=\"application/x-tex\">Y</annotation></semantics></math></span><span class=\"katex-html\" aria-hidden=\"true\"><span class=\"katex-base\"><span class=\"katex-strut\" style=\"height:0.6833em;\"></span><span class=\"mord mathnormal\" style=\"margin-right:0.2222em;\">Y</span></span></span></span>.</p>\n<div class=\"scroll\"><table><thead><tr><th>Form</th><th>Requirement</th><th>Violation example</th></tr></thead><tbody><tr><td>1NF</td><td>atomic values, no repeating groups</td><td>a <code>phones</code> column holding a list</td></tr><tr><td>2NF</td><td>no part of a composite key determines a non-key</td><td>(order, product) → product name</td></tr><tr><td>3NF</td><td>no non-key determines a non-key</td><td>emp → dept → dept_floor</td></tr><tr><td>BCNF</td><td>every determinant is a superkey</td><td>an overlapping-key exception to 3NF</td></tr></tbody></table></div>\n<p>The fix is to split the table along the dependency, keeping a <b>lossless join</b>. 4NF handles independent multi-valued facts.</p>\n<p><b>Finding keys:</b> compute the closure of a set of attributes. In R(A,B,C,D) with A→B and B→C: closure of A,D is all of ABCD, so AD is a key.</p>\n<div class=\"box realworld \"><b>In the real world</b><p><b>Denormalise deliberately</b> for read speed (cached counts, a copied name), and decide who keeps the copy correct.</p></div>",
+"interview": [],
+"subs": [],
+"lists": []
+},
+{
+"id": "schema-design",
+"title": "Schema design",
+"html": "<ol><li>List the entities and their attributes.</li><li>Relationships: one to many puts a foreign key on the “many” side; many to many needs a <b>junction table</b>.</li><li>Choose keys, types and constraints.</li><li>Normalise, then add indexes for the queries you actually run.</li></ol>\n<figure class=\"code\" data-lang=\"sql\"><figcaption><b>SQL</b><span></span></figcaption><pre tabindex=\"0\"><code><span class=\"k\">CREATE</span> <span class=\"k\">TABLE</span> link (id BIGSERIAL <span class=\"k\">PRIMARY</span> <span class=\"k\">KEY</span>, user_id <span class=\"nb\">BIGINT</span> <span class=\"k\">NOT</span> <span class=\"k\">NULL</span> <span class=\"k\">REFERENCES</span> app_user(id) <span class=\"k\">ON</span> <span class=\"k\">DELETE</span> <span class=\"k\">CASCADE</span>,\n                   url <span class=\"nb\">TEXT</span> <span class=\"k\">NOT</span> <span class=\"k\">NULL</span>, created_at TIMESTAMPTZ <span class=\"k\">NOT</span> <span class=\"k\">NULL</span> <span class=\"k\">DEFAULT</span> now(), <span class=\"k\">UNIQUE</span> (user_id, url));\n<span class=\"k\">CREATE</span> <span class=\"k\">TABLE</span> tag (id BIGSERIAL <span class=\"k\">PRIMARY</span> <span class=\"k\">KEY</span>, name <span class=\"nb\">TEXT</span> <span class=\"k\">UNIQUE</span> <span class=\"k\">NOT</span> <span class=\"k\">NULL</span>);\n<span class=\"k\">CREATE</span> <span class=\"k\">TABLE</span> link_tag (link_id <span class=\"nb\">BIGINT</span> <span class=\"k\">REFERENCES</span> link <span class=\"k\">ON</span> <span class=\"k\">DELETE</span> <span class=\"k\">CASCADE</span>,\n                       tag_id <span class=\"nb\">BIGINT</span> <span class=\"k\">REFERENCES</span> tag, <span class=\"k\">PRIMARY</span> <span class=\"k\">KEY</span> (link_id, tag_id));</code></pre></figure>\n<p>Use exact decimals or integer paise for money, never floating point; store times with a time zone.</p>",
+"interview": [],
+"subs": [],
+"lists": []
+},
+{
+"id": "sql-from-a-program",
+"title": "SQL from a program",
+"html": "<p>Always pass values as <b>parameters</b>, never by gluing strings: it prevents SQL injection (<span class=\"see\">→ Module <a href=\"@@M34@@\">34</a></span>).</p>\n<figure class=\"code\" data-lang=\"python\"><figcaption><b>Python</b><span></span></figcaption><pre tabindex=\"0\"><code>cur.execute(<span class=\"s2\">\"SELECT url FROM link WHERE user_id = </span><span class=\"si\">%s</span><span class=\"s2\"> AND url LIKE </span><span class=\"si\">%s</span><span class=\"s2\">\"</span>, (user_id, pattern))</code></pre></figure>\n<p>The <b>N+1 problem</b>: one query for a list, then one per item. Use a join or <code>IN</code>.</p>",
+"interview": [],
+"subs": [],
+"lists": []
+},
+{
+"id": "worked-problems",
+"title": "Worked problems",
+"html": "<p><b>P1.</b> Delete duplicates keeping the lowest id: <code>DELETE FROM emp WHERE id NOT IN (SELECT MIN(id) FROM emp GROUP BY name, dept, salary);</code></p>\n<p><b>P2.</b> Nth highest: <code>DENSE_RANK() OVER (ORDER BY salary DESC)</code> then filter rank = N.</p>\n<p><b>P3.</b> Left join of 3 teams and 6 players above gives 6 rows: five matched and one for the empty team. Farid is absent because the preserved side is team.</p>",
+"interview": [],
+"subs": [],
+"lists": []
+},
+{
+"id": "one-page-rule-sheet",
+"title": "One-page rule sheet",
+"html": "<div class=\"scroll\"><table class=\"keyed\"><tbody><tr><th scope=\"row\">Primary key</th><td>unique, not null.</td></tr><tr><th scope=\"row\">Foreign key</th><td>must exist on the other side.</td></tr><tr><th scope=\"row\">Order</th><td>FROM, WHERE, GROUP, HAVING, SELECT, ORDER.</td></tr><tr><th scope=\"row\">Left join + IS NULL</th><td>find missing.</td></tr><tr><th scope=\"row\">WHERE / HAVING</th><td>rows / groups.</td></tr><tr><th scope=\"row\">NULL</th><td>unknown; use IS NULL.</td></tr><tr><th scope=\"row\">NOT IN</th><td>dangerous with NULL.</td></tr><tr><th scope=\"row\">Window</th><td>calculates, keeps rows.</td></tr><tr><th scope=\"row\">3NF</th><td>facts depend on the key only.</td></tr><tr><th scope=\"row\">Many to many</th><td>junction table.</td></tr><tr><th scope=\"row\">Parameters</th><td>never concatenate input.</td></tr></tbody></table></div>",
+"interview": [],
+"subs": [],
+"lists": []
+},
+{
+"id": "self-test",
+"title": "Self-test",
+"html": "<ol><li>Which clause filters groups?</li><li>What does <code>COUNT(column)</code> skip?</li><li>Why can <code>NOT IN</code> return no rows?</li><li>RANK after two tied for first?</li><li>Where is the foreign key in one to many?</li><li>Which anomaly: losing a team when its last player is deleted?</li><li>What does 3NF forbid?</li><li>UNION versus UNION ALL?</li><li>How to find rows in A with no match in B?</li><li>How to prevent SQL injection?</li></ol>\n<h3 id=\"self-test-key\">Key</h3>\n<ol><li>HAVING.</li><li>NULL values.</li><li>A NULL in the list makes every comparison unknown.</li><li>3.</li><li>On the many side.</li><li>Deletion anomaly.</li><li>Non-key columns determining other non-key columns.</li><li>UNION removes duplicates.</li><li>NOT EXISTS, or left join with IS NULL.</li><li>Parameterised queries.</li></ol>",
+"interview": [],
+"subs": [
+[
+"self-test-key",
+"Key"
+]
+],
+"lists": [
+[
+"Which clause filters groups?",
+"What does <code>COUNT(column)</code> skip?",
+"Why can <code>NOT IN</code> return no rows?",
+"RANK after two tied for first?",
+"Where is the foreign key in one to many?",
+"Which anomaly: losing a team when its last player is deleted?",
+"What does 3NF forbid?",
+"UNION versus UNION ALL?",
+"How to find rows in A with no match in B?",
+"How to prevent SQL injection?"
+],
+[
+"HAVING.",
+"NULL values.",
+"A NULL in the list makes every comparison unknown.",
+"3.",
+"On the many side.",
+"Deletion anomaly.",
+"Non-key columns determining other non-key columns.",
+"UNION removes duplicates.",
+"NOT EXISTS, or left join with IS NULL.",
+"Parameterised queries."
+]
+]
+},
+{
+"id": "mini-project",
+"title": "Mini project",
+"html": "<p>Design and build the <b>LinkVault schema</b> in PostgreSQL or SQLite: users, links, tags.</p>\n<p><b>Stretch goals:</b> (1) seed 10,000 rows; (2) write “top five tags per user” with a window function; (3) add constraints and try to break them; (4) keep the file for <span class=\"see\">→ Module <a href=\"@@M19@@\">19</a></span> and measure indexes.</p>",
+"interview": [],
+"subs": [],
+"lists": []
+},
+{
+"id": "where-this-plugs-into-the-series",
+"title": "Where this plugs into the series",
+"html": "<div class=\"scroll\"><table><thead><tr><th>Idea here</th><th>Becomes</th><th>Volume</th></tr></thead><tbody><tr><td>Joins, grouping</td><td>query plans</td><td>19</td></tr><tr><td>Constraints</td><td>transactions</td><td>20</td></tr><tr><td>Schema design</td><td>databases in practice, system design</td><td>30, 38</td></tr><tr><td>Parameters</td><td>injection defence</td><td>34</td></tr><tr><td>Recursive queries</td><td>graph traversal</td><td>5</td></tr></tbody></table></div>",
+"interview": [],
+"subs": [],
+"lists": []
+}
+]
+}

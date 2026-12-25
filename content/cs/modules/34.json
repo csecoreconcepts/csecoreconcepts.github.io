@@ -1,0 +1,189 @@
+{
+"module": 34,
+"sections": [
+{
+"id": "how-to-use-this-module",
+"title": "How to use this module",
+"html": "<p>Cryptography is <span class=\"see\">→ Module <a href=\"@@M16@@\">16</a></span>, network attacks <span class=\"see\">→ Module <a href=\"@@M17@@\">17</a></span>, login <span class=\"see\">→ Module <a href=\"@@M29@@\">29</a></span>, systems and cloud <span class=\"see\">→ Module <a href=\"@@M35@@\">35</a></span>. All demonstrations ran locally against my own toy servers. <b>Test only systems you own or have written permission to test.</b></p>\n<div class=\"scroll\"><table><thead><tr><th>You are asked...</th><th>Go to</th></tr></thead><tbody><tr><td>XSS</td><td>Cross-site scripting</td></tr><tr><td>CSRF</td><td>Cross-site request forgery</td></tr><tr><td>CORS errors</td><td>Same origin and CORS</td></tr><tr><td>SQL injection</td><td>Injection</td></tr><tr><td>broken access control</td><td>Access control</td></tr><tr><td>SSRF, uploads</td><td>Server-side traps</td></tr><tr><td>OWASP list</td><td>The checklist</td></tr></tbody></table></div>",
+"interview": [],
+"subs": [],
+"lists": []
+},
+{
+"id": "one-idea",
+"title": "One idea",
+"html": "<p>Almost every bug here is <b>data treated as code or as authority</b>. Ask of each input: who controls it, and where does it end up?</p>",
+"interview": [],
+"subs": [],
+"lists": []
+},
+{
+"id": "same-origin-and-cors",
+"title": "Same origin and CORS",
+"html": "<p>An <b>origin</b> is scheme, host and port. A page may <em>send</em> requests to other origins, but may not <em>read</em> replies unless the server allows it.</p>\n<figure class=\"code\" data-lang=\"python\" data-run><figcaption><b>CORS and Content Security Policy in a real headless Chromium</b><span>browser.py</span></figcaption><pre tabindex=\"0\"><code><span class=\"kn\">import</span> <span class=\"nn\">threading</span>\n<span class=\"kn\">from</span> <span class=\"nn\">http.server</span> <span class=\"kn\">import</span> BaseHTTPRequestHandler, ThreadingHTTPServer\n<span class=\"kn\">from</span> <span class=\"nn\">playwright.sync_api</span> <span class=\"kn\">import</span> sync_playwright\n\n<span class=\"k\">class</span> <span class=\"nc\">H</span>(BaseHTTPRequestHandler):\n    <span class=\"k\">def</span> <span class=\"nf\">log_message</span>(<span class=\"bp\">self</span>, *a): <span class=\"k\">pass</span>\n    <span class=\"k\">def</span> <span class=\"nf\">do_GET</span>(<span class=\"bp\">self</span>):\n        <span class=\"bp\">self</span>.send_response(<span class=\"mi\">200</span>)\n        <span class=\"k\">if</span> <span class=\"bp\">self</span>.path.startswith(<span class=\"s2\">\"/api\"</span>):\n            <span class=\"k\">if</span> <span class=\"s2\">\"allow\"</span> <span class=\"ow\">in</span> <span class=\"bp\">self</span>.path:\n                <span class=\"bp\">self</span>.send_header(<span class=\"s2\">\"Access-Control-Allow-Origin\"</span>, <span class=\"sa\">f</span><span class=\"s2\">\"http://127.0.0.1:</span><span class=\"si\">{</span>A<span class=\"si\">}</span><span class=\"s2\">\"</span>)\n            body = <span class=\"sa\">b</span><span class=\"s2\">\"private data\"</span>\n        <span class=\"k\">else</span>:\n            <span class=\"bp\">self</span>.send_header(<span class=\"s2\">\"Content-Type\"</span>, <span class=\"s2\">\"text/html\"</span>)\n            <span class=\"k\">if</span> <span class=\"s2\">\"csp\"</span> <span class=\"ow\">in</span> <span class=\"bp\">self</span>.path:\n                <span class=\"bp\">self</span>.send_header(<span class=\"s2\">\"Content-Security-Policy\"</span>, <span class=\"s2\">\"script-src 'self'\"</span>)\n            body = <span class=\"sa\">b</span><span class=\"s2\">\"&lt;p&gt;page&lt;/p&gt;&lt;script&gt;window.ran = true&lt;/script&gt;\"</span>\n        <span class=\"bp\">self</span>.end_headers(); <span class=\"bp\">self</span>.wfile.write(body)\n\n<span class=\"k\">def</span> <span class=\"nf\">serve</span>():\n    s = ThreadingHTTPServer((<span class=\"s2\">\"127.0.0.1\"</span>, <span class=\"mi\">0</span>), H)\n    threading.Thread(target=s.serve_forever, daemon=<span class=\"kc\">True</span>).start()\n    <span class=\"k\">return</span> s.server_address[<span class=\"mi\">1</span>]\nA, B = serve(), serve()\nJS = <span class=\"s2\">\"u =&gt; fetch(u).then(r =&gt; r.text()).catch(e =&gt; 'blocked by the browser')\"</span>\n<span class=\"k\">with</span> sync_playwright() <span class=\"k\">as</span> p:\n    pg = p.chromium.launch().new_page()\n    pg.goto(<span class=\"sa\">f</span><span class=\"s2\">\"http://127.0.0.1:</span><span class=\"si\">{</span>A<span class=\"si\">}</span><span class=\"s2\">/\"</span>)\n    <span class=\"nb\">print</span>(<span class=\"s2\">\"inline script, no CSP     : ran =\"</span>, <span class=\"nb\">bool</span>(pg.evaluate(<span class=\"s2\">\"window.ran\"</span>)))\n    <span class=\"nb\">print</span>(<span class=\"s2\">\"other origin, no header   :\"</span>, pg.evaluate(JS, <span class=\"sa\">f</span><span class=\"s2\">\"http://127.0.0.1:</span><span class=\"si\">{</span>B<span class=\"si\">}</span><span class=\"s2\">/api\"</span>))\n    <span class=\"nb\">print</span>(<span class=\"s2\">\"other origin, header given:\"</span>, pg.evaluate(JS, <span class=\"sa\">f</span><span class=\"s2\">\"http://127.0.0.1:</span><span class=\"si\">{</span>B<span class=\"si\">}</span><span class=\"s2\">/api/allow\"</span>))\n    pg.goto(<span class=\"sa\">f</span><span class=\"s2\">\"http://127.0.0.1:</span><span class=\"si\">{</span>A<span class=\"si\">}</span><span class=\"s2\">/csp\"</span>)\n    <span class=\"nb\">print</span>(<span class=\"s2\">\"inline script, with CSP   : ran =\"</span>, <span class=\"nb\">bool</span>(pg.evaluate(<span class=\"s2\">\"window.ran\"</span>)))</code></pre><div class=\"out\"><b>Real output</b><pre tabindex=\"0\">inline script, no CSP     : ran = True\nother origin, no header   : blocked by the browser\nother origin, header given: private data\ninline script, with CSP   : ran = False</pre></div></figure>\n<p>CORS <b>relaxes</b> protection; it is not access control, since non-browser clients ignore it. Allow exact origins; never reflect any origin together with credentials.</p>",
+"interview": [],
+"subs": [],
+"lists": []
+},
+{
+"id": "cross-site-scripting",
+"title": "Cross-site scripting",
+"html": "<p>Attacker text runs as script in your page, with the user’s session.</p>\n<div class=\"scroll\"><table><thead><tr><th>Kind</th><th>Source</th></tr></thead><tbody><tr><td>stored</td><td>saved in your database</td></tr><tr><td>reflected</td><td>echoed from the request</td></tr><tr><td>DOM-based</td><td>your script puts it in a dangerous sink</td></tr></tbody></table></div>\n<p><b>Defences:</b> encode on output for the context (frameworks do this); avoid raw HTML sinks (<code>innerHTML</code>, React’s raw-HTML prop), or sanitise with a maintained library; allow only <code>http(s)</code> in links; add a <b>CSP</b> as a second layer, as shown above; <code>HttpOnly</code> cookies limit theft but not actions.</p>",
+"interview": [],
+"subs": [],
+"lists": []
+},
+{
+"id": "cross-site-request-forgery",
+"title": "Cross-site request forgery",
+"html": "<p>The browser attaches your cookie to a request that another site caused.</p>\n<figure class=\"code\" data-lang=\"python\" data-run><figcaption><b>A token the other site cannot read, on a model</b><span>csrf.py</span></figcaption><pre tabindex=\"0\"><code><span class=\"kn\">import</span> <span class=\"nn\">secrets</span>, <span class=\"nn\">hmac</span>\nsessions = {<span class=\"s2\">\"s1\"</span>: {<span class=\"s2\">\"user\"</span>: <span class=\"s2\">\"asha\"</span>, <span class=\"s2\">\"csrf\"</span>: secrets.token_hex(<span class=\"mi\">16</span>), <span class=\"s2\">\"email\"</span>: <span class=\"s2\">\"asha@x.in\"</span>}}\n<span class=\"k\">def</span> <span class=\"nf\">change_email</span>(cookie, form, protect):\n    s = sessions.get(cookie)\n    <span class=\"k\">if</span> <span class=\"ow\">not</span> s: <span class=\"k\">return</span> <span class=\"mi\">401</span>\n    <span class=\"k\">if</span> protect <span class=\"ow\">and</span> <span class=\"ow\">not</span> hmac.compare_digest(form.get(<span class=\"s2\">\"csrf\"</span>, <span class=\"s2\">\"\"</span>), s[<span class=\"s2\">\"csrf\"</span>]): <span class=\"k\">return</span> <span class=\"mi\">403</span>\n    s[<span class=\"s2\">\"email\"</span>] = form[<span class=\"s2\">\"email\"</span>]; <span class=\"k\">return</span> <span class=\"mi\">200</span>\nforged = {<span class=\"s2\">\"email\"</span>: <span class=\"s2\">\"new@other.example\"</span>}      <span class=\"c1\"># another site cannot read the token</span>\n<span class=\"nb\">print</span>(<span class=\"s2\">\"unprotected, forged :\"</span>, change_email(<span class=\"s2\">\"s1\"</span>, forged, <span class=\"kc\">False</span>))\n<span class=\"nb\">print</span>(<span class=\"s2\">\"protected, forged   :\"</span>, change_email(<span class=\"s2\">\"s1\"</span>, forged, <span class=\"kc\">True</span>))\nok = {<span class=\"s2\">\"email\"</span>: <span class=\"s2\">\"asha@new.in\"</span>, <span class=\"s2\">\"csrf\"</span>: sessions[<span class=\"s2\">\"s1\"</span>][<span class=\"s2\">\"csrf\"</span>]}\n<span class=\"nb\">print</span>(<span class=\"s2\">\"protected, own form :\"</span>, change_email(<span class=\"s2\">\"s1\"</span>, ok, <span class=\"kc\">True</span>))</code></pre><div class=\"out\"><b>Real output</b><pre tabindex=\"0\">unprotected, forged : 200\nprotected, forged   : 403\nprotected, own form : 200</pre></div></figure>\n<p><b>Defences:</b> <code>SameSite=Lax</code> or <code>Strict</code> cookies, a CSRF token or origin check, and no state changes on GET.</p>\n<div class=\"box interview k\"><b>Say this in an interview</b><blockquote>XSS runs the attacker’s script inside my origin; CSRF makes the browser send a request the user did not intend.</blockquote><p class=\"next\"><b>Expect next:</b> Does CORS stop CSRF? Does a CSRF token help against XSS?</p></div>",
+"interview": [
+[
+"XSS runs the attacker’s script inside my origin; CSRF makes the browser send a request the user did not intend.",
+"Does CORS stop CSRF? Does a CSRF token help against XSS?"
+]
+],
+"subs": [],
+"lists": []
+},
+{
+"id": "injection",
+"title": "Injection",
+"html": "<div class=\"scroll\"><table><thead><tr><th>Kind</th><th>Defence</th></tr></thead><tbody><tr><td>SQL</td><td>parameterised queries (<span class=\"see\">→ Module <a href=\"@@M30@@\">30</a></span>)</td></tr><tr><td>NoSQL</td><td>type checks, reject operators</td></tr><tr><td>OS command</td><td>no shell; pass an argument list</td></tr><tr><td>template</td><td>never compile user input</td></tr><tr><td>path</td><td>resolve, then check it stays inside</td></tr></tbody></table></div>",
+"interview": [],
+"subs": [],
+"lists": []
+},
+{
+"id": "access-control",
+"title": "Access control",
+"html": "<p>The most common serious class. Check <b>every request, every object, on the server</b>; deny by default (<span class=\"see\">→ Module <a href=\"@@M29@@\">29</a></span>). Watch for: changing ids, hidden admin routes, fields a user should not set (<code>role</code>), and missing checks on a second endpoint for the same data.</p>",
+"interview": [],
+"subs": [],
+"lists": []
+},
+{
+"id": "server-side-traps",
+"title": "Server-side traps",
+"html": "<p><b>SSRF:</b> your server fetches a user’s URL and reaches internal services or cloud metadata.</p>\n<p><b>Path traversal:</b> <code>../</code> escapes a folder.</p>\n<figure class=\"code\" data-lang=\"python\" data-run><figcaption><b>Three guards: outbound address, upload path, output encoding</b><span>guards.py</span></figcaption><pre tabindex=\"0\"><code><span class=\"kn\">import</span> <span class=\"nn\">ipaddress</span>, <span class=\"nn\">pathlib</span>, <span class=\"nn\">html</span>\n<span class=\"kn\">from</span> <span class=\"nn\">urllib.parse</span> <span class=\"kn\">import</span> urlparse\n\n<span class=\"k\">def</span> <span class=\"nf\">safe_target</span>(url, resolve):\n    u = urlparse(url)\n    <span class=\"k\">if</span> u.scheme <span class=\"ow\">not</span> <span class=\"ow\">in</span> (<span class=\"s2\">\"http\"</span>, <span class=\"s2\">\"https\"</span>) <span class=\"ow\">or</span> <span class=\"ow\">not</span> u.hostname: <span class=\"k\">return</span> <span class=\"kc\">False</span>\n    <span class=\"k\">return</span> <span class=\"nb\">all</span>(ipaddress.ip_address(a).is_global <span class=\"k\">for</span> a <span class=\"ow\">in</span> resolve(u.hostname))\ntable = {<span class=\"s2\">\"example.com\"</span>: [<span class=\"s2\">\"93.184.215.14\"</span>], <span class=\"s2\">\"intranet.test\"</span>: [<span class=\"s2\">\"10.0.0.5\"</span>]}\nres = <span class=\"k\">lambda</span> h: table.get(h, [h])\n<span class=\"k\">for</span> u <span class=\"ow\">in</span> (<span class=\"s2\">\"https://example.com/a\"</span>, <span class=\"s2\">\"http://127.0.0.1/admin\"</span>, <span class=\"s2\">\"http://intranet.test/\"</span>,\n          <span class=\"s2\">\"http://169.254.169.254/\"</span>, <span class=\"s2\">\"file:///etc/passwd\"</span>):\n    <span class=\"nb\">print</span>(<span class=\"sa\">f</span><span class=\"s2\">\"</span><span class=\"si\">{</span>u<span class=\"si\">:</span><span class=\"s2\">26</span><span class=\"si\">}</span><span class=\"s2\"> fetch allowed: </span><span class=\"si\">{</span>safe_target(u, res)<span class=\"si\">}</span><span class=\"s2\">\"</span>)\n\nroot = pathlib.Path(<span class=\"s2\">\"/srv/uploads\"</span>)\n<span class=\"k\">def</span> <span class=\"nf\">inside</span>(name): <span class=\"k\">return</span> (root / name).resolve().is_relative_to(root)\n<span class=\"nb\">print</span>(<span class=\"s2\">\"cv.pdf:\"</span>, inside(<span class=\"s2\">\"cv.pdf\"</span>), <span class=\"s2\">\"  ../../etc/passwd:\"</span>, inside(<span class=\"s2\">\"../../etc/passwd\"</span>))\n<span class=\"nb\">print</span>(html.escape(<span class=\"s1\">'&lt;img src=x onerror=\"f()\"&gt;'</span>))</code></pre><div class=\"out\"><b>Real output</b><pre tabindex=\"0\">https://example.com/a      fetch allowed: True\nhttp://127.0.0.1/admin     fetch allowed: False\nhttp://intranet.test/      fetch allowed: False\nhttp://169.254.169.254/    fetch allowed: False\nfile:///etc/passwd         fetch allowed: False\ncv.pdf: True   ../../etc/passwd: False\n&amp;lt;img src=x onerror=&amp;quot;f()&amp;quot;&amp;gt;</pre></div></figure>\n<p>The SSRF check is a first layer only: redirects must be rechecked, and the address can change between check and connect. Connect to the checked address, and restrict outbound network access too.</p>\n<p><b>Uploads:</b> limit size, check content not only the name, store outside the web root or in object storage, give new names, serve from a separate domain.</p>\n<p><b>Deserialisation:</b> never unpickle or deserialise untrusted data into objects.</p>\n<div class=\"box cricket k\"><b>Cricket</b><p>Parameterised queries are the umpire separating the ball from the commentary: what a fan shouts can never count as a delivery.</p></div>",
+"interview": [],
+"subs": [],
+"lists": []
+},
+{
+"id": "headers-and-transport",
+"title": "Headers and transport",
+"html": "<figure class=\"code\" data-lang=\"javascript\"><figcaption><b>Security headers set and read back</b><span>headers.js</span></figcaption><pre tabindex=\"0\"><code><span class=\"kd\">const</span> <span class=\"nx\">express</span> = <span class=\"nx\">require</span>(<span class=\"s1\">'express'</span>);\n<span class=\"kd\">const</span> <span class=\"nx\">app</span> = <span class=\"nx\">express</span>(); <span class=\"nx\">app</span>.<span class=\"nx\">disable</span>(<span class=\"s1\">'x-powered-by'</span>);\n<span class=\"nx\">app</span>.<span class=\"nx\">use</span>((<span class=\"nx\">req</span>, <span class=\"nx\">res</span>, <span class=\"nx\">next</span>) =&gt; {\n  <span class=\"nx\">res</span>.<span class=\"nx\">set</span>({<span class=\"s1\">'Content-Security-Policy'</span>: <span class=\"s2\">\"default-src 'self'\"</span>, <span class=\"s1\">'X-Content-Type-Options'</span>: <span class=\"s1\">'nosniff'</span>,\n    <span class=\"s1\">'Strict-Transport-Security'</span>: <span class=\"s1\">'max-age=31536000'</span>, <span class=\"s1\">'Referrer-Policy'</span>: <span class=\"s1\">'no-referrer'</span>});\n  <span class=\"nx\">next</span>();\n});\n<span class=\"nx\">app</span>.<span class=\"nx\">get</span>(<span class=\"s1\">'/'</span>, (<span class=\"nx\">q</span>, <span class=\"nx\">r</span>) =&gt; <span class=\"nx\">r</span>.<span class=\"nx\">send</span>(<span class=\"s1\">'ok'</span>));\n<span class=\"kd\">const</span> <span class=\"nx\">s</span> = <span class=\"nx\">app</span>.<span class=\"nx\">listen</span>(<span class=\"mf\">0</span>, <span class=\"k\">async</span> () =&gt; {\n  <span class=\"kd\">const</span> <span class=\"nx\">r</span> = <span class=\"k\">await</span> <span class=\"nx\">fetch</span>(<span class=\"s1\">'http://127.0.0.1:'</span> + <span class=\"nx\">s</span>.<span class=\"nx\">address</span>().<span class=\"nx\">port</span>);\n  <span class=\"k\">for</span> (<span class=\"kd\">const</span> [<span class=\"nx\">k</span>, <span class=\"nx\">v</span>] <span class=\"k\">of</span> <span class=\"nx\">r</span>.<span class=\"nx\">headers</span>) <span class=\"k\">if</span> (<span class=\"sr\">/security|sniff|referrer|content-type-o/</span>.<span class=\"nx\">test</span>(<span class=\"nx\">k</span>))\n    <span class=\"nx\">console</span>.<span class=\"nx\">log</span>(<span class=\"sb\">`</span><span class=\"si\">${</span><span class=\"nx\">k</span><span class=\"si\">}</span><span class=\"sb\">: </span><span class=\"si\">${</span><span class=\"nx\">v</span><span class=\"si\">}</span><span class=\"sb\">`</span>);\n  <span class=\"nx\">console</span>.<span class=\"nx\">log</span>(<span class=\"s1\">'x-powered-by:'</span>, <span class=\"nx\">r</span>.<span class=\"nx\">headers</span>.<span class=\"nx\">get</span>(<span class=\"s1\">'x-powered-by'</span>));\n  <span class=\"nx\">s</span>.<span class=\"nx\">close</span>();\n});</code></pre><div class=\"out\"><b>Real output</b><pre tabindex=\"0\">content-security-policy: default-src 'self'\nreferrer-policy: no-referrer\nstrict-transport-security: max-age=31536000\nx-content-type-options: nosniff\nx-powered-by: null</pre></div></figure>\n<p>HTTPS everywhere; <code>Secure</code> cookies; HSTS; framing restrictions (<code>frame-ancestors</code>). Libraries such as Helmet set sensible defaults.</p>",
+"interview": [],
+"subs": [],
+"lists": []
+},
+{
+"id": "dependencies-and-secrets",
+"title": "Dependencies and secrets",
+"html": "<p>Commit the lock file, update regularly, run <code>npm audit</code> or <code>pip-audit</code>, be wary of new or look-alike packages and install scripts. Keep secrets out of Git and front-end bundles; rotate leaked ones (<span class=\"see\">→ Module <a href=\"@@M35@@\">35</a></span>).</p>",
+"interview": [],
+"subs": [],
+"lists": []
+},
+{
+"id": "the-checklist",
+"title": "The checklist",
+"html": "<p>The <b>OWASP Top 10</b> and <b>ASVS</b> are the standard references; the lists are revised, so read the current edition. Recurring themes: access control, misconfiguration, supply chain, weak cryptography, injection, insecure design, authentication failures, integrity, logging and monitoring, and error handling.</p>\n<ul><li>Threat model new features (<span class=\"see\">→ Module <a href=\"@@M35@@\">35</a></span>).</li><li>Rate limit login and costly endpoints.</li><li>Log security events without secrets; alert on them.</li><li>Have a way for people to report a problem.</li></ul>\n<div class=\"weapon k\"><h4>When to use it: Output encoding and parameters</h4><dl><div class=\"w0\"><dt>Use when</dt><dd>any data from outside</dd></div><div class=\"w1\"><dt>Skip when</dt><dd>trusting it “because it came from our database”</dd></div><div class=\"w2\"><dt>Breaks when</dt><dd>sinks such as innerHTML, shell, raw SQL</dd></div><div class=\"w3\"><dt>Never forget</dt><dd>the server enforces</dd></div><div class=\"w4\"><dt>Related</dt><dd>Modules <a href=\"@@M16@@\">16</a>, <a href=\"@@M29@@\">29</a>, <a href=\"@@M35@@\">35</a></dd></div></dl></div>",
+"interview": [],
+"subs": [],
+"lists": []
+},
+{
+"id": "interview-questions-answered",
+"title": "Interview questions, answered",
+"html": "<h3 id=\"interview-questions-answered-is-client-side-validation-a-security-control\">Is client-side validation a security control?</h3>\n<p>No; it is only for usability.</p>\n<h3 id=\"interview-questions-answered-does-https-prevent-xss-or-injection\">Does HTTPS prevent XSS or injection?</h3>\n<p>No. It protects data in transit, not your code.</p>\n<h3 id=\"interview-questions-answered-how-would-you-secure-a-comment-box\">How would you secure a comment box?</h3>\n<p>Length limits, store as text, encode on output, CSP, rate limit, moderation.</p>",
+"interview": [],
+"subs": [
+[
+"interview-questions-answered-is-client-side-validation-a-security-control",
+"Is client-side validation a security control?"
+],
+[
+"interview-questions-answered-does-https-prevent-xss-or-injection",
+"Does HTTPS prevent XSS or injection?"
+],
+[
+"interview-questions-answered-how-would-you-secure-a-comment-box",
+"How would you secure a comment box?"
+]
+],
+"lists": []
+},
+{
+"id": "worked-problems",
+"title": "Worked problems",
+"html": "<p><b>P1. A search page shows <code>&lt;script&gt;</code> from the URL.</b> Reflected XSS: encode output.</p>\n<p><b>P2. <code>?file=report.pdf</code> can read any file.</b> Resolve the path and require it to stay in the folder, or map ids to files.</p>\n<p><b>P3. “Fetch my avatar from a URL”.</b> SSRF risk: validate the address, no redirects to private ranges, size and time limits.</p>",
+"interview": [],
+"subs": [],
+"lists": []
+},
+{
+"id": "one-page-rule-sheet",
+"title": "One-page rule sheet",
+"html": "<div class=\"scroll\"><table class=\"keyed\"><tbody><tr><th scope=\"row\">Input</th><td>untrusted, always.</td></tr><tr><th scope=\"row\">Output</th><td>encode for context.</td></tr><tr><th scope=\"row\">SQL</th><td>parameters.</td></tr><tr><th scope=\"row\">Cookies</th><td>HttpOnly, Secure, SameSite.</td></tr><tr><th scope=\"row\">CSRF</th><td>token or origin check.</td></tr><tr><th scope=\"row\">CORS</th><td>exact origins.</td></tr><tr><th scope=\"row\">AuthZ</th><td>per object, on server.</td></tr><tr><th scope=\"row\">SSRF</th><td>allow-list destinations.</td></tr><tr><th scope=\"row\">Deps</th><td>lock, audit, update.</td></tr><tr><th scope=\"row\">Testing</th><td>only with permission.</td></tr></tbody></table></div>",
+"interview": [],
+"subs": [],
+"lists": []
+},
+{
+"id": "self-test",
+"title": "Self-test",
+"html": "<ol><li>What makes two URLs the same origin?</li><li>Is CORS a server firewall?</li><li>Stored XSS means?</li><li>What does SameSite help against?</li><li>Fix for SQL injection?</li><li>What is SSRF?</li><li>What is path traversal?</li><li>Does CSP replace encoding?</li><li>Most common serious class?</li><li>Where is validation enforced?</li></ol>\n<h3 id=\"self-test-key\">Key</h3>\n<ol><li>Scheme, host, port.</li><li>No.</li><li>The payload is saved and served to others.</li><li>CSRF.</li><li>Parameterised queries.</li><li>Making the server request attacker-chosen addresses.</li><li>Escaping a folder with relative paths.</li><li>No.</li><li>Broken access control.</li><li>On the server.</li></ol>",
+"interview": [],
+"subs": [
+[
+"self-test-key",
+"Key"
+]
+],
+"lists": [
+[
+"What makes two URLs the same origin?",
+"Is CORS a server firewall?",
+"Stored XSS means?",
+"What does SameSite help against?",
+"Fix for SQL injection?",
+"What is SSRF?",
+"What is path traversal?",
+"Does CSP replace encoding?",
+"Most common serious class?",
+"Where is validation enforced?"
+],
+[
+"Scheme, host, port.",
+"No.",
+"The payload is saved and served to others.",
+"CSRF.",
+"Parameterised queries.",
+"Making the server request attacker-chosen addresses.",
+"Escaping a folder with relative paths.",
+"No.",
+"Broken access control.",
+"On the server."
+]
+]
+},
+{
+"id": "mini-project",
+"title": "Mini project",
+"html": "<p><b>Audit your own LinkVault</b> against this module and write findings with fixes.</p>\n<p><b>Stretch goals:</b> (1) add CSP without breaking the app; (2) tests for another user’s object; (3) dependency audit in CI; (4) practise on a deliberately vulnerable lab such as OWASP Juice Shop, run locally.</p>",
+"interview": [],
+"subs": [],
+"lists": []
+},
+{
+"id": "where-this-plugs-into-the-series",
+"title": "Where this plugs into the series",
+"html": "<div class=\"scroll\"><table><thead><tr><th>Idea here</th><th>Becomes</th><th>Volume</th></tr></thead><tbody><tr><td>Sessions</td><td>authentication</td><td>29</td></tr><tr><td>Secrets, supply chain</td><td>system security</td><td>35</td></tr><tr><td>Network attacks</td><td>network security</td><td>17</td></tr><tr><td>Headers</td><td>HTTP</td><td>15</td></tr></tbody></table></div>",
+"interview": [],
+"subs": [],
+"lists": []
+}
+]
+}

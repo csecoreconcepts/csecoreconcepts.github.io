@@ -1,0 +1,157 @@
+{
+"module": 31,
+"sections": [
+{
+"id": "how-to-use-this-module",
+"title": "How to use this module",
+"html": "<p>It hardens the API of <span class=\"see\">→ Module <a href=\"@@M28@@\">28</a></span> and data of <span class=\"see\">→ Module <a href=\"@@M30@@\">30</a></span>; testing and Git basics are in <span class=\"see\">→ Module <a href=\"@@M26@@\">26</a></span>, deployment in <span class=\"see\">→ Module <a href=\"@@M32@@\">32</a></span>.</p>\n<div class=\"scroll\"><table><thead><tr><th>You are asked...</th><th>Go to</th></tr></thead><tbody><tr><td>what to test</td><td>Testing</td></tr><tr><td>what to log</td><td>Logs, metrics, traces</td></tr><tr><td>do slow work later</td><td>Queues and jobs</td></tr><tr><td>retry safely</td><td>Timeouts and retries</td></tr><tr><td>one service is down</td><td>Protecting yourself</td></tr><tr><td>production is broken</td><td>Debugging</td></tr></tbody></table></div>",
+"interview": [],
+"subs": [],
+"lists": []
+},
+{
+"id": "testing",
+"title": "Testing",
+"html": "<div class=\"scroll\"><table><thead><tr><th>Level</th><th>Tests</th><th>Speed</th></tr></thead><tbody><tr><td>unit</td><td>one function or class</td><td>very fast</td></tr><tr><td>integration</td><td>with a real database or queue</td><td>medium</td></tr><tr><td>end to end</td><td>through the running system</td><td>slow, flaky</td></tr></tbody></table></div>\n<p>Many unit tests, a good set of integration tests, few end-to-end ones. Shape a test as <b>arrange, act, assert</b>; test behaviour and edge cases (empty, huge, duplicate, unauthorised), not private details.</p>\n<figure class=\"code\" data-lang=\"bash\"><figcaption><b>Node’s built-in runner catches a real bug</b><span>testrun.sh</span></figcaption><pre tabindex=\"0\"><code>node --test --test-reporter=tap slug.test.js <span class=\"m\">2</span>&gt;&amp;<span class=\"m\">1</span> | grep -E <span class=\"s2\">\"^(ok|not ok)|actual:|expected:|^# (pass|fail)\"</span></code></pre><div class=\"out\"><b>Real output</b><pre tabindex=\"0\">ok 1 - spaces become dashes\nnot ok 2 - no trailing dash\n  expected: 'hello'\n  actual: 'hello-'\n# pass 1\n# fail 1</pre></div></figure>\n<p>The second test failed: punctuation leaves a trailing dash. The fix is to trim dashes after replacing. Write the failing test first when fixing a bug.</p>\n<figure class=\"code\" data-lang=\"python\" data-run><figcaption><b>Replace the outside world with a fake</b><span>fake.py</span></figcaption><pre tabindex=\"0\"><code><span class=\"kn\">import</span> <span class=\"nn\">unittest</span>, <span class=\"nn\">sys</span>\n<span class=\"k\">def</span> <span class=\"nf\">welcome</span>(user, send):\n    send(user[<span class=\"s2\">\"email\"</span>], <span class=\"s2\">\"Welcome \"</span> + user[<span class=\"s2\">\"name\"</span>])\n    <span class=\"k\">return</span> <span class=\"kc\">True</span>\n<span class=\"k\">class</span> <span class=\"nc\">T</span>(unittest.TestCase):\n    <span class=\"k\">def</span> <span class=\"nf\">test_sends_one_mail</span>(<span class=\"bp\">self</span>):\n        box = []                                   <span class=\"c1\"># a fake mail server</span>\n        welcome({<span class=\"s2\">\"email\"</span>: <span class=\"s2\">\"a@x.in\"</span>, <span class=\"s2\">\"name\"</span>: <span class=\"s2\">\"Asha\"</span>}, <span class=\"k\">lambda</span> *m: box.append(m))\n        <span class=\"bp\">self</span>.assertEqual(box, [(<span class=\"s2\">\"a@x.in\"</span>, <span class=\"s2\">\"Welcome Asha\"</span>)])\nr = unittest.TextTestRunner(stream=sys.stdout).run(unittest.defaultTestLoader.loadTestsFromTestCase(T))</code></pre><div class=\"out\"><b>Real output</b><pre tabindex=\"0\">.\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK</pre></div></figure>\n<p>Coverage shows what never ran; it does not show that assertions are meaningful. Use a real database in integration tests (a container, or a throwaway schema), and make tests independent of order and time.</p>\n<div class=\"box interview k\"><b>Say this in an interview</b><blockquote>I write unit tests for logic, integration tests against a real database for queries, and a few end-to-end checks of the main journeys.</blockquote><p class=\"next\"><b>Expect next:</b> Mock versus fake? How do you handle flaky tests?</p></div>",
+"interview": [
+[
+"I write unit tests for logic, integration tests against a real database for queries, and a few end-to-end checks of the main journeys.",
+"Mock versus fake? How do you handle flaky tests?"
+]
+],
+"subs": [],
+"lists": []
+},
+{
+"id": "logs-metrics-traces",
+"title": "Logs, metrics, traces",
+"html": "<div class=\"scroll\"><table><thead><tr><th>Signal</th><th>Answers</th></tr></thead><tbody><tr><td>logs</td><td>what happened in this request</td></tr><tr><td>metrics</td><td>how much, how often, how slow</td></tr><tr><td>traces</td><td>where the time went across services</td></tr></tbody></table></div>\n<figure class=\"code\" data-lang=\"python\" data-run><figcaption><b>Structured logs with a request id and redaction</b><span>logs.py</span></figcaption><pre tabindex=\"0\"><code><span class=\"kn\">import</span> <span class=\"nn\">json</span>, <span class=\"nn\">contextvars</span>\nrid = contextvars.ContextVar(<span class=\"s2\">\"request_id\"</span>, default=<span class=\"s2\">\"-\"</span>)\nSECRET = {<span class=\"s2\">\"password\"</span>, <span class=\"s2\">\"token\"</span>, <span class=\"s2\">\"authorization\"</span>}\n<span class=\"k\">def</span> <span class=\"nf\">log</span>(event, **f):\n    safe = {k: (<span class=\"s2\">\"***\"</span> <span class=\"k\">if</span> k.lower() <span class=\"ow\">in</span> SECRET <span class=\"k\">else</span> v) <span class=\"k\">for</span> k, v <span class=\"ow\">in</span> f.items()}\n    <span class=\"nb\">print</span>(json.dumps({<span class=\"s2\">\"event\"</span>: event, <span class=\"s2\">\"request_id\"</span>: rid.get(), **safe}))\nrid.set(<span class=\"s2\">\"req-7f3a\"</span>)\nlog(<span class=\"s2\">\"login_attempt\"</span>, user=<span class=\"s2\">\"asha\"</span>, password=<span class=\"s2\">\"hunter2\"</span>)\nlog(<span class=\"s2\">\"db_query\"</span>, table=<span class=\"s2\">\"users\"</span>, ms=<span class=\"mi\">4</span>)\nlog(<span class=\"s2\">\"login_failed\"</span>, reason=<span class=\"s2\">\"bad_password\"</span>, status=<span class=\"mi\">401</span>)</code></pre><div class=\"out\"><b>Real output</b><pre tabindex=\"0\">{\"event\": \"login_attempt\", \"request_id\": \"req-7f3a\", \"user\": \"asha\", \"password\": \"***\"}\n{\"event\": \"db_query\", \"request_id\": \"req-7f3a\", \"table\": \"users\", \"ms\": 4}\n{\"event\": \"login_failed\", \"request_id\": \"req-7f3a\", \"reason\": \"bad_password\", \"status\": 401}</pre></div></figure>\n<p>Log in a structured form, give each request an id and pass it downstream, never log secrets or unneeded personal data. Watch <b>rate, errors, duration</b> for each endpoint, and alert on what users feel. Report percentiles (p95, p99), not only averages.</p>",
+"interview": [],
+"subs": [],
+"lists": []
+},
+{
+"id": "queues-and-jobs",
+"title": "Queues and jobs",
+"html": "<p>Do slow or unreliable work outside the request.</p>\n<figure class=\"fig k\"><ol class=\"chain\"><li>API writes job</li><li>queue</li><li>worker</li><li>success: acknowledge</li><li>failure: retry, then dead letter</li></ol><figcaption>The shape of background work.</figcaption></figure>\n<p>Most queues deliver <b>at least once</b>, so a job can run twice. Make consumers <b>idempotent</b>.</p>\n<figure class=\"code\" data-lang=\"python\" data-run><figcaption><b>A crash after sending, and a poisonous message</b><span>queue.py</span></figcaption><pre tabindex=\"0\"><code><span class=\"kn\">from</span> <span class=\"nn\">collections</span> <span class=\"kn\">import</span> deque\nqueue = deque([{<span class=\"s2\">\"id\"</span>: <span class=\"s2\">\"a\"</span>, <span class=\"s2\">\"tries\"</span>: <span class=\"mi\">0</span>}, {<span class=\"s2\">\"id\"</span>: <span class=\"s2\">\"b\"</span>, <span class=\"s2\">\"tries\"</span>: <span class=\"mi\">0</span>}, {<span class=\"s2\">\"id\"</span>: <span class=\"s2\">\"bad\"</span>, <span class=\"s2\">\"tries\"</span>: <span class=\"mi\">0</span>}])\ndone, sent, dead = <span class=\"nb\">set</span>(), [], []\ncrashed = <span class=\"kc\">False</span>\n<span class=\"k\">while</span> queue:\n    job = queue.popleft()\n    <span class=\"k\">try</span>:\n        <span class=\"k\">if</span> job[<span class=\"s2\">\"id\"</span>] == <span class=\"s2\">\"bad\"</span>: <span class=\"k\">raise</span> <span class=\"ne\">ValueError</span>(<span class=\"s2\">\"unparseable\"</span>)\n        <span class=\"k\">if</span> job[<span class=\"s2\">\"id\"</span>] <span class=\"ow\">not</span> <span class=\"ow\">in</span> done:                  <span class=\"c1\"># idempotent consumer</span>\n            sent.append(job[<span class=\"s2\">\"id\"</span>]); done.add(job[<span class=\"s2\">\"id\"</span>])\n        <span class=\"k\">if</span> job[<span class=\"s2\">\"id\"</span>] == <span class=\"s2\">\"b\"</span> <span class=\"ow\">and</span> <span class=\"ow\">not</span> crashed:\n            crashed = <span class=\"kc\">True</span>; <span class=\"k\">raise</span> <span class=\"ne\">ConnectionError</span>(<span class=\"s2\">\"crashed before acknowledging\"</span>)\n    <span class=\"k\">except</span> <span class=\"ne\">Exception</span> <span class=\"k\">as</span> e:\n        job[<span class=\"s2\">\"tries\"</span>] += <span class=\"mi\">1</span>\n        (queue <span class=\"k\">if</span> job[<span class=\"s2\">\"tries\"</span>] &lt; <span class=\"mi\">3</span> <span class=\"k\">else</span> dead).append(job)\n        <span class=\"nb\">print</span>(<span class=\"sa\">f</span><span class=\"s2\">\"</span><span class=\"si\">{</span>job[<span class=\"s1\">'id'</span>]<span class=\"si\">:</span><span class=\"s2\">4</span><span class=\"si\">}</span><span class=\"s2\"> attempt </span><span class=\"si\">{</span>job[<span class=\"s1\">'tries'</span>]<span class=\"si\">}</span><span class=\"s2\"> failed: </span><span class=\"si\">{</span>e<span class=\"si\">}</span><span class=\"s2\">\"</span>)\n<span class=\"nb\">print</span>(<span class=\"s2\">\"emails sent :\"</span>, sent)\n<span class=\"nb\">print</span>(<span class=\"s2\">\"dead letters:\"</span>, [j[<span class=\"s2\">\"id\"</span>] <span class=\"k\">for</span> j <span class=\"ow\">in</span> dead])</code></pre><div class=\"out\"><b>Real output</b><pre tabindex=\"0\">b    attempt 1 failed: crashed before acknowledging\nbad  attempt 1 failed: unparseable\nbad  attempt 2 failed: unparseable\nbad  attempt 3 failed: unparseable\nemails sent : ['a', 'b']\ndead letters: ['bad']</pre></div></figure>\n<p><code>b</code> was retried after the crash but not emailed twice. The check works here because the record and send happen in one process; a real system needs a stored unique key, and an email provider’s idempotency key if it offers one.</p>\n<p><b>Outbox pattern:</b> write the business row and the “to publish” row in one database transaction; a relay publishes it. This avoids “saved but never sent”.</p>\n<div class=\"scroll\"><table><thead><tr><th>Tool</th><th>Nature</th></tr></thead><tbody><tr><td>Redis-based (BullMQ, Celery)</td><td>simple job queues</td></tr><tr><td>RabbitMQ, SQS</td><td>message broker</td></tr><tr><td>Kafka</td><td>durable ordered log, replayable</td></tr></tbody></table></div>",
+"interview": [],
+"subs": [],
+"lists": []
+},
+{
+"id": "timeouts-and-retries",
+"title": "Timeouts and retries",
+"html": "<ul><li>Every network call needs a <b>timeout</b>.</li><li>Retry only errors likely to pass (timeouts, 503, 429), only idempotent actions, a few times.</li><li><b>Exponential backoff with jitter</b>, so clients do not return together.</li></ul>\n<figure class=\"code\" data-lang=\"python\" data-run><figcaption><b>Fixed upper bounds, random waits</b><span>retry.py</span></figcaption><pre tabindex=\"0\"><code><span class=\"kn\">import</span> <span class=\"nn\">random</span>\nrandom.seed(<span class=\"mi\">4</span>)\n<span class=\"k\">def</span> <span class=\"nf\">delays</span>(n, base=<span class=\"mf\">1.0</span>, cap=<span class=\"mf\">10.0</span>):\n    <span class=\"k\">return</span> [<span class=\"nb\">round</span>(random.uniform(<span class=\"mi\">0</span>, <span class=\"nb\">min</span>(cap, base * <span class=\"mi\">2</span>**i)), <span class=\"mi\">2</span>) <span class=\"k\">for</span> i <span class=\"ow\">in</span> <span class=\"nb\">range</span>(n)]\n<span class=\"nb\">print</span>(<span class=\"s2\">\"upper bounds    :\"</span>, [<span class=\"nb\">min</span>(<span class=\"mi\">10</span>, <span class=\"mi\">2</span>**i) <span class=\"k\">for</span> i <span class=\"ow\">in</span> <span class=\"nb\">range</span>(<span class=\"mi\">5</span>)])\n<span class=\"nb\">print</span>(<span class=\"s2\">\"client A, jitter:\"</span>, delays(<span class=\"mi\">5</span>))\n<span class=\"nb\">print</span>(<span class=\"s2\">\"client B, jitter:\"</span>, delays(<span class=\"mi\">5</span>))</code></pre><div class=\"out\"><b>Real output</b><pre tabindex=\"0\">upper bounds    : [1, 2, 4, 8, 10]\nclient A, jitter: [0.24, 0.21, 1.58, 1.24, 0.67]\nclient B, jitter: [0.4, 1.84, 3.2, 6.12, 2.22]</pre></div></figure>\n<p>Retries at every layer multiply: three layers of three attempts is 27 calls.</p>",
+"interview": [],
+"subs": [],
+"lists": []
+},
+{
+"id": "protecting-yourself",
+"title": "Protecting yourself",
+"html": "<figure class=\"code\" data-lang=\"python\" data-run><figcaption><b>A circuit breaker stops calling a dead service</b><span>breaker.py</span></figcaption><pre tabindex=\"0\"><code><span class=\"k\">class</span> <span class=\"nc\">Breaker</span>:\n    <span class=\"k\">def</span> <span class=\"fm\">__init__</span>(<span class=\"bp\">self</span>, limit=<span class=\"mi\">3</span>, cool=<span class=\"mi\">10</span>):\n        <span class=\"bp\">self</span>.fails, <span class=\"bp\">self</span>.opened, <span class=\"bp\">self</span>.limit, <span class=\"bp\">self</span>.cool = <span class=\"mi\">0</span>, <span class=\"kc\">None</span>, limit, cool\n    <span class=\"k\">def</span> <span class=\"nf\">call</span>(<span class=\"bp\">self</span>, fn, now):\n        <span class=\"k\">if</span> <span class=\"bp\">self</span>.opened <span class=\"ow\">is</span> <span class=\"ow\">not</span> <span class=\"kc\">None</span> <span class=\"ow\">and</span> now - <span class=\"bp\">self</span>.opened &lt; <span class=\"bp\">self</span>.cool:\n            <span class=\"k\">return</span> <span class=\"s2\">\"rejected fast\"</span>\n        <span class=\"k\">try</span>:\n            out = fn(); <span class=\"bp\">self</span>.fails, <span class=\"bp\">self</span>.opened = <span class=\"mi\">0</span>, <span class=\"kc\">None</span>; <span class=\"k\">return</span> out\n        <span class=\"k\">except</span> <span class=\"ne\">TimeoutError</span>:\n            <span class=\"bp\">self</span>.fails += <span class=\"mi\">1</span>\n            <span class=\"k\">if</span> <span class=\"bp\">self</span>.fails &gt;= <span class=\"bp\">self</span>.limit: <span class=\"bp\">self</span>.opened = now\n            <span class=\"k\">return</span> <span class=\"s2\">\"timeout\"</span>\n<span class=\"k\">def</span> <span class=\"nf\">down</span>(): <span class=\"k\">raise</span> <span class=\"ne\">TimeoutError</span>\nb = Breaker()\n<span class=\"k\">for</span> t <span class=\"ow\">in</span> <span class=\"nb\">range</span>(<span class=\"mi\">6</span>): <span class=\"nb\">print</span>(<span class=\"sa\">f</span><span class=\"s2\">\"t=</span><span class=\"si\">{</span>t<span class=\"si\">:</span><span class=\"s2\">2</span><span class=\"si\">}</span><span class=\"s2\"> </span><span class=\"si\">{</span>b.call(down, t)<span class=\"si\">}</span><span class=\"s2\">\"</span>)\n<span class=\"nb\">print</span>(<span class=\"sa\">f</span><span class=\"s2\">\"t=20 </span><span class=\"si\">{</span>b.call(<span class=\"k\">lambda</span>: <span class=\"s1\">'ok, breaker closed again'</span>, <span class=\"mi\">20</span>)<span class=\"si\">}</span><span class=\"s2\">\"</span>)</code></pre><div class=\"out\"><b>Real output</b><pre tabindex=\"0\">t= 0 timeout\nt= 1 timeout\nt= 2 timeout\nt= 3 rejected fast\nt= 4 rejected fast\nt= 5 rejected fast\nt=20 ok, breaker closed again</pre></div></figure>\n<p>After three failures it rejects at once, giving the dependency room; later one trial closes it. A full breaker allows one trial in a half-open state; this small version does not limit concurrent trials.</p>\n<p>Also: <b>bulkheads</b> (separate pools), <b>load shedding</b>, sensible <b>fallbacks</b>, health checks (<em>alive</em> versus <em>ready</em>) and <b>graceful shutdown</b>: stop accepting, finish in-flight work, close connections.</p>\n<div class=\"box cricket k\"><b>Cricket</b><p>Backoff is a bowler resting between overs; a circuit breaker is taking off a bowler who is being hit for six every ball.</p></div>",
+"interview": [],
+"subs": [],
+"lists": []
+},
+{
+"id": "debugging",
+"title": "Debugging",
+"html": "<figure class=\"fig k\"><ol class=\"chain\"><li>reproduce</li><li>read the whole error</li><li>find the last change</li><li>narrow by halves</li><li>fix the cause</li><li>add a test</li></ol><figcaption>A loop that works.</figcaption></figure>\n<p>Use a debugger (<code>node --inspect</code>, <code>pdb</code>, <code>gdb</code>), <code>git bisect</code> (<span class=\"see\">→ Module <a href=\"@@M26@@\">26</a></span>), and logs with the request id.</p>\n<div class=\"scroll\"><table><thead><tr><th>Symptom</th><th>Look at</th></tr></thead><tbody><tr><td>memory grows</td><td>caches and listeners never freed</td></tr><tr><td>slow only sometimes</td><td>p99, locks, pool exhaustion, GC</td></tr><tr><td>hangs</td><td>a call with no timeout; deadlock</td></tr><tr><td>works locally only</td><td>config, versions, data size</td></tr></tbody></table></div>\n<p><b>Incident:</b> mitigate first (roll back, turn off the feature), then diagnose, then write a <b>blameless</b> review with actions.</p>\n<div class=\"weapon k\"><h4>When to use it: Retry</h4><dl><div class=\"w0\"><dt>Use when</dt><dd>brief, transient faults</dd></div><div class=\"w1\"><dt>Skip when</dt><dd>the action is not idempotent</dd></div><div class=\"w2\"><dt>Breaks when</dt><dd>no backoff, no cap</dd></div><div class=\"w3\"><dt>Never forget</dt><dd>retries multiply across layers</dd></div><div class=\"w4\"><dt>Related</dt><dd>Modules <a href=\"@@M28@@\">28</a>, <a href=\"@@M37@@\">37</a></dd></div></dl></div>",
+"interview": [],
+"subs": [],
+"lists": []
+},
+{
+"id": "interview-questions-answered",
+"title": "Interview questions, answered",
+"html": "<h3 id=\"interview-questions-answered-exactly-once-delivery\">Exactly-once delivery?</h3>\n<p>In general not guaranteed end to end; combine at-least-once delivery with idempotent processing.</p>\n<h3 id=\"interview-questions-answered-liveness-versus-readiness\">Liveness versus readiness?</h3>\n<p>Liveness: restart me if this fails. Readiness: do not send me traffic yet.</p>\n<h3 id=\"interview-questions-answered-what-is-a-flaky-test-and-what-do-you-do\">What is a flaky test and what do you do?</h3>\n<p>One that changes result without a code change; find the hidden time, order or network dependency rather than rerun.</p>",
+"interview": [],
+"subs": [
+[
+"interview-questions-answered-exactly-once-delivery",
+"Exactly-once delivery?"
+],
+[
+"interview-questions-answered-liveness-versus-readiness",
+"Liveness versus readiness?"
+],
+[
+"interview-questions-answered-what-is-a-flaky-test-and-what-do-you-do",
+"What is a flaky test and what do you do?"
+]
+],
+"lists": []
+},
+{
+"id": "worked-problems",
+"title": "Worked problems",
+"html": "<p><b>P1. Signup is slow because of email.</b> Store the user, queue the mail, answer at once.</p>\n<p><b>P2. All requests hang when a partner API is down.</b> No timeout: they hold connections. Add timeout, breaker, fallback.</p>\n<p><b>P3. A job runs forever in a loop.</b> A bad message with unlimited retries: cap attempts, dead letter, alert.</p>",
+"interview": [],
+"subs": [],
+"lists": []
+},
+{
+"id": "one-page-rule-sheet",
+"title": "One-page rule sheet",
+"html": "<div class=\"scroll\"><table class=\"keyed\"><tbody><tr><th scope=\"row\">Tests</th><td>many small, some real.</td></tr><tr><th scope=\"row\">Bug</th><td>test first.</td></tr><tr><th scope=\"row\">Logs</th><td>structured, with id, no secrets.</td></tr><tr><th scope=\"row\">Alerts</th><td>what users feel.</td></tr><tr><th scope=\"row\">Queues</th><td>at least once.</td></tr><tr><th scope=\"row\">Consumers</th><td>idempotent.</td></tr><tr><th scope=\"row\">Calls</th><td>always time out.</td></tr><tr><th scope=\"row\">Retries</th><td>backoff, jitter, cap.</td></tr><tr><th scope=\"row\">Shutdown</th><td>drain first.</td></tr><tr><th scope=\"row\">Incident</th><td>mitigate, then explain.</td></tr></tbody></table></div>",
+"interview": [],
+"subs": [],
+"lists": []
+},
+{
+"id": "self-test",
+"title": "Self-test",
+"html": "<ol><li>Which tests should be most numerous?</li><li>What is a dead letter queue?</li><li>Why jitter?</li><li>What does a breaker do when open?</li><li>Three layers, three tries each: worst case calls?</li><li>What solves saved-but-not-published?</li><li>What should never be logged?</li><li>Why p99?</li><li>First step in debugging?</li><li>Why idempotent consumers?</li></ol>\n<h3 id=\"self-test-key\">Key</h3>\n<ol><li>Unit tests.</li><li>Where repeatedly failing messages go.</li><li>To stop synchronised retries.</li><li>Fails fast.</li><li>27.</li><li>The outbox pattern.</li><li>Passwords and tokens.</li><li>It shows the slow tail averages hide.</li><li>Reproduce.</li><li>Messages can arrive twice.</li></ol>",
+"interview": [],
+"subs": [
+[
+"self-test-key",
+"Key"
+]
+],
+"lists": [
+[
+"Which tests should be most numerous?",
+"What is a dead letter queue?",
+"Why jitter?",
+"What does a breaker do when open?",
+"Three layers, three tries each: worst case calls?",
+"What solves saved-but-not-published?",
+"What should never be logged?",
+"Why p99?",
+"First step in debugging?",
+"Why idempotent consumers?"
+],
+[
+"Unit tests.",
+"Where repeatedly failing messages go.",
+"To stop synchronised retries.",
+"Fails fast.",
+"27.",
+"The outbox pattern.",
+"Passwords and tokens.",
+"It shows the slow tail averages hide.",
+"Reproduce.",
+"Messages can arrive twice."
+]
+]
+},
+{
+"id": "mini-project",
+"title": "Mini project",
+"html": "<p>Give <b>LinkVault</b> a background job that fetches each saved page’s title.</p>\n<p><b>Stretch goals:</b> (1) retries with jitter and a dead letter list; (2) 10 tests including two integration tests; (3) request ids in logs; (4) graceful shutdown.</p>",
+"interview": [],
+"subs": [],
+"lists": []
+},
+{
+"id": "where-this-plugs-into-the-series",
+"title": "Where this plugs into the series",
+"html": "<div class=\"scroll\"><table><thead><tr><th>Idea here</th><th>Becomes</th><th>Volume</th></tr></thead><tbody><tr><td>Idempotency</td><td>APIs</td><td>28</td></tr><tr><td>Delivery guarantees</td><td>distributed systems</td><td>36</td></tr><tr><td>Queues, streams</td><td>system design</td><td>37</td></tr><tr><td>Health checks, rollback</td><td>deployment</td><td>32</td></tr></tbody></table></div>",
+"interview": [],
+"subs": [],
+"lists": []
+}
+]
+}

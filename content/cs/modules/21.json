@@ -1,0 +1,181 @@
+{
+"module": 21,
+"sections": [
+{
+"id": "how-to-use-this-module",
+"title": "How to use this module",
+"html": "<p>Data structures (<span class=\"see\">→ Module <a href=\"@@M3@@\">3</a></span>, <span class=\"see\">→ Module <a href=\"@@M4@@\">4</a></span>) organise data; this module organises <b>programs</b>. Examples are in C++ and Python (<span class=\"see\">→ Module <a href=\"@@M22@@\">22</a></span>, <span class=\"see\">→ Module <a href=\"@@M23@@\">23</a></span>). <b>Low-level design</b> rounds ask you to turn a description into classes; <b>SDLC</b> questions ask how software gets built.</p>\n<div class=\"scroll\"><table><thead><tr><th>You are asked...</th><th>Go to</th></tr></thead><tbody><tr><td>four pillars of OOP</td><td>Objects and the four ideas</td></tr><tr><td>virtual, overriding</td><td>Objects and the four ideas</td></tr><tr><td>SOLID with examples</td><td>SOLID</td></tr><tr><td>composition versus inheritance</td><td>Relationships</td></tr><tr><td>patterns</td><td>Design patterns</td></tr><tr><td>design a parking lot</td><td>Low-level design</td></tr><tr><td>Agile, code review, design docs</td><td>How teams build</td></tr></tbody></table></div>",
+"interview": [],
+"subs": [],
+"lists": []
+},
+{
+"id": "objects-and-the-four-ideas",
+"title": "Objects and the four ideas",
+"html": "<p>A <b>class</b> is a blueprint; an <b>object</b> is an instance with state and behaviour.</p>\n<div class=\"scroll\"><table><thead><tr><th>Idea</th><th>Meaning</th><th>Point of it</th></tr></thead><tbody><tr><td>encapsulation</td><td>private state, changed via methods</td><td>outsiders cannot break invariants</td></tr><tr><td>abstraction</td><td>expose what, hide how</td><td>callers depend on less</td></tr><tr><td>inheritance</td><td>a class extends another</td><td>reuse and substitution</td></tr><tr><td>polymorphism</td><td>one call, behaviour by actual type</td><td>new types, same callers</td></tr></tbody></table></div>\n<figure class=\"code\" data-lang=\"cpp\" data-run><figcaption><b>Runtime polymorphism, virtual destructors, and hiding</b><span>poly.cpp</span></figcaption><pre tabindex=\"0\"><code><span class=\"cp\">#include</span> <span class=\"cpf\">&lt;bits/stdc++.h&gt;</span>\n<span class=\"k\">using</span> <span class=\"k\">namespace</span> <span class=\"nn\">std</span>;\n<span class=\"k\">struct</span> <span class=\"nc\">Shot</span> { <span class=\"k\">virtual</span> <span class=\"kt\">int</span> <span class=\"nf\">runs</span>() <span class=\"k\">const</span> = <span class=\"mi\">0</span>; <span class=\"k\">virtual</span> ~Shot() { cout &lt;&lt; <span class=\"s\">\"~Shot \"</span>; } };\n<span class=\"k\">struct</span> <span class=\"nc\">Cover</span> : Shot { <span class=\"kt\">int</span> <span class=\"nf\">runs</span>() <span class=\"k\">const</span> <span class=\"k\">override</span> { <span class=\"k\">return</span> <span class=\"mi\">4</span>; } ~Cover() <span class=\"k\">override</span> { cout &lt;&lt; <span class=\"s\">\"~Cover \"</span>; } };\n<span class=\"k\">struct</span> <span class=\"nc\">Loft</span>  : Shot { <span class=\"kt\">int</span> <span class=\"nf\">runs</span>() <span class=\"k\">const</span> <span class=\"k\">override</span> { <span class=\"k\">return</span> <span class=\"mi\">6</span>; } };\n<span class=\"k\">struct</span> <span class=\"nc\">Base</span> { <span class=\"kt\">void</span> <span class=\"nf\">hello</span>() { cout &lt;&lt; <span class=\"s\">\"Base \"</span>; } <span class=\"k\">virtual</span> <span class=\"kt\">void</span> <span class=\"nf\">hi</span>() { cout &lt;&lt; <span class=\"s\">\"Base</span><span class=\"se\">\\n</span><span class=\"s\">\"</span>; } };\n<span class=\"k\">struct</span> <span class=\"nc\">Derived</span> : Base { <span class=\"kt\">void</span> <span class=\"nf\">hello</span>() { cout &lt;&lt; <span class=\"s\">\"Derived \"</span>; } <span class=\"kt\">void</span> <span class=\"nf\">hi</span>() <span class=\"k\">override</span> { cout &lt;&lt; <span class=\"s\">\"Derived</span><span class=\"se\">\\n</span><span class=\"s\">\"</span>; } };\n<span class=\"kt\">int</span> <span class=\"nf\">main</span>() {\n    { vector&lt;unique_ptr&lt;Shot&gt;&gt; v; v.push_back(make_unique&lt;Cover&gt;()); v.push_back(make_unique&lt;Loft&gt;());\n      <span class=\"kt\">int</span> total = <span class=\"mi\">0</span>; <span class=\"k\">for</span> (<span class=\"k\">auto</span>&amp; s : v) total += s-&gt;runs(); cout &lt;&lt; <span class=\"s\">\"total \"</span> &lt;&lt; total &lt;&lt; <span class=\"s\">\"</span><span class=\"se\">\\n</span><span class=\"s\">destroying: \"</span>; }\n    Derived d; Base&amp; b = d;\n    cout &lt;&lt; <span class=\"s\">\"</span><span class=\"se\">\\n</span><span class=\"s\">through a Base reference -&gt; non-virtual: \"</span>; b.hello(); cout &lt;&lt; <span class=\"s\">\" virtual: \"</span>; b.hi();\n}</code></pre><div class=\"out\"><b>Real output</b><pre tabindex=\"0\">total 10\ndestroying: ~Cover ~Shot ~Shot \nthrough a Base reference -&gt; non-virtual: Base  virtual: Derived</pre></div></figure>\n<p><code>Loft</code> inherits the base destructor behaviour and <code>Cover</code> adds its own; both print <code>~Shot</code> because the base destructor is <b>virtual</b>. Deleting a derived object through a base pointer without that is undefined behaviour in C++.</p>\n<ul><li><b>Overloading:</b> same name, different parameters, chosen at compile time.</li><li><b>Overriding:</b> a derived class replaces a virtual method, chosen at run time.</li><li><b>Abstract class:</b> cannot be instantiated; may hold state and code. <b>Interface:</b> a contract only.</li></ul>",
+"interview": [],
+"subs": [],
+"lists": []
+},
+{
+"id": "relationships",
+"title": "Relationships",
+"html": "<div class=\"scroll\"><table><thead><tr><th>Relationship</th><th>Reads as</th><th>Lifetime</th></tr></thead><tbody><tr><td>association</td><td>uses a</td><td>independent</td></tr><tr><td>aggregation</td><td>has a</td><td>part can outlive the whole</td></tr><tr><td>composition</td><td>owns a</td><td>part dies with the whole</td></tr><tr><td>inheritance</td><td>is a</td><td></td></tr></tbody></table></div>\n<p><b>Prefer composition to inheritance.</b> Inheritance ties a child to the parent’s internals and fixes the choice at compile time; composed parts can be swapped.</p>\n<div class=\"box pitfall k\"><b>Pitfall</b><p>“A square is a rectangle” fails in code if a rectangle promises independent width and height. Substitutability is about <b>behaviour</b>, not English.</p></div>\n<p>Aim for <b>high cohesion</b> (a class does one related job) and <b>low coupling</b> (it knows little about others).</p>",
+"interview": [],
+"subs": [],
+"lists": []
+},
+{
+"id": "solid",
+"title": "SOLID",
+"html": "<div class=\"scroll\"><table><thead><tr><th>Letter</th><th>Principle</th><th>Smell it cures</th></tr></thead><tbody><tr><td>S</td><td>single responsibility: one reason to change</td><td>a class that formats, saves and emails</td></tr><tr><td>O</td><td>open for extension, closed for modification</td><td>a growing <code>switch</code> on type</td></tr><tr><td>L</td><td>subtypes must be usable as their base</td><td>an override that throws “not supported”</td></tr><tr><td>I</td><td>small focused interfaces</td><td>implementing methods you do not need</td></tr><tr><td>D</td><td>depend on abstractions, inject them</td><td>business logic that constructs its own database</td></tr></tbody></table></div>\n<figure class=\"code\" data-lang=\"python\" data-run><figcaption><b>Dependency injection makes testing trivial</b><span>solid.py</span></figcaption><pre tabindex=\"0\"><code><span class=\"kn\">from</span> <span class=\"nn\">abc</span> <span class=\"kn\">import</span> ABC, abstractmethod\n<span class=\"k\">class</span> <span class=\"nc\">Notifier</span>(ABC):                      <span class=\"c1\"># depend on this, not on a concrete class</span>\n    <span class=\"nd\">@abstractmethod</span>\n    <span class=\"k\">def</span> <span class=\"nf\">send</span>(<span class=\"bp\">self</span>, to, text): ...\n<span class=\"k\">class</span> <span class=\"nc\">Email</span>(Notifier):\n    <span class=\"k\">def</span> <span class=\"nf\">send</span>(<span class=\"bp\">self</span>, to, text): <span class=\"k\">return</span> <span class=\"sa\">f</span><span class=\"s2\">\"email to </span><span class=\"si\">{</span>to<span class=\"si\">}</span><span class=\"s2\">: </span><span class=\"si\">{</span>text<span class=\"si\">}</span><span class=\"s2\">\"</span>\n<span class=\"k\">class</span> <span class=\"nc\">Fake</span>(Notifier):                     <span class=\"c1\"># test double</span>\n    <span class=\"k\">def</span> <span class=\"fm\">__init__</span>(<span class=\"bp\">self</span>): <span class=\"bp\">self</span>.sent = []\n    <span class=\"k\">def</span> <span class=\"nf\">send</span>(<span class=\"bp\">self</span>, to, text): <span class=\"bp\">self</span>.sent.append((to, text)); <span class=\"k\">return</span> <span class=\"s2\">\"ok\"</span>\n<span class=\"k\">class</span> <span class=\"nc\">SignUp</span>:\n    <span class=\"k\">def</span> <span class=\"fm\">__init__</span>(<span class=\"bp\">self</span>, notifier: Notifier): <span class=\"bp\">self</span>.notifier = notifier   <span class=\"c1\"># injected</span>\n    <span class=\"k\">def</span> <span class=\"nf\">register</span>(<span class=\"bp\">self</span>, email):\n        <span class=\"k\">if</span> <span class=\"s2\">\"@\"</span> <span class=\"ow\">not</span> <span class=\"ow\">in</span> email: <span class=\"k\">raise</span> <span class=\"ne\">ValueError</span>(<span class=\"s2\">\"bad email\"</span>)\n        <span class=\"k\">return</span> <span class=\"bp\">self</span>.notifier.send(email, <span class=\"s2\">\"welcome\"</span>)\n<span class=\"nb\">print</span>(SignUp(Email()).register(<span class=\"s2\">\"a@b.co\"</span>))\nfake = Fake(); SignUp(fake).register(<span class=\"s2\">\"x@y.z\"</span>); <span class=\"nb\">print</span>(<span class=\"s2\">\"test saw:\"</span>, fake.sent)</code></pre><div class=\"out\"><b>Real output</b><pre tabindex=\"0\">email to a@b.co: welcome\ntest saw: [('x@y.z', 'welcome')]</pre></div></figure>\n<p>Also: <b>DRY</b> (one source of truth, but a little duplication beats a wrong abstraction), <b>KISS</b>, <b>YAGNI</b> (do not build for an imagined future).</p>\n<div class=\"box interview k\"><b>Say this in an interview</b><blockquote>I keep each class to one job and depend on interfaces that are passed in, so behaviour can be extended or faked in tests without editing the code that uses it.</blockquote><p class=\"next\"><b>Expect next:</b> Give an example of violating Liskov. Dependency inversion versus injection? When is a pattern overkill?</p></div>",
+"interview": [
+[
+"I keep each class to one job and depend on interfaces that are passed in, so behaviour can be extended or faked in tests without editing the code that uses it.",
+"Give an example of violating Liskov. Dependency inversion versus injection? When is a pattern overkill?"
+]
+],
+"subs": [],
+"lists": []
+},
+{
+"id": "design-patterns",
+"title": "Design patterns",
+"html": "<div class=\"scroll\"><table><thead><tr><th>Family</th><th>Pattern</th><th>Use</th></tr></thead><tbody><tr><td>creational</td><td>factory</td><td>create by key without naming classes</td></tr><tr><td>creational</td><td>builder</td><td>many optional parameters</td></tr><tr><td>creational</td><td>singleton</td><td>one instance; hides global state, use sparingly</td></tr><tr><td>structural</td><td>adapter</td><td>make an interface fit</td></tr><tr><td>structural</td><td>decorator</td><td>add behaviour by wrapping</td></tr><tr><td>structural</td><td>facade</td><td>one simple front to a complex part</td></tr><tr><td>structural</td><td>proxy</td><td>stand-in: lazy, cached, guarded</td></tr><tr><td>behavioural</td><td>strategy</td><td>swap an algorithm</td></tr><tr><td>behavioural</td><td>observer</td><td>notify subscribers</td></tr><tr><td>behavioural</td><td>state</td><td>behaviour depends on state</td></tr><tr><td>behavioural</td><td>command</td><td>an action as an object: queue, undo</td></tr></tbody></table></div>\n<figure class=\"code\" data-lang=\"python\" data-run><figcaption><b>Five patterns, each in a few lines</b><span>patterns.py</span></figcaption><pre tabindex=\"0\"><code><span class=\"c1\"># Strategy, Observer, Factory, Decorator, State - in a few lines each</span>\n<span class=\"kn\">from</span> <span class=\"nn\">functools</span> <span class=\"kn\">import</span> wraps\nfees = {<span class=\"s2\">\"card\"</span>: <span class=\"k\">lambda</span> a: a * <span class=\"mf\">0.02</span>, <span class=\"s2\">\"upi\"</span>: <span class=\"k\">lambda</span> a: <span class=\"mi\">0</span>}           <span class=\"c1\"># strategy</span>\n<span class=\"nb\">print</span>(<span class=\"s2\">\"strategy :\"</span>, [fees[m](<span class=\"mi\">1000</span>) <span class=\"k\">for</span> m <span class=\"ow\">in</span> (<span class=\"s2\">\"card\"</span>, <span class=\"s2\">\"upi\"</span>)])\n<span class=\"k\">class</span> <span class=\"nc\">Match</span>:                                                       <span class=\"c1\"># observer</span>\n    <span class=\"k\">def</span> <span class=\"fm\">__init__</span>(<span class=\"bp\">self</span>): <span class=\"bp\">self</span>.subs = []\n    <span class=\"k\">def</span> <span class=\"nf\">wicket</span>(<span class=\"bp\">self</span>, who): [s(who) <span class=\"k\">for</span> s <span class=\"ow\">in</span> <span class=\"bp\">self</span>.subs]\nm = Match(); m.subs += [<span class=\"k\">lambda</span> w: <span class=\"nb\">print</span>(<span class=\"s2\">\"observer : board shows\"</span>, w, <span class=\"s2\">\"out\"</span>),\n                        <span class=\"k\">lambda</span> w: <span class=\"nb\">print</span>(<span class=\"s2\">\"observer : app notifies about\"</span>, w)]; m.wicket(<span class=\"s2\">\"Asha\"</span>)\nparsers = {}                                                       <span class=\"c1\"># factory / registry</span>\n<span class=\"k\">def</span> <span class=\"nf\">register</span>(ext): <span class=\"k\">return</span> <span class=\"k\">lambda</span> <span class=\"bp\">cls</span>: parsers.setdefault(ext, <span class=\"bp\">cls</span>)\n<span class=\"nd\">@register</span>(<span class=\"s2\">\"csv\"</span>)\n<span class=\"k\">class</span> <span class=\"nc\">Csv</span>:\n    <span class=\"k\">def</span> <span class=\"nf\">parse</span>(<span class=\"bp\">self</span>, s): <span class=\"k\">return</span> s.split(<span class=\"s2\">\",\"</span>)\n<span class=\"nb\">print</span>(<span class=\"s2\">\"factory  :\"</span>, parsers[<span class=\"s2\">\"csv\"</span>]().parse(<span class=\"s2\">\"4,6,1\"</span>))\n<span class=\"k\">def</span> <span class=\"nf\">logged</span>(f):                                                     <span class=\"c1\"># decorator</span>\n    <span class=\"nd\">@wraps</span>(f)\n    <span class=\"k\">def</span> <span class=\"nf\">inner</span>(*a): r = f(*a); <span class=\"nb\">print</span>(<span class=\"sa\">f</span><span class=\"s2\">\"decorator: </span><span class=\"si\">{</span>f.<span class=\"vm\">__name__</span><span class=\"si\">}{</span>a<span class=\"si\">}</span><span class=\"s2\"> = </span><span class=\"si\">{</span>r<span class=\"si\">}</span><span class=\"s2\">\"</span>); <span class=\"k\">return</span> r\n    <span class=\"k\">return</span> inner\nlogged(<span class=\"nb\">pow</span>)(<span class=\"mi\">2</span>, <span class=\"mi\">5</span>)\n<span class=\"k\">class</span> <span class=\"nc\">Order</span>:                                                       <span class=\"c1\"># state machine</span>\n    NEXT = {<span class=\"s2\">\"new\"</span>: {<span class=\"s2\">\"paid\"</span>}, <span class=\"s2\">\"paid\"</span>: {<span class=\"s2\">\"shipped\"</span>, <span class=\"s2\">\"refunded\"</span>}, <span class=\"s2\">\"shipped\"</span>: <span class=\"nb\">set</span>(), <span class=\"s2\">\"refunded\"</span>: <span class=\"nb\">set</span>()}\n    state = <span class=\"s2\">\"new\"</span>\n    <span class=\"k\">def</span> <span class=\"nf\">to</span>(<span class=\"bp\">self</span>, s):\n        <span class=\"k\">if</span> s <span class=\"ow\">not</span> <span class=\"ow\">in</span> <span class=\"bp\">self</span>.NEXT[<span class=\"bp\">self</span>.state]: <span class=\"k\">return</span> <span class=\"sa\">f</span><span class=\"s2\">\"refused </span><span class=\"si\">{</span><span class=\"bp\">self</span>.state<span class=\"si\">}</span><span class=\"s2\"> -&gt; </span><span class=\"si\">{</span>s<span class=\"si\">}</span><span class=\"s2\">\"</span>\n        <span class=\"bp\">self</span>.state = s; <span class=\"k\">return</span> s\no = Order(); <span class=\"nb\">print</span>(<span class=\"s2\">\"state    :\"</span>, o.to(<span class=\"s2\">\"shipped\"</span>), <span class=\"s2\">\"|\"</span>, o.to(<span class=\"s2\">\"paid\"</span>), <span class=\"s2\">\"|\"</span>, o.to(<span class=\"s2\">\"shipped\"</span>))</code></pre><div class=\"out\"><b>Real output</b><pre tabindex=\"0\">strategy : [20.0, 0]\nobserver : board shows Asha out\nobserver : app notifies about Asha\nfactory  : ['4', '6', '1']\ndecorator: pow(2, 5) = 32\nstate    : refused new -&gt; shipped | paid | shipped</pre></div></figure>\n<p>In languages with first-class functions several patterns shrink to passing a function. Name the <b>problem</b> before the pattern.</p>\n<div class=\"box cricket k\"><b>Cricket</b><p>A captain changing the field for each batter is strategy: the bowler and the game stay, the plan is swapped.</p></div>",
+"interview": [],
+"subs": [],
+"lists": []
+},
+{
+"id": "low-level-design",
+"title": "Low-level design",
+"html": "<ol><li><b>Clarify</b> requirements and scope: what must it do, what can wait?</li><li>List the <b>nouns</b> (candidate classes) and <b>verbs</b> (methods).</li><li>Draw relationships; decide who owns what.</li><li>Find what varies (pricing, matching rule) and put it behind an interface.</li><li>Handle <b>edge cases and concurrency</b>.</li><li>Write the core path in code.</li></ol>\n<figure class=\"fig k\"><div class=\"plate\"><img src=\"@@FIG@@t078.svg\" alt=\"Parking lot classes. New price rules add a class; Lot is untouched.\" loading=\"lazy\"></div><figcaption>Parking lot classes. New price rules add a class; Lot is untouched.</figcaption></figure>\n<figure class=\"code\" data-lang=\"cpp\" data-run><figcaption><b>A working core for the parking lot</b><span>parking.cpp</span></figcaption><pre tabindex=\"0\"><code><span class=\"cp\">#include</span> <span class=\"cpf\">&lt;bits/stdc++.h&gt;</span>\n<span class=\"k\">using</span> <span class=\"k\">namespace</span> <span class=\"nn\">std</span>;\n<span class=\"k\">enum</span> <span class=\"k\">class</span> <span class=\"nc\">Size</span> { Bike, Car, Bus };\n<span class=\"k\">struct</span> <span class=\"nc\">Spot</span> { <span class=\"kt\">int</span> id; Size size; <span class=\"kt\">bool</span> free = <span class=\"nb\">true</span>; };\n<span class=\"k\">struct</span> <span class=\"nc\">Ticket</span> { <span class=\"kt\">int</span> spot; <span class=\"kt\">int</span> in_hour; };\n<span class=\"k\">struct</span> <span class=\"nc\">Pricing</span> { <span class=\"k\">virtual</span> <span class=\"kt\">int</span> <span class=\"nf\">fee</span>(Size, <span class=\"kt\">int</span> hours) <span class=\"k\">const</span> = <span class=\"mi\">0</span>; <span class=\"k\">virtual</span> ~Pricing() = <span class=\"k\">default</span>; };\n<span class=\"k\">struct</span> <span class=\"nc\">Hourly</span> : Pricing { <span class=\"kt\">int</span> <span class=\"nf\">fee</span>(Size s, <span class=\"kt\">int</span> h) <span class=\"k\">const</span> <span class=\"k\">override</span> { <span class=\"k\">return</span> max(<span class=\"mi\">1</span>, h) * (<span class=\"mi\">10</span> &lt;&lt; (<span class=\"kt\">int</span>)s); } };\n<span class=\"k\">class</span> <span class=\"nc\">Lot</span> {\n    vector&lt;Spot&gt; spots; map&lt;string, Ticket&gt; open; <span class=\"k\">const</span> Pricing&amp; price; mutex m;\n<span class=\"k\">public</span>:\n    Lot(<span class=\"k\">const</span> Pricing&amp; p) : price(p) { <span class=\"kt\">int</span> id = <span class=\"mi\">0</span>; <span class=\"k\">for</span> (Size s : {Size::Bike, Size::Car, Size::Car, Size::Bus}) spots.push_back({++id, s}); }\n    optional&lt;<span class=\"kt\">int</span>&gt; park(<span class=\"k\">const</span> string&amp; plate, Size need, <span class=\"kt\">int</span> hour) {\n        lock_guard <span class=\"nf\">g</span>(m);                                  <span class=\"c1\">// two gates, one spot</span>\n        <span class=\"k\">if</span> (open.count(plate)) <span class=\"k\">return</span> nullopt;\n        <span class=\"k\">for</span> (<span class=\"k\">auto</span>&amp; s : spots) <span class=\"k\">if</span> (s.free &amp;&amp; s.size &gt;= need) { s.free = <span class=\"nb\">false</span>; open[plate] = {s.id, hour}; <span class=\"k\">return</span> s.id; }\n        <span class=\"k\">return</span> nullopt;\n    }\n    optional&lt;<span class=\"kt\">int</span>&gt; leave(<span class=\"k\">const</span> string&amp; plate, <span class=\"kt\">int</span> hour) {\n        lock_guard <span class=\"nf\">g</span>(m);\n        <span class=\"k\">auto</span> it = open.find(plate); <span class=\"k\">if</span> (it == open.end()) <span class=\"k\">return</span> nullopt;\n        Spot&amp; s = spots[it-&gt;second.spot - <span class=\"mi\">1</span>]; s.free = <span class=\"nb\">true</span>;\n        <span class=\"kt\">int</span> f = price.fee(s.size, hour - it-&gt;second.in_hour); open.erase(it); <span class=\"k\">return</span> f;\n    }\n};\n<span class=\"kt\">int</span> <span class=\"nf\">main</span>() {\n    Hourly rate; Lot lot(rate);\n    <span class=\"k\">for</span> (<span class=\"k\">auto</span> [p, s] : {pair{<span class=\"s\">\"K1\"</span>, Size::Car}, {<span class=\"s\">\"K2\"</span>, Size::Car}, {<span class=\"s\">\"K3\"</span>, Size::Car}, {<span class=\"s\">\"K4\"</span>, Size::Car}}) {\n        <span class=\"k\">auto</span> id = lot.park(p, s, <span class=\"mi\">9</span>); printf(<span class=\"s\">\"%s -&gt; %s</span><span class=\"se\">\\n</span><span class=\"s\">\"</span>, p, id ? (<span class=\"s\">\"spot \"</span> + to_string(*id)).c_str() : <span class=\"s\">\"full\"</span>);\n    }\n    printf(<span class=\"s\">\"K1 pays %d</span><span class=\"se\">\\n</span><span class=\"s\">unknown car: %s</span><span class=\"se\">\\n</span><span class=\"s\">\"</span>, *lot.leave(<span class=\"s\">\"K1\"</span>, <span class=\"mi\">12</span>), lot.leave(<span class=\"s\">\"ZZ\"</span>, <span class=\"mi\">12</span>) ? <span class=\"s\">\"charged\"</span> : <span class=\"s\">\"rejected\"</span>);\n}</code></pre><div class=\"out\"><b>Real output</b><pre tabindex=\"0\">K1 -&gt; spot 2\nK2 -&gt; spot 3\nK3 -&gt; spot 4\nK4 -&gt; full\nK1 pays 60\nunknown car: rejected</pre></div></figure>\n<p>The third car took the bus spot because <code>size &gt;= need</code> allows it. Ask the interviewer whether that is wanted: it is a requirement, not a coding detail. The mutex keeps two gates from assigning one spot (<span class=\"see\">→ Module <a href=\"@@M13@@\">13</a></span>).</p>\n<p>Practise the same steps on: elevator, library, chess, splitting expenses, a rate limiter, an LRU cache (<span class=\"see\">→ Module <a href=\"@@M3@@\">3</a></span>).</p>\n<div class=\"weapon k\"><h4>When to use it: Introduce an abstraction</h4><dl><div class=\"w0\"><dt>Use when</dt><dd>a second real variation exists or a test needs a fake</dd></div><div class=\"w1\"><dt>Skip when</dt><dd>only one implementation and no sign of another</dd></div><div class=\"w2\"><dt>Breaks when</dt><dd>wrong abstractions are harder to remove than duplication</dd></div><div class=\"w3\"><dt>Never forget</dt><dd>design for change you can name</dd></div><div class=\"w4\"><dt>Related</dt><dd>Modules <a href=\"@@M22@@\">22</a>, <a href=\"@@M28@@\">28</a>, <a href=\"@@M37@@\">37</a></dd></div></dl></div>",
+"interview": [],
+"subs": [],
+"lists": []
+},
+{
+"id": "life-cycle",
+"title": "Life cycle",
+"html": "<figure class=\"fig k\"><ol class=\"chain\"><li>requirements</li><li>design</li><li>build</li><li>test</li><li>release</li><li>operate and learn</li></ol><figcaption>Every method does these; they differ in how often.</figcaption></figure>\n<div class=\"scroll\"><table><thead><tr><th>Model</th><th>Idea</th><th>Fits</th></tr></thead><tbody><tr><td>waterfall</td><td>one pass, stage by stage</td><td>fixed, well understood work</td></tr><tr><td>iterative / Agile</td><td>small increments with feedback</td><td>changing needs</td></tr><tr><td>Scrum</td><td>fixed sprints; planning, daily sync, review, retrospective</td><td>teams needing rhythm</td></tr><tr><td>Kanban</td><td>continuous flow, limit work in progress</td><td>support and operations</td></tr></tbody></table></div>",
+"interview": [],
+"subs": [],
+"lists": []
+},
+{
+"id": "testing-levels",
+"title": "Testing levels",
+"html": "<p>Unit tests (one piece, fast), integration (pieces together), end to end (whole system, few). Many cheap ones, few expensive ones: the <b>test pyramid</b> (<span class=\"see\">→ Module <a href=\"@@M31@@\">31</a></span>). Writing a failing test first (<b>TDD</b>) is one disciplined way.</p>",
+"interview": [],
+"subs": [],
+"lists": []
+},
+{
+"id": "code-review",
+"title": "Code review",
+"html": "<p>Keep changes small and explain <b>why</b> in the description. As reviewer: correctness, edge cases, tests, readability, security, in that order; comment on the code, not the person; say which comments block. As author: review your own diff first.</p>",
+"interview": [],
+"subs": [],
+"lists": []
+},
+{
+"id": "design-documents",
+"title": "Design documents",
+"html": "<p>A short document before large work: <b>problem</b>, goals and non-goals, proposed design, alternatives considered, risks, rollout and rollback, open questions. Its value is disagreement while change is still cheap.</p>",
+"interview": [],
+"subs": [],
+"lists": []
+},
+{
+"id": "interview-questions-answered",
+"title": "Interview questions, answered",
+"html": "<h3 id=\"interview-questions-answered-why-is-singleton-criticised\">Why is singleton criticised?</h3>\n<p>It is hidden global state: tests interfere with each other and dependencies are invisible. Create one instance at start-up and pass it in.</p>\n<h3 id=\"interview-questions-answered-factory-versus-builder\">Factory versus builder?</h3>\n<p>Factory chooses <b>which</b> class; builder assembles <b>one</b> complex object step by step.</p>\n<h3 id=\"interview-questions-answered-what-is-technical-debt\">What is technical debt?</h3>\n<p>A shortcut that costs more later. It can be sensible if recorded and repaid; unrecorded debt just surprises.</p>",
+"interview": [],
+"subs": [
+[
+"interview-questions-answered-why-is-singleton-criticised",
+"Why is singleton criticised?"
+],
+[
+"interview-questions-answered-factory-versus-builder",
+"Factory versus builder?"
+],
+[
+"interview-questions-answered-what-is-technical-debt",
+"What is technical debt?"
+]
+],
+"lists": []
+},
+{
+"id": "worked-problems",
+"title": "Worked problems",
+"html": "<p><b>P1.</b> A method with <code>if type == \"pdf\" ... elif type == \"csv\"</code> repeated in three places: replace with one interface and a registry (O).</p>\n<p><b>P2.</b> <code>Penguin extends Bird</code> with <code>fly()</code> throwing: violates L; separate a <code>Flyer</code> capability.</p>\n<p><b>P3.</b> Undo in an editor: command pattern, each with <code>do</code> and <code>undo</code>, kept on a stack (<span class=\"see\">→ Module <a href=\"@@M3@@\">3</a></span>).</p>",
+"interview": [],
+"subs": [],
+"lists": []
+},
+{
+"id": "one-page-rule-sheet",
+"title": "One-page rule sheet",
+"html": "<div class=\"scroll\"><table class=\"keyed\"><tbody><tr><th scope=\"row\">Encapsulation</th><td>protect invariants.</td></tr><tr><th scope=\"row\">Polymorphism</th><td>virtual call by actual type.</td></tr><tr><th scope=\"row\">Base destructor</th><td>virtual when deleting via base.</td></tr><tr><th scope=\"row\">Composition</th><td>prefer over inheritance.</td></tr><tr><th scope=\"row\">S O L I D</th><td>one job, extend, substitute, small, inject.</td></tr><tr><th scope=\"row\">Strategy / state</th><td>swap algorithm / by state.</td></tr><tr><th scope=\"row\">Observer</th><td>publish to subscribers.</td></tr><tr><th scope=\"row\">LLD</th><td>clarify, nouns, vary, concurrency, code.</td></tr><tr><th scope=\"row\">Review</th><td>small change, say why.</td></tr></tbody></table></div>",
+"interview": [],
+"subs": [],
+"lists": []
+},
+{
+"id": "self-test",
+"title": "Self-test",
+"html": "<ol><li>Which idea lets you add a type without editing callers?</li><li>When must a C++ destructor be virtual?</li><li>Composition versus aggregation?</li><li>Which SOLID letter does a type switch usually break?</li><li>Which pattern wraps to add behaviour?</li><li>Which pattern suits undo?</li><li>Why inject dependencies?</li><li>What limits work in Kanban?</li><li>What goes in non-goals?</li><li>Overload versus override?</li></ol>\n<h3 id=\"self-test-key\">Key</h3>\n<ol><li>Polymorphism.</li><li>When objects are deleted through a base pointer.</li><li>Owned parts die with the whole, versus independent.</li><li>O.</li><li>Decorator.</li><li>Command.</li><li>To swap implementations, especially in tests.</li><li>A work-in-progress limit.</li><li>What the design deliberately will not do.</li><li>Compile-time by signature, versus run-time by type.</li></ol>",
+"interview": [],
+"subs": [
+[
+"self-test-key",
+"Key"
+]
+],
+"lists": [
+[
+"Which idea lets you add a type without editing callers?",
+"When must a C++ destructor be virtual?",
+"Composition versus aggregation?",
+"Which SOLID letter does a type switch usually break?",
+"Which pattern wraps to add behaviour?",
+"Which pattern suits undo?",
+"Why inject dependencies?",
+"What limits work in Kanban?",
+"What goes in non-goals?",
+"Overload versus override?"
+],
+[
+"Polymorphism.",
+"When objects are deleted through a base pointer.",
+"Owned parts die with the whole, versus independent.",
+"O.",
+"Decorator.",
+"Command.",
+"To swap implementations, especially in tests.",
+"A work-in-progress limit.",
+"What the design deliberately will not do.",
+"Compile-time by signature, versus run-time by type."
+]
+]
+},
+{
+"id": "mini-project",
+"title": "Mini project",
+"html": "<p>Design and code an <b>elevator system</b>: several lifts, requests from floors, a scheduling strategy.</p>\n<p><b>Stretch goals:</b> (1) two strategies behind one interface and a simulation comparing waits; (2) a state machine for doors and motion; (3) unit tests with a fake clock; (4) a one-page design document.</p>",
+"interview": [],
+"subs": [],
+"lists": []
+},
+{
+"id": "where-this-plugs-into-the-series",
+"title": "Where this plugs into the series",
+"html": "<div class=\"scroll\"><table><thead><tr><th>Idea here</th><th>Becomes</th><th>Volume</th></tr></thead><tbody><tr><td>Virtual dispatch</td><td>C++ internals</td><td>22</td></tr><tr><td>Dependency injection</td><td>testing backends</td><td>31</td></tr><tr><td>Middleware as a chain</td><td>Express</td><td>28</td></tr><tr><td>Observer</td><td>events, React state</td><td>27, 33</td></tr><tr><td>Design docs</td><td>system design interviews</td><td>37, 38</td></tr></tbody></table></div>",
+"interview": [],
+"subs": [],
+"lists": []
+}
+]
+}

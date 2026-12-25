@@ -1,0 +1,173 @@
+{
+"module": 30,
+"sections": [
+{
+"id": "how-to-use-this-module",
+"title": "How to use this module",
+"html": "<p>Theory is in <span class=\"see\">→ Module <a href=\"@@M18@@\">18</a></span> to <span class=\"see\">→ Module <a href=\"@@M20@@\">20</a></span>; here the database serves the API of <span class=\"see\">→ Module <a href=\"@@M28@@\">28</a></span>. PostgreSQL 16 and Redis examples ran against real servers. <b>MongoDB was not available, so no MongoDB query was run</b>; only the Mongoose validation ran.</p>\n<div class=\"scroll\"><table><thead><tr><th>You are asked...</th><th>Go to</th></tr></thead><tbody><tr><td>which database</td><td>Choosing</td></tr><tr><td>connection pool</td><td>Connections</td></tr><tr><td>N+1 queries, injection</td><td>Querying</td></tr><tr><td>ORM or SQL</td><td>ORMs</td></tr><tr><td>schema change without downtime</td><td>Migrations</td></tr><tr><td>MongoDB schema</td><td>MongoDB</td></tr><tr><td>caching with Redis</td><td>Redis</td></tr></tbody></table></div>",
+"interview": [],
+"subs": [],
+"lists": []
+},
+{
+"id": "choosing",
+"title": "Choosing",
+"html": "<div class=\"scroll\"><table><thead><tr><th>Store</th><th>Shape</th><th>Good for</th></tr></thead><tbody><tr><td>PostgreSQL</td><td>tables, constraints, joins, JSONB</td><td>most applications</td></tr><tr><td>MongoDB</td><td>documents</td><td>data read and written as one nested object</td></tr><tr><td>Redis</td><td>in-memory structures</td><td>cache, sessions, counters, rate limits</td></tr></tbody></table></div>\n<p>Start with PostgreSQL; add others for a measured reason.</p>",
+"interview": [],
+"subs": [],
+"lists": []
+},
+{
+"id": "connections",
+"title": "Connections",
+"html": "<p>Opening a connection costs a handshake, authentication and a server process.</p>\n<figure class=\"code\" data-lang=\"python\" data-run><figcaption><b>A hundred tiny queries, two ways</b><span>pooling.py</span></figcaption><pre tabindex=\"0\"><code><span class=\"kn\">import</span> <span class=\"nn\">psycopg</span>, <span class=\"nn\">time</span>\nDSN = <span class=\"s2\">\"host=/tmp port=5499 user=postgres dbname=postgres\"</span>\n<span class=\"k\">def</span> <span class=\"nf\">run</span>(reuse):\n    t = time.perf_counter()\n    conn = psycopg.connect(DSN) <span class=\"k\">if</span> reuse <span class=\"k\">else</span> <span class=\"kc\">None</span>\n    <span class=\"k\">for</span> _ <span class=\"ow\">in</span> <span class=\"nb\">range</span>(<span class=\"mi\">100</span>):\n        c = conn <span class=\"ow\">or</span> psycopg.connect(DSN)\n        c.execute(<span class=\"s2\">\"select 1\"</span>).fetchone(); c.commit()\n        <span class=\"k\">if</span> <span class=\"ow\">not</span> reuse: c.close()\n    <span class=\"k\">if</span> conn: conn.close()\n    <span class=\"k\">return</span> (time.perf_counter() - t) * <span class=\"mi\">10</span>\n<span class=\"nb\">print</span>(<span class=\"sa\">f</span><span class=\"s2\">\"new connection per query: </span><span class=\"si\">{</span>run(<span class=\"kc\">False</span>)<span class=\"si\">:</span><span class=\"s2\">6.2f</span><span class=\"si\">}</span><span class=\"s2\"> ms per query\"</span>)\n<span class=\"nb\">print</span>(<span class=\"sa\">f</span><span class=\"s2\">\"one reused connection   : </span><span class=\"si\">{</span>run(<span class=\"kc\">True</span>)<span class=\"si\">:</span><span class=\"s2\">6.2f</span><span class=\"si\">}</span><span class=\"s2\"> ms per query\"</span>)</code></pre><div class=\"out\"><b>Real output</b><pre tabindex=\"0\">new connection per query:   2.45 ms per query\none reused connection   :   0.18 ms per query</pre></div></figure>\n<p>A <b>pool</b> keeps connections open and lends them out. Size it modestly: the database has a limit, and <em>instances × pool size</em> must fit under it (PgBouncer helps). Always release in a <code>finally</code> block or a <code>with</code>.</p>",
+"interview": [],
+"subs": [],
+"lists": []
+},
+{
+"id": "querying",
+"title": "Querying",
+"html": "<figure class=\"code\" data-lang=\"python\" data-run><figcaption><b>The N+1 pattern, and injection</b><span>nplus1.py</span></figcaption><pre tabindex=\"0\"><code><span class=\"kn\">import</span> <span class=\"nn\">psycopg</span>\n<span class=\"k\">with</span> psycopg.connect(<span class=\"s2\">\"host=/tmp port=5499 user=postgres dbname=postgres\"</span>, autocommit=<span class=\"kc\">True</span>) <span class=\"k\">as</span> c:\n    c.execute(<span class=\"s2\">\"drop table if exists link, usr\"</span>)\n    c.execute(<span class=\"s2\">\"create table usr(id int primary key, name text not null)\"</span>)\n    c.execute(<span class=\"s2\">\"create table link(id serial primary key, usr_id int references usr, url text)\"</span>)\n    c.execute(<span class=\"s2\">\"insert into usr select g, 'user'||g from generate_series(1,50) g\"</span>)\n    c.execute(<span class=\"s2\">\"insert into link(usr_id,url) select g, '/x' from generate_series(1,50) g\"</span>)\n    n = <span class=\"mi\">1</span>\n    <span class=\"k\">for</span> (uid,) <span class=\"ow\">in</span> c.execute(<span class=\"s2\">\"select usr_id from link\"</span>).fetchall():\n        c.execute(<span class=\"s2\">\"select name from usr where id=</span><span class=\"si\">%s</span><span class=\"s2\">\"</span>, (uid,)); n += <span class=\"mi\">1</span>\n    <span class=\"nb\">print</span>(<span class=\"s2\">\"loop over rows :\"</span>, n, <span class=\"s2\">\"queries\"</span>)\n    rows = c.execute(<span class=\"s2\">\"select l.url, u.name from link l join usr u on u.id=l.usr_id\"</span>).fetchall()\n    <span class=\"nb\">print</span>(<span class=\"s2\">\"one join       : 1 query,\"</span>, <span class=\"nb\">len</span>(rows), <span class=\"s2\">\"rows\"</span>)\n\n    evil = <span class=\"s2\">\"x' or '1'='1\"</span>\n    <span class=\"nb\">print</span>(<span class=\"s2\">\"string-built   :\"</span>, <span class=\"nb\">len</span>(c.execute(<span class=\"sa\">f</span><span class=\"s2\">\"select * from usr where name='</span><span class=\"si\">{</span>evil<span class=\"si\">}</span><span class=\"s2\">'\"</span>).fetchall()), <span class=\"s2\">\"rows\"</span>)\n    <span class=\"nb\">print</span>(<span class=\"s2\">\"parameterised  :\"</span>, <span class=\"nb\">len</span>(c.execute(<span class=\"s2\">\"select * from usr where name=</span><span class=\"si\">%s</span><span class=\"s2\">\"</span>, (evil,)).fetchall()), <span class=\"s2\">\"rows\"</span>)</code></pre><div class=\"out\"><b>Real output</b><pre tabindex=\"0\">loop over rows : 51 queries\none join       : 1 query, 50 rows\nstring-built   : 50 rows\nparameterised  : 0 rows</pre></div></figure>\n<p>The loop cost one query per row; on a network each is a round trip. The injected string turned a lookup into “match everything”. <b>Parameters keep data out of the code</b>; they cannot stand in for table or column names, so allow-list those.</p>\n<ul><li>Select the columns you need; paginate (<span class=\"see\">→ Module <a href=\"@@M28@@\">28</a></span>).</li><li>Index what you filter and join on; read <code>EXPLAIN ANALYZE</code> (<span class=\"see\">→ Module <a href=\"@@M19@@\">19</a></span>).</li><li>Group writes that must succeed together in one short <b>transaction</b>; no network calls inside it (<span class=\"see\">→ Module <a href=\"@@M18@@\">18</a></span>).</li><li>Set statement timeouts.</li></ul>\n<div class=\"box interview k\"><b>Say this in an interview</b><blockquote>N+1 is one query for a list and then one for each item; I fix it with a join or a batched in-query.</blockquote><p class=\"next\"><b>Expect next:</b> How would you detect it? What does an ORM do by default?</p></div>",
+"interview": [
+[
+"N+1 is one query for a list and then one for each item; I fix it with a join or a batched in-query.",
+"How would you detect it? What does an ORM do by default?"
+]
+],
+"subs": [],
+"lists": []
+},
+{
+"id": "orms",
+"title": "ORMs",
+"html": "<div class=\"scroll\"><table><thead><tr><th></th><th>plain SQL</th><th>query builder</th><th>ORM</th></tr></thead><tbody><tr><td>example</td><td>pg, psycopg</td><td>Knex, Kysely</td><td>Prisma, Sequelize, SQLAlchemy</td></tr><tr><td>control</td><td>full</td><td>high</td><td>less</td></tr><tr><td>speed of writing CRUD</td><td>slow</td><td>medium</td><td>fast</td></tr></tbody></table></div>\n<p>An ORM is convenient and can hide N+1 and heavy queries: <b>log the SQL it sends</b>.</p>",
+"interview": [],
+"subs": [],
+"lists": []
+},
+{
+"id": "migrations",
+"title": "Migrations",
+"html": "<p>Schema changes are <b>versioned scripts</b> applied in order and recorded.</p>\n<figure class=\"code\" data-lang=\"python\" data-run><figcaption><b>A tiny migration runner: the second run does nothing</b><span>migrate.py</span></figcaption><pre tabindex=\"0\"><code><span class=\"kn\">import</span> <span class=\"nn\">psycopg</span>\nMIGRATIONS = [\n    (<span class=\"s2\">\"001_create\"</span>, <span class=\"s2\">\"create table bm(id serial primary key, url text not null)\"</span>),\n    (<span class=\"s2\">\"002_title\"</span>,  <span class=\"s2\">\"alter table bm add column title text\"</span>),\n]\n<span class=\"k\">with</span> psycopg.connect(<span class=\"s2\">\"host=/tmp port=5499 user=postgres dbname=postgres\"</span>) <span class=\"k\">as</span> c:\n    c.execute(<span class=\"s2\">\"drop table if exists bm, schema_migrations\"</span>)\n    c.execute(<span class=\"s2\">\"create table schema_migrations(name text primary key)\"</span>)\n    <span class=\"k\">for</span> attempt <span class=\"ow\">in</span> (<span class=\"mi\">1</span>, <span class=\"mi\">2</span>):\n        done = {r[<span class=\"mi\">0</span>] <span class=\"k\">for</span> r <span class=\"ow\">in</span> c.execute(<span class=\"s2\">\"select name from schema_migrations\"</span>)}\n        ran = []\n        <span class=\"k\">for</span> name, sql <span class=\"ow\">in</span> MIGRATIONS:\n            <span class=\"k\">if</span> name <span class=\"ow\">not</span> <span class=\"ow\">in</span> done:\n                <span class=\"k\">with</span> c.transaction():\n                    c.execute(sql)\n                    c.execute(<span class=\"s2\">\"insert into schema_migrations values (</span><span class=\"si\">%s</span><span class=\"s2\">)\"</span>, (name,))\n                ran.append(name)\n        <span class=\"nb\">print</span>(<span class=\"sa\">f</span><span class=\"s2\">\"run </span><span class=\"si\">{</span>attempt<span class=\"si\">}</span><span class=\"s2\">: applied </span><span class=\"si\">{</span>ran<span class=\"si\">}</span><span class=\"s2\">\"</span>)</code></pre><div class=\"out\"><b>Real output</b><pre tabindex=\"0\">run 1: applied ['001_create', '002_title']\nrun 2: applied []</pre></div></figure>\n<p>To change without downtime use <b>expand, then contract</b>:</p>\n<figure class=\"fig k\"><ol class=\"chain\"><li>add new column</li><li>write both</li><li>backfill in batches</li><li>read new</li><li>drop old</li></ol><figcaption>Old and new code can run at the same time.</figcaption></figure>\n<p><code>create index concurrently</code> avoids blocking writes (not inside a transaction). Have backups, and <b>test a restore</b>; an untested backup is a hope.</p>",
+"interview": [],
+"subs": [],
+"lists": []
+},
+{
+"id": "schema-design-habits",
+"title": "Schema design habits",
+"html": "<p>Keys, <code>not null</code>, <code>unique</code>, <code>check</code> and foreign keys in the database, not only in code; <code>timestamptz</code> for times; <code>numeric</code> for money; index foreign keys; normalise first, denormalise with a reason (<span class=\"see\">→ Module <a href=\"@@M18@@\">18</a></span>).</p>",
+"interview": [],
+"subs": [],
+"lists": []
+},
+{
+"id": "mongodb",
+"title": "MongoDB",
+"html": "<p>Collections hold JSON-like documents (up to 16 MB). The main decision: <b>embed or reference</b>.</p>\n<div class=\"scroll\"><table><thead><tr><th>Embed when</th><th>Reference when</th></tr></thead><tbody><tr><td>read together</td><td>grows without bound</td></tr><tr><td>few, bounded</td><td>shared by many parents</td></tr></tbody></table></div>\n<figure class=\"code\" data-lang=\"javascript\"><figcaption><b>Mongoose enforces a schema in application code (no server needed for this)</b><span>mongo.js</span></figcaption><pre tabindex=\"0\"><code><span class=\"kd\">const</span> <span class=\"nx\">mongoose</span> = <span class=\"nx\">require</span>(<span class=\"s1\">'mongoose'</span>);\n<span class=\"kd\">const</span> <span class=\"nx\">Link</span> = <span class=\"nx\">mongoose</span>.<span class=\"nx\">model</span>(<span class=\"s1\">'Link'</span>, <span class=\"ow\">new</span> <span class=\"nx\">mongoose</span>.<span class=\"nx\">Schema</span>({\n  <span class=\"nx\">url</span>: {<span class=\"nx\">type</span>: <span class=\"nb\">String</span>, <span class=\"nx\">required</span>: <span class=\"kc\">true</span>, <span class=\"nx\">match</span>: <span class=\"sr\">/^https?:/</span>},\n  <span class=\"nx\">tags</span>: [<span class=\"nb\">String</span>],\n  <span class=\"nx\">clicks</span>: {<span class=\"nx\">type</span>: <span class=\"nb\">Number</span>, <span class=\"k\">default</span>: <span class=\"mf\">0</span>, <span class=\"nx\">min</span>: <span class=\"mf\">0</span>},\n}));\n<span class=\"kd\">const</span> <span class=\"nx\">good</span> = <span class=\"ow\">new</span> <span class=\"nx\">Link</span>({<span class=\"nx\">url</span>: <span class=\"s1\">'https://a.com'</span>, <span class=\"nx\">tags</span>: [<span class=\"s1\">'cs'</span>], <span class=\"nx\">extra</span>: <span class=\"s1\">'dropped'</span>}).<span class=\"nx\">toObject</span>();\n<span class=\"ow\">delete</span> <span class=\"nx\">good</span>.<span class=\"nx\">_id</span>;\n<span class=\"nx\">console</span>.<span class=\"nx\">log</span>(<span class=\"nb\">JSON</span>.<span class=\"nx\">stringify</span>(<span class=\"nx\">good</span>));\n<span class=\"ow\">new</span> <span class=\"nx\">Link</span>({<span class=\"nx\">url</span>: <span class=\"s1\">'ftp://x'</span>, <span class=\"nx\">clicks</span>: -<span class=\"mf\">1</span>}).<span class=\"nx\">validate</span>().<span class=\"k\">catch</span>(<span class=\"nx\">err</span> =&gt; {\n  <span class=\"k\">for</span> (<span class=\"kd\">const</span> [<span class=\"nx\">field</span>, <span class=\"nx\">e</span>] <span class=\"k\">of</span> <span class=\"nb\">Object</span>.<span class=\"nx\">entries</span>(<span class=\"nx\">err</span>.<span class=\"nx\">errors</span>)) <span class=\"nx\">console</span>.<span class=\"nx\">log</span>(<span class=\"nx\">field</span>, <span class=\"s1\">'-&gt;'</span>, <span class=\"nx\">e</span>.<span class=\"nx\">kind</span>);\n});</code></pre><div class=\"out\"><b>Real output</b><pre tabindex=\"0\">{\"url\":\"https://a.com\",\"tags\":[\"cs\"],\"clicks\":0}\nurl -&gt; regexp\nclicks -&gt; min</pre></div></figure>\n<p>MongoDB does not require a schema, so the discipline is yours. It has indexes, an aggregation pipeline and multi-document transactions. Never pass request objects straight into a filter: <code>{\"password\": {\"$ne\": null}}</code> is <b>NoSQL injection</b>; check types first.</p>",
+"interview": [],
+"subs": [],
+"lists": []
+},
+{
+"id": "redis",
+"title": "Redis",
+"html": "<p>Data lives in memory; operations are fast and mostly single-threaded, so each command is atomic.</p>\n<figure class=\"code\" data-lang=\"javascript\"><figcaption><b>Cache-aside, atomic counter, lock and leaderboard against a real server</b><span>redisdemo.js</span></figcaption><pre tabindex=\"0\"><code><span class=\"kd\">const</span> {<span class=\"nx\">spawn</span>} = <span class=\"nx\">require</span>(<span class=\"s1\">'child_process'</span>);\n<span class=\"kd\">const</span> {<span class=\"nx\">createClient</span>} = <span class=\"nx\">require</span>(<span class=\"s1\">'redis'</span>);\n<span class=\"kd\">const</span> <span class=\"nx\">srv</span> = <span class=\"nx\">spawn</span>(<span class=\"s1\">'redis-server'</span>, [<span class=\"s1\">'--port'</span>, <span class=\"s1\">'6399'</span>, <span class=\"s1\">'--save'</span>, <span class=\"s1\">''</span>, <span class=\"s1\">'--appendonly'</span>, <span class=\"s1\">'no'</span>]);\n<span class=\"kd\">const</span> <span class=\"nx\">sleep</span> = <span class=\"nx\">ms</span> =&gt; <span class=\"ow\">new</span> <span class=\"nb\">Promise</span>(<span class=\"nx\">r</span> =&gt; <span class=\"nx\">setTimeout</span>(<span class=\"nx\">r</span>, <span class=\"nx\">ms</span>));\n(<span class=\"k\">async</span> () =&gt; {\n  <span class=\"k\">await</span> <span class=\"nx\">sleep</span>(<span class=\"mf\">700</span>);\n  <span class=\"kd\">const</span> <span class=\"nx\">r</span> = <span class=\"nx\">createClient</span>({<span class=\"nx\">url</span>: <span class=\"s1\">'redis://127.0.0.1:6399'</span>}); <span class=\"k\">await</span> <span class=\"nx\">r</span>.<span class=\"nx\">connect</span>();\n  <span class=\"kd\">let</span> <span class=\"nx\">dbReads</span> = <span class=\"mf\">0</span>;\n  <span class=\"k\">async</span> <span class=\"kd\">function</span> <span class=\"nx\">getUser</span>(<span class=\"nx\">id</span>) {                       <span class=\"c1\">// cache-aside</span>\n    <span class=\"kd\">const</span> <span class=\"nx\">hit</span> = <span class=\"k\">await</span> <span class=\"nx\">r</span>.<span class=\"nx\">get</span>(<span class=\"s1\">'user:'</span> + <span class=\"nx\">id</span>);\n    <span class=\"k\">if</span> (<span class=\"nx\">hit</span>) <span class=\"k\">return</span> <span class=\"nb\">JSON</span>.<span class=\"nx\">parse</span>(<span class=\"nx\">hit</span>);\n    <span class=\"nx\">dbReads</span>++; <span class=\"kd\">const</span> <span class=\"nx\">u</span> = {<span class=\"nx\">id</span>, <span class=\"nx\">name</span>: <span class=\"s1\">'Asha'</span>};\n    <span class=\"k\">await</span> <span class=\"nx\">r</span>.<span class=\"nx\">set</span>(<span class=\"s1\">'user:'</span> + <span class=\"nx\">id</span>, <span class=\"nb\">JSON</span>.<span class=\"nx\">stringify</span>(<span class=\"nx\">u</span>), {<span class=\"nx\">EX</span>: <span class=\"mf\">60</span>});\n    <span class=\"k\">return</span> <span class=\"nx\">u</span>;\n  }\n  <span class=\"k\">for</span> (<span class=\"kd\">let</span> <span class=\"nx\">i</span> = <span class=\"mf\">0</span>; <span class=\"nx\">i</span> &lt; <span class=\"mf\">5</span>; <span class=\"nx\">i</span>++) <span class=\"k\">await</span> <span class=\"nx\">getUser</span>(<span class=\"mf\">1</span>);\n  <span class=\"nx\">console</span>.<span class=\"nx\">log</span>(<span class=\"s1\">'5 requests, database reads:'</span>, <span class=\"nx\">dbReads</span>, <span class=\"s1\">' ttl:'</span>, <span class=\"k\">await</span> <span class=\"nx\">r</span>.<span class=\"nx\">ttl</span>(<span class=\"s1\">'user:1'</span>));\n  <span class=\"k\">await</span> <span class=\"nb\">Promise</span>.<span class=\"nx\">all</span>(<span class=\"nb\">Array</span>.<span class=\"kr\">from</span>({<span class=\"nx\">length</span>: <span class=\"mf\">100</span>}, () =&gt; <span class=\"nx\">r</span>.<span class=\"nx\">incr</span>(<span class=\"s1\">'views'</span>)));\n  <span class=\"nx\">console</span>.<span class=\"nx\">log</span>(<span class=\"s1\">'100 concurrent INCR -&gt;'</span>, <span class=\"k\">await</span> <span class=\"nx\">r</span>.<span class=\"nx\">get</span>(<span class=\"s1\">'views'</span>));\n  <span class=\"nx\">console</span>.<span class=\"nx\">log</span>(<span class=\"s1\">'lock 1:'</span>, <span class=\"k\">await</span> <span class=\"nx\">r</span>.<span class=\"nx\">set</span>(<span class=\"s1\">'lock'</span>, <span class=\"s1\">'a'</span>, {<span class=\"nx\">NX</span>: <span class=\"kc\">true</span>, <span class=\"nx\">PX</span>: <span class=\"mf\">5000</span>}),\n              <span class=\"s1\">' lock 2:'</span>, <span class=\"k\">await</span> <span class=\"nx\">r</span>.<span class=\"nx\">set</span>(<span class=\"s1\">'lock'</span>, <span class=\"s1\">'b'</span>, {<span class=\"nx\">NX</span>: <span class=\"kc\">true</span>, <span class=\"nx\">PX</span>: <span class=\"mf\">5000</span>}));\n  <span class=\"k\">await</span> <span class=\"nx\">r</span>.<span class=\"nx\">zAdd</span>(<span class=\"s1\">'runs'</span>, [{<span class=\"nx\">score</span>: <span class=\"mf\">82</span>, <span class=\"nx\">value</span>: <span class=\"s1\">'Gill'</span>}, {<span class=\"nx\">score</span>: <span class=\"mf\">117</span>, <span class=\"nx\">value</span>: <span class=\"s1\">'Kohli'</span>}]);\n  <span class=\"nx\">console</span>.<span class=\"nx\">log</span>(<span class=\"s1\">'leaderboard:'</span>, (<span class=\"k\">await</span> <span class=\"nx\">r</span>.<span class=\"nx\">zRange</span>(<span class=\"s1\">'runs'</span>, <span class=\"mf\">0</span>, -<span class=\"mf\">1</span>, {<span class=\"nx\">REV</span>: <span class=\"kc\">true</span>})).<span class=\"nx\">join</span>(<span class=\"s1\">', '</span>));\n  <span class=\"k\">await</span> <span class=\"nx\">r</span>.<span class=\"nx\">quit</span>(); <span class=\"nx\">srv</span>.<span class=\"nx\">kill</span>();\n})();</code></pre><div class=\"out\"><b>Real output</b><pre tabindex=\"0\">5 requests, database reads: 1  ttl: 60\n100 concurrent INCR -&gt; 100\nlock 1: OK  lock 2: null\nleaderboard: Kohli, Gill</pre></div></figure>\n<p><b>Cache-aside:</b> read the cache; on a miss read the database and fill it. On writes, update the database then <b>delete</b> the key. Give every key a lifetime. A simple <code>SET NX PX</code> lock is fine for avoiding duplicate work, not for guarding correctness without further care.</p>\n<div class=\"scroll\"><table><thead><tr><th>Problem</th><th>Cure</th></tr></thead><tbody><tr><td>stale data</td><td>delete on write; short TTL</td></tr><tr><td>many miss at once (stampede)</td><td>lock or refresh early</td></tr><tr><td>memory full</td><td>eviction policy such as LRU</td></tr><tr><td>restart</td><td>treat cache as disposable</td></tr></tbody></table></div>\n<div class=\"box cricket k\"><b>Cricket</b><p>The database is the official scorebook; Redis is the scoreboard. If the board resets, you repaint it from the book, never the reverse.</p></div>\n<div class=\"weapon k\"><h4>When to use it: Cache</h4><dl><div class=\"w0\"><dt>Use when</dt><dd>read often, changes rarely</dd></div><div class=\"w1\"><dt>Skip when</dt><dd>must be exactly current</dd></div><div class=\"w2\"><dt>Breaks when</dt><dd>no expiry, updating cache before database</dd></div><div class=\"w3\"><dt>Never forget</dt><dd>the database is the truth</dd></div><div class=\"w4\"><dt>Related</dt><dd>Modules <a href=\"@@M19@@\">19</a>, <a href=\"@@M37@@\">37</a></dd></div></dl></div>",
+"interview": [],
+"subs": [],
+"lists": []
+},
+{
+"id": "interview-questions-answered",
+"title": "Interview questions, answered",
+"html": "<h3 id=\"interview-questions-answered-sql-or-nosql-for-a-social-app\">SQL or NoSQL for a social app?</h3>\n<p>SQL by default: users, follows and posts are relational. Add specialised stores for feeds or search if measurements demand.</p>\n<h3 id=\"interview-questions-answered-why-can-a-bigger-pool-be-slower\">Why can a bigger pool be slower?</h3>\n<p>More concurrent queries contend for the same CPU, memory and locks.</p>\n<h3 id=\"interview-questions-answered-how-do-you-rename-a-column-safely\">How do you rename a column safely?</h3>\n<p>Expand and contract.</p>",
+"interview": [],
+"subs": [
+[
+"interview-questions-answered-sql-or-nosql-for-a-social-app",
+"SQL or NoSQL for a social app?"
+],
+[
+"interview-questions-answered-why-can-a-bigger-pool-be-slower",
+"Why can a bigger pool be slower?"
+],
+[
+"interview-questions-answered-how-do-you-rename-a-column-safely",
+"How do you rename a column safely?"
+]
+],
+"lists": []
+},
+{
+"id": "worked-problems",
+"title": "Worked problems",
+"html": "<p><b>P1. Ten app instances, pool 20, server limit 100.</b> 200 connections wanted: reduce the pool or add PgBouncer.</p>\n<p><b>P2. A page runs 201 queries.</b> A list of 100 with two lazy relations: load both with joins or two <code>IN</code> queries.</p>\n<p><b>P3. A profile shows the old name for an hour.</b> Cache not deleted on update.</p>",
+"interview": [],
+"subs": [],
+"lists": []
+},
+{
+"id": "one-page-rule-sheet",
+"title": "One-page rule sheet",
+"html": "<div class=\"scroll\"><table class=\"keyed\"><tbody><tr><th scope=\"row\">Default</th><td>PostgreSQL.</td></tr><tr><th scope=\"row\">Pool</th><td>small, always release.</td></tr><tr><th scope=\"row\">Parameters</th><td>never build SQL from input.</td></tr><tr><th scope=\"row\">N+1</th><td>join or batch.</td></tr><tr><th scope=\"row\">Transaction</th><td>short.</td></tr><tr><th scope=\"row\">Migration</th><td>versioned, expand then contract.</td></tr><tr><th scope=\"row\">Mongo</th><td>embed what is read together.</td></tr><tr><th scope=\"row\">Cache</th><td>delete on write, set TTL.</td></tr><tr><th scope=\"row\">ORM</th><td>watch its SQL.</td></tr><tr><th scope=\"row\">Backup</th><td>restore it once.</td></tr></tbody></table></div>",
+"interview": [],
+"subs": [],
+"lists": []
+},
+{
+"id": "self-test",
+"title": "Self-test",
+"html": "<ol><li>Why pool?</li><li>What stops injection?</li><li>Can a parameter be a table name?</li><li>What records applied migrations?</li><li>When embed in MongoDB?</li><li>Cache-aside on write?</li><li>Why is INCR safe?</li><li>What does <code>NX</code> do?</li><li>Type for money?</li><li>What is NoSQL injection?</li></ol>\n<h3 id=\"self-test-key\">Key</h3>\n<ol><li>Connecting is costly and connections are limited.</li><li>Parameterised queries.</li><li>No.</li><li>A migrations table.</li><li>Read together and bounded.</li><li>Update the database, delete the key.</li><li>Commands run atomically.</li><li>Set only if absent.</li><li>numeric.</li><li>Operators smuggled in as data.</li></ol>",
+"interview": [],
+"subs": [
+[
+"self-test-key",
+"Key"
+]
+],
+"lists": [
+[
+"Why pool?",
+"What stops injection?",
+"Can a parameter be a table name?",
+"What records applied migrations?",
+"When embed in MongoDB?",
+"Cache-aside on write?",
+"Why is INCR safe?",
+"What does <code>NX</code> do?",
+"Type for money?",
+"What is NoSQL injection?"
+],
+[
+"Connecting is costly and connections are limited.",
+"Parameterised queries.",
+"No.",
+"A migrations table.",
+"Read together and bounded.",
+"Update the database, delete the key.",
+"Commands run atomically.",
+"Set only if absent.",
+"numeric.",
+"Operators smuggled in as data."
+]
+]
+},
+{
+"id": "mini-project",
+"title": "Mini project",
+"html": "<p>Move <b>LinkVault to PostgreSQL</b> with migrations and a pool; cache the public list in Redis.</p>\n<p><b>Stretch goals:</b> (1) seed 100,000 rows and fix the slowest query with an index; (2) restore from a dump; (3) log every SQL statement and remove one N+1.</p>",
+"interview": [],
+"subs": [],
+"lists": []
+},
+{
+"id": "where-this-plugs-into-the-series",
+"title": "Where this plugs into the series",
+"html": "<div class=\"scroll\"><table><thead><tr><th>Idea here</th><th>Becomes</th><th>Volume</th></tr></thead><tbody><tr><td>Transactions</td><td>correctness</td><td>18</td></tr><tr><td>Indexes</td><td>performance</td><td>19</td></tr><tr><td>Caches, replicas</td><td>scaling</td><td>37</td></tr><tr><td>Job tables, outbox</td><td>reliability</td><td>31</td></tr></tbody></table></div>",
+"interview": [],
+"subs": [],
+"lists": []
+}
+]
+}

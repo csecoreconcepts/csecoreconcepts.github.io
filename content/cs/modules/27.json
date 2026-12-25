@@ -1,0 +1,181 @@
+{
+"module": 27,
+"sections": [
+{
+"id": "how-to-use-this-module",
+"title": "How to use this module",
+"html": "<p>This is the front end of the web. It uses <span class=\"see\">→ Module <a href=\"@@M25@@\">25</a></span> (the language), talks HTTP (<span class=\"see\">→ Module <a href=\"@@M15@@\">15</a></span>) and is the ground React stands on (<span class=\"see\">→ Module <a href=\"@@M33@@\">33</a></span>). Security of pages is in <span class=\"see\">→ Module <a href=\"@@M34@@\">34</a></span>. The experiments here ran in a real headless Chromium.</p>\n<div class=\"scroll\"><table><thead><tr><th>You are asked...</th><th>Go to</th></tr></thead><tbody><tr><td>semantic HTML, forms</td><td>HTML</td></tr><tr><td>box model, specificity</td><td>CSS basics</td></tr><tr><td>centre a div, responsive layout</td><td>Layout</td></tr><tr><td>event bubbling, delegation</td><td>Events</td></tr><tr><td>what happens to render a page</td><td>Rendering</td></tr><tr><td>localStorage versus cookie</td><td>Storage</td></tr><tr><td>make it accessible</td><td>Accessibility</td></tr></tbody></table></div>",
+"interview": [],
+"subs": [],
+"lists": []
+},
+{
+"id": "html",
+"title": "HTML",
+"html": "<figure class=\"code\" data-lang=\"\"><figcaption><b>Text</b><span></span></figcaption><pre tabindex=\"0\"><code>&lt;!doctype html&gt;\n&lt;html lang=\"en\"&gt;\n&lt;head&gt;&lt;meta charset=\"utf-8\"&gt;&lt;meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"&gt;\n      &lt;title&gt;LinkVault&lt;/title&gt;&lt;/head&gt;\n&lt;body&gt;\n  &lt;header&gt;&lt;nav&gt;...&lt;/nav&gt;&lt;/header&gt;\n  &lt;main&gt;&lt;article&gt;&lt;h1&gt;Saved links&lt;/h1&gt;&lt;/article&gt;&lt;/main&gt;\n  &lt;footer&gt;...&lt;/footer&gt;\n&lt;/body&gt;&lt;/html&gt;</code></pre></figure>\n<p><b>Semantic</b> elements (<code>header</code>, <code>nav</code>, <code>main</code>, <code>article</code>, <code>button</code>, <code>a</code>) carry meaning to browsers, search engines and screen readers. A <code>div</code> carries none.</p>",
+"interview": [],
+"subs": [],
+"lists": []
+},
+{
+"id": "forms",
+"title": "Forms",
+"html": "<figure class=\"code\" data-lang=\"\"><figcaption><b>Text</b><span></span></figcaption><pre tabindex=\"0\"><code>&lt;form method=\"post\" action=\"/links\"&gt;\n  &lt;label for=\"url\"&gt;Link&lt;/label&gt;\n  &lt;input id=\"url\" name=\"url\" type=\"url\" required&gt;\n  &lt;button type=\"submit\"&gt;Save&lt;/button&gt;\n&lt;/form&gt;</code></pre></figure>\n<p><code>name</code> is what gets sent; input types give validation and the right mobile keyboard. Client validation helps the user; <b>the server must validate again</b>, because anyone can send any request.</p>",
+"interview": [],
+"subs": [],
+"lists": []
+},
+{
+"id": "css-basics",
+"title": "CSS basics",
+"html": "<p>Every element is a box: content, padding, border, margin.</p>\n<figure class=\"code\" data-lang=\"python\" data-run><figcaption><b>What width means under each box-sizing</b><span>boxmodel.py</span></figcaption><pre tabindex=\"0\"><code><span class=\"kn\">from</span> <span class=\"nn\">playwright.sync_api</span> <span class=\"kn\">import</span> sync_playwright\nhtml = <span class=\"s2\">\"\"\"&lt;style&gt;div{width:200px;height:50px;padding:20px;border:5px solid;margin:10px}</span>\n<span class=\"s2\">#b{box-sizing:border-box}&lt;/style&gt;&lt;div id=a&gt;&lt;/div&gt;&lt;div id=b&gt;&lt;/div&gt;\"\"\"</span>\n<span class=\"k\">with</span> sync_playwright() <span class=\"k\">as</span> p:\n    b = p.chromium.launch(); pg = b.new_page(); pg.set_content(html)\n    <span class=\"k\">for</span> i, name <span class=\"ow\">in</span> ((<span class=\"s2\">\"a\"</span>, <span class=\"s2\">\"content-box (default)\"</span>), (<span class=\"s2\">\"b\"</span>, <span class=\"s2\">\"border-box\"</span>)):\n        r = pg.locator(<span class=\"s2\">\"#\"</span> + i).bounding_box()\n        <span class=\"nb\">print</span>(<span class=\"sa\">f</span><span class=\"s2\">\"</span><span class=\"si\">{</span>name<span class=\"si\">:</span><span class=\"s2\">&lt;22</span><span class=\"si\">}</span><span class=\"s2\"> width:200px renders </span><span class=\"si\">{</span>r[<span class=\"s1\">'width'</span>]<span class=\"si\">:</span><span class=\"s2\">.0f</span><span class=\"si\">}</span><span class=\"s2\"> x </span><span class=\"si\">{</span>r[<span class=\"s1\">'height'</span>]<span class=\"si\">:</span><span class=\"s2\">.0f</span><span class=\"si\">}</span><span class=\"s2\">\"</span>)\n    b.close()</code></pre><div class=\"out\"><b>Real output</b><pre tabindex=\"0\">content-box (default)  width:200px renders 250 x 100\nborder-box             width:200px renders 200 x 50</pre></div></figure>\n<p>Most projects set <code>*, *::before, *::after { box-sizing: border-box; }</code>. Vertical margins of blocks can <b>collapse</b> into one.</p>\n<p><b>Specificity</b>, highest first: inline style, id, class / attribute / pseudo-class, element. Equal specificity: the later rule wins. <code>!important</code> overrides and is usually a sign of trouble. Some properties (colour, font) are <b>inherited</b>; box properties are not.</p>\n<div class=\"scroll\"><table><thead><tr><th>Unit</th><th>Relative to</th></tr></thead><tbody><tr><td>px</td><td>a CSS pixel</td></tr><tr><td>%</td><td>the containing block</td></tr><tr><td>em / rem</td><td>the element’s font size / the root’s</td></tr><tr><td>vw, vh</td><td>the viewport</td></tr></tbody></table></div>\n<div class=\"scroll\"><table><thead><tr><th>position</th><th>Behaviour</th></tr></thead><tbody><tr><td>static</td><td>normal flow</td></tr><tr><td>relative</td><td>offset from its own place; anchors children</td></tr><tr><td>absolute</td><td>relative to the nearest positioned ancestor</td></tr><tr><td>fixed</td><td>relative to the viewport</td></tr><tr><td>sticky</td><td>normal until it reaches a scroll edge</td></tr></tbody></table></div>",
+"interview": [],
+"subs": [],
+"lists": []
+},
+{
+"id": "layout",
+"title": "Layout",
+"html": "<p><b>Flexbox</b> arranges in one direction; <b>grid</b> in two.</p>\n<figure class=\"code\" data-lang=\"python\" data-run><figcaption><b>The same page at two widths</b><span>layout.py</span></figcaption><pre tabindex=\"0\"><code><span class=\"kn\">from</span> <span class=\"nn\">playwright.sync_api</span> <span class=\"kn\">import</span> sync_playwright\n<span class=\"kn\">import</span> <span class=\"nn\">os</span>\ncss = <span class=\"s2\">\"\"\"&lt;style&gt;body{margin:12px;font:16px sans-serif} .box{background:#dbe7f5;border:2px solid #1d3a5f;padding:8px;text-align:center}</span>\n<span class=\"s2\">h4{margin:10px 0 4px} .flex{display:flex;gap:8px} .flex .box:nth-child(2)</span><span class=\"si\">{flex:1}</span>\n<span class=\"s2\">.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px}&lt;/style&gt;\"\"\"</span>\nbody = (<span class=\"s2\">\"&lt;h4&gt;flex: the middle item takes the spare space&lt;/h4&gt;&lt;div class=flex&gt;&lt;div class=box&gt;logo&lt;/div&gt;&lt;div class=box&gt;search&lt;/div&gt;&lt;div class=box&gt;login&lt;/div&gt;&lt;/div&gt;\"</span>\n        <span class=\"s2\">\"&lt;h4&gt;grid: auto-fit, minmax(140px, 1fr)&lt;/h4&gt;&lt;div class=grid&gt;\"</span> + <span class=\"s2\">\"\"</span>.join(<span class=\"sa\">f</span><span class=\"s2\">\"&lt;div class=box&gt;card </span><span class=\"si\">{</span>i<span class=\"si\">}</span><span class=\"s2\">&lt;/div&gt;\"</span> <span class=\"k\">for</span> i <span class=\"ow\">in</span> <span class=\"nb\">range</span>(<span class=\"mi\">1</span>, <span class=\"mi\">6</span>)) + <span class=\"s2\">\"&lt;/div&gt;\"</span>)\n<span class=\"k\">with</span> sync_playwright() <span class=\"k\">as</span> p:\n    b = p.chromium.launch()\n    <span class=\"k\">for</span> w <span class=\"ow\">in</span> (<span class=\"mi\">660</span>, <span class=\"mi\">360</span>):\n        pg = b.new_page(viewport={<span class=\"s2\">\"width\"</span>: w, <span class=\"s2\">\"height\"</span>: <span class=\"mi\">100</span>}, device_scale_factor=<span class=\"mi\">2</span>)\n        pg.set_content(css + body)\n        tops = pg.eval_on_selector_all(<span class=\"s2\">\".grid .box\"</span>, <span class=\"s2\">\"els =&gt; els.map(e =&gt; e.offsetTop)\"</span>)\n        <span class=\"nb\">print</span>(<span class=\"sa\">f</span><span class=\"s2\">\"viewport </span><span class=\"si\">{</span>w<span class=\"si\">}</span><span class=\"s2\">px: cards per row = </span><span class=\"si\">{</span>tops.count(tops[<span class=\"mi\">0</span>])<span class=\"si\">}</span><span class=\"s2\">\"</span>)\n        os.makedirs(<span class=\"s2\">\"../fig\"</span>, exist_ok=<span class=\"kc\">True</span>); pg.screenshot(path=<span class=\"sa\">f</span><span class=\"s2\">\"../fig/layout</span><span class=\"si\">{</span>w<span class=\"si\">}</span><span class=\"s2\">.png\"</span>, full_page=<span class=\"kc\">True</span>)\n    b.close()</code></pre><div class=\"out\"><b>Real output</b><pre tabindex=\"0\">viewport 660px: cards per row = 4\nviewport 360px: cards per row = 2</pre></div></figure>\n<figure class=\"fig k\"><div class=\"plate\"><img src=\"@@FIG@@v27-layout660.png\" alt=\"660 pixels wide\" loading=\"lazy\"></div><figcaption>660 pixels wide</figcaption></figure>\n<figure class=\"fig k\"><div class=\"plate\"><img src=\"@@FIG@@v27-layout360.png\" alt=\"360 pixels wide: the grid reflowed with no media query\" loading=\"lazy\"></div><figcaption>360 pixels wide: the grid reflowed with no media query</figcaption></figure>\n<div class=\"scroll\"><table><thead><tr><th>Task</th><th>CSS</th></tr></thead><tbody><tr><td>centre anything</td><td><code>display:grid; place-items:center</code></td></tr><tr><td>space items apart</td><td><code>display:flex; justify-content:space-between</code></td></tr><tr><td>align on the cross axis</td><td><code>align-items:center</code></td></tr><tr><td>different rules on small screens</td><td><code>@media (max-width: 600px) { ... }</code></td></tr></tbody></table></div>\n<p><b>Mobile first:</b> write styles for small screens, add rules for larger ones.</p>\n<div class=\"box cricket k\"><b>Cricket</b><p>Flexbox is a batting order in one line; grid is setting a field with rows and positions.</p></div>",
+"interview": [],
+"subs": [],
+"lists": []
+},
+{
+"id": "the-dom",
+"title": "The DOM",
+"html": "<p>The browser parses HTML into a tree of objects, the <b>DOM</b>, which scripts read and change.</p>\n<div class=\"scroll\"><table><thead><tr><th>Task</th><th>Call</th></tr></thead><tbody><tr><td>find</td><td><code>querySelector</code>, <code>querySelectorAll</code></td></tr><tr><td>create, add</td><td><code>createElement</code>, <code>append</code></td></tr><tr><td>change</td><td><code>textContent</code>, <code>classList</code>, <code>setAttribute</code></td></tr><tr><td>listen</td><td><code>addEventListener</code></td></tr><tr><td>fetch data</td><td><code>fetch(url).then(r =&gt; r.json())</code></td></tr></tbody></table></div>\n<figure class=\"code\" data-lang=\"python\" data-run><figcaption><b>The same string, inserted two ways</b><span>xss.py</span></figcaption><pre tabindex=\"0\"><code><span class=\"kn\">from</span> <span class=\"nn\">playwright.sync_api</span> <span class=\"kn\">import</span> sync_playwright\npayload = <span class=\"s1\">'&lt;img src=x onerror=\"window.stolen=true\"&gt;'</span>\n<span class=\"k\">with</span> sync_playwright() <span class=\"k\">as</span> p:\n    b = p.chromium.launch()\n    <span class=\"k\">for</span> prop <span class=\"ow\">in</span> (<span class=\"s2\">\"textContent\"</span>, <span class=\"s2\">\"innerHTML\"</span>):\n        pg = b.new_page(); pg.set_content(<span class=\"s2\">\"&lt;div id=c&gt;&lt;/div&gt;\"</span>)\n        pg.evaluate(<span class=\"sa\">f</span><span class=\"s2\">\"s =&gt; document.getElementById('c').</span><span class=\"si\">{</span>prop<span class=\"si\">}</span><span class=\"s2\"> = s\"</span>, payload); pg.wait_for_timeout(<span class=\"mi\">300</span>)\n        <span class=\"nb\">print</span>(<span class=\"sa\">f</span><span class=\"s2\">\"</span><span class=\"si\">{</span>prop<span class=\"si\">:</span><span class=\"s2\">&lt;11</span><span class=\"si\">}</span><span class=\"s2\">: attacker script ran = </span><span class=\"si\">{</span><span class=\"nb\">bool</span>(pg.evaluate(<span class=\"s1\">'window.stolen'</span>))<span class=\"si\">}</span><span class=\"s2\">\"</span>)\n    b.close()</code></pre><div class=\"out\"><b>Real output</b><pre tabindex=\"0\">textContent: attacker script ran = False\ninnerHTML  : attacker script ran = True</pre></div></figure>\n<p><code>innerHTML</code> parses the string as markup, so user data becomes <b>code</b>: cross-site scripting. Use <code>textContent</code> (<span class=\"see\">→ Module <a href=\"@@M34@@\">34</a></span>).</p>\n<p><code>fetch</code> rejects only on network failure; check <code>response.ok</code> for 404 or 500.</p>",
+"interview": [],
+"subs": [],
+"lists": []
+},
+{
+"id": "events",
+"title": "Events",
+"html": "<p>An event travels down (<b>capture</b>), reaches the target, then <b>bubbles</b> up.</p>\n<figure class=\"code\" data-lang=\"python\" data-run><figcaption><b>Order of listeners, and delegation serving a later item</b><span>events.py</span></figcaption><pre tabindex=\"0\"><code><span class=\"kn\">from</span> <span class=\"nn\">playwright.sync_api</span> <span class=\"kn\">import</span> sync_playwright\nhtml = <span class=\"s2\">\"\"\"&lt;ul id=list&gt;&lt;li&gt;&lt;button data-id=1&gt;delete 1&lt;/button&gt;&lt;/li&gt;&lt;/ul&gt;&lt;script&gt;</span>\n<span class=\"s2\">const log = [], list = document.getElementById('list');</span>\n<span class=\"s2\">document.body.addEventListener('click', () =&gt; log.push('body (capture)'), true);</span>\n<span class=\"s2\">list.addEventListener('click', e =&gt; {            // one listener for all items: delegation</span>\n<span class=\"s2\">  log.push('list sees target ' + e.target.tagName + ' id ' + e.target.dataset.id); });</span>\n<span class=\"s2\">list.querySelector('button').addEventListener('click', () =&gt; log.push('button'));</span>\n<span class=\"s2\">function addItem(n) { const li = document.createElement('li'), b = document.createElement('button');</span>\n<span class=\"s2\">  b.dataset.id = n; b.textContent = 'delete ' + n; li.append(b); list.append(li); }</span>\n<span class=\"s2\">&lt;/script&gt;\"\"\"</span>\n<span class=\"k\">with</span> sync_playwright() <span class=\"k\">as</span> p:\n    br = p.chromium.launch(); pg = br.new_page(); pg.set_content(html)\n    pg.click(<span class=\"s2\">\"button[data-id='1']\"</span>); <span class=\"nb\">print</span>(pg.evaluate(<span class=\"s2\">\"log.splice(0)\"</span>))\n    pg.evaluate(<span class=\"s2\">\"addItem(2)\"</span>); pg.click(<span class=\"s2\">\"button[data-id='2']\"</span>)\n    <span class=\"nb\">print</span>(<span class=\"s2\">\"item added later:\"</span>, pg.evaluate(<span class=\"s2\">\"log.splice(0)\"</span>))\n    br.close()</code></pre><div class=\"out\"><b>Real output</b><pre tabindex=\"0\">['body (capture)', 'button', 'list sees target BUTTON id 1']\nitem added later: ['body (capture)', 'list sees target BUTTON id 2']</pre></div></figure>\n<p><b>Delegation:</b> one listener on a parent handles all present and future children. <code>preventDefault</code> stops the default action (such as a form reload); <code>stopPropagation</code> stops the travel.</p>\n<div class=\"box interview k\"><b>Say this in an interview</b><blockquote>Events bubble from the target up to the root, so a single parent listener can handle many children, including ones added later.</blockquote><p class=\"next\"><b>Expect next:</b> target versus currentTarget? How to stop a form reloading? Capture versus bubble?</p></div>",
+"interview": [
+[
+"Events bubble from the target up to the root, so a single parent listener can handle many children, including ones added later.",
+"target versus currentTarget? How to stop a form reloading? Capture versus bubble?"
+]
+],
+"subs": [],
+"lists": []
+},
+{
+"id": "rendering",
+"title": "Rendering",
+"html": "<figure class=\"fig k\"><ol class=\"chain\"><li>parse HTML: DOM</li><li>parse CSS: CSSOM</li><li>render tree</li><li>layout: sizes and positions</li><li>paint</li><li>composite layers</li></ol><figcaption>From bytes to pixels.</figcaption></figure>\n<p>CSS blocks rendering; a classic <code>&lt;script&gt;</code> blocks parsing: use <code>defer</code> or <code>type=\"module\"</code>. Changing geometry forces <b>layout</b> again; animating <code>transform</code> and <code>opacity</code> can usually be composited cheaply. Reading a size right after writing styles forces a synchronous layout; batch reads and writes.</p>\n<p><b>Core Web Vitals:</b> largest contentful paint (loading), interaction to next paint (responsiveness), cumulative layout shift (stability). Set image dimensions to avoid shifts.</p>",
+"interview": [],
+"subs": [],
+"lists": []
+},
+{
+"id": "storage",
+"title": "Storage",
+"html": "<div class=\"scroll\"><table><thead><tr><th></th><th>cookie</th><th>localStorage</th><th>sessionStorage</th></tr></thead><tbody><tr><td>sent with requests</td><td>yes</td><td>no</td><td>no</td></tr><tr><td>lifetime</td><td>set by you</td><td>until cleared</td><td>the tab</td></tr><tr><td>readable by scripts</td><td>unless <code>HttpOnly</code></td><td>yes</td><td>yes</td></tr><tr><td>size</td><td>about 4 KB</td><td>a few MB</td><td>a few MB</td></tr></tbody></table></div>\n<p>Keep session tokens in <code>HttpOnly</code>, <code>Secure</code> cookies (<span class=\"see\">→ Module <a href=\"@@M29@@\">29</a></span>). IndexedDB holds larger structured data; service workers enable offline use.</p>\n<p>The <b>same-origin policy</b> (scheme, host, port) stops one site’s script reading another’s data; <b>CORS</b> lets a server relax it (<span class=\"see\">→ Module <a href=\"@@M34@@\">34</a></span>).</p>",
+"interview": [],
+"subs": [],
+"lists": []
+},
+{
+"id": "accessibility",
+"title": "Accessibility",
+"html": "<figure class=\"code\" data-lang=\"python\" data-run><figcaption><b>What a keyboard and a screen reader get</b><span>a11y.py</span></figcaption><pre tabindex=\"0\"><code><span class=\"kn\">from</span> <span class=\"nn\">playwright.sync_api</span> <span class=\"kn\">import</span> sync_playwright\nhtml = <span class=\"s2\">\"\"\"&lt;div onclick=\"1\"&gt;Save&lt;/div&gt;&lt;button&gt;Save&lt;/button&gt;</span>\n<span class=\"s2\">&lt;input id=q&gt;&lt;label for=e&gt;Email&lt;/label&gt;&lt;input id=e type=email required&gt;\"\"\"</span>\n<span class=\"k\">with</span> sync_playwright() <span class=\"k\">as</span> p:\n    b = p.chromium.launch(); pg = b.new_page(); pg.set_content(html)\n    seen = []\n    <span class=\"k\">for</span> _ <span class=\"ow\">in</span> <span class=\"nb\">range</span>(<span class=\"mi\">3</span>):\n        pg.keyboard.press(<span class=\"s2\">\"Tab\"</span>); seen.append(pg.evaluate(<span class=\"s2\">\"document.activeElement.tagName + (document.activeElement.id ? '#' + document.activeElement.id : '')\"</span>))\n    <span class=\"nb\">print</span>(<span class=\"s2\">\"Tab visits:\"</span>, seen, <span class=\"s2\">\"(the clickable div is skipped)\"</span>)\n    <span class=\"nb\">print</span>(<span class=\"s2\">\"labelled 'Email' found:\"</span>, pg.get_by_label(<span class=\"s2\">\"Email\"</span>).count(), <span class=\"s2\">\"| buttons by role:\"</span>, pg.get_by_role(<span class=\"s2\">\"button\"</span>).count())\n    pg.fill(<span class=\"s2\">\"#e\"</span>, <span class=\"s2\">\"not-an-email\"</span>); <span class=\"nb\">print</span>(<span class=\"s2\">\"form field valid:\"</span>, pg.evaluate(<span class=\"s2\">\"document.getElementById('e').checkValidity()\"</span>))\n    b.close()</code></pre><div class=\"out\"><b>Real output</b><pre tabindex=\"0\">Tab visits: ['BUTTON', 'INPUT#q', 'INPUT#e'] (the clickable div is skipped)\nlabelled 'Email' found: 1 | buttons by role: 1\nform field valid: False</pre></div></figure>\n<ul><li>Use real buttons and links: they are focusable and announced.</li><li>Label every input; give images meaningful <code>alt</code> (empty if decorative).</li><li>Keep a visible focus outline and enough colour contrast.</li><li>Use headings in order; ARIA only when no native element does the job.</li></ul>\n<div class=\"weapon k\"><h4>When to use it: Layout choice</h4><dl><div class=\"w0\"><dt>Use when</dt><dd>one row or column: flex; rows and columns: grid</dd></div><div class=\"w1\"><dt>Skip when</dt><dd>absolute positioning for page layout</dd></div><div class=\"w2\"><dt>Breaks when</dt><dd>content longer than you tested</dd></div><div class=\"w3\"><dt>Never forget</dt><dd>test narrow screens and keyboard only</dd></div><div class=\"w4\"><dt>Related</dt><dd>Modules <a href=\"@@M33@@\">33</a>, <a href=\"@@M34@@\">34</a></dd></div></dl></div>",
+"interview": [],
+"subs": [],
+"lists": []
+},
+{
+"id": "interview-questions-answered",
+"title": "Interview questions, answered",
+"html": "<h3 id=\"interview-questions-answered-display-none-versus-visibility-hidden\">display none versus visibility hidden?</h3>\n<p><code>none</code> removes the box from layout; <code>hidden</code> keeps the space.</p>\n<h3 id=\"interview-questions-answered-defer-versus-async\">defer versus async?</h3>\n<p>Both download in parallel; <code>defer</code> runs in order after parsing, <code>async</code> runs as soon as it arrives.</p>\n<h3 id=\"interview-questions-answered-what-is-a-reflow\">What is a reflow?</h3>\n<p>Recomputing layout; it is costly when repeated inside a loop.</p>",
+"interview": [],
+"subs": [
+[
+"interview-questions-answered-display-none-versus-visibility-hidden",
+"display none versus visibility hidden?"
+],
+[
+"interview-questions-answered-defer-versus-async",
+"defer versus async?"
+],
+[
+"interview-questions-answered-what-is-a-reflow",
+"What is a reflow?"
+]
+],
+"lists": []
+},
+{
+"id": "worked-problems",
+"title": "Worked problems",
+"html": "<p><b>P1.</b> <code>width:300px; padding:10px; border:2px</code> with <code>content-box</code> renders 324 px wide.</p>\n<p><b>P2.</b> <code>#nav a</code> beats <code>.menu a.active</code> because one id outranks any number of classes.</p>\n<p><b>P3.</b> A list of 1,000 rows with a delete button each: one delegated listener, not 1,000.</p>",
+"interview": [],
+"subs": [],
+"lists": []
+},
+{
+"id": "one-page-rule-sheet",
+"title": "One-page rule sheet",
+"html": "<div class=\"scroll\"><table class=\"keyed\"><tbody><tr><th scope=\"row\">Semantic HTML</th><td>meaning for free.</td></tr><tr><th scope=\"row\">Server</th><td>always validate again.</td></tr><tr><th scope=\"row\">border-box</th><td>width includes padding and border.</td></tr><tr><th scope=\"row\">Specificity</th><td>inline, id, class, element.</td></tr><tr><th scope=\"row\">Flex / grid</th><td>one / two dimensions.</td></tr><tr><th scope=\"row\">textContent</th><td>safe for user data.</td></tr><tr><th scope=\"row\">Delegation</th><td>listen on the parent.</td></tr><tr><th scope=\"row\">transform</th><td>cheap to animate.</td></tr><tr><th scope=\"row\">HttpOnly</th><td>scripts cannot read.</td></tr><tr><th scope=\"row\">a11y</th><td>real elements and labels.</td></tr></tbody></table></div>",
+"interview": [],
+"subs": [],
+"lists": []
+},
+{
+"id": "self-test",
+"title": "Self-test",
+"html": "<ol><li>What does a <code>label</code> do?</li><li>Total width: content-box 200px, padding 20px, border 5px?</li><li>Which wins: two classes or one id?</li><li>Which layout for a card gallery?</li><li>Which phase runs first?</li><li>Why is innerHTML risky?</li><li>Which change is cheapest to animate?</li><li>Does localStorage go to the server?</li><li>What defines an origin?</li><li>Why prefer button to a clickable div?</li></ol>\n<h3 id=\"self-test-key\">Key</h3>\n<ol><li>Names the input for users and assistive technology.</li><li>250px.</li><li>The id.</li><li>Grid.</li><li>Capture.</li><li>It executes markup from data.</li><li>transform or opacity.</li><li>No.</li><li>Scheme, host and port.</li><li>Keyboard focus and meaning.</li></ol>",
+"interview": [],
+"subs": [
+[
+"self-test-key",
+"Key"
+]
+],
+"lists": [
+[
+"What does a <code>label</code> do?",
+"Total width: content-box 200px, padding 20px, border 5px?",
+"Which wins: two classes or one id?",
+"Which layout for a card gallery?",
+"Which phase runs first?",
+"Why is innerHTML risky?",
+"Which change is cheapest to animate?",
+"Does localStorage go to the server?",
+"What defines an origin?",
+"Why prefer button to a clickable div?"
+],
+[
+"Names the input for users and assistive technology.",
+"250px.",
+"The id.",
+"Grid.",
+"Capture.",
+"It executes markup from data.",
+"transform or opacity.",
+"No.",
+"Scheme, host and port.",
+"Keyboard focus and meaning."
+]
+]
+},
+{
+"id": "mini-project",
+"title": "Mini project",
+"html": "<p>Build the <b>LinkVault list page</b> in plain HTML, CSS and JavaScript: add, delete, search.</p>\n<p><b>Stretch goals:</b> (1) work at 320 px wide; (2) full keyboard use; (3) one delegated listener; (4) measure with Lighthouse and fix the top two findings.</p>",
+"interview": [],
+"subs": [],
+"lists": []
+},
+{
+"id": "where-this-plugs-into-the-series",
+"title": "Where this plugs into the series",
+"html": "<div class=\"scroll\"><table><thead><tr><th>Idea here</th><th>Becomes</th><th>Volume</th></tr></thead><tbody><tr><td>DOM</td><td>React rendering</td><td>33</td></tr><tr><td>Forms, fetch</td><td>APIs</td><td>28</td></tr><tr><td>Cookies</td><td>authentication</td><td>29</td></tr><tr><td>innerHTML, origin</td><td>web security</td><td>34</td></tr><tr><td>Loading</td><td>HTTP caching</td><td>15</td></tr></tbody></table></div>",
+"interview": [],
+"subs": [],
+"lists": []
+}
+]
+}

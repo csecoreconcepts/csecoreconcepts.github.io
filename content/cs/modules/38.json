@@ -1,0 +1,168 @@
+{
+"module": 38,
+"sections": [
+{
+"id": "how-to-use-this-module",
+"title": "How to use this module",
+"html": "<p>The blocks are in <span class=\"see\">→ Module <a href=\"@@M37@@\">37</a></span> and the theory in <span class=\"see\">→ Module <a href=\"@@M36@@\">36</a></span>. Numbers are <b>assumptions chosen for practice</b>. The programs check one core idea of each design; no full system was built.</p>\n<div class=\"scroll\"><table><thead><tr><th>You are asked...</th><th>Go to</th></tr></thead><tbody><tr><td>how to run the interview</td><td>The interview method</td></tr><tr><td>URL shortener</td><td>Design 1</td></tr><tr><td>news feed</td><td>Design 2</td></tr><tr><td>chat</td><td>Design 3</td></tr><tr><td>payments</td><td>Design 4</td></tr><tr><td>file storage</td><td>Design 5</td></tr><tr><td>rate limiter service</td><td>Design 6</td></tr></tbody></table></div>",
+"interview": [],
+"subs": [],
+"lists": []
+},
+{
+"id": "the-interview-method",
+"title": "The interview method",
+"html": "<figure class=\"fig k\"><ol class=\"chain\"><li>requirements</li><li>estimates</li><li>API</li><li>data model</li><li>high-level diagram</li><li>deep dive</li><li>failures and trade-offs</li></ol><figcaption>Say where you are as you go.</figcaption></figure>\n<div class=\"scroll\"><table><thead><tr><th>Minutes</th><th>Do</th></tr></thead><tbody><tr><td>0 to 8</td><td>functional and non-functional requirements; what is out of scope</td></tr><tr><td>8 to 12</td><td>traffic and storage</td></tr><tr><td>12 to 20</td><td>API and data</td></tr><tr><td>20 to 30</td><td>draw the whole path</td></tr><tr><td>30 to 42</td><td>go deep where asked</td></tr><tr><td>42 to 45</td><td>bottlenecks, failures, what next</td></tr></tbody></table></div>\n<p>Ask before assuming. State each trade-off: “I choose X, which costs Y”.</p>",
+"interview": [],
+"subs": [],
+"lists": []
+},
+{
+"id": "design-1-url-shortener",
+"title": "Design 1: URL shortener",
+"html": "<p><b>Need:</b> create a short link, redirect fast, count clicks. Reads far exceed writes.</p>\n<p><b>API:</b> <code>POST /links {url}</code>; <code>GET /{code}</code> returns a redirect.</p>\n<p><b>Data:</b> <code>code (key), url, owner, created, expires</code>.</p>\n<figure class=\"code\" data-lang=\"cpp\" data-run><figcaption><b>Base62 codes from a numeric id</b><span>short.cpp</span></figcaption><pre tabindex=\"0\"><code><span class=\"cp\">#include</span> <span class=\"cpf\">&lt;algorithm&gt;</span>\n<span class=\"cp\">#include</span> <span class=\"cpf\">&lt;cmath&gt;</span>\n<span class=\"cp\">#include</span> <span class=\"cpf\">&lt;cstdint&gt;</span>\n<span class=\"cp\">#include</span> <span class=\"cpf\">&lt;cstdio&gt;</span>\n<span class=\"cp\">#include</span> <span class=\"cpf\">&lt;string&gt;</span>\n<span class=\"k\">const</span> std::string A = <span class=\"s\">\"0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ\"</span>;\nstd::string <span class=\"nf\">encode</span>(<span class=\"kt\">uint64_t</span> n) {\n    std::string s;\n    <span class=\"k\">do</span> { s += A[n % <span class=\"mi\">62</span>]; n /= <span class=\"mi\">62</span>; } <span class=\"k\">while</span> (n);\n    std::reverse(s.begin(), s.end()); <span class=\"k\">return</span> s;\n}\n<span class=\"kt\">uint64_t</span> <span class=\"nf\">decode</span>(<span class=\"k\">const</span> std::string&amp; s) {\n    <span class=\"kt\">uint64_t</span> n = <span class=\"mi\">0</span>; <span class=\"k\">for</span> (<span class=\"kt\">char</span> c : s) n = n * <span class=\"mi\">62</span> + A.find(c); <span class=\"k\">return</span> n;\n}\n<span class=\"kt\">int</span> <span class=\"nf\">main</span>() {\n    <span class=\"k\">for</span> (<span class=\"kt\">uint64_t</span> id : {<span class=\"mi\">1ULL</span>, <span class=\"mi\">125ULL</span>, <span class=\"mi\">1'000'000'000ULL</span>})\n        std::printf(<span class=\"s\">\"id %11llu -&gt; %-7s -&gt; %llu</span><span class=\"se\">\\n</span><span class=\"s\">\"</span>, (<span class=\"kt\">unsigned</span> <span class=\"kt\">long</span> <span class=\"kt\">long</span>)id, encode(id).c_str(),\n                    (<span class=\"kt\">unsigned</span> <span class=\"kt\">long</span> <span class=\"kt\">long</span>)decode(encode(id)));\n    std::printf(<span class=\"s\">\"7 characters hold %.2e links</span><span class=\"se\">\\n</span><span class=\"s\">\"</span>, std::pow(<span class=\"mf\">62.0</span>, <span class=\"mi\">7</span>));\n}</code></pre><div class=\"out\"><b>Real output</b><pre tabindex=\"0\">id           1 -&gt; 1       -&gt; 1\nid         125 -&gt; 21      -&gt; 125\nid  1000000000 -&gt; 15FTGg  -&gt; 1000000000\n7 characters hold 3.52e+12 links</pre></div></figure>\n<p><b>Path:</b> balancer, stateless API, cache, database. Redirect from cache; send click events to a queue.</p>\n<div class=\"scroll\"><table><thead><tr><th>Choice</th><th>Option</th><th>Cost</th></tr></thead><tbody><tr><td>code</td><td>counter or id ranges</td><td>guessable</td></tr><tr><td>code</td><td>random</td><td>collision check</td></tr><tr><td>redirect</td><td>301</td><td>browsers cache; clicks missed</td></tr><tr><td>redirect</td><td>302</td><td>every click hits you</td></tr></tbody></table></div>\n<p><b>Also:</b> reject dangerous schemes, scan for abuse, rate limit creation.</p>",
+"interview": [],
+"subs": [],
+"lists": []
+},
+{
+"id": "design-2-news-feed",
+"title": "Design 2: News feed",
+"html": "<p><b>Need:</b> post, follow, see recent posts from those followed.</p>\n<p><b>Fan-out on write (push):</b> copy to each follower’s feed at post time; fast reads. <b>Fan-out on read (pull):</b> gather at read time; cheap writes.</p>\n<figure class=\"code\" data-lang=\"python\" data-run><figcaption><b>Why one rule does not fit every account</b><span>feed.py</span></figcaption><pre tabindex=\"0\"><code>followers = {<span class=\"s2\">\"fan_account\"</span>: <span class=\"mi\">200</span>, <span class=\"s2\">\"celebrity\"</span>: <span class=\"mi\">5_000_000</span>}\nposts_per_day = {<span class=\"s2\">\"fan_account\"</span>: <span class=\"mi\">5</span>, <span class=\"s2\">\"celebrity\"</span>: <span class=\"mi\">5</span>}\n<span class=\"k\">for</span> who, f <span class=\"ow\">in</span> followers.items():\n    <span class=\"nb\">print</span>(<span class=\"sa\">f</span><span class=\"s2\">\"</span><span class=\"si\">{</span>who<span class=\"si\">:</span><span class=\"s2\">11</span><span class=\"si\">}</span><span class=\"s2\">: push costs </span><span class=\"si\">{</span>f * posts_per_day[who]<span class=\"si\">:</span><span class=\"s2\">&gt;11,</span><span class=\"si\">}</span><span class=\"s2\"> feed inserts a day, \"</span>\n          <span class=\"sa\">f</span><span class=\"s2\">\"pull costs one lookup per reader\"</span>)</code></pre><div class=\"out\"><b>Real output</b><pre tabindex=\"0\">fan_account: push costs       1,000 feed inserts a day, pull costs one lookup per reader\ncelebrity  : push costs  25,000,000 feed inserts a day, pull costs one lookup per reader</pre></div></figure>\n<p><b>Hybrid:</b> push for ordinary accounts, pull and merge for very large ones. Store feeds as lists of post ids in a cache; rank afterwards; paginate by cursor (<span class=\"see\">→ Module <a href=\"@@M28@@\">28</a></span>).</p>",
+"interview": [],
+"subs": [],
+"lists": []
+},
+{
+"id": "design-3-chat",
+"title": "Design 3: Chat",
+"html": "<p><b>Need:</b> one-to-one and group messages, offline delivery, order, receipts.</p>\n<p><b>Path:</b> clients hold <b>WebSockets</b> to gateway servers; a session store says which gateway has each user; messages are stored, then pushed; offline users get a notification and sync later.</p>\n<figure class=\"code\" data-lang=\"python\" data-run><figcaption><b>Sequence numbers, retries and catch-up</b><span>chat.py</span></figcaption><pre tabindex=\"0\"><code>server_seq, inbox, seen = {}, [], <span class=\"nb\">set</span>()\n<span class=\"k\">def</span> <span class=\"nf\">send</span>(conv, client_id, text):\n    <span class=\"k\">if</span> client_id <span class=\"ow\">in</span> seen: <span class=\"k\">return</span> <span class=\"s2\">\"duplicate ignored\"</span>\n    seen.add(client_id)\n    server_seq[conv] = server_seq.get(conv, <span class=\"mi\">0</span>) + <span class=\"mi\">1</span>\n    inbox.append((conv, server_seq[conv], text)); <span class=\"k\">return</span> <span class=\"sa\">f</span><span class=\"s2\">\"ack seq=</span><span class=\"si\">{</span>server_seq[conv]<span class=\"si\">}</span><span class=\"s2\">\"</span>\n<span class=\"nb\">print</span>(send(<span class=\"s2\">\"c1\"</span>, <span class=\"s2\">\"m-a\"</span>, <span class=\"s2\">\"hi\"</span>))\n<span class=\"nb\">print</span>(send(<span class=\"s2\">\"c1\"</span>, <span class=\"s2\">\"m-b\"</span>, <span class=\"s2\">\"match today?\"</span>))\n<span class=\"nb\">print</span>(send(<span class=\"s2\">\"c1\"</span>, <span class=\"s2\">\"m-a\"</span>, <span class=\"s2\">\"hi\"</span>), <span class=\"s2\">\"(client retried)\"</span>)\nlast_seen = <span class=\"mi\">1</span>\n<span class=\"nb\">print</span>(<span class=\"s2\">\"sync after reconnect:\"</span>, [m <span class=\"k\">for</span> m <span class=\"ow\">in</span> inbox <span class=\"k\">if</span> m[<span class=\"mi\">0</span>] == <span class=\"s2\">\"c1\"</span> <span class=\"ow\">and</span> m[<span class=\"mi\">1</span>] &gt; last_seen])</code></pre><div class=\"out\"><b>Real output</b><pre tabindex=\"0\">ack seq=1\nack seq=2\nduplicate ignored (client retried)\nsync after reconnect: [('c1', 2, 'match today?')]</pre></div></figure>\n<p>Partition by conversation, so order is per conversation. The server’s sequence, not the phone clock, orders messages. Presence uses heartbeats and is allowed to be approximate. End-to-end encryption means the server cannot search content.</p>\n<div class=\"box cricket k\"><b>Cricket</b><p>Each conversation has its own ball-by-ball commentary numbering; reconnecting, you ask for everything after ball 14.3.</p></div>",
+"interview": [],
+"subs": [],
+"lists": []
+},
+{
+"id": "design-4-payments",
+"title": "Design 4: Payments",
+"html": "<p><b>Need:</b> move money exactly once in effect, never lose a record, audit everything.</p>\n<p><b>Rules:</b> idempotency key on every request; <b>double-entry ledger</b> (entries sum to zero); never update or delete entries; money as integers in the smallest unit; strong consistency.</p>\n<figure class=\"code\" data-lang=\"python\" data-run><figcaption><b>A retried transfer changes nothing</b><span>ledger.py</span></figcaption><pre tabindex=\"0\"><code><span class=\"kn\">import</span> <span class=\"nn\">sqlite3</span>\ndb = sqlite3.connect(<span class=\"s2\">\":memory:\"</span>, isolation_level=<span class=\"kc\">None</span>)\ndb.execute(<span class=\"s2\">\"create table entry(pay_id text, account text, amount int, unique(pay_id, account))\"</span>)\n<span class=\"k\">def</span> <span class=\"nf\">transfer</span>(pid, src, dst, amt):\n    <span class=\"k\">try</span>:\n        db.execute(<span class=\"s2\">\"begin\"</span>)\n        db.executemany(<span class=\"s2\">\"insert into entry values(?,?,?)\"</span>, [(pid, src, -amt), (pid, dst, amt)])\n        db.execute(<span class=\"s2\">\"commit\"</span>); <span class=\"k\">return</span> <span class=\"s2\">\"applied\"</span>\n    <span class=\"k\">except</span> sqlite3.IntegrityError:\n        db.execute(<span class=\"s2\">\"rollback\"</span>); <span class=\"k\">return</span> <span class=\"s2\">\"already applied\"</span>\n<span class=\"nb\">print</span>(transfer(<span class=\"s2\">\"p-1\"</span>, <span class=\"s2\">\"asha\"</span>, <span class=\"s2\">\"shop\"</span>, <span class=\"mi\">500</span>))\n<span class=\"nb\">print</span>(transfer(<span class=\"s2\">\"p-1\"</span>, <span class=\"s2\">\"asha\"</span>, <span class=\"s2\">\"shop\"</span>, <span class=\"mi\">500</span>), <span class=\"s2\">\"(retry)\"</span>)\n<span class=\"nb\">print</span>(db.execute(<span class=\"s2\">\"select account, sum(amount) from entry group by account order by 1\"</span>).fetchall())\n<span class=\"nb\">print</span>(<span class=\"s2\">\"all entries sum to\"</span>, db.execute(<span class=\"s2\">\"select sum(amount) from entry\"</span>).fetchone()[<span class=\"mi\">0</span>])</code></pre><div class=\"out\"><b>Real output</b><pre tabindex=\"0\">applied\nalready applied (retry)\n[('asha', -500), ('shop', 500)]\nall entries sum to 0</pre></div></figure>\n<p>This model omits balance checks, which must be inside the same transaction with locking or serialisable isolation (<span class=\"see\">→ Module <a href=\"@@M18@@\">18</a></span>). External gateways can time out with an unknown result: mark <b>pending</b>, ask them again, and <b>reconcile</b> daily with their statements. Do not store card numbers; let the certified provider hold them.</p>",
+"interview": [],
+"subs": [],
+"lists": []
+},
+{
+"id": "design-5-file-storage",
+"title": "Design 5: File storage",
+"html": "<p><b>Need:</b> upload, download, sync across devices, share.</p>\n<p><b>Split</b> metadata (database) from bytes (object storage). Upload in <b>chunks</b> directly to storage with short-lived signed URLs; resume failed parts; identify chunks by hash.</p>\n<figure class=\"code\" data-lang=\"python\" data-run><figcaption><b>After a small edit, only the changed chunk is new</b><span>chunks.py</span></figcaption><pre tabindex=\"0\"><code><span class=\"kn\">import</span> <span class=\"nn\">hashlib</span>\n<span class=\"k\">def</span> <span class=\"nf\">chunks</span>(data, size=<span class=\"mi\">8</span>):\n    <span class=\"k\">return</span> [(hashlib.sha256(data[i:i+size]).hexdigest()[:<span class=\"mi\">6</span>], data[i:i+size]) <span class=\"k\">for</span> i <span class=\"ow\">in</span> <span class=\"nb\">range</span>(<span class=\"mi\">0</span>, <span class=\"nb\">len</span>(data), size)]\nv1 = <span class=\"sa\">b</span><span class=\"s2\">\"the quick brown fox jumps over the lazy dog\"</span>\nv2 = v1.replace(<span class=\"sa\">b</span><span class=\"s2\">\"lazy\"</span>, <span class=\"sa\">b</span><span class=\"s2\">\"idle\"</span>)\nhave = {h <span class=\"k\">for</span> h, _ <span class=\"ow\">in</span> chunks(v1)}\nnew = [h <span class=\"k\">for</span> h, _ <span class=\"ow\">in</span> chunks(v2) <span class=\"k\">if</span> h <span class=\"ow\">not</span> <span class=\"ow\">in</span> have]\n<span class=\"nb\">print</span>(<span class=\"sa\">f</span><span class=\"s2\">\"chunks in new version: </span><span class=\"si\">{</span><span class=\"nb\">len</span>(chunks(v2))<span class=\"si\">}</span><span class=\"s2\">, chunks to upload: </span><span class=\"si\">{</span><span class=\"nb\">len</span>(new)<span class=\"si\">}</span><span class=\"s2\">\"</span>)</code></pre><div class=\"out\"><b>Real output</b><pre tabindex=\"0\">chunks in new version: 6, chunks to upload: 1</pre></div></figure>\n<p>Fixed-size chunks fail when bytes are <b>inserted</b>, since all later chunks shift; content-defined chunking fixes that. Keep versions; sync by a change log with a cursor; check permissions on every signed URL request.</p>",
+"interview": [],
+"subs": [],
+"lists": []
+},
+{
+"id": "design-6-rate-limiter-service",
+"title": "Design 6: Rate limiter service",
+"html": "<p><b>Need:</b> limit per user and per route across many servers, adding little delay.</p>\n<p>Token bucket (<span class=\"see\">→ Module <a href=\"@@M37@@\">37</a></span>) in Redis, updated by one atomic script. Decide in advance what happens if Redis is down: <b>fail open</b> keeps the service up, <b>fail closed</b> protects what is behind it; login should lean closed.</p>",
+"interview": [],
+"subs": [],
+"lists": []
+},
+{
+"id": "common-deep-dives",
+"title": "Common deep dives",
+"html": "<div class=\"scroll\"><table><thead><tr><th>They ask</th><th>Talk about</th></tr></thead><tbody><tr><td>10 times the traffic</td><td>first bottleneck, caching, sharding key</td></tr><tr><td>a region fails</td><td>replication, failover, data loss accepted</td></tr><tr><td>duplicates</td><td>idempotency keys, unique constraints</td></tr><tr><td>ordering</td><td>partition key, sequence numbers</td></tr><tr><td>hot spot</td><td>caching, splitting keys</td></tr><tr><td>monitoring</td><td>rate, errors, latency, queue lag</td></tr></tbody></table></div>\n<div class=\"weapon k\"><h4>When to use it: Hybrid fan-out</h4><dl><div class=\"w0\"><dt>Use when</dt><dd>very uneven follower counts</dd></div><div class=\"w1\"><dt>Skip when</dt><dd>a small app where pull is enough</dd></div><div class=\"w2\"><dt>Breaks when</dt><dd>ignoring the merge cost</dd></div><div class=\"w3\"><dt>Never forget</dt><dd>state the threshold</dd></div><div class=\"w4\"><dt>Related</dt><dd>Modules <a href=\"@@M36@@\">36</a>, <a href=\"@@M37@@\">37</a></dd></div></dl></div>",
+"interview": [],
+"subs": [],
+"lists": []
+},
+{
+"id": "interview-questions-answered",
+"title": "Interview questions, answered",
+"html": "<h3 id=\"interview-questions-answered-sql-or-key-value-for-the-shortener\">SQL or key-value for the shortener?</h3>\n<p>Either works; access is by key. Choose by what else you need, such as per-user listings and analytics.</p>\n<h3 id=\"interview-questions-answered-how-do-you-keep-a-chat-message-from-being-lost\">How do you keep a chat message from being lost?</h3>\n<p>Acknowledge only after it is stored durably; the client retries with the same id.</p>\n<h3 id=\"interview-questions-answered-why-not-update-a-balance-column-only\">Why not update a balance column only?</h3>\n<p>You lose history; the ledger is the truth and the balance can be derived and cached.</p>",
+"interview": [],
+"subs": [
+[
+"interview-questions-answered-sql-or-key-value-for-the-shortener",
+"SQL or key-value for the shortener?"
+],
+[
+"interview-questions-answered-how-do-you-keep-a-chat-message-from-being-lost",
+"How do you keep a chat message from being lost?"
+],
+[
+"interview-questions-answered-why-not-update-a-balance-column-only",
+"Why not update a balance column only?"
+]
+],
+"lists": []
+},
+{
+"id": "worked-problems",
+"title": "Worked problems",
+"html": "<p><b>P1. Design a notification service.</b> Queue per channel, user preferences, retries, dead letters, deduplication key.</p>\n<p><b>P2. Design a leaderboard.</b> Redis sorted set; persist results in the database.</p>\n<p><b>P3. Design a ticket booking.</b> Unique constraint or row lock on a seat, a hold with expiry, payment saga.</p>",
+"interview": [],
+"subs": [],
+"lists": []
+},
+{
+"id": "one-page-rule-sheet",
+"title": "One-page rule sheet",
+"html": "<div class=\"scroll\"><table class=\"keyed\"><tbody><tr><th scope=\"row\">Start</th><td>requirements.</td></tr><tr><th scope=\"row\">Numbers</th><td>state assumptions.</td></tr><tr><th scope=\"row\">Draw</th><td>the whole path first.</td></tr><tr><th scope=\"row\">Feed</th><td>hybrid fan-out.</td></tr><tr><th scope=\"row\">Chat</th><td>per-conversation order.</td></tr><tr><th scope=\"row\">Money</th><td>ledger and idempotency.</td></tr><tr><th scope=\"row\">Files</th><td>metadata apart from bytes.</td></tr><tr><th scope=\"row\">Limiter</th><td>decide failure mode.</td></tr><tr><th scope=\"row\">Trade-off</th><td>say the cost.</td></tr><tr><th scope=\"row\">End</th><td>failures and monitoring.</td></tr></tbody></table></div>",
+"interview": [],
+"subs": [],
+"lists": []
+},
+{
+"id": "self-test",
+"title": "Self-test",
+"html": "<ol><li>First step in a design interview?</li><li>301 or 302 to count every click?</li><li>Problem with pure push?</li><li>What orders chat messages?</li><li>What do ledger entries sum to?</li><li>Gateway timed out: state?</li><li>Why chunk uploads?</li><li>Fail open means?</li><li>What goes in a queue in the shortener?</li><li>Weakness of fixed-size chunks?</li></ol>\n<h3 id=\"self-test-key\">Key</h3>\n<ol><li>Clarify requirements.</li><li>302.</li><li>Huge fan-out for popular accounts.</li><li>A server sequence per conversation.</li><li>Zero.</li><li>Pending, then verify and reconcile.</li><li>Resume and send only changes.</li><li>Allow requests when the limiter is down.</li><li>Click events.</li><li>Insertions shift everything after.</li></ol>",
+"interview": [],
+"subs": [
+[
+"self-test-key",
+"Key"
+]
+],
+"lists": [
+[
+"First step in a design interview?",
+"301 or 302 to count every click?",
+"Problem with pure push?",
+"What orders chat messages?",
+"What do ledger entries sum to?",
+"Gateway timed out: state?",
+"Why chunk uploads?",
+"Fail open means?",
+"What goes in a queue in the shortener?",
+"Weakness of fixed-size chunks?"
+],
+[
+"Clarify requirements.",
+"302.",
+"Huge fan-out for popular accounts.",
+"A server sequence per conversation.",
+"Zero.",
+"Pending, then verify and reconcile.",
+"Resume and send only changes.",
+"Allow requests when the limiter is down.",
+"Click events.",
+"Insertions shift everything after."
+]
+]
+},
+{
+"id": "mini-project",
+"title": "Mini project",
+"html": "<p>Write <b>design documents</b> for two of these, two pages each, then explain one aloud in 30 minutes.</p>\n<p><b>Stretch goals:</b> (1) build the shortener; (2) load test it; (3) add click analytics through a queue; (4) get a friend to challenge your choices.</p>",
+"interview": [],
+"subs": [],
+"lists": []
+},
+{
+"id": "where-this-plugs-into-the-series",
+"title": "Where this plugs into the series",
+"html": "<div class=\"scroll\"><table><thead><tr><th>Idea here</th><th>Becomes</th><th>Volume</th></tr></thead><tbody><tr><td>Building blocks</td><td>the toolbox</td><td>37</td></tr><tr><td>Sagas, quorums</td><td>distributed systems</td><td>36</td></tr><tr><td>Ledger</td><td>transactions</td><td>18</td></tr><tr><td>Interview delivery</td><td>interview craft</td><td>40</td></tr></tbody></table></div>",
+"interview": [],
+"subs": [],
+"lists": []
+}
+]
+}

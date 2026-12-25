@@ -1,0 +1,173 @@
+{
+"module": 33,
+"sections": [
+{
+"id": "how-to-use-this-module",
+"title": "How to use this module",
+"html": "<p>JavaScript is <span class=\"see\">→ Module <a href=\"@@M25@@\">25</a></span>, the browser <span class=\"see\">→ Module <a href=\"@@M27@@\">27</a></span>, the API <span class=\"see\">→ Module <a href=\"@@M28@@\">28</a></span>, data <span class=\"see\">→ Module <a href=\"@@M30@@\">30</a></span>. The React examples ran with React 19 in a simulated DOM (jsdom), not a real browser.</p>\n<div class=\"scroll\"><table><thead><tr><th>You are asked...</th><th>Go to</th></tr></thead><tbody><tr><td>why does it re-render</td><td>Rendering</td></tr><tr><td>stale or batched state</td><td>State</td></tr><tr><td>useEffect</td><td>Effects</td></tr><tr><td>keys in lists</td><td>Keys</td></tr><tr><td>fetching data</td><td>Data fetching</td></tr><tr><td>slow React app</td><td>Performance</td></tr><tr><td>draw the whole stack</td><td>MERN end to end</td></tr></tbody></table></div>",
+"interview": [],
+"subs": [],
+"lists": []
+},
+{
+"id": "rendering",
+"title": "Rendering",
+"html": "<p>A component is a function returning a description of the UI. <b>Render</b> calls it; <b>commit</b> applies the differences to the DOM. A component re-renders when its state changes, its parent re-renders, or a context it reads changes.</p>\n<figure class=\"fig k\"><ol class=\"chain\"><li>state changes</li><li>components render</li><li>compare with last tree</li><li>commit changes to DOM</li><li>browser paints</li><li>effects run</li></ol><figcaption>One update.</figcaption></figure>\n<figure class=\"code\" data-lang=\"\"><figcaption><b>Text</b><span></span></figcaption><pre tabindex=\"0\"><code>function Links({items, onDelete}) {\n  return &lt;ul&gt;{items.map(l =&gt;\n    &lt;li key={l.id}&gt;{l.title} &lt;button onClick={() =&gt; onDelete(l.id)}&gt;x&lt;/button&gt;&lt;/li&gt;)}&lt;/ul&gt;;\n}</code></pre></figure>\n<p><b>Props</b> flow down and are read-only; events flow up through callbacks. JSX is syntax for function calls.</p>",
+"interview": [],
+"subs": [],
+"lists": []
+},
+{
+"id": "state",
+"title": "State",
+"html": "<p>State is a <b>snapshot</b> for that render, and updates are batched.</p>\n<figure class=\"code\" data-lang=\"javascript\"><figcaption><b>Value updates against updater functions</b><span>batch.js</span></figcaption><pre tabindex=\"0\"><code><span class=\"kd\">const</span> <span class=\"nx\">nm</span> = <span class=\"s1\">''</span>;\n<span class=\"kd\">const</span> {<span class=\"nx\">JSDOM</span>} = <span class=\"nx\">require</span>(<span class=\"nx\">nm</span> + <span class=\"s1\">'jsdom'</span>);\n<span class=\"kd\">const</span> <span class=\"nx\">dom</span> = <span class=\"ow\">new</span> <span class=\"nx\">JSDOM</span>(<span class=\"s1\">'&lt;div id=root&gt;&lt;/div&gt;'</span>);\n<span class=\"nb\">Object</span>.<span class=\"nx\">assign</span>(<span class=\"nb\">global</span>, {<span class=\"nb\">window</span>: <span class=\"nx\">dom</span>.<span class=\"nb\">window</span>, <span class=\"nb\">document</span>: <span class=\"nx\">dom</span>.<span class=\"nb\">window</span>.<span class=\"nb\">document</span>,\n  <span class=\"nx\">IS_REACT_ACT_ENVIRONMENT</span>: <span class=\"kc\">true</span>});\n<span class=\"kd\">const</span> <span class=\"nx\">React</span> = <span class=\"nx\">require</span>(<span class=\"nx\">nm</span> + <span class=\"s1\">'react'</span>), {<span class=\"nx\">createRoot</span>} = <span class=\"nx\">require</span>(<span class=\"nx\">nm</span> + <span class=\"s1\">'react-dom/client'</span>);\n<span class=\"kd\">const</span> {<span class=\"nx\">useState</span>, <span class=\"nx\">act</span>} = <span class=\"nx\">React</span>, <span class=\"nx\">h</span> = <span class=\"nx\">React</span>.<span class=\"nx\">createElement</span>;\n<span class=\"kd\">let</span> <span class=\"nx\">api</span>;\n<span class=\"kd\">function</span> <span class=\"nx\">C</span>() { <span class=\"kd\">const</span> [<span class=\"nx\">n</span>, <span class=\"nx\">setN</span>] = <span class=\"nx\">useState</span>(<span class=\"mf\">0</span>); <span class=\"nx\">api</span> = {<span class=\"nx\">n</span>, <span class=\"nx\">setN</span>}; <span class=\"k\">return</span> <span class=\"nx\">h</span>(<span class=\"s1\">'b'</span>, <span class=\"kc\">null</span>, <span class=\"nx\">n</span>); }\n<span class=\"nx\">createRootAndRender</span>();\n<span class=\"kd\">function</span> <span class=\"nx\">createRootAndRender</span>() {\n  <span class=\"kd\">const</span> <span class=\"nx\">root</span> = <span class=\"nx\">createRoot</span>(<span class=\"nb\">document</span>.<span class=\"nx\">getElementById</span>(<span class=\"s1\">'root'</span>));\n  <span class=\"nx\">act</span>(() =&gt; <span class=\"nx\">root</span>.<span class=\"nx\">render</span>(<span class=\"nx\">h</span>(<span class=\"nx\">C</span>)));\n}\n<span class=\"nx\">act</span>(() =&gt; { <span class=\"nx\">api</span>.<span class=\"nx\">setN</span>(<span class=\"nx\">api</span>.<span class=\"nx\">n</span> + <span class=\"mf\">1</span>); <span class=\"nx\">api</span>.<span class=\"nx\">setN</span>(<span class=\"nx\">api</span>.<span class=\"nx\">n</span> + <span class=\"mf\">1</span>); <span class=\"nx\">api</span>.<span class=\"nx\">setN</span>(<span class=\"nx\">api</span>.<span class=\"nx\">n</span> + <span class=\"mf\">1</span>); });\n<span class=\"nx\">console</span>.<span class=\"nx\">log</span>(<span class=\"s1\">'setN(n + 1) x3      -&gt;'</span>, <span class=\"nx\">api</span>.<span class=\"nx\">n</span>);\n<span class=\"nx\">act</span>(() =&gt; { <span class=\"nx\">api</span>.<span class=\"nx\">setN</span>(<span class=\"nx\">v</span> =&gt; <span class=\"nx\">v</span> + <span class=\"mf\">1</span>); <span class=\"nx\">api</span>.<span class=\"nx\">setN</span>(<span class=\"nx\">v</span> =&gt; <span class=\"nx\">v</span> + <span class=\"mf\">1</span>); <span class=\"nx\">api</span>.<span class=\"nx\">setN</span>(<span class=\"nx\">v</span> =&gt; <span class=\"nx\">v</span> + <span class=\"mf\">1</span>); });\n<span class=\"nx\">console</span>.<span class=\"nx\">log</span>(<span class=\"s1\">'setN(v =&gt; v + 1) x3 -&gt;'</span>, <span class=\"nx\">api</span>.<span class=\"nx\">n</span>);</code></pre><div class=\"out\"><b>Real output</b><pre tabindex=\"0\">setN(n + 1) x3      -&gt; 1\nsetN(v =&gt; v + 1) x3 -&gt; 4</pre></div></figure>\n<p>Three <code>setN(n + 1)</code> calls all used the same old <code>n</code>. Use the <b>updater form</b> when the next value depends on the last. Never mutate state: make a new array or object, so React sees the change.</p>\n<div class=\"scroll\"><table><thead><tr><th>Where to keep it</th><th>When</th></tr></thead><tbody><tr><td>local state</td><td>one component</td></tr><tr><td>lifted to a parent</td><td>siblings share it</td></tr><tr><td>context</td><td>many deep readers, changes rarely</td></tr><tr><td>URL</td><td>shareable filters and pages</td></tr><tr><td>server cache library</td><td>data owned by the server</td></tr></tbody></table></div>\n<p>Do not store what you can compute from other state.</p>",
+"interview": [],
+"subs": [],
+"lists": []
+},
+{
+"id": "effects",
+"title": "Effects",
+"html": "<p>An effect synchronises with something outside React: a subscription, a timer, a request.</p>\n<figure class=\"code\" data-lang=\"javascript\"><figcaption><b>When effects and cleanups run, and who re-renders</b><span>hooks.js</span></figcaption><pre tabindex=\"0\"><code><span class=\"kd\">const</span> <span class=\"nx\">nm</span> = <span class=\"s1\">''</span>;\n<span class=\"kd\">const</span> {<span class=\"nx\">JSDOM</span>} = <span class=\"nx\">require</span>(<span class=\"nx\">nm</span> + <span class=\"s1\">'jsdom'</span>);\n<span class=\"kd\">const</span> <span class=\"nx\">dom</span> = <span class=\"ow\">new</span> <span class=\"nx\">JSDOM</span>(<span class=\"s1\">'&lt;div id=root&gt;&lt;/div&gt;'</span>);\n<span class=\"nb\">Object</span>.<span class=\"nx\">assign</span>(<span class=\"nb\">global</span>, {<span class=\"nb\">window</span>: <span class=\"nx\">dom</span>.<span class=\"nb\">window</span>, <span class=\"nb\">document</span>: <span class=\"nx\">dom</span>.<span class=\"nb\">window</span>.<span class=\"nb\">document</span>,\n  <span class=\"nx\">IS_REACT_ACT_ENVIRONMENT</span>: <span class=\"kc\">true</span>});\n<span class=\"kd\">const</span> <span class=\"nx\">React</span> = <span class=\"nx\">require</span>(<span class=\"nx\">nm</span> + <span class=\"s1\">'react'</span>), {<span class=\"nx\">createRoot</span>} = <span class=\"nx\">require</span>(<span class=\"nx\">nm</span> + <span class=\"s1\">'react-dom/client'</span>);\n<span class=\"kd\">const</span> {<span class=\"nx\">useState</span>, <span class=\"nx\">useEffect</span>, <span class=\"nx\">memo</span>, <span class=\"nx\">act</span>} = <span class=\"nx\">React</span>, <span class=\"nx\">h</span> = <span class=\"nx\">React</span>.<span class=\"nx\">createElement</span>;\n\n<span class=\"kd\">let</span> <span class=\"nx\">renders</span> = {<span class=\"nx\">app</span>: <span class=\"mf\">0</span>, <span class=\"nx\">child</span>: <span class=\"mf\">0</span>, <span class=\"nx\">memoChild</span>: <span class=\"mf\">0</span>}, <span class=\"nx\">set</span>;\n<span class=\"kd\">const</span> <span class=\"nx\">Child</span> = () =&gt; { <span class=\"nx\">renders</span>.<span class=\"nx\">child</span>++; <span class=\"k\">return</span> <span class=\"kc\">null</span>; };\n<span class=\"kd\">const</span> <span class=\"nx\">MemoChild</span> = <span class=\"nx\">memo</span>(() =&gt; { <span class=\"nx\">renders</span>.<span class=\"nx\">memoChild</span>++; <span class=\"k\">return</span> <span class=\"kc\">null</span>; });\n<span class=\"kd\">function</span> <span class=\"nx\">App</span>() {\n  <span class=\"kd\">const</span> [<span class=\"nx\">n</span>, <span class=\"nx\">setN</span>] = <span class=\"nx\">useState</span>(<span class=\"mf\">0</span>); <span class=\"nx\">set</span> = <span class=\"nx\">setN</span>; <span class=\"nx\">renders</span>.<span class=\"nx\">app</span>++;\n  <span class=\"nx\">useEffect</span>(() =&gt; {\n    <span class=\"nx\">console</span>.<span class=\"nx\">log</span>(<span class=\"s1\">'  effect for n ='</span>, <span class=\"nx\">n</span>);\n    <span class=\"k\">return</span> () =&gt; <span class=\"nx\">console</span>.<span class=\"nx\">log</span>(<span class=\"s1\">'  cleanup for n ='</span>, <span class=\"nx\">n</span>);\n  }, [<span class=\"nx\">n</span>]);\n  <span class=\"k\">return</span> <span class=\"nx\">h</span>(<span class=\"s1\">'div'</span>, <span class=\"kc\">null</span>, <span class=\"nx\">h</span>(<span class=\"s1\">'b'</span>, <span class=\"kc\">null</span>, <span class=\"nx\">n</span>), <span class=\"nx\">h</span>(<span class=\"nx\">Child</span>), <span class=\"nx\">h</span>(<span class=\"nx\">MemoChild</span>));\n}\n<span class=\"kd\">const</span> <span class=\"nx\">root</span> = <span class=\"nx\">createRoot</span>(<span class=\"nb\">document</span>.<span class=\"nx\">getElementById</span>(<span class=\"s1\">'root'</span>));\n<span class=\"kd\">const</span> <span class=\"nx\">text</span> = () =&gt; <span class=\"nb\">document</span>.<span class=\"nx\">querySelector</span>(<span class=\"s1\">'b'</span>).<span class=\"nx\">textContent</span>;\n<span class=\"nx\">act</span>(() =&gt; <span class=\"nx\">root</span>.<span class=\"nx\">render</span>(<span class=\"nx\">h</span>(<span class=\"nx\">App</span>)));\n<span class=\"nx\">console</span>.<span class=\"nx\">log</span>(<span class=\"s1\">'set(1) called three times in one event'</span>);\n<span class=\"nx\">act</span>(() =&gt; { <span class=\"nx\">set</span>(<span class=\"mf\">1</span>); <span class=\"nx\">set</span>(<span class=\"mf\">1</span>); <span class=\"nx\">set</span>(<span class=\"mf\">1</span>); });\n<span class=\"nx\">console</span>.<span class=\"nx\">log</span>(<span class=\"s1\">'value:'</span>, <span class=\"nx\">text</span>());\n<span class=\"nx\">act</span>(() =&gt; <span class=\"nx\">set</span>(<span class=\"nx\">v</span> =&gt; <span class=\"nx\">v</span> + <span class=\"mf\">1</span>)); <span class=\"nx\">act</span>(() =&gt; <span class=\"nx\">set</span>(<span class=\"nx\">v</span> =&gt; <span class=\"nx\">v</span> + <span class=\"mf\">1</span>));\n<span class=\"nx\">console</span>.<span class=\"nx\">log</span>(<span class=\"s1\">'value after two updater calls:'</span>, <span class=\"nx\">text</span>());\n<span class=\"nx\">console</span>.<span class=\"nx\">log</span>(<span class=\"s1\">'renders:'</span>, <span class=\"nb\">JSON</span>.<span class=\"nx\">stringify</span>(<span class=\"nx\">renders</span>));</code></pre><div class=\"out\"><b>Real output</b><pre tabindex=\"0\">  effect for n = 0\nset(1) called three times in one event\n  cleanup for n = 0\n  effect for n = 1\nvalue: 1\n  cleanup for n = 1\n  effect for n = 2\n  cleanup for n = 2\n  effect for n = 3\nvalue after two updater calls: 3\nrenders: {\"app\":4,\"child\":4,\"memoChild\":1}</pre></div></figure>\n<p>The cleanup of the old effect ran before the new one. Setting <code>1</code> three times in one event led to one update. The plain child re-rendered with its parent four times; the <code>memo</code> child, with unchanged props, once.</p>\n<ul><li>List every value the effect uses in its dependencies.</li><li>You do not need an effect to compute values or to handle a click.</li><li>In development, Strict Mode mounts twice to expose missing cleanups.</li></ul>\n<p><b>Rules of hooks:</b> call them at the top level, in components or custom hooks, in the same order each render. A <b>custom hook</b> (<code>useLinks</code>) shares logic.</p>\n<div class=\"scroll\"><table><thead><tr><th>Hook</th><th>Use</th></tr></thead><tbody><tr><td>useState, useReducer</td><td>state</td></tr><tr><td>useEffect</td><td>synchronise outside</td></tr><tr><td>useRef</td><td>a value or DOM node that does not re-render</td></tr><tr><td>useMemo, useCallback</td><td>cache a value or function</td></tr><tr><td>useContext</td><td>read shared value</td></tr></tbody></table></div>\n<div class=\"box cricket k\"><b>Cricket</b><p>State is the scoreboard as photographed for this ball; calling “add one run” three times while reading the same photo adds one.</p></div>",
+"interview": [],
+"subs": [],
+"lists": []
+},
+{
+"id": "keys",
+"title": "Keys",
+"html": "<p>React matches list items across renders by <b>key</b>.</p>\n<figure class=\"code\" data-lang=\"javascript\"><figcaption><b>Insert at the top of a list, two ways of keying</b><span>keys.js</span></figcaption><pre tabindex=\"0\"><code><span class=\"kd\">const</span> <span class=\"nx\">nm</span> = <span class=\"s1\">''</span>;\n<span class=\"kd\">const</span> {<span class=\"nx\">JSDOM</span>} = <span class=\"nx\">require</span>(<span class=\"nx\">nm</span> + <span class=\"s1\">'jsdom'</span>);\n<span class=\"kd\">const</span> <span class=\"nx\">dom</span> = <span class=\"ow\">new</span> <span class=\"nx\">JSDOM</span>(<span class=\"s1\">'&lt;div id=root&gt;&lt;/div&gt;'</span>);\n<span class=\"nb\">Object</span>.<span class=\"nx\">assign</span>(<span class=\"nb\">global</span>, {<span class=\"nb\">window</span>: <span class=\"nx\">dom</span>.<span class=\"nb\">window</span>, <span class=\"nb\">document</span>: <span class=\"nx\">dom</span>.<span class=\"nb\">window</span>.<span class=\"nb\">document</span>,\n  <span class=\"nx\">IS_REACT_ACT_ENVIRONMENT</span>: <span class=\"kc\">true</span>});\n<span class=\"kd\">const</span> <span class=\"nx\">React</span> = <span class=\"nx\">require</span>(<span class=\"nx\">nm</span> + <span class=\"s1\">'react'</span>), {<span class=\"nx\">createRoot</span>} = <span class=\"nx\">require</span>(<span class=\"nx\">nm</span> + <span class=\"s1\">'react-dom/client'</span>);\n<span class=\"kd\">const</span> {<span class=\"nx\">act</span>} = <span class=\"nx\">React</span>, <span class=\"nx\">h</span> = <span class=\"nx\">React</span>.<span class=\"nx\">createElement</span>;\n<span class=\"k\">for</span> (<span class=\"kd\">const</span> <span class=\"nx\">mode</span> <span class=\"k\">of</span> [<span class=\"s1\">'index'</span>, <span class=\"s1\">'id'</span>]) {\n  <span class=\"kd\">const</span> <span class=\"nx\">el</span> = <span class=\"nb\">document</span>.<span class=\"nx\">createElement</span>(<span class=\"s1\">'div'</span>); <span class=\"kd\">const</span> <span class=\"nx\">root</span> = <span class=\"nx\">createRoot</span>(<span class=\"nx\">el</span>);\n  <span class=\"kd\">const</span> <span class=\"nx\">list</span> = <span class=\"nx\">items</span> =&gt; <span class=\"nx\">h</span>(<span class=\"s1\">'ul'</span>, <span class=\"kc\">null</span>, <span class=\"nx\">items</span>.<span class=\"nx\">map</span>((<span class=\"nx\">it</span>, <span class=\"nx\">i</span>) =&gt;\n    <span class=\"nx\">h</span>(<span class=\"s1\">'li'</span>, {<span class=\"nx\">key</span>: <span class=\"nx\">mode</span> === <span class=\"s1\">'id'</span> ? <span class=\"nx\">it</span>.<span class=\"nx\">id</span> : <span class=\"nx\">i</span>}, <span class=\"nx\">it</span>.<span class=\"nx\">name</span>, <span class=\"nx\">h</span>(<span class=\"s1\">'input'</span>))));\n  <span class=\"kd\">const</span> <span class=\"nx\">a</span> = {<span class=\"nx\">id</span>: <span class=\"mf\">1</span>, <span class=\"nx\">name</span>: <span class=\"s1\">'Asha'</span>}, <span class=\"nx\">b</span> = {<span class=\"nx\">id</span>: <span class=\"mf\">2</span>, <span class=\"nx\">name</span>: <span class=\"s1\">'Ravi'</span>};\n  <span class=\"nx\">act</span>(() =&gt; <span class=\"nx\">root</span>.<span class=\"nx\">render</span>(<span class=\"nx\">list</span>([<span class=\"nx\">a</span>, <span class=\"nx\">b</span>])));\n  <span class=\"nx\">el</span>.<span class=\"nx\">querySelectorAll</span>(<span class=\"s1\">'input'</span>)[<span class=\"mf\">0</span>].<span class=\"nx\">value</span> = <span class=\"s1\">'typed beside Asha'</span>;\n  <span class=\"nx\">act</span>(() =&gt; <span class=\"nx\">root</span>.<span class=\"nx\">render</span>(<span class=\"nx\">list</span>([{<span class=\"nx\">id</span>: <span class=\"mf\">3</span>, <span class=\"nx\">name</span>: <span class=\"s1\">'New'</span>}, <span class=\"nx\">a</span>, <span class=\"nx\">b</span>])));\n  <span class=\"kd\">const</span> <span class=\"nx\">row</span> = [...<span class=\"nx\">el</span>.<span class=\"nx\">querySelectorAll</span>(<span class=\"s1\">'li'</span>)].<span class=\"nx\">find</span>(<span class=\"nx\">li</span> =&gt; <span class=\"nx\">li</span>.<span class=\"nx\">querySelector</span>(<span class=\"s1\">'input'</span>).<span class=\"nx\">value</span>);\n  <span class=\"nx\">console</span>.<span class=\"nx\">log</span>(<span class=\"sb\">`key=</span><span class=\"si\">${</span><span class=\"nx\">mode</span>.<span class=\"nx\">padEnd</span>(<span class=\"mf\">5</span>)<span class=\"si\">}</span><span class=\"sb\">: the typed text is now beside </span><span class=\"si\">${</span><span class=\"nx\">row</span>.<span class=\"nx\">textContent</span><span class=\"si\">}</span><span class=\"sb\">`</span>);\n}</code></pre><div class=\"out\"><b>Real output</b><pre tabindex=\"0\">key=index: the typed text is now beside New\nkey=id   : the typed text is now beside Asha</pre></div></figure>\n<p>With index keys the typed text moved to the wrong person. Use a stable id from the data.</p>\n<div class=\"box interview k\"><b>Say this in an interview</b><blockquote>A re-render calls the component again; React then changes only the DOM nodes that differ. Keys tell it which items are the same.</blockquote><p class=\"next\"><b>Expect next:</b> Why not index keys? Does memo always help?</p></div>",
+"interview": [
+[
+"A re-render calls the component again; React then changes only the DOM nodes that differ. Keys tell it which items are the same.",
+"Why not index keys? Does memo always help?"
+]
+],
+"subs": [],
+"lists": []
+},
+{
+"id": "data-fetching",
+"title": "Data fetching",
+"html": "<figure class=\"code\" data-lang=\"\"><figcaption><b>Text</b><span></span></figcaption><pre tabindex=\"0\"><code>useEffect(() =&gt; {\n  const ac = new AbortController();\n  setStatus('loading');\n  fetch(`/api/links?q=${encodeURIComponent(q)}`, {signal: ac.signal})\n    .then(r =&gt; { if (!r.ok) throw new Error(r.status); return r.json(); })\n    .then(d =&gt; { setData(d); setStatus('done'); })\n    .catch(e =&gt; { if (e.name !== 'AbortError') setStatus('error'); });\n  return () =&gt; ac.abort();          // drop the outdated request\n}, [q]);</code></pre></figure>\n<p>(Pattern, not run here.) Handle <b>loading, error, empty and success</b>. Without the abort, a slow old reply can overwrite a newer one. In real apps a library (TanStack Query) adds caching, retries and refetching.</p>",
+"interview": [],
+"subs": [],
+"lists": []
+},
+{
+"id": "rendering-strategies",
+"title": "Rendering strategies",
+"html": "<div class=\"scroll\"><table><thead><tr><th></th><th>Where HTML is made</th><th>Good for</th></tr></thead><tbody><tr><td>client-side (CSR)</td><td>browser</td><td>logged-in apps</td></tr><tr><td>server-side (SSR)</td><td>server per request</td><td>SEO, fast first view</td></tr><tr><td>static (SSG)</td><td>at build time</td><td>docs, blogs</td></tr><tr><td>server components</td><td>server, less JavaScript sent</td><td>frameworks such as Next.js</td></tr></tbody></table></div>\n<p><b>Hydration</b> attaches event handlers to server-rendered HTML.</p>",
+"interview": [],
+"subs": [],
+"lists": []
+},
+{
+"id": "performance",
+"title": "Performance",
+"html": "<p>Measure first (React Profiler, Lighthouse).</p>\n<ul><li>Move state down so fewer components re-render.</li><li>Split code by route (<code>lazy</code>), compress images.</li><li>Virtualise very long lists.</li><li><code>memo</code> only where measured; the React Compiler can automate much of it where enabled.</li></ul>",
+"interview": [],
+"subs": [],
+"lists": []
+},
+{
+"id": "mern-end-to-end",
+"title": "MERN end to end",
+"html": "<p><b>M</b>ongoDB, <b>E</b>xpress, <b>R</b>eact, <b>N</b>ode.</p>\n<figure class=\"fig k\"><div class=\"seq\" style=\"--n:3\"><div class=\"act\"><b>React</b><b>Express</b><b>MongoDB</b></div><div class=\"msg r\" style=\"--a:0;--b:1\"><span>POST /api/links with cookie</span><i></i></div><div class=\"msg l\" style=\"--a:1;--b:1\"><span>auth and validate</span><i></i></div><div class=\"msg r\" style=\"--a:1;--b:2\"><span>insert document</span><i></i></div><div class=\"msg l\" style=\"--a:1;--b:2\"><span>new id</span><i></i></div><div class=\"msg l\" style=\"--a:0;--b:1\"><span>201 with link</span><i></i></div><div class=\"msg l\" style=\"--a:0;--b:0\"><span>update state and render</span><i></i></div></div><figcaption>Saving a link.</figcaption></figure>\n<figure class=\"code\" data-lang=\"\"><figcaption><b>Text</b><span></span></figcaption><pre tabindex=\"0\"><code>linkvault/\n  client/src/{components,pages,hooks,api}\n  server/src/{routes,middleware,models,services}</code></pre></figure>\n<p>In development the front end runs on one port and the API on another: use a dev-server proxy, or configure CORS (<span class=\"see\">→ Module <a href=\"@@M34@@\">34</a></span>). In production serve both under one origin if you can. The same validation rules can be shared, but the <b>server is the authority</b>.</p>\n<div class=\"weapon k\"><h4>When to use it: React state</h4><dl><div class=\"w0\"><dt>Use when</dt><dd>UI that changes</dd></div><div class=\"w1\"><dt>Skip when</dt><dd>static pages need no React</dd></div><div class=\"w2\"><dt>Breaks when</dt><dd>mutated state, index keys</dd></div><div class=\"w3\"><dt>Never forget</dt><dd>server data goes stale</dd></div><div class=\"w4\"><dt>Related</dt><dd>Modules <a href=\"@@M27@@\">27</a>, <a href=\"@@M28@@\">28</a>, <a href=\"@@M29@@\">29</a></dd></div></dl></div>",
+"interview": [],
+"subs": [],
+"lists": []
+},
+{
+"id": "interview-questions-answered",
+"title": "Interview questions, answered",
+"html": "<h3 id=\"interview-questions-answered-what-is-the-virtual-dom\">What is the virtual DOM?</h3>\n<p>An in-memory description of the UI that React compares between renders to decide which real DOM changes to make.</p>\n<h3 id=\"interview-questions-answered-usememo-versus-usecallback\">useMemo versus useCallback?</h3>\n<p>The first caches a computed value; the second caches a function.</p>\n<h3 id=\"interview-questions-answered-controlled-versus-uncontrolled-input\">Controlled versus uncontrolled input?</h3>\n<p>Controlled: value comes from state. Uncontrolled: the DOM holds it, read through a ref.</p>",
+"interview": [],
+"subs": [
+[
+"interview-questions-answered-what-is-the-virtual-dom",
+"What is the virtual DOM?"
+],
+[
+"interview-questions-answered-usememo-versus-usecallback",
+"useMemo versus useCallback?"
+],
+[
+"interview-questions-answered-controlled-versus-uncontrolled-input",
+"Controlled versus uncontrolled input?"
+]
+],
+"lists": []
+},
+{
+"id": "worked-problems",
+"title": "Worked problems",
+"html": "<p><b>P1. Effect loops for ever.</b> It sets state that is also a dependency, often a new object each render.</p>\n<p><b>P2. Search shows results for an older query.</b> Race: abort or ignore stale replies.</p>\n<p><b>P3. Typing is slow on a big page.</b> The input state is too high; move it down.</p>",
+"interview": [],
+"subs": [],
+"lists": []
+},
+{
+"id": "one-page-rule-sheet",
+"title": "One-page rule sheet",
+"html": "<div class=\"scroll\"><table class=\"keyed\"><tbody><tr><th scope=\"row\">UI</th><td>function of state.</td></tr><tr><th scope=\"row\">State</th><td>snapshot; do not mutate.</td></tr><tr><th scope=\"row\">Next from last</th><td>updater function.</td></tr><tr><th scope=\"row\">Effects</th><td>only for the outside world.</td></tr><tr><th scope=\"row\">Cleanup</th><td>always.</td></tr><tr><th scope=\"row\">Keys</th><td>stable ids.</td></tr><tr><th scope=\"row\">Requests</th><td>handle four states, abort stale.</td></tr><tr><th scope=\"row\">Memo</th><td>after measuring.</td></tr><tr><th scope=\"row\">Server</th><td>the authority.</td></tr><tr><th scope=\"row\">URL</th><td>state worth sharing.</td></tr></tbody></table></div>",
+"interview": [],
+"subs": [],
+"lists": []
+},
+{
+"id": "self-test",
+"title": "Self-test",
+"html": "<ol><li>When does a component re-render?</li><li>Result of <code>setN(n+1)</code> three times from 0?</li><li>When does cleanup run?</li><li>Why stable keys?</li><li>Where keep a filter users share?</li><li>What is hydration?</li><li>Why abort a fetch?</li><li>Are props writable?</li><li>What does useRef not do?</li><li>MERN stands for?</li></ol>\n<h3 id=\"self-test-key\">Key</h3>\n<ol><li>State, parent or consumed context changes.</li><li>1.</li><li>Before the next effect and on unmount.</li><li>So items keep their state.</li><li>The URL.</li><li>Making server HTML interactive.</li><li>To stop stale results.</li><li>No.</li><li>Trigger a render.</li><li>MongoDB, Express, React, Node.</li></ol>",
+"interview": [],
+"subs": [
+[
+"self-test-key",
+"Key"
+]
+],
+"lists": [
+[
+"When does a component re-render?",
+"Result of <code>setN(n+1)</code> three times from 0?",
+"When does cleanup run?",
+"Why stable keys?",
+"Where keep a filter users share?",
+"What is hydration?",
+"Why abort a fetch?",
+"Are props writable?",
+"What does useRef not do?",
+"MERN stands for?"
+],
+[
+"State, parent or consumed context changes.",
+"1.",
+"Before the next effect and on unmount.",
+"So items keep their state.",
+"The URL.",
+"Making server HTML interactive.",
+"To stop stale results.",
+"No.",
+"Trigger a render.",
+"MongoDB, Express, React, Node."
+]
+]
+},
+{
+"id": "mini-project",
+"title": "Mini project",
+"html": "<p>Build the <b>LinkVault front end</b> and connect it to your API.</p>\n<p><b>Stretch goals:</b> (1) optimistic delete with rollback on failure; (2) search stored in the URL; (3) code splitting; (4) tests with Testing Library.</p>",
+"interview": [],
+"subs": [],
+"lists": []
+},
+{
+"id": "where-this-plugs-into-the-series",
+"title": "Where this plugs into the series",
+"html": "<div class=\"scroll\"><table><thead><tr><th>Idea here</th><th>Becomes</th><th>Volume</th></tr></thead><tbody><tr><td>Effects, async</td><td>event loop</td><td>25</td></tr><tr><td>Fetch and cookies</td><td>auth</td><td>29</td></tr><tr><td>CORS, XSS</td><td>security</td><td>34</td></tr><tr><td>Full trip</td><td>one request</td><td>39</td></tr></tbody></table></div>",
+"interview": [],
+"subs": [],
+"lists": []
+}
+]
+}

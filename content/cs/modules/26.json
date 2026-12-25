@@ -1,0 +1,170 @@
+{
+"module": 26,
+"sections": [
+{
+"id": "how-to-use-this-module",
+"title": "How to use this module",
+"html": "<p>Interviews rarely ask for every command; they ask whether you can <b>find out what is wrong</b> and <b>undo mistakes</b>. This rests on processes and files (<span class=\"see\">→ Module <a href=\"@@M11@@\">11</a></span>, <span class=\"see\">→ Module <a href=\"@@M12@@\">12</a></span>) and leads into deployment (<span class=\"see\">→ Module <a href=\"@@M32@@\">32</a></span>).</p>\n<div class=\"scroll\"><table><thead><tr><th>You are asked...</th><th>Go to</th></tr></thead><tbody><tr><td>everyday commands</td><td>The shell</td></tr><tr><td>pipes, redirects, exit codes</td><td>Pipes and streams</td></tr><tr><td>permissions</td><td>Files and permissions</td></tr><tr><td>debug a server</td><td>Debugging a running server</td></tr><tr><td>what a commit is</td><td>How Git stores things</td></tr><tr><td>merge versus rebase</td><td>Branching</td></tr><tr><td>undo a mistake</td><td>Undoing</td></tr></tbody></table></div>",
+"interview": [],
+"subs": [],
+"lists": []
+},
+{
+"id": "the-shell",
+"title": "The shell",
+"html": "<p>A <b>shell</b> reads a command, expands it, and runs programs. The layout: <code>/etc</code> configuration, <code>/var</code> logs and data, <code>/home</code> users, <code>/tmp</code> temporary, <code>/usr</code> programs, <code>/proc</code> live kernel information.</p>\n<div class=\"scroll\"><table><thead><tr><th>Need</th><th>Command</th></tr></thead><tbody><tr><td>move around</td><td><code>pwd</code>, <code>cd</code>, <code>ls -la</code></td></tr><tr><td>read</td><td><code>cat</code>, <code>less</code>, <code>head</code>, <code>tail -f</code></td></tr><tr><td>manage files</td><td><code>cp</code>, <code>mv</code>, <code>rm</code>, <code>mkdir -p</code></td></tr><tr><td>find files</td><td><code>find . -name '*.log' -mtime +7</code></td></tr><tr><td>search text</td><td><code>grep -rn \"error\" src/</code></td></tr><tr><td>archives, copies</td><td><code>tar -czf</code>, <code>rsync -av</code>, <code>scp</code></td></tr><tr><td>help</td><td><code>man cmd</code>, <code>cmd --help</code></td></tr></tbody></table></div>\n<div class=\"box pitfall k\"><b>Pitfall</b><p><code>rm -rf</code> has no undo. Run the same pattern with <code>ls</code> first, and quote variables: an empty unset variable in a path can widen what is removed.</p></div>",
+"interview": [],
+"subs": [],
+"lists": []
+},
+{
+"id": "pipes-and-streams",
+"title": "Pipes and streams",
+"html": "<p>Each process has <b>stdin (0)</b>, <b>stdout (1)</b> and <b>stderr (2)</b>. <code>&gt;</code> redirects output, <code>&gt;&gt;</code> appends, <code>2&gt;&amp;1</code> sends errors where output goes, <code>|</code> connects one program’s output to the next’s input (<span class=\"see\">→ Module <a href=\"@@M11@@\">11</a></span>).</p>\n<figure class=\"code\" data-lang=\"bash\"><figcaption><b>Reading a log with grep, awk, sort, uniq, sed</b><span>text.sh</span></figcaption><pre tabindex=\"0\"><code><span class=\"nb\">cd</span> <span class=\"s2\">\"</span><span class=\"k\">$(</span>mktemp -d<span class=\"k\">)</span><span class=\"s2\">\"</span>\ncat &gt; access.log <span class=\"s\">&lt;&lt;'E'</span>\n<span class=\"s\">10.0.0.1 GE</span>T /home <span class=\"m\">200</span> <span class=\"m\">12</span>\n<span class=\"m\">10</span>.0.0.2 GET /score <span class=\"m\">500</span> <span class=\"m\">340</span>\n<span class=\"m\">10</span>.0.0.1 GET /score <span class=\"m\">200</span> <span class=\"m\">18</span>\n<span class=\"m\">10</span>.0.0.3 POST /login <span class=\"m\">401</span> <span class=\"m\">9</span>\n<span class=\"m\">10</span>.0.0.3 POST /login <span class=\"m\">401</span> <span class=\"m\">8</span>\n<span class=\"m\">10</span>.0.0.2 GET /score <span class=\"m\">500</span> <span class=\"m\">610</span>\nE\n<span class=\"nb\">echo</span> <span class=\"s2\">\"# errors\"</span>; grep -c <span class=\"s1\">' 500 '</span> access.log\n<span class=\"nb\">echo</span> <span class=\"s2\">\"# requests per client\"</span>; awk <span class=\"s1\">'{print $1}'</span> access.log | sort | uniq -c | sort -rn\n<span class=\"nb\">echo</span> <span class=\"s2\">\"# slowest\"</span>; sort -k5 -n -r access.log | head -2\n<span class=\"nb\">echo</span> <span class=\"s2\">\"# average ms for /score\"</span>; awk <span class=\"s1\">'$3==\"/score\"{s+=$5;n++} END{print s/n}'</span> access.log\n<span class=\"nb\">echo</span> <span class=\"s2\">\"# replace\"</span>; sed -n <span class=\"s1\">'s/^10\\.0\\.0\\.3/attacker/p'</span> access.log | head -1\n<span class=\"nb\">echo</span> <span class=\"s2\">\"# exit codes and pipes\"</span>; false; <span class=\"nb\">echo</span> <span class=\"s2\">\"false -&gt; </span><span class=\"nv\">$?</span><span class=\"s2\">\"</span>; <span class=\"nb\">false</span> | true; <span class=\"nb\">echo</span> <span class=\"s2\">\"pipeline -&gt; </span><span class=\"nv\">$?</span><span class=\"s2\">\"</span>\n<span class=\"nb\">set</span> -o pipefail; <span class=\"nb\">false</span> | true; <span class=\"nb\">echo</span> <span class=\"s2\">\"with pipefail -&gt; </span><span class=\"nv\">$?</span><span class=\"s2\">\"</span>\n<span class=\"nv\">f</span>=<span class=\"s2\">\"my file.txt\"</span>; touch <span class=\"s2\">\"</span><span class=\"nv\">$f</span><span class=\"s2\">\"</span>; ls <span class=\"s2\">\"</span><span class=\"nv\">$f</span><span class=\"s2\">\"</span>; ls <span class=\"nv\">$f</span> <span class=\"m\">2</span>&gt;&amp;<span class=\"m\">1</span> | sed <span class=\"s1\">'s/.*ls: /ls: /'</span>\n<span class=\"nb\">echo</span> <span class=\"s2\">\"# redirect\"</span>; ls nope &gt; out.txt <span class=\"m\">2</span>&gt;&amp;<span class=\"m\">1</span>; cat out.txt</code></pre><div class=\"out\"><b>Real output</b><pre tabindex=\"0\"># errors\n2\n# requests per client\n      2 10.0.0.3\n      2 10.0.0.2\n      2 10.0.0.1\n# slowest\n10.0.0.2 GET /score 500 610\n10.0.0.2 GET /score 500 340\n# average ms for /score\n322.667\n# replace\nattacker POST /login 401 9\n# exit codes and pipes\nfalse -&gt; 1\npipeline -&gt; 0\nwith pipefail -&gt; 1\nmy file.txt\nls: cannot access 'my': No such file or directory\nls: cannot access 'file.txt': No such file or directory\n# redirect\nls: cannot access 'nope': No such file or directory</pre></div></figure>\n<ul><li><b>Exit code</b> 0 means success. <code>&amp;&amp;</code> runs on success, <code>||</code> on failure.</li><li>A pipeline reports the <b>last</b> command’s status unless <code>pipefail</code> is set.</li><li>Unquoted <code>$f</code> splits on spaces: <b>quote your variables</b>.</li><li>Scripts: start with <code>set -euo pipefail</code> to stop on errors and unset variables.</li></ul>",
+"interview": [],
+"subs": [],
+"lists": []
+},
+{
+"id": "files-and-permissions",
+"title": "Files and permissions",
+"html": "<p>Three groups (owner, group, others), three bits (read 4, write 2, execute 1).</p>\n<figure class=\"code\" data-lang=\"bash\"><figcaption><b>Permissions and environment variables</b><span>perms.sh</span></figcaption><pre tabindex=\"0\"><code><span class=\"nb\">cd</span> <span class=\"s2\">\"</span><span class=\"k\">$(</span>mktemp -d<span class=\"k\">)</span><span class=\"s2\">\"</span>\n<span class=\"nb\">printf</span> <span class=\"s1\">'echo deployed\\n'</span> &gt; deploy.sh\nchmod <span class=\"m\">640</span> deploy.sh; stat -c <span class=\"s1\">'%A %a %n'</span> deploy.sh\n./deploy.sh <span class=\"m\">2</span>&gt;/dev/null || <span class=\"nb\">echo</span> <span class=\"s2\">\"exit </span><span class=\"nv\">$?</span><span class=\"s2\"> (not executable)\"</span>\nchmod u+x deploy.sh; stat -c <span class=\"s1\">'%A %a %n'</span> deploy.sh; ./deploy.sh\n<span class=\"nb\">export</span> <span class=\"nv\">A</span>=<span class=\"m\">1</span>; <span class=\"nv\">B</span>=<span class=\"m\">2</span>; bash -c <span class=\"s1\">'echo \"child sees A=$A B=${B:-unset}\"'</span></code></pre><div class=\"out\"><b>Real output</b><pre tabindex=\"0\">-rw-r----- 640 deploy.sh\nexit 126 (not executable)\n-rwxr----- 740 deploy.sh\ndeployed\nchild sees A=1 B=unset</pre></div></figure>\n<p><code>chmod 600</code> for private keys and secrets. A child process receives only <b>exported</b> variables. <code>sudo</code> runs a command as another user, usually root: use it sparingly (<span class=\"see\">→ Module <a href=\"@@M35@@\">35</a></span>).</p>\n<h3 id=\"files-and-permissions-processes-and-services\">Processes and services</h3>\n<p><code>ps aux</code>, <code>top</code>; <code>kill PID</code> sends SIGTERM, <code>kill -9</code> SIGKILL (<span class=\"see\">→ Module <a href=\"@@M11@@\">11</a></span>); <code>command &amp;</code>, <code>jobs</code>, <code>nohup</code>. On most servers <code>systemd</code> runs services: <code>systemctl status app</code>, <code>journalctl -u app -f</code>.</p>",
+"interview": [],
+"subs": [
+[
+"files-and-permissions-processes-and-services",
+"Processes and services"
+]
+],
+"lists": []
+},
+{
+"id": "debugging-a-running-server",
+"title": "Debugging a running server",
+"html": "<figure class=\"fig k\"><ol class=\"chain\"><li>is it running?</li><li>is it listening?</li><li>can I reach it?</li><li>what do the logs say?</li><li>is a resource exhausted?</li></ol><figcaption>Work outwards, one question at a time.</figcaption></figure>\n<div class=\"scroll\"><table><thead><tr><th>Question</th><th>Command</th></tr></thead><tbody><tr><td>running</td><td><code>systemctl status</code>, <code>ps aux</code></td></tr><tr><td>listening</td><td><code>ss -ltnp</code></td></tr><tr><td>reachable</td><td><code>curl -v http://localhost:3000/health</code></td></tr><tr><td>name and route</td><td><code>dig</code>, <code>ping</code>, <code>traceroute</code></td></tr><tr><td>logs</td><td><code>journalctl</code>, <code>tail -f</code></td></tr><tr><td>disk</td><td><code>df -h</code>, <code>du -sh *</code></td></tr><tr><td>memory and CPU</td><td><code>free -h</code>, <code>top</code></td></tr><tr><td>open files</td><td><code>lsof -p PID</code></td></tr><tr><td>system calls</td><td><code>strace -p PID</code></td></tr></tbody></table></div>\n<p><b>SSH:</b> use key pairs, keep the private key private, disable password login on servers.</p>",
+"interview": [],
+"subs": [],
+"lists": []
+},
+{
+"id": "how-git-stores-things",
+"title": "How Git stores things",
+"html": "<p>Git stores <b>snapshots</b>, not differences. Three kinds of object, each named by a hash of its content: <b>blob</b> (file contents), <b>tree</b> (a directory), <b>commit</b> (a tree, its parents, author and message).</p>\n<figure class=\"code\" data-lang=\"bash\"><figcaption><b>Looking inside a repository</b><span>gitobj.sh</span></figcaption><pre tabindex=\"0\"><code><span class=\"nb\">cd</span> <span class=\"s2\">\"</span><span class=\"k\">$(</span>mktemp -d<span class=\"k\">)</span><span class=\"s2\">\"</span>\n<span class=\"nb\">export</span> <span class=\"nv\">GIT_CONFIG_GLOBAL</span>=/dev/null\n<span class=\"nb\">export</span> <span class=\"nv\">GIT_AUTHOR_DATE</span>=<span class=\"s2\">\"2026-01-01T00:00:00Z\"</span> <span class=\"nv\">GIT_COMMITTER_DATE</span>=<span class=\"s2\">\"2026-01-01T00:00:00Z\"</span>\ngit init -q -b main; git config user.name a; git config user.email a@b.c\n<span class=\"nb\">echo</span> <span class=\"s2\">\"287/4\"</span> &gt; score.txt; git add score.txt; git commit -qm <span class=\"s2\">\"add score\"</span>\n<span class=\"nb\">echo</span> <span class=\"s2\">\"# commit object\"</span>; git cat-file -p HEAD\n<span class=\"nb\">echo</span> <span class=\"s2\">\"# tree object\"</span>;   git cat-file -p <span class=\"s1\">'HEAD^{tree}'</span>\n<span class=\"nb\">echo</span> <span class=\"s2\">\"# blob object\"</span>;   git cat-file -p HEAD:score.txt\n<span class=\"nb\">echo</span> <span class=\"s2\">\"# a branch is a file holding a commit id\"</span>; cat .git/refs/heads/main | cut -c1-12; cat .git/HEAD</code></pre><div class=\"out\"><b>Real output</b><pre tabindex=\"0\"># commit object\ntree f784331c2a57155c13e5290a4af00ed9eb9b6b05\nauthor a &lt;a@b.c&gt; 1767225600 +0000\ncommitter a &lt;a@b.c&gt; 1767225600 +0000\n\nadd score\n# tree object\n100644 blob 6b858b0455442517330bfad38bbd098401e6a708\tscore.txt\n# blob object\n287/4\n# a branch is a file holding a commit id\n5a15ff9c6276\nref: refs/heads/main</pre></div></figure>\n<p>A <b>branch</b> is just a movable name for a commit; <b>HEAD</b> says which branch you are on. Identical content is stored once.</p>\n<figure class=\"fig k\"><div class=\"plate\"><img src=\"@@FIG@@t080.svg\" alt=\"The four places a change can be.\" loading=\"lazy\"></div><figcaption>The four places a change can be.</figcaption></figure>\n<p><code>fetch</code> downloads without changing your branch; <code>pull</code> is fetch then merge or rebase.</p>",
+"interview": [],
+"subs": [],
+"lists": []
+},
+{
+"id": "branching",
+"title": "Branching",
+"html": "<figure class=\"code\" data-lang=\"bash\"><figcaption><b>Merge, rebase, a conflict, revert, reset and reflog</b><span>gitflow.sh</span></figcaption><pre tabindex=\"0\"><code><span class=\"nb\">cd</span> <span class=\"s2\">\"</span><span class=\"k\">$(</span>mktemp -d<span class=\"k\">)</span><span class=\"s2\">\"</span>\n<span class=\"nb\">export</span> <span class=\"nv\">GIT_CONFIG_GLOBAL</span>=/dev/null\ngit init -q -b main; git config user.name a; git config user.email a@b.c\nc() { <span class=\"nb\">echo</span> <span class=\"s2\">\"</span><span class=\"nv\">$2</span><span class=\"s2\">\"</span> &gt;&gt; <span class=\"s2\">\"</span><span class=\"nv\">$1</span><span class=\"s2\">\"</span>; git add <span class=\"s2\">\"</span><span class=\"nv\">$1</span><span class=\"s2\">\"</span>; git commit -qm <span class=\"s2\">\"</span><span class=\"nv\">$3</span><span class=\"s2\">\"</span>; }\ng() { git log --format=%s --graph --all; }\nc app.txt one base; git switch -qc feature; c f.txt x <span class=\"s2\">\"feature work\"</span>; git switch -q main; c m.txt y <span class=\"s2\">\"main moves\"</span>\n<span class=\"nb\">echo</span> <span class=\"s2\">\"# merge\"</span>; git merge -q feature -m <span class=\"s2\">\"merge feature\"</span>; g\n<span class=\"nb\">echo</span> <span class=\"s2\">\"# undo the merge locally, rebase instead\"</span>; git reset -q --hard HEAD~1; git switch -q feature; git rebase -q main; g\n<span class=\"nb\">echo</span> <span class=\"s2\">\"# conflict\"</span>; git switch -q main; git merge -q feature; git switch -qc other; c app.txt two <span class=\"s2\">\"other edit\"</span>\ngit switch -q main; c app.txt three <span class=\"s2\">\"main edit\"</span>; git merge other &gt;/dev/null <span class=\"m\">2</span>&gt;&amp;<span class=\"m\">1</span> || cat app.txt; git merge --abort\n<span class=\"nb\">echo</span> <span class=\"s2\">\"# revert vs reset\"</span>; git revert --no-edit HEAD &gt;/dev/null; git log --format=%s -2\ngit reset -q --hard HEAD~2; <span class=\"nb\">echo</span> <span class=\"s2\">\"after reset:\"</span>; git log --format=%s -1\n<span class=\"nb\">echo</span> <span class=\"s2\">\"# reflog can bring it back\"</span>; git reflog --format=%gs -3</code></pre><div class=\"out\"><b>Real output</b><pre tabindex=\"0\"># merge\n*   merge feature\n|\\  \n| * feature work\n* | main moves\n|/  \n* base\n# undo the merge locally, rebase instead\n* feature work\n* main moves\n* base\n# conflict\none\n&lt;&lt;&lt;&lt;&lt;&lt;&lt; HEAD\nthree\n=======\ntwo\n&gt;&gt;&gt;&gt;&gt;&gt;&gt; other\n# revert vs reset\nRevert \"main edit\"\nmain edit\nafter reset:\nfeature work\n# reflog can bring it back\nreset: moving to HEAD~2\nrevert: Revert \"main edit\"\nreset: moving to HEAD</pre></div></figure>\n<div class=\"scroll\"><table><thead><tr><th></th><th>Merge</th><th>Rebase</th></tr></thead><tbody><tr><td>history</td><td>keeps the branch shape</td><td>linear, commits rewritten</td></tr><tr><td>safe on shared branches</td><td>yes</td><td>no</td></tr></tbody></table></div>\n<p>A <b>conflict</b> means both sides changed the same lines: edit to the intended result, remove the markers, <code>add</code>, then continue or commit. <b>Never rebase or force-push commits others have based work on.</b> If you must force, use <code>--force-with-lease</code>.</p>",
+"interview": [],
+"subs": [],
+"lists": []
+},
+{
+"id": "undoing",
+"title": "Undoing",
+"html": "<div class=\"scroll\"><table><thead><tr><th>Mistake</th><th>Fix</th></tr></thead><tbody><tr><td>edited a file, not staged</td><td><code>git restore file</code> (discards the edit)</td></tr><tr><td>staged by mistake</td><td><code>git restore --staged file</code></td></tr><tr><td>last commit message or content</td><td><code>git commit --amend</code> (unpushed)</td></tr><tr><td>bad commit already pushed</td><td><code>git revert HASH</code></td></tr><tr><td>move the branch back</td><td><code>git reset --soft</code>, <code>--mixed</code> or <code>--hard</code></td></tr><tr><td>lost commits</td><td><code>git reflog</code>, then <code>git branch rescue HASH</code></td></tr><tr><td>need to switch with half-done work</td><td><code>git stash</code></td></tr><tr><td>which commit broke it</td><td><code>git bisect</code> (binary search, <span class=\"see\">→ Module <a href=\"@@M5@@\">5</a></span>)</td></tr></tbody></table></div>\n<div class=\"box pitfall k\"><b>Pitfall</b><p>A secret committed and pushed is <b>compromised</b>: rotate it first. Removing it from history afterwards does not take back copies.</p></div>\n<h3 id=\"undoing-working-in-a-team\">Working in a team</h3>\n<p>Small focused branches, pull requests, review, CI checks before merge. Write commit messages that say why. Keep <code>.gitignore</code> for build output, dependencies and <code>.env</code> files.</p>\n<div class=\"box cricket k\"><b>Cricket</b><p>Reflog is the third umpire’s replay: the delivery you thought was lost can be shown again.</p></div>\n<div class=\"weapon k\"><h4>When to use it: Merge or rebase</h4><dl><div class=\"w0\"><dt>Use when</dt><dd>rebase your own unpushed work to tidy it; merge to integrate shared branches</dd></div><div class=\"w1\"><dt>Skip when</dt><dd>the branch is shared</dd></div><div class=\"w2\"><dt>Breaks when</dt><dd>force push overwrites others</dd></div><div class=\"w3\"><dt>Never forget</dt><dd>if unsure, merge: it never rewrites</dd></div><div class=\"w4\"><dt>Related</dt><dd>Modules <a href=\"@@M21@@\">21</a>, <a href=\"@@M32@@\">32</a></dd></div></dl></div>",
+"interview": [],
+"subs": [
+[
+"undoing-working-in-a-team",
+"Working in a team"
+]
+],
+"lists": []
+},
+{
+"id": "interview-questions-answered",
+"title": "Interview questions, answered",
+"html": "<h3 id=\"interview-questions-answered-git-pull-versus-git-fetch\">git pull versus git fetch?</h3>\n<p>Fetch updates remote-tracking branches only; pull also integrates them.</p>\n<h3 id=\"interview-questions-answered-reset-versus-revert\">reset versus revert?</h3>\n<p>Reset moves the branch pointer (rewrites history); revert adds a new commit undoing another.</p>\n<h3 id=\"interview-questions-answered-a-process-uses-100-cpu-what-do-you-do\">A process uses 100% CPU. What do you do?</h3>\n<p>Identify it with <code>top</code>, check what changed and its logs, sample what it is doing with a profiler or <code>strace</code>, mitigate (restart or scale) and then fix the cause.</p>",
+"interview": [],
+"subs": [
+[
+"interview-questions-answered-git-pull-versus-git-fetch",
+"git pull versus git fetch?"
+],
+[
+"interview-questions-answered-reset-versus-revert",
+"reset versus revert?"
+],
+[
+"interview-questions-answered-a-process-uses-100-cpu-what-do-you-do",
+"A process uses 100% CPU. What do you do?"
+]
+],
+"lists": []
+},
+{
+"id": "worked-problems",
+"title": "Worked problems",
+"html": "<p><b>P1.</b> <code>chmod 754</code>: owner rwx, group r-x, others r.</p>\n<p><b>P2.</b> “Address already in use”: find the holder with <code>ss -ltnp</code> and stop it or change port.</p>\n<p><b>P3.</b> Committed on main by mistake: <code>git branch feature</code>, <code>git reset --hard HEAD~1</code>, <code>git switch feature</code> (only if not pushed).</p>",
+"interview": [],
+"subs": [],
+"lists": []
+},
+{
+"id": "one-page-rule-sheet",
+"title": "One-page rule sheet",
+"html": "<div class=\"scroll\"><table class=\"keyed\"><tbody><tr><th scope=\"row\">Streams</th><td>0 in, 1 out, 2 err.</td></tr><tr><th scope=\"row\">Exit</th><td>0 is success.</td></tr><tr><th scope=\"row\">Quote</th><td><code>\"$var\"</code>.</td></tr><tr><th scope=\"row\">Permissions</th><td>r4 w2 x1.</td></tr><tr><th scope=\"row\">Listening</th><td>ss -ltnp.</td></tr><tr><th scope=\"row\">Commit</th><td>snapshot + parents.</td></tr><tr><th scope=\"row\">Branch</th><td>a pointer.</td></tr><tr><th scope=\"row\">Shared history</th><td>revert, do not rewrite.</td></tr><tr><th scope=\"row\">Lost work</th><td>reflog.</td></tr><tr><th scope=\"row\">Leaked secret</th><td>rotate.</td></tr></tbody></table></div>",
+"interview": [],
+"subs": [],
+"lists": []
+},
+{
+"id": "self-test",
+"title": "Self-test",
+"html": "<ol><li>Which stream is 2?</li><li>What does <code>2&gt;&amp;1</code> do?</li><li>Numeric mode for rw for owner only?</li><li>Which variables does a child receive?</li><li>Which command shows listening ports?</li><li>What does a commit point to?</li><li>What is a branch?</li><li>Safe way to undo a pushed commit?</li><li>How to recover after a bad hard reset?</li><li>What does <code>pipefail</code> change?</li></ol>\n<h3 id=\"self-test-key\">Key</h3>\n<ol><li>Standard error.</li><li>Sends errors to the same place as output.</li><li>600.</li><li>Exported ones.</li><li><code>ss -ltnp</code>.</li><li>A tree and its parent commits.</li><li>A movable reference to a commit.</li><li><code>git revert</code>.</li><li>Find the commit in the reflog.</li><li>A pipeline fails if any stage fails.</li></ol>",
+"interview": [],
+"subs": [
+[
+"self-test-key",
+"Key"
+]
+],
+"lists": [
+[
+"Which stream is 2?",
+"What does <code>2&gt;&amp;1</code> do?",
+"Numeric mode for rw for owner only?",
+"Which variables does a child receive?",
+"Which command shows listening ports?",
+"What does a commit point to?",
+"What is a branch?",
+"Safe way to undo a pushed commit?",
+"How to recover after a bad hard reset?",
+"What does <code>pipefail</code> change?"
+],
+[
+"Standard error.",
+"Sends errors to the same place as output.",
+"600.",
+"Exported ones.",
+"<code>ss -ltnp</code>.",
+"A tree and its parent commits.",
+"A movable reference to a commit.",
+"<code>git revert</code>.",
+"Find the commit in the reflog.",
+"A pipeline fails if any stage fails."
+]
+]
+},
+{
+"id": "mini-project",
+"title": "Mini project",
+"html": "<p>Write <code>healthcheck.sh</code> for your app: check process, port, endpoint and disk, exit non-zero on failure.</p>\n<p><b>Stretch goals:</b> (1) run it on a schedule; (2) rotate its logs; (3) add a pre-commit hook that blocks committing <code>.env</code>; (4) use <code>git bisect run</code> to find a planted bug.</p>",
+"interview": [],
+"subs": [],
+"lists": []
+},
+{
+"id": "where-this-plugs-into-the-series",
+"title": "Where this plugs into the series",
+"html": "<div class=\"scroll\"><table><thead><tr><th>Idea here</th><th>Becomes</th><th>Volume</th></tr></thead><tbody><tr><td>Processes, signals</td><td>OS</td><td>11</td></tr><tr><td>Logs</td><td>observability</td><td>31</td></tr><tr><td>Permissions, SSH</td><td>system security</td><td>35</td></tr><tr><td>CI on pull requests</td><td>deployment</td><td>32</td></tr><tr><td>Hash-named objects</td><td>cryptography</td><td>16</td></tr></tbody></table></div>",
+"interview": [],
+"subs": [],
+"lists": []
+}
+]
+}

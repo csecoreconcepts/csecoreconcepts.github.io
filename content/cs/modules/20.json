@@ -1,0 +1,181 @@
+{
+"module": 20,
+"sections": [
+{
+"id": "how-to-use-this-module",
+"title": "How to use this module",
+"html": "<p><span class=\"see\">→ Module <a href=\"@@M18@@\">18</a></span>, <span class=\"see\">→ Module <a href=\"@@M19@@\">19</a></span> asked and answered queries one at a time. Real systems have thousands at once and machines that fail. This module is where <span class=\"see\">→ Module <a href=\"@@M13@@\">13</a></span> (races, deadlock) and <span class=\"see\">→ Module <a href=\"@@M12@@\">12</a></span> (journaling) meet databases. The anomalies below were produced on a real PostgreSQL 16.</p>\n<div class=\"scroll\"><table><thead><tr><th>You are asked...</th><th>Go to</th></tr></thead><tbody><tr><td>ACID</td><td>Transactions</td></tr><tr><td>dirty, non-repeatable, phantom reads</td><td>Isolation levels</td></tr><tr><td>lost update, write skew</td><td>Anomalies you can reproduce</td></tr><tr><td>two-phase locking, MVCC</td><td>How isolation is built</td></tr><tr><td>deadlock in a database</td><td>Locking</td></tr><tr><td>what happens after a crash</td><td>Recovery</td></tr><tr><td>SQL or NoSQL</td><td>Beyond relational</td></tr><tr><td>CAP</td><td>Distribution basics</td></tr></tbody></table></div>",
+"interview": [],
+"subs": [],
+"lists": []
+},
+{
+"id": "acid",
+"title": "ACID",
+"html": "<p>A <b>transaction</b> is a group of operations treated as one.</p>\n<figure class=\"fig k\"><ol class=\"chain\"><li>BEGIN</li><li>debit A</li><li>credit B</li><li>COMMIT (or ROLLBACK)</li></ol><figcaption>A transfer must not stop halfway.</figcaption></figure>\n<div class=\"scroll\"><table><thead><tr><th>Property</th><th>Meaning</th><th>Provided by</th></tr></thead><tbody><tr><td>atomicity</td><td>all or nothing</td><td>log, rollback</td></tr><tr><td>consistency</td><td>constraints hold before and after</td><td>constraints and your logic</td></tr><tr><td>isolation</td><td>concurrent ones do not disturb each other</td><td>locks or versions</td></tr><tr><td>durability</td><td>committed data survives crashes</td><td>log flushed to disk</td></tr></tbody></table></div>\n<div class=\"box pitfall k\"><b>Pitfall</b><p>The <b>C</b> in ACID is not the C in CAP. Here it means your rules hold; there it means replicas agree.</p></div>",
+"interview": [],
+"subs": [],
+"lists": []
+},
+{
+"id": "isolation-levels",
+"title": "Isolation levels",
+"html": "<div class=\"scroll\"><table><thead><tr><th>Anomaly</th><th>What happens</th></tr></thead><tbody><tr><td>dirty read</td><td>you see uncommitted data</td></tr><tr><td>non-repeatable read</td><td>a row changes between your two reads</td></tr><tr><td>phantom</td><td>new rows appear for the same condition</td></tr><tr><td>lost update</td><td>one write silently overwrites another</td></tr><tr><td>write skew</td><td>each decides from data the other is changing</td></tr></tbody></table></div>\n<div class=\"scroll\"><table><thead><tr><th>Standard level</th><th>dirty</th><th>non-repeatable</th><th>phantom</th></tr></thead><tbody><tr><td>read uncommitted</td><td>possible</td><td>possible</td><td>possible</td></tr><tr><td>read committed</td><td>no</td><td>possible</td><td>possible</td></tr><tr><td>repeatable read</td><td>no</td><td>no</td><td>possible</td></tr><tr><td>serializable</td><td>no</td><td>no</td><td>no</td></tr></tbody></table></div>\n<p>Real systems differ from the standard. PostgreSQL never shows dirty reads, its default is <b>read committed</b>, and its repeatable read is <b>snapshot isolation</b>, which also prevents phantoms but still allows write skew. MySQL InnoDB defaults to repeatable read with its own rules.</p>",
+"interview": [],
+"subs": [],
+"lists": []
+},
+{
+"id": "anomalies-you-can-reproduce",
+"title": "Anomalies you can reproduce",
+"html": "<figure class=\"code\" data-lang=\"python\" data-run><figcaption><b>Two connections, five experiments</b><span>iso.py</span></figcaption><pre tabindex=\"0\"><code><span class=\"kn\">import</span> <span class=\"nn\">psycopg</span>\nDSN = <span class=\"s2\">\"host=/tmp port=5499 user=postgres dbname=postgres\"</span>\n<span class=\"k\">def</span> <span class=\"nf\">conn</span>(level=<span class=\"kc\">None</span>):\n    c = psycopg.connect(DSN, autocommit=<span class=\"kc\">True</span>)\n    <span class=\"k\">if</span> level: c.execute(<span class=\"sa\">f</span><span class=\"s2\">\"set default_transaction_isolation = '</span><span class=\"si\">{</span>level<span class=\"si\">}</span><span class=\"s2\">'\"</span>)\n    <span class=\"k\">return</span> c\n<span class=\"k\">def</span> <span class=\"nf\">reset</span>():\n    s = conn(); s.execute(<span class=\"s2\">\"drop table if exists acct, doctor\"</span>)\n    s.execute(<span class=\"s2\">\"create table acct(id int primary key, bal int)\"</span>); s.execute(<span class=\"s2\">\"insert into acct values (1,100)\"</span>)\n    s.execute(<span class=\"s2\">\"create table doctor(name text primary key, on_call bool)\"</span>)\n    s.execute(<span class=\"s2\">\"insert into doctor values ('A',true),('B',true)\"</span>)\nbal = <span class=\"k\">lambda</span> c: c.execute(<span class=\"s2\">\"select bal from acct where id=1\"</span>).fetchone()[<span class=\"mi\">0</span>]\n<span class=\"k\">for</span> level <span class=\"ow\">in</span> [<span class=\"s2\">\"read committed\"</span>, <span class=\"s2\">\"repeatable read\"</span>]:\n    reset(); a, b = conn(level), conn()\n    a.execute(<span class=\"s2\">\"begin\"</span>); first = bal(a)\n    b.execute(<span class=\"s2\">\"update acct set bal = 50 where id=1\"</span>)\n    <span class=\"nb\">print</span>(<span class=\"sa\">f</span><span class=\"s2\">\"</span><span class=\"si\">{</span>level<span class=\"si\">:</span><span class=\"s2\">&lt;15</span><span class=\"si\">}</span><span class=\"s2\">: A reads </span><span class=\"si\">{</span>first<span class=\"si\">}</span><span class=\"s2\">, B commits 50, A reads again </span><span class=\"si\">{</span>bal(a)<span class=\"si\">}</span><span class=\"s2\">\"</span>); a.execute(<span class=\"s2\">\"commit\"</span>)\nreset(); a, b = conn(), conn()                       <span class=\"c1\"># lost update: read, compute, write</span>\nx, y = bal(a), bal(b)\na.execute(<span class=\"s2\">\"update acct set bal=</span><span class=\"si\">%s</span><span class=\"s2\"> where id=1\"</span>, (x - <span class=\"mi\">30</span>,)); b.execute(<span class=\"s2\">\"update acct set bal=</span><span class=\"si\">%s</span><span class=\"s2\"> where id=1\"</span>, (y - <span class=\"mi\">50</span>,))\n<span class=\"nb\">print</span>(<span class=\"s2\">\"read-modify-write in app : balance\"</span>, bal(a), <span class=\"s2\">\"(should be 20)\"</span>)\nreset(); a, b = conn(), conn()\na.execute(<span class=\"s2\">\"update acct set bal=bal-30 where id=1\"</span>); b.execute(<span class=\"s2\">\"update acct set bal=bal-50 where id=1\"</span>)\n<span class=\"nb\">print</span>(<span class=\"s2\">\"update in one statement  : balance\"</span>, bal(a))\n<span class=\"k\">for</span> level <span class=\"ow\">in</span> [<span class=\"s2\">\"repeatable read\"</span>, <span class=\"s2\">\"serializable\"</span>]:    <span class=\"c1\"># write skew</span>\n    reset(); a, b = conn(level), conn(level)\n    <span class=\"k\">for</span> c <span class=\"ow\">in</span> (a, b): c.execute(<span class=\"s2\">\"begin\"</span>)\n    n = [c.execute(<span class=\"s2\">\"select count(*) from doctor where on_call\"</span>).fetchone()[<span class=\"mi\">0</span>] <span class=\"k\">for</span> c <span class=\"ow\">in</span> (a, b)]\n    a.execute(<span class=\"s2\">\"update doctor set on_call=false where name='A'\"</span>); b.execute(<span class=\"s2\">\"update doctor set on_call=false where name='B'\"</span>)\n    res = []\n    <span class=\"k\">for</span> c <span class=\"ow\">in</span> (a, b):\n        <span class=\"k\">try</span>: c.execute(<span class=\"s2\">\"commit\"</span>); res.append(<span class=\"s2\">\"committed\"</span>)\n        <span class=\"k\">except</span> psycopg.errors.SerializationFailure: res.append(<span class=\"s2\">\"ABORTED, retry\"</span>)\n    left = conn().execute(<span class=\"s2\">\"select count(*) from doctor where on_call\"</span>).fetchone()[<span class=\"mi\">0</span>]\n    <span class=\"nb\">print</span>(<span class=\"sa\">f</span><span class=\"s2\">\"</span><span class=\"si\">{</span>level<span class=\"si\">:</span><span class=\"s2\">&lt;15</span><span class=\"si\">}</span><span class=\"s2\">: each saw </span><span class=\"si\">{</span>n[<span class=\"mi\">0</span>]<span class=\"si\">}</span><span class=\"s2\"> on call; </span><span class=\"si\">{</span>res[<span class=\"mi\">0</span>]<span class=\"si\">}</span><span class=\"s2\"> / </span><span class=\"si\">{</span>res[<span class=\"mi\">1</span>]<span class=\"si\">}</span><span class=\"s2\">; on call now: </span><span class=\"si\">{</span>left<span class=\"si\">}</span><span class=\"s2\">\"</span>)\nreset(); a, b = conn(), conn()                       <span class=\"c1\"># deadlock</span>\na.execute(<span class=\"s2\">\"insert into acct values (2,100)\"</span>); a.execute(<span class=\"s2\">\"begin\"</span>); b.execute(<span class=\"s2\">\"begin\"</span>)\na.execute(<span class=\"s2\">\"update acct set bal=bal-1 where id=1\"</span>); b.execute(<span class=\"s2\">\"update acct set bal=bal-1 where id=2\"</span>)\n<span class=\"kn\">import</span> <span class=\"nn\">threading</span>\nout = {}\n<span class=\"k\">def</span> <span class=\"nf\">go</span>(c, i, name):\n    <span class=\"k\">try</span>: c.execute(<span class=\"s2\">\"update acct set bal=bal+1 where id=</span><span class=\"si\">%s</span><span class=\"s2\">\"</span>, (i,)); out[name] = <span class=\"s2\">\"proceeded\"</span>\n    <span class=\"k\">except</span> psycopg.errors.DeadlockDetected: out[name] = <span class=\"s2\">\"chosen as deadlock victim\"</span>\n    c.execute(<span class=\"s2\">\"rollback\"</span> <span class=\"k\">if</span> out[name] != <span class=\"s2\">\"proceeded\"</span> <span class=\"k\">else</span> <span class=\"s2\">\"commit\"</span>)\nts = [threading.Thread(target=go, args=(a, <span class=\"mi\">2</span>, <span class=\"s2\">\"A\"</span>)), threading.Thread(target=go, args=(b, <span class=\"mi\">1</span>, <span class=\"s2\">\"B\"</span>))]\n<span class=\"k\">for</span> t <span class=\"ow\">in</span> ts: t.start()\n<span class=\"k\">for</span> t <span class=\"ow\">in</span> ts: t.join()\n<span class=\"nb\">print</span>(<span class=\"s2\">\"opposite update order    :\"</span>, <span class=\"nb\">sorted</span>(out.values()))</code></pre><div class=\"out\"><b>Real output</b><pre tabindex=\"0\">read committed : A reads 100, B commits 50, A reads again 50\nrepeatable read: A reads 100, B commits 50, A reads again 100\nread-modify-write in app : balance 50 (should be 20)\nupdate in one statement  : balance 20\nrepeatable read: each saw 2 on call; committed / committed; on call now: 0\nserializable   : each saw 2 on call; committed / ABORTED, retry; on call now: 1\nopposite update order    : ['chosen as deadlock victim', 'proceeded']</pre></div></figure>\n<ul><li><b>Lost update:</b> both read 100 and wrote their own result; one payment vanished. Fixes: do arithmetic <b>in the statement</b>, lock with <code>SELECT ... FOR UPDATE</code>, or use a <b>version column</b> (<code>UPDATE ... WHERE id=? AND version=?</code>, then check one row changed).</li><li><b>Write skew:</b> two doctors each saw two on call and each went off. No row was written by both, so snapshot isolation allowed it.</li><li><b>Serializable</b> detected the dangerous pattern and aborted one. Your code <b>must retry</b> aborted transactions.</li></ul>\n<div class=\"box interview k\"><b>Say this in an interview</b><blockquote>Higher isolation prevents more anomalies at the cost of blocking or aborts; I choose read committed with explicit row locks or atomic updates for most work, and serializable with retries where an invariant spans rows.</blockquote><p class=\"next\"><b>Expect next:</b> What is write skew? Optimistic versus pessimistic locking? Why can’t the app just check first?</p></div>\n<div class=\"box intuition k\"><b>Intuition</b><p>Two umpires each think the other is still watching the crease; both look away. Each decision was fine alone.</p></div>",
+"interview": [
+[
+"Higher isolation prevents more anomalies at the cost of blocking or aborts; I choose read committed with explicit row locks or atomic updates for most work, and serializable with retries where an invariant spans rows.",
+"What is write skew? Optimistic versus pessimistic locking? Why can’t the app just check first?"
+]
+],
+"subs": [],
+"lists": []
+},
+{
+"id": "locking",
+"title": "Locking",
+"html": "<div class=\"scroll\"><table><thead><tr><th>Held  wanted</th><th>shared (read)</th><th>exclusive (write)</th></tr></thead><tbody><tr><td>shared</td><td>compatible</td><td>wait</td></tr><tr><td>exclusive</td><td>wait</td><td>wait</td></tr></tbody></table></div>\n<p><b>Two-phase locking:</b> acquire locks, then release, never acquiring after the first release. It guarantees serializability; <b>strict</b> 2PL holds write locks until commit. Databases lock rows, pages or tables, and use <b>intention locks</b> so that the levels do not conflict unseen. <b>Range</b> or predicate locks stop phantoms.</p>\n<p>Deadlocks are expected: the database finds the cycle and aborts a victim, as the last experiment showed. Reduce them by updating rows <b>in a consistent order</b> and keeping transactions short.</p>\n<div class=\"box pitfall k\"><b>Pitfall</b><p>Never wait for a user or call a slow remote service inside a transaction. It holds locks and old row versions for as long as that takes.</p></div>",
+"interview": [],
+"subs": [],
+"lists": []
+},
+{
+"id": "mvcc",
+"title": "MVCC",
+"html": "<p><b>Multi-version concurrency control</b> keeps old versions of rows. A reader sees the snapshot that was current when it began (or when the statement began), so <b>readers do not block writers</b> and writers do not block readers. Two writers of the same row still conflict. Old versions must be cleaned up (<b>vacuum</b> in PostgreSQL); a transaction left open for hours stops that and bloats tables.</p>\n<div class=\"scroll\"><table><thead><tr><th>Approach</th><th>Assumes</th><th>Cost when wrong</th></tr></thead><tbody><tr><td>pessimistic (lock first)</td><td>conflicts are likely</td><td>waiting, deadlock</td></tr><tr><td>optimistic (check at the end)</td><td>conflicts are rare</td><td>abort and retry</td></tr></tbody></table></div>",
+"interview": [],
+"subs": [],
+"lists": []
+},
+{
+"id": "serializability",
+"title": "Serializability",
+"html": "<p>A schedule is <b>serializable</b> if its effect equals some one-at-a-time order. To test <b>conflict</b> serializability, draw an edge <span class=\"katex\"><span class=\"katex-mathml\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><msub><mi>T</mi><mi>i</mi></msub><mo>→</mo><msub><mi>T</mi><mi>j</mi></msub></mrow><annotation encoding=\"application/x-tex\">T_i \\to T_j</annotation></semantics></math></span><span class=\"katex-html\" aria-hidden=\"true\"><span class=\"katex-base\"><span class=\"katex-strut\" style=\"height:0.8333em;vertical-align:-0.15em;\"></span><span class=\"mord\"><span class=\"mord mathnormal\" style=\"margin-right:0.1389em;\">T</span><span class=\"msupsub\"><span class=\"vlist-t vlist-t2\"><span class=\"vlist-r\"><span class=\"vlist\" style=\"height:0.3117em;\"><span style=\"top:-2.55em;margin-left:-0.1389em;margin-right:0.05em;\"><span class=\"pstrut\" style=\"height:2.7em;\"></span><span class=\"katex-sizing reset-size6 size3 mtight\"><span class=\"mord mathnormal mtight\">i</span></span></span></span><span class=\"vlist-s\">​</span></span><span class=\"vlist-r\"><span class=\"vlist\" style=\"height:0.15em;\"><span></span></span></span></span></span></span><span class=\"mspace\" style=\"margin-right:0.2778em;\"></span><span class=\"mrel\">→</span><span class=\"mspace\" style=\"margin-right:0.2778em;\"></span></span><span class=\"katex-base\"><span class=\"katex-strut\" style=\"height:0.9694em;vertical-align:-0.2861em;\"></span><span class=\"mord\"><span class=\"mord mathnormal\" style=\"margin-right:0.1389em;\">T</span><span class=\"msupsub\"><span class=\"vlist-t vlist-t2\"><span class=\"vlist-r\"><span class=\"vlist\" style=\"height:0.3117em;\"><span style=\"top:-2.55em;margin-left:-0.1389em;margin-right:0.05em;\"><span class=\"pstrut\" style=\"height:2.7em;\"></span><span class=\"katex-sizing reset-size6 size3 mtight\"><span class=\"mord mathnormal mtight\" style=\"margin-right:0.0572em;\">j</span></span></span></span><span class=\"vlist-s\">​</span></span><span class=\"vlist-r\"><span class=\"vlist\" style=\"height:0.2861em;\"><span></span></span></span></span></span></span></span></span></span> when an operation of <span class=\"katex\"><span class=\"katex-mathml\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><msub><mi>T</mi><mi>i</mi></msub></mrow><annotation encoding=\"application/x-tex\">T_i</annotation></semantics></math></span><span class=\"katex-html\" aria-hidden=\"true\"><span class=\"katex-base\"><span class=\"katex-strut\" style=\"height:0.8333em;vertical-align:-0.15em;\"></span><span class=\"mord\"><span class=\"mord mathnormal\" style=\"margin-right:0.1389em;\">T</span><span class=\"msupsub\"><span class=\"vlist-t vlist-t2\"><span class=\"vlist-r\"><span class=\"vlist\" style=\"height:0.3117em;\"><span style=\"top:-2.55em;margin-left:-0.1389em;margin-right:0.05em;\"><span class=\"pstrut\" style=\"height:2.7em;\"></span><span class=\"katex-sizing reset-size6 size3 mtight\"><span class=\"mord mathnormal mtight\">i</span></span></span></span><span class=\"vlist-s\">​</span></span><span class=\"vlist-r\"><span class=\"vlist\" style=\"height:0.15em;\"><span></span></span></span></span></span></span></span></span></span> conflicts with a later one of <span class=\"katex\"><span class=\"katex-mathml\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><msub><mi>T</mi><mi>j</mi></msub></mrow><annotation encoding=\"application/x-tex\">T_j</annotation></semantics></math></span><span class=\"katex-html\" aria-hidden=\"true\"><span class=\"katex-base\"><span class=\"katex-strut\" style=\"height:0.9694em;vertical-align:-0.2861em;\"></span><span class=\"mord\"><span class=\"mord mathnormal\" style=\"margin-right:0.1389em;\">T</span><span class=\"msupsub\"><span class=\"vlist-t vlist-t2\"><span class=\"vlist-r\"><span class=\"vlist\" style=\"height:0.3117em;\"><span style=\"top:-2.55em;margin-left:-0.1389em;margin-right:0.05em;\"><span class=\"pstrut\" style=\"height:2.7em;\"></span><span class=\"katex-sizing reset-size6 size3 mtight\"><span class=\"mord mathnormal mtight\" style=\"margin-right:0.0572em;\">j</span></span></span></span><span class=\"vlist-s\">​</span></span><span class=\"vlist-r\"><span class=\"vlist\" style=\"height:0.2861em;\"><span></span></span></span></span></span></span></span></span></span> (same item, at least one write). No cycle means serializable; a topological order (<span class=\"see\">→ Module <a href=\"@@M5@@\">5</a></span>) gives the equivalent serial order. A schedule is <b>recoverable</b> if no transaction commits before those it read from.</p>",
+"interview": [],
+"subs": [],
+"lists": []
+},
+{
+"id": "recovery",
+"title": "Recovery",
+"html": "<p><b>Write-ahead logging:</b> write the log record to durable storage <b>before</b> changing the data pages. Commit means the log is flushed.</p>\n<figure class=\"code\" data-lang=\"python\" data-run><figcaption><b>Redo committed work, ignore the rest</b><span>wal.py</span></figcaption><pre tabindex=\"0\"><code><span class=\"c1\"># Recovery from a write-ahead log: redo committed work, discard the rest.</span>\nlog = [(<span class=\"s2\">\"T1\"</span>,<span class=\"s2\">\"begin\"</span>), (<span class=\"s2\">\"T1\"</span>,<span class=\"s2\">\"set\"</span>,<span class=\"s2\">\"A\"</span>,<span class=\"mi\">50</span>), (<span class=\"s2\">\"T2\"</span>,<span class=\"s2\">\"begin\"</span>), (<span class=\"s2\">\"T2\"</span>,<span class=\"s2\">\"set\"</span>,<span class=\"s2\">\"B\"</span>,<span class=\"mi\">70</span>),\n       (<span class=\"s2\">\"T1\"</span>,<span class=\"s2\">\"set\"</span>,<span class=\"s2\">\"C\"</span>,<span class=\"mi\">10</span>), (<span class=\"s2\">\"T1\"</span>,<span class=\"s2\">\"commit\"</span>), (<span class=\"s2\">\"T2\"</span>,<span class=\"s2\">\"set\"</span>,<span class=\"s2\">\"A\"</span>,<span class=\"mi\">99</span>)]     <span class=\"c1\"># crash here</span>\ndisk = {<span class=\"s2\">\"A\"</span>: <span class=\"mi\">100</span>, <span class=\"s2\">\"B\"</span>: <span class=\"mi\">100</span>, <span class=\"s2\">\"C\"</span>: <span class=\"mi\">100</span>}\ndone = {r[<span class=\"mi\">0</span>] <span class=\"k\">for</span> r <span class=\"ow\">in</span> log <span class=\"k\">if</span> r[<span class=\"mi\">1</span>] == <span class=\"s2\">\"commit\"</span>}\n<span class=\"k\">for</span> r <span class=\"ow\">in</span> log:\n    <span class=\"k\">if</span> r[<span class=\"mi\">1</span>] == <span class=\"s2\">\"set\"</span> <span class=\"ow\">and</span> r[<span class=\"mi\">0</span>] <span class=\"ow\">in</span> done: disk[r[<span class=\"mi\">2</span>]] = r[<span class=\"mi\">3</span>]\n<span class=\"nb\">print</span>(<span class=\"s2\">\"committed:\"</span>, <span class=\"nb\">sorted</span>(done)); <span class=\"nb\">print</span>(<span class=\"s2\">\"after recovery:\"</span>, disk)</code></pre><div class=\"out\"><b>Real output</b><pre tabindex=\"0\">committed: ['T1']\nafter recovery: {'A': 50, 'B': 100, 'C': 10}</pre></div></figure>\n<p>T2 never committed, so neither of its writes appears. Real recovery (ARIES) repeats history from the last <b>checkpoint</b> and then undoes unfinished transactions. The log also feeds <b>replication</b> and point-in-time restore.</p>\n<div class=\"box realworld \"><b>In the real world</b><p>A backup you have never restored is not yet a backup.</p></div>",
+"interview": [],
+"subs": [],
+"lists": []
+},
+{
+"id": "beyond-relational",
+"title": "Beyond relational",
+"html": "<div class=\"scroll\"><table><thead><tr><th>Kind</th><th>Data shape</th><th>Good at</th><th>Weak at</th></tr></thead><tbody><tr><td>key-value (Redis)</td><td>key to blob</td><td>very fast lookup, caching</td><td>querying inside values</td></tr><tr><td>document (MongoDB)</td><td>nested JSON-like</td><td>whole objects, flexible fields</td><td>many cross-document relations</td></tr><tr><td>wide column (Cassandra)</td><td>partition key, sorted rows</td><td>huge write volume</td><td>ad hoc queries</td></tr><tr><td>graph (Neo4j)</td><td>nodes and edges</td><td>many-hop relationships</td><td>bulk aggregation</td></tr><tr><td>search (Elasticsearch)</td><td>inverted index</td><td>text relevance</td><td>being the source of truth</td></tr></tbody></table></div>\n<p>In a document store, <b>embed</b> data read together and bounded in size; <b>reference</b> data that is shared or grows without limit. You design around the queries.</p>\n<div class=\"weapon k\"><h4>When to use it: SQL or NoSQL</h4><dl><div class=\"w0\"><dt>Use when</dt><dd>start relational unless a clear need says otherwise</dd></div><div class=\"w1\"><dt>Skip when</dt><dd>access is one key at huge scale, or documents are natural</dd></div><div class=\"w2\"><dt>Breaks when</dt><dd>“schemaless” means the schema lives in your code</dd></div><div class=\"w3\"><dt>Never forget</dt><dd>transactions and joins are hard to add back later</dd></div><div class=\"w4\"><dt>Related</dt><dd>Modules <a href=\"@@M19@@\">19</a>, <a href=\"@@M30@@\">30</a>, <a href=\"@@M37@@\">37</a></dd></div></dl></div>\n<p>Several of these now offer transactions, and PostgreSQL stores JSON well, so the boundary is soft.</p>",
+"interview": [],
+"subs": [],
+"lists": []
+},
+{
+"id": "distribution-basics",
+"title": "Distribution basics",
+"html": "<p><b>Replication</b> copies data (availability, read scaling); <b>sharding</b> splits it (write scaling). With asynchronous replication a read from a follower may be <b>stale</b>.</p>\n<p><b>CAP:</b> when a network <b>partition</b> happens, a distributed store must choose between consistency (refuse some requests) and availability (answer, possibly with old or conflicting data). Without a partition the trade is between latency and consistency. <b>BASE</b> describes the relaxed, eventually consistent style. Details in <span class=\"see\">→ Module <a href=\"@@M36@@\">36</a></span>.</p>\n<p><b>Across services</b>, one database transaction no longer exists: use two-phase commit (blocking), or a <b>saga</b> of local steps with compensating actions, and the <b>outbox</b> pattern to publish events reliably.</p>",
+"interview": [],
+"subs": [],
+"lists": []
+},
+{
+"id": "interview-questions-answered",
+"title": "Interview questions, answered",
+"html": "<h3 id=\"interview-questions-answered-optimistic-or-pessimistic-for-a-ticket-booking\">Optimistic or pessimistic for a ticket booking?</h3>\n<p>Seats are contested at sale time, so lock the seat row or make a conditional update (<code>SET holder = ? WHERE seat = ? AND holder IS NULL</code>) and check that one row changed.</p>\n<h3 id=\"interview-questions-answered-does-a-transaction-make-code-thread-safe\">Does a transaction make code thread safe?</h3>\n<p>Only for the data in the database and only at a sufficient isolation level.</p>\n<h3 id=\"interview-questions-answered-why-is-my-read-committed-report-inconsistent\">Why is my read-committed report inconsistent?</h3>\n<p>Each statement takes a fresh snapshot. Run the report in one repeatable-read transaction.</p>",
+"interview": [],
+"subs": [
+[
+"interview-questions-answered-optimistic-or-pessimistic-for-a-ticket-booking",
+"Optimistic or pessimistic for a ticket booking?"
+],
+[
+"interview-questions-answered-does-a-transaction-make-code-thread-safe",
+"Does a transaction make code thread safe?"
+],
+[
+"interview-questions-answered-why-is-my-read-committed-report-inconsistent",
+"Why is my read-committed report inconsistent?"
+]
+],
+"lists": []
+},
+{
+"id": "worked-problems",
+"title": "Worked problems",
+"html": "<p><b>P1.</b> <code>r1(x) w2(x) w1(x)</code>: edges 1→2 and 2→1, a cycle: not conflict serializable.</p>\n<p><b>P2.</b> <code>r1(x) r2(x) w1(y) w2(y)</code>: only edge 1→2: serializable as T1, T2.</p>\n<p><b>P3.</b> A commits to the log, crashes before the data page is written: redo applies it.</p>",
+"interview": [],
+"subs": [],
+"lists": []
+},
+{
+"id": "one-page-rule-sheet",
+"title": "One-page rule sheet",
+"html": "<div class=\"scroll\"><table class=\"keyed\"><tbody><tr><th scope=\"row\">ACID</th><td>atomic, consistent, isolated, durable.</td></tr><tr><th scope=\"row\">Default (PostgreSQL)</th><td>read committed.</td></tr><tr><th scope=\"row\">Lost update</th><td>atomic update, FOR UPDATE, version.</td></tr><tr><th scope=\"row\">Write skew</th><td>serializable or explicit lock.</td></tr><tr><th scope=\"row\">Serializable</th><td>retry on abort.</td></tr><tr><th scope=\"row\">2PL</th><td>grow then shrink.</td></tr><tr><th scope=\"row\">MVCC</th><td>readers do not block writers.</td></tr><tr><th scope=\"row\">Deadlock</th><td>consistent order; retry.</td></tr><tr><th scope=\"row\">WAL</th><td>log first.</td></tr><tr><th scope=\"row\">CAP</th><td>under partition, C or A.</td></tr></tbody></table></div>",
+"interview": [],
+"subs": [],
+"lists": []
+},
+{
+"id": "self-test",
+"title": "Self-test",
+"html": "<ol><li>Which property means all or nothing?</li><li>What is a phantom?</li><li>How did the single-statement update avoid the lost update?</li><li>What does <code>FOR UPDATE</code> do?</li><li>Is snapshot isolation serializable?</li><li>What does strict 2PL hold until commit?</li><li>Why flush the log before commit returns?</li><li>Precedence graph has a cycle: meaning?</li><li>When embed in a document store?</li><li>What does a saga use instead of rollback?</li></ol>\n<h3 id=\"self-test-key\">Key</h3>\n<ol><li>Atomicity.</li><li>New matching rows appearing on a re-read.</li><li>The read and write happen under one row lock.</li><li>Locks the selected rows until the transaction ends.</li><li>No; write skew is possible.</li><li>Write locks.</li><li>Durability.</li><li>Not conflict serializable.</li><li>Data read together and bounded in size.</li><li>Compensating actions.</li></ol>",
+"interview": [],
+"subs": [
+[
+"self-test-key",
+"Key"
+]
+],
+"lists": [
+[
+"Which property means all or nothing?",
+"What is a phantom?",
+"How did the single-statement update avoid the lost update?",
+"What does <code>FOR UPDATE</code> do?",
+"Is snapshot isolation serializable?",
+"What does strict 2PL hold until commit?",
+"Why flush the log before commit returns?",
+"Precedence graph has a cycle: meaning?",
+"When embed in a document store?",
+"What does a saga use instead of rollback?"
+],
+[
+"Atomicity.",
+"New matching rows appearing on a re-read.",
+"The read and write happen under one row lock.",
+"Locks the selected rows until the transaction ends.",
+"No; write skew is possible.",
+"Write locks.",
+"Durability.",
+"Not conflict serializable.",
+"Data read together and bounded in size.",
+"Compensating actions."
+]
+]
+},
+{
+"id": "mini-project",
+"title": "Mini project",
+"html": "<p>Build a <b>ticket booking</b> service on PostgreSQL that never double-books.</p>\n<p><b>Stretch goals:</b> (1) a load test with 100 concurrent buyers for 10 seats; (2) compare <code>FOR UPDATE</code>, conditional update and serializable with retries; (3) expiring holds; (4) kill the server mid-test and check the invariant.</p>",
+"interview": [],
+"subs": [],
+"lists": []
+},
+{
+"id": "where-this-plugs-into-the-series",
+"title": "Where this plugs into the series",
+"html": "<div class=\"scroll\"><table><thead><tr><th>Idea here</th><th>Becomes</th><th>Volume</th></tr></thead><tbody><tr><td>Isolation, locks</td><td>concurrency</td><td>13</td></tr><tr><td>WAL</td><td>journaling; replication</td><td>12, 36</td></tr><tr><td>Transactions from code</td><td>databases in practice</td><td>30</td></tr><tr><td>Sagas, outbox</td><td>reliable backends</td><td>31</td></tr><tr><td>CAP, sharding</td><td>distributed systems</td><td>36, 37</td></tr></tbody></table></div>",
+"interview": [],
+"subs": [],
+"lists": []
+}
+]
+}

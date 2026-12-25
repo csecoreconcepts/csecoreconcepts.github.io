@@ -1,0 +1,165 @@
+{
+"module": 29,
+"sections": [
+{
+"id": "how-to-use-this-module",
+"title": "How to use this module",
+"html": "<p>Crypto primitives are <span class=\"see\">→ Module <a href=\"@@M16@@\">16</a></span>, cookies and HTTP <span class=\"see\">→ Module <a href=\"@@M15@@\">15</a></span>, the API it protects <span class=\"see\">→ Module <a href=\"@@M28@@\">28</a></span>, web attacks <span class=\"see\">→ Module <a href=\"@@M34@@\">34</a></span>.</p>\n<div class=\"scroll\"><table><thead><tr><th>You are asked...</th><th>Go to</th></tr></thead><tbody><tr><td>how to store passwords</td><td>Passwords</td></tr><tr><td>session or JWT</td><td>Sessions and tokens</td></tr><tr><td>what is inside a JWT</td><td>JSON Web Tokens</td></tr><tr><td>login with Google</td><td>OAuth and OpenID Connect</td></tr><tr><td>two factor, passkeys</td><td>Stronger sign-in</td></tr><tr><td>roles and permissions</td><td>Authorisation</td></tr></tbody></table></div>",
+"interview": [],
+"subs": [],
+"lists": []
+},
+{
+"id": "two-questions",
+"title": "Two questions",
+"html": "<p><b>Authentication:</b> who are you? <b>Authorisation:</b> what may you do? The first happens at login; the second on <b>every request</b>.</p>",
+"interview": [],
+"subs": [],
+"lists": []
+},
+{
+"id": "passwords",
+"title": "Passwords",
+"html": "<p>Never store the password, and never encrypt it (encryption can be undone). Store a <b>slow, salted hash</b>: argon2id first choice; scrypt or bcrypt are sound.</p>\n<figure class=\"code\" data-lang=\"python\" data-run><figcaption><b>Fast hash against slow, salted hash</b><span>hashing.py</span></figcaption><pre tabindex=\"0\"><code><span class=\"kn\">import</span> <span class=\"nn\">hashlib</span>, <span class=\"nn\">os</span>, <span class=\"nn\">time</span>, <span class=\"nn\">hmac</span>\n\npw = <span class=\"sa\">b</span><span class=\"s2\">\"monsoon2024\"</span>\n<span class=\"nb\">print</span>(<span class=\"s2\">\"sha256, two users   :\"</span>, hashlib.sha256(pw).hexdigest()[:<span class=\"mi\">16</span>], hashlib.sha256(pw).hexdigest()[:<span class=\"mi\">16</span>])\n\n<span class=\"k\">def</span> <span class=\"nf\">make</span>(password):\n    salt = os.urandom(<span class=\"mi\">16</span>)\n    <span class=\"k\">return</span> salt, hashlib.scrypt(password, salt=salt, n=<span class=\"mi\">2</span>**<span class=\"mi\">14</span>, r=<span class=\"mi\">8</span>, p=<span class=\"mi\">1</span>)\n<span class=\"k\">def</span> <span class=\"nf\">check</span>(password, salt, stored):\n    again = hashlib.scrypt(password, salt=salt, n=<span class=\"mi\">2</span>**<span class=\"mi\">14</span>, r=<span class=\"mi\">8</span>, p=<span class=\"mi\">1</span>)\n    <span class=\"k\">return</span> hmac.compare_digest(again, stored)\n\na, b = make(pw), make(pw)\n<span class=\"nb\">print</span>(<span class=\"s2\">\"scrypt, two users   :\"</span>, <span class=\"s2\">\"equal\"</span> <span class=\"k\">if</span> a[<span class=\"mi\">1</span>] == b[<span class=\"mi\">1</span>] <span class=\"k\">else</span> <span class=\"s2\">\"different\"</span>)\n<span class=\"nb\">print</span>(<span class=\"s2\">\"right / wrong       :\"</span>, check(pw, *a), check(<span class=\"sa\">b</span><span class=\"s2\">\"monsoon2023\"</span>, *a))\n<span class=\"k\">for</span> name, fn <span class=\"ow\">in</span> ((<span class=\"s2\">\"sha256\"</span>, <span class=\"k\">lambda</span>: hashlib.sha256(pw).digest()), (<span class=\"s2\">\"scrypt\"</span>, <span class=\"k\">lambda</span>: make(pw))):\n    n = <span class=\"mi\">100_000</span> <span class=\"k\">if</span> name == <span class=\"s2\">\"sha256\"</span> <span class=\"k\">else</span> <span class=\"mi\">20</span>\n    t = time.perf_counter()\n    <span class=\"k\">for</span> _ <span class=\"ow\">in</span> <span class=\"nb\">range</span>(n): fn()\n    <span class=\"nb\">print</span>(<span class=\"sa\">f</span><span class=\"s2\">\"</span><span class=\"si\">{</span>name<span class=\"si\">}</span><span class=\"s2\">: about </span><span class=\"si\">{</span>n / (time.perf_counter() - t)<span class=\"si\">:</span><span class=\"s2\">,.0f</span><span class=\"si\">}</span><span class=\"s2\"> guesses per second on one core\"</span>)</code></pre><div class=\"out\"><b>Real output</b><pre tabindex=\"0\">sha256, two users   : 4d7a363ae787ab75 4d7a363ae787ab75\nscrypt, two users   : different\nright / wrong       : True False\nsha256: about 1,733,781 guesses per second on one core\nscrypt: about 17 guesses per second on one core</pre></div></figure>\n<p>The same password gave the same SHA-256 for two users, so one table of guesses cracks both. The salt makes each user separate work, and the slowness cuts guesses from millions per second to tens on this core. Attackers have GPUs, which is why argon2id also demands memory. Figures from a shared cloud machine.</p>\n<ul><li>Compare in constant time.</li><li>Give the same message for unknown user and wrong password.</li><li>Rate limit and lock out gradually; check new passwords against breached lists.</li><li>Prefer length over composition rules; do not force periodic changes without cause.</li><li>Reset links: random, single use, short-lived, stored hashed.</li></ul>\n<div class=\"box interview k\"><b>Say this in an interview</b><blockquote>I store passwords with argon2id or bcrypt with a per-user salt, so a leaked table is expensive to crack.</blockquote><p class=\"next\"><b>Expect next:</b> Why not SHA-256? What is a pepper?</p></div>",
+"interview": [
+[
+"I store passwords with argon2id or bcrypt with a per-user salt, so a leaked table is expensive to crack.",
+"Why not SHA-256? What is a pepper?"
+]
+],
+"subs": [],
+"lists": []
+},
+{
+"id": "sessions-and-tokens",
+"title": "Sessions and tokens",
+"html": "<div class=\"scroll\"><table><thead><tr><th></th><th>server session</th><th>signed token (JWT)</th></tr></thead><tbody><tr><td>client holds</td><td>random id</td><td>the claims themselves</td></tr><tr><td>server holds</td><td>the session record</td><td>usually only the key</td></tr><tr><td>log out / revoke</td><td>delete the record</td><td>hard until expiry</td></tr><tr><td>scaling</td><td>shared store such as Redis</td><td>verify anywhere</td></tr></tbody></table></div>\n<p>For one web app, <b>server sessions in an HttpOnly cookie</b> are the simple, safe default. Tokens suit service-to-service calls and third-party APIs.</p>\n<figure class=\"code\" data-lang=\"\"><figcaption><b>Text</b><span></span></figcaption><pre tabindex=\"0\"><code>Set-Cookie: sid=&lt;random&gt;; HttpOnly; Secure; SameSite=Lax; Path=/</code></pre></figure>\n<p>Issue a new session id at login (stops <b>session fixation</b>). Cookies are sent automatically, so state-changing requests need <b>CSRF</b> defence (<span class=\"see\">→ Module <a href=\"@@M34@@\">34</a></span>).</p>",
+"interview": [],
+"subs": [],
+"lists": []
+},
+{
+"id": "json-web-tokens",
+"title": "JSON Web Tokens",
+"html": "<p>Three base64url parts: header, payload, signature.</p>\n<figure class=\"code\" data-lang=\"javascript\"><figcaption><b>Read, tamper, verify</b><span>jwt.js</span></figcaption><pre tabindex=\"0\"><code><span class=\"kd\">const</span> <span class=\"nx\">jwt</span> = <span class=\"nx\">require</span>(<span class=\"s1\">'jsonwebtoken'</span>);\n<span class=\"kd\">const</span> <span class=\"nx\">key</span> = <span class=\"s1\">'k'</span>.<span class=\"nx\">repeat</span>(<span class=\"mf\">32</span>);                     <span class=\"c1\">// demo only</span>\n<span class=\"kd\">const</span> <span class=\"nx\">token</span> = <span class=\"nx\">jwt</span>.<span class=\"nx\">sign</span>({<span class=\"nx\">sub</span>: <span class=\"s1\">'7'</span>, <span class=\"nx\">role</span>: <span class=\"s1\">'user'</span>}, <span class=\"nx\">key</span>, {<span class=\"nx\">expiresIn</span>: <span class=\"s1\">'15m'</span>});\n<span class=\"kd\">const</span> [<span class=\"nx\">h</span>, <span class=\"nx\">p</span>, <span class=\"nx\">s</span>] = <span class=\"nx\">token</span>.<span class=\"nx\">split</span>(<span class=\"s1\">'.'</span>);\n<span class=\"kd\">const</span> <span class=\"nx\">read</span> = <span class=\"nx\">x</span> =&gt; <span class=\"nx\">Buffer</span>.<span class=\"kr\">from</span>(<span class=\"nx\">x</span>, <span class=\"s1\">'base64url'</span>).<span class=\"nx\">toString</span>();\n<span class=\"nx\">console</span>.<span class=\"nx\">log</span>(<span class=\"s1\">'header :'</span>, <span class=\"nx\">read</span>(<span class=\"nx\">h</span>));\n<span class=\"nx\">console</span>.<span class=\"nx\">log</span>(<span class=\"s1\">'payload:'</span>, <span class=\"nx\">read</span>(<span class=\"nx\">p</span>).<span class=\"nx\">replace</span>(<span class=\"sr\">/\"(iat|exp)\":\\d+/g</span>, <span class=\"s1\">'\"$1\":...'</span>));\n<span class=\"kd\">const</span> <span class=\"nx\">b64</span> = <span class=\"nx\">o</span> =&gt; <span class=\"nx\">Buffer</span>.<span class=\"kr\">from</span>(<span class=\"nb\">JSON</span>.<span class=\"nx\">stringify</span>(<span class=\"nx\">o</span>)).<span class=\"nx\">toString</span>(<span class=\"s1\">'base64url'</span>);\n<span class=\"kd\">const</span> <span class=\"nx\">tryIt</span> = (<span class=\"nx\">label</span>, <span class=\"nx\">t</span>) =&gt; {\n  <span class=\"k\">try</span> { <span class=\"nx\">console</span>.<span class=\"nx\">log</span>(<span class=\"nx\">label</span>, <span class=\"s1\">'accepted, role ='</span>, <span class=\"nx\">jwt</span>.<span class=\"nx\">verify</span>(<span class=\"nx\">t</span>, <span class=\"nx\">key</span>, {<span class=\"nx\">algorithms</span>: [<span class=\"s1\">'HS256'</span>]}).<span class=\"nx\">role</span>); }\n  <span class=\"k\">catch</span> (<span class=\"nx\">e</span>) { <span class=\"nx\">console</span>.<span class=\"nx\">log</span>(<span class=\"nx\">label</span>, <span class=\"s1\">'rejected:'</span>, <span class=\"nx\">e</span>.<span class=\"nx\">message</span>); }\n};\n<span class=\"nx\">tryIt</span>(<span class=\"s1\">'genuine      :'</span>, <span class=\"nx\">token</span>);\n<span class=\"nx\">tryIt</span>(<span class=\"s1\">'edited role  :'</span>, <span class=\"nx\">h</span> + <span class=\"s1\">'.'</span> + <span class=\"nx\">b64</span>({<span class=\"nx\">sub</span>: <span class=\"s1\">'7'</span>, <span class=\"nx\">role</span>: <span class=\"s1\">'admin'</span>}) + <span class=\"s1\">'.'</span> + <span class=\"nx\">s</span>);\n<span class=\"nx\">tryIt</span>(<span class=\"s1\">'alg none     :'</span>, <span class=\"nx\">b64</span>({<span class=\"nx\">alg</span>: <span class=\"s1\">'none'</span>}) + <span class=\"s1\">'.'</span> + <span class=\"nx\">b64</span>({<span class=\"nx\">role</span>: <span class=\"s1\">'admin'</span>}) + <span class=\"s1\">'.'</span>);\n<span class=\"nx\">tryIt</span>(<span class=\"s1\">'expired      :'</span>, <span class=\"nx\">jwt</span>.<span class=\"nx\">sign</span>({<span class=\"nx\">role</span>: <span class=\"s1\">'user'</span>, <span class=\"nx\">exp</span>: <span class=\"mf\">1000</span>}, <span class=\"nx\">key</span>));</code></pre><div class=\"out\"><b>Real output</b><pre tabindex=\"0\">header : {\"alg\":\"HS256\",\"typ\":\"JWT\"}\npayload: {\"sub\":\"7\",\"role\":\"user\",\"iat\":...,\"exp\":...}\ngenuine      : accepted, role = user\nedited role  : rejected: invalid signature\nalg none     : rejected: jwt signature is required\nexpired      : rejected: jwt expired</pre></div></figure>\n<p>The payload is <b>readable by anyone</b>: signed is not encrypted. Fix the accepted algorithm on the server; check expiry, issuer and audience. Use short-lived access tokens with a refresh token that is stored and can be revoked; rotate it on each use.</p>\n<div class=\"box cricket k\"><b>Cricket</b><p>A JWT is a player’s accreditation card: anyone can read it, only the board can issue it, and until it expires it works even if you regret issuing it.</p></div>",
+"interview": [],
+"subs": [],
+"lists": []
+},
+{
+"id": "oauth-and-openid-connect",
+"title": "OAuth and OpenID Connect",
+"html": "<p><b>OAuth 2.0</b> lets an app act on your behalf without your password (delegated <em>authorisation</em>). <b>OpenID Connect</b> adds an ID token, which makes it <em>login</em>.</p>\n<figure class=\"fig k\"><div class=\"seq\" style=\"--n:3\"><div class=\"act\"><b>Browser</b><b>App</b><b>Provider</b></div><div class=\"msg r\" style=\"--a:0;--b:1\"><span>click sign in</span><i></i></div><div class=\"msg l\" style=\"--a:0;--b:1\"><span>redirect with state and challenge</span><i></i></div><div class=\"msg r\" style=\"--a:0;--b:2\"><span>log in and consent</span><i></i></div><div class=\"msg l\" style=\"--a:0;--b:2\"><span>redirect with code</span><i></i></div><div class=\"msg r\" style=\"--a:0;--b:1\"><span>code and state</span><i></i></div><div class=\"msg r\" style=\"--a:1;--b:2\"><span>code and verifier</span><i></i></div><div class=\"msg l\" style=\"--a:1;--b:2\"><span>tokens</span><i></i></div></div><figcaption>Authorisation code flow with PKCE.</figcaption></figure>\n<figure class=\"code\" data-lang=\"python\" data-run><figcaption><b>Why a stolen code is not enough</b><span>pkce.py</span></figcaption><pre tabindex=\"0\"><code><span class=\"kn\">import</span> <span class=\"nn\">hashlib</span>, <span class=\"nn\">base64</span>\n<span class=\"k\">def</span> <span class=\"nf\">challenge</span>(v):\n    <span class=\"k\">return</span> base64.urlsafe_b64encode(hashlib.sha256(v.encode()).digest()).rstrip(<span class=\"sa\">b</span><span class=\"s2\">\"=\"</span>).decode()\nverifier = <span class=\"s2\">\"dBjftJeZ4CVP-mB92K27uhbUJU1p1r_wW1gFWFOEjXk\"</span>   <span class=\"c1\"># RFC 7636 example</span>\nc = challenge(verifier)\n<span class=\"nb\">print</span>(<span class=\"s2\">\"challenge       :\"</span>, c)\n<span class=\"nb\">print</span>(<span class=\"s2\">\"real app        :\"</span>, challenge(verifier) == c)\n<span class=\"nb\">print</span>(<span class=\"s2\">\"thief, code only:\"</span>, challenge(<span class=\"s2\">\"guess\"</span>) == c)</code></pre><div class=\"out\"><b>Real output</b><pre tabindex=\"0\">challenge       : E9Melhoa2OwvFrEMTJguCHaoeK1t8URWbuGJSstw-cM\nreal app        : True\nthief, code only: False</pre></div></figure>\n<p><code>state</code> ties the response to the request that started it (CSRF); the exact redirect URI must be registered; validate the ID token’s signature, issuer, audience and nonce. The implicit and password flows are obsolete. Use a maintained library.</p>",
+"interview": [],
+"subs": [],
+"lists": []
+},
+{
+"id": "stronger-sign-in",
+"title": "Stronger sign-in",
+"html": "<div class=\"scroll\"><table><thead><tr><th>Factor</th><th>Example</th><th>Weakness</th></tr></thead><tbody><tr><td>SMS code</td><td>text message</td><td>SIM swap, phishing</td></tr><tr><td>TOTP</td><td>authenticator app</td><td>can be phished</td></tr><tr><td>passkey (WebAuthn)</td><td>device key pair</td><td>recovery needs care</td></tr></tbody></table></div>\n<figure class=\"code\" data-lang=\"python\" data-run><figcaption><b>TOTP written from the standard, checked against its test values</b><span>totp.py</span></figcaption><pre tabindex=\"0\"><code><span class=\"kn\">import</span> <span class=\"nn\">hmac</span>, <span class=\"nn\">hashlib</span>, <span class=\"nn\">struct</span>\n\n<span class=\"k\">def</span> <span class=\"nf\">totp</span>(secret, t, digits=<span class=\"mi\">8</span>, step=<span class=\"mi\">30</span>):\n    mac = hmac.new(secret, struct.pack(<span class=\"s2\">\"&gt;Q\"</span>, t // step), hashlib.sha1).digest()\n    off = mac[-<span class=\"mi\">1</span>] &amp; <span class=\"mi\">15</span>\n    num = struct.unpack(<span class=\"s2\">\"&gt;I\"</span>, mac[off:off + <span class=\"mi\">4</span>])[<span class=\"mi\">0</span>] &amp; <span class=\"mh\">0x7fffffff</span>\n    <span class=\"k\">return</span> <span class=\"nb\">str</span>(num % <span class=\"mi\">10</span>**digits).zfill(digits)\n\nsecret = <span class=\"sa\">b</span><span class=\"s2\">\"12345678901234567890\"</span>              <span class=\"c1\"># RFC 6238 test secret</span>\n<span class=\"nb\">print</span>(<span class=\"s2\">\"t=59         :\"</span>, totp(secret, <span class=\"mi\">59</span>), <span class=\"s2\">\"(RFC says 94287082)\"</span>)\n<span class=\"nb\">print</span>(<span class=\"s2\">\"t=1111111109 :\"</span>, totp(secret, <span class=\"mi\">1111111109</span>), <span class=\"s2\">\"(RFC says 07081804)\"</span>)</code></pre><div class=\"out\"><b>Real output</b><pre tabindex=\"0\">t=59         : 94287082 (RFC says 94287082)\nt=1111111109 : 07081804 (RFC says 07081804)</pre></div></figure>\n<p>A <b>passkey</b> signs a challenge with a private key that never leaves the device, and is bound to the site’s address, so a fake site gets nothing usable.</p>",
+"interview": [],
+"subs": [],
+"lists": []
+},
+{
+"id": "authorisation",
+"title": "Authorisation",
+"html": "<div class=\"scroll\"><table><thead><tr><th>Model</th><th>Rule</th><th>Example</th></tr></thead><tbody><tr><td>RBAC</td><td>role has permissions</td><td>admin, editor</td></tr><tr><td>ABAC</td><td>attributes and context</td><td>same department, office hours</td></tr><tr><td>ownership / relationship</td><td>your own objects, shared with you</td><td>documents</td></tr></tbody></table></div>\n<figure class=\"code\" data-lang=\"python\" data-run><figcaption><b>Changing the id in the URL</b><span>authz.py</span></figcaption><pre tabindex=\"0\"><code>notes = {<span class=\"mi\">1</span>: {<span class=\"s2\">\"owner\"</span>: <span class=\"s2\">\"asha\"</span>, <span class=\"s2\">\"text\"</span>: <span class=\"s2\">\"asha's note\"</span>}, <span class=\"mi\">2</span>: {<span class=\"s2\">\"owner\"</span>: <span class=\"s2\">\"ravi\"</span>, <span class=\"s2\">\"text\"</span>: <span class=\"s2\">\"ravi's note\"</span>}}\n<span class=\"k\">def</span> <span class=\"nf\">bad</span>(user, nid):\n    <span class=\"k\">return</span> <span class=\"mi\">200</span>, notes[nid][<span class=\"s2\">\"text\"</span>]               <span class=\"c1\"># logged in is not the same as allowed</span>\n<span class=\"k\">def</span> <span class=\"nf\">good</span>(user, nid):\n    n = notes.get(nid)\n    <span class=\"k\">if</span> n <span class=\"ow\">is</span> <span class=\"kc\">None</span> <span class=\"ow\">or</span> n[<span class=\"s2\">\"owner\"</span>] != user[<span class=\"s2\">\"name\"</span>] <span class=\"ow\">and</span> user[<span class=\"s2\">\"role\"</span>] != <span class=\"s2\">\"admin\"</span>:\n        <span class=\"k\">return</span> <span class=\"mi\">404</span>, <span class=\"s2\">\"not found\"</span>\n    <span class=\"k\">return</span> <span class=\"mi\">200</span>, n[<span class=\"s2\">\"text\"</span>]\nasha = {<span class=\"s2\">\"name\"</span>: <span class=\"s2\">\"asha\"</span>, <span class=\"s2\">\"role\"</span>: <span class=\"s2\">\"user\"</span>}\n<span class=\"nb\">print</span>(<span class=\"s2\">\"bad  :\"</span>, bad(asha, <span class=\"mi\">2</span>))\n<span class=\"nb\">print</span>(<span class=\"s2\">\"good :\"</span>, good(asha, <span class=\"mi\">2</span>))\n<span class=\"nb\">print</span>(<span class=\"s2\">\"own  :\"</span>, good(asha, <span class=\"mi\">1</span>))</code></pre><div class=\"out\"><b>Real output</b><pre tabindex=\"0\">bad  : (200, \"ravi's note\")\ngood : (404, 'not found')\nown  : (200, \"asha's note\")</pre></div></figure>\n<p>The bad version is <b>broken object level authorisation</b> (IDOR), the most common serious API bug. Check ownership on the server, in the query itself (<code>where id = ? and owner_id = ?</code>), and <b>deny by default</b>. Hiding a button protects nothing.</p>\n<div class=\"weapon k\"><h4>When to use it: Session cookie</h4><dl><div class=\"w0\"><dt>Use when</dt><dd>your own web app</dd></div><div class=\"w1\"><dt>Skip when</dt><dd>many unrelated services must verify</dd></div><div class=\"w2\"><dt>Breaks when</dt><dd>no CSRF defence, no new id at login</dd></div><div class=\"w3\"><dt>Never forget</dt><dd>log out must really end it</dd></div><div class=\"w4\"><dt>Related</dt><dd>Modules <a href=\"@@M16@@\">16</a>, <a href=\"@@M28@@\">28</a>, <a href=\"@@M34@@\">34</a></dd></div></dl></div>",
+"interview": [],
+"subs": [],
+"lists": []
+},
+{
+"id": "interview-questions-answered",
+"title": "Interview questions, answered",
+"html": "<h3 id=\"interview-questions-answered-where-should-a-browser-keep-a-token\">Where should a browser keep a token?</h3>\n<p>In an HttpOnly, Secure, SameSite cookie. localStorage is readable by any injected script.</p>\n<h3 id=\"interview-questions-answered-how-do-you-log-out-a-jwt\">How do you log out a JWT?</h3>\n<p>Short expiry plus a revocable refresh token, or a server-side deny list.</p>\n<h3 id=\"interview-questions-answered-is-oauth-authentication\">Is OAuth authentication?</h3>\n<p>Not by itself; OpenID Connect is.</p>",
+"interview": [],
+"subs": [
+[
+"interview-questions-answered-where-should-a-browser-keep-a-token",
+"Where should a browser keep a token?"
+],
+[
+"interview-questions-answered-how-do-you-log-out-a-jwt",
+"How do you log out a JWT?"
+],
+[
+"interview-questions-answered-is-oauth-authentication",
+"Is OAuth authentication?"
+]
+],
+"lists": []
+},
+{
+"id": "worked-problems",
+"title": "Worked problems",
+"html": "<p><b>P1. Token lasts 30 days and was stolen.</b> Damage lasts 30 days. Use 15 minutes and rotating refresh tokens; reuse of an old refresh token revokes the family.</p>\n<p><b>P2. <code>/api/invoices/1042</code> returns someone else’s invoice.</b> Missing ownership check.</p>\n<p><b>P3. 50 million leaked SHA-256 hashes.</b> At the rate printed above, one core tries millions per second; unsalted, each guess is checked against all users at once.</p>",
+"interview": [],
+"subs": [],
+"lists": []
+},
+{
+"id": "one-page-rule-sheet",
+"title": "One-page rule sheet",
+"html": "<div class=\"scroll\"><table class=\"keyed\"><tbody><tr><th scope=\"row\">Passwords</th><td>argon2id, salted.</td></tr><tr><th scope=\"row\">Sessions</th><td>HttpOnly, Secure, SameSite.</td></tr><tr><th scope=\"row\">Login</th><td>new session id; rate limit.</td></tr><tr><th scope=\"row\">JWT</th><td>readable; verify alg and expiry.</td></tr><tr><th scope=\"row\">OAuth</th><td>code with PKCE, check state.</td></tr><tr><th scope=\"row\">MFA</th><td>passkeys best.</td></tr><tr><th scope=\"row\">AuthZ</th><td>every request, on the server.</td></tr><tr><th scope=\"row\">Default</th><td>deny.</td></tr><tr><th scope=\"row\">Errors</th><td>do not reveal which part failed.</td></tr><tr><th scope=\"row\">Libraries</th><td>do not invent.</td></tr></tbody></table></div>",
+"interview": [],
+"subs": [],
+"lists": []
+},
+{
+"id": "self-test",
+"title": "Self-test",
+"html": "<ol><li>Why salt?</li><li>Is a JWT secret from the user?</li><li>What does <code>HttpOnly</code> stop?</li><li>What does PKCE protect?</li><li>OAuth or OIDC for login?</li><li>TOTP is based on what?</li><li>Why are passkeys phishing resistant?</li><li>What is IDOR?</li><li>Code for not logged in?</li><li>Why rotate refresh tokens?</li></ol>\n<h3 id=\"self-test-key\">Key</h3>\n<ol><li>So equal passwords differ and tables cannot be reused.</li><li>No, only tamper-evident.</li><li>Scripts reading the cookie.</li><li>A stolen authorisation code.</li><li>OIDC.</li><li>A shared secret and the time.</li><li>Bound to the site’s origin.</li><li>Accessing objects by id without a permission check.</li><li>401.</li><li>To detect theft and limit use.</li></ol>",
+"interview": [],
+"subs": [
+[
+"self-test-key",
+"Key"
+]
+],
+"lists": [
+[
+"Why salt?",
+"Is a JWT secret from the user?",
+"What does <code>HttpOnly</code> stop?",
+"What does PKCE protect?",
+"OAuth or OIDC for login?",
+"TOTP is based on what?",
+"Why are passkeys phishing resistant?",
+"What is IDOR?",
+"Code for not logged in?",
+"Why rotate refresh tokens?"
+],
+[
+"So equal passwords differ and tables cannot be reused.",
+"No, only tamper-evident.",
+"Scripts reading the cookie.",
+"A stolen authorisation code.",
+"OIDC.",
+"A shared secret and the time.",
+"Bound to the site’s origin.",
+"Accessing objects by id without a permission check.",
+"401.",
+"To detect theft and limit use."
+]
+]
+},
+{
+"id": "mini-project",
+"title": "Mini project",
+"html": "<p>Add <b>accounts to LinkVault</b>: signup, login, logout, sessions, per-user links.</p>\n<p><b>Stretch goals:</b> (1) a test proving user A cannot read B’s link; (2) login rate limit; (3) TOTP; (4) Google sign-in with a library.</p>",
+"interview": [],
+"subs": [],
+"lists": []
+},
+{
+"id": "where-this-plugs-into-the-series",
+"title": "Where this plugs into the series",
+"html": "<div class=\"scroll\"><table><thead><tr><th>Idea here</th><th>Becomes</th><th>Volume</th></tr></thead><tbody><tr><td>Hashes, signatures</td><td>cryptography</td><td>16</td></tr><tr><td>Cookies, CSRF</td><td>web security</td><td>34</td></tr><tr><td>Roles for machines</td><td>cloud IAM</td><td>35</td></tr><tr><td>Session store</td><td>Redis</td><td>30</td></tr></tbody></table></div>",
+"interview": [],
+"subs": [],
+"lists": []
+}
+]
+}

@@ -1,0 +1,173 @@
+{
+"module": 15,
+"sections": [
+{
+"id": "how-to-use-this-module",
+"title": "How to use this module",
+"html": "<p><span class=\"see\">→ Module <a href=\"@@M14@@\">14</a></span> delivered a byte stream. <b>HTTP</b> gives it meaning, <b>TLS</b> protects it, and proxies, caches and load balancers make it scale. APIs are designed in <span class=\"see\">→ Module <a href=\"@@M28@@\">28</a></span>; the cryptography is explained in <span class=\"see\">→ Module <a href=\"@@M16@@\">16</a></span>.</p>\n<div class=\"scroll\"><table><thead><tr><th>You are asked...</th><th>Go to</th></tr></thead><tbody><tr><td>methods, status codes, idempotency</td><td>HTTP semantics</td></tr><tr><td>what changed in HTTP/2 and 3</td><td>Versions of HTTP</td></tr><tr><td>Cache-Control and ETag</td><td>Caching</td></tr><tr><td>how HTTPS works</td><td>TLS</td></tr><tr><td>what a certificate proves</td><td>Certificates</td></tr><tr><td>proxy, CDN, load balancer</td><td>In between</td></tr><tr><td>polling, SSE, WebSockets</td><td>Pushing data</td></tr></tbody></table></div>",
+"interview": [],
+"subs": [],
+"lists": []
+},
+{
+"id": "messages",
+"title": "Messages",
+"html": "<figure class=\"code\" data-lang=\"\"><figcaption><b>Text</b><span></span></figcaption><pre tabindex=\"0\"><code>GET /score HTTP/1.1                 HTTP/1.1 200 OK\nHost: example.com                   Content-Type: application/json\nAccept: application/json            Content-Length: 17\n                                    Cache-Control: max-age=60</code></pre></figure>\n<p>A URL reads <code>scheme://host:port/path?query#fragment</code>; the fragment is never sent. HTTP is <b>stateless</b>: each request carries what the server needs, usually a cookie or token (<span class=\"see\">→ Module <a href=\"@@M29@@\">29</a></span>).</p>\n<figure class=\"code\" data-lang=\"python\" data-run><figcaption><b>A real exchange: 200, then 304 on the same connection</b><span>httpdemo.py</span></figcaption><pre tabindex=\"0\"><code><span class=\"kn\">import</span> <span class=\"nn\">http.server</span>, <span class=\"nn\">threading</span>, <span class=\"nn\">socket</span>\n<span class=\"k\">class</span> <span class=\"nc\">H</span>(http.server.BaseHTTPRequestHandler):\n    protocol_version = <span class=\"s2\">\"HTTP/1.1\"</span>\n    <span class=\"k\">def</span> <span class=\"nf\">log_message</span>(<span class=\"bp\">self</span>, *a): <span class=\"k\">pass</span>\n    <span class=\"k\">def</span> <span class=\"nf\">do_GET</span>(<span class=\"bp\">self</span>):\n        tag = <span class=\"s1\">'\"v7\"'</span>\n        <span class=\"k\">if</span> <span class=\"bp\">self</span>.headers.get(<span class=\"s2\">\"If-None-Match\"</span>) == tag:\n            <span class=\"bp\">self</span>.send_response_only(<span class=\"mi\">304</span>); <span class=\"bp\">self</span>.send_header(<span class=\"s2\">\"ETag\"</span>, tag); <span class=\"bp\">self</span>.end_headers(); <span class=\"k\">return</span>\n        body = <span class=\"sa\">b</span><span class=\"s1\">'{\"score\":\"287/4\"}'</span>\n        <span class=\"bp\">self</span>.send_response_only(<span class=\"mi\">200</span>)\n        <span class=\"k\">for</span> k, v <span class=\"ow\">in</span> [(<span class=\"s2\">\"Content-Type\"</span>, <span class=\"s2\">\"application/json\"</span>), (<span class=\"s2\">\"Content-Length\"</span>, <span class=\"nb\">str</span>(<span class=\"nb\">len</span>(body))),\n                     (<span class=\"s2\">\"Cache-Control\"</span>, <span class=\"s2\">\"max-age=60\"</span>), (<span class=\"s2\">\"ETag\"</span>, tag)]: <span class=\"bp\">self</span>.send_header(k, v)\n        <span class=\"bp\">self</span>.end_headers(); <span class=\"bp\">self</span>.wfile.write(body)\ns = http.server.ThreadingHTTPServer((<span class=\"s2\">\"127.0.0.1\"</span>, <span class=\"mi\">0</span>), H)\nthreading.Thread(target=s.serve_forever, daemon=<span class=\"kc\">True</span>).start()\nc = socket.create_connection(s.server_address); f = c.makefile(<span class=\"s2\">\"rb\"</span>)\n<span class=\"k\">def</span> <span class=\"nf\">ask</span>(extra=<span class=\"sa\">b</span><span class=\"s2\">\"\"</span>):\n    c.sendall(<span class=\"sa\">b</span><span class=\"s2\">\"GET /score HTTP/1.1</span><span class=\"se\">\\r\\n</span><span class=\"s2\">Host: localhost</span><span class=\"se\">\\r\\n</span><span class=\"s2\">\"</span> + extra + <span class=\"sa\">b</span><span class=\"s2\">\"</span><span class=\"se\">\\r\\n</span><span class=\"s2\">\"</span>)\n    head = []\n    <span class=\"k\">while</span> (line := f.readline()) <span class=\"ow\">not</span> <span class=\"ow\">in</span> (<span class=\"sa\">b</span><span class=\"s2\">\"</span><span class=\"se\">\\r\\n</span><span class=\"s2\">\"</span>, <span class=\"sa\">b</span><span class=\"s2\">\"\"</span>): head.append(line.decode().rstrip())\n    n = <span class=\"nb\">next</span>((<span class=\"nb\">int</span>(h.split(<span class=\"s2\">\":\"</span>)[<span class=\"mi\">1</span>]) <span class=\"k\">for</span> h <span class=\"ow\">in</span> head <span class=\"k\">if</span> h.startswith(<span class=\"s2\">\"Content-Length\"</span>)), <span class=\"mi\">0</span>)\n    <span class=\"nb\">print</span>(<span class=\"s2\">\"</span><span class=\"se\">\\n</span><span class=\"s2\">\"</span>.join(<span class=\"s2\">\"&lt; \"</span> + h <span class=\"k\">for</span> h <span class=\"ow\">in</span> head)); n <span class=\"ow\">and</span> <span class=\"nb\">print</span>(f.read(n).decode())\nask(); <span class=\"nb\">print</span>(<span class=\"s2\">\"--- second request, same connection, with the tag:\"</span>)\nask(<span class=\"sa\">b</span><span class=\"s1\">'If-None-Match: \"v7\"</span><span class=\"se\">\\r\\n</span><span class=\"s1\">'</span>)</code></pre><div class=\"out\"><b>Real output</b><pre tabindex=\"0\">&lt; HTTP/1.1 200 OK\n&lt; Content-Type: application/json\n&lt; Content-Length: 17\n&lt; Cache-Control: max-age=60\n&lt; ETag: \"v7\"\n{\"score\":\"287/4\"}\n--- second request, same connection, with the tag:\n&lt; HTTP/1.1 304 Not Modified\n&lt; ETag: \"v7\"</pre></div></figure>",
+"interview": [],
+"subs": [],
+"lists": []
+},
+{
+"id": "http-semantics",
+"title": "HTTP semantics",
+"html": "<div class=\"scroll\"><table><thead><tr><th>Method</th><th>Meaning</th><th>Safe</th><th>Idempotent</th></tr></thead><tbody><tr><td>GET</td><td>read</td><td>yes</td><td>yes</td></tr><tr><td>HEAD</td><td>headers only</td><td>yes</td><td>yes</td></tr><tr><td>POST</td><td>create or act</td><td>no</td><td>no</td></tr><tr><td>PUT</td><td>replace</td><td>no</td><td>yes</td></tr><tr><td>PATCH</td><td>partial update</td><td>no</td><td>not necessarily</td></tr><tr><td>DELETE</td><td>remove</td><td>no</td><td>yes</td></tr></tbody></table></div>\n<p><b>Safe:</b> does not change state. <b>Idempotent:</b> doing it twice leaves the same state as once, so it can be retried after a lost reply. Retrying a POST needs an <b>idempotency key</b> (<span class=\"see\">→ Module <a href=\"@@M28@@\">28</a></span>).</p>\n<div class=\"scroll\"><table><thead><tr><th>Status</th><th>Meaning</th></tr></thead><tbody><tr><td>200, 201, 204</td><td>OK, created, no content</td></tr><tr><td>301 / 302, 307, 308</td><td>permanent / temporary (307, 308 keep the method)</td></tr><tr><td>304</td><td>your cached copy is still good</td></tr><tr><td>400, 401, 403, 404</td><td>bad request, not authenticated, not allowed, not found</td></tr><tr><td>409, 422, 429</td><td>conflict, unprocessable, too many requests</td></tr><tr><td>500</td><td>the server failed</td></tr><tr><td>502, 503, 504</td><td>bad upstream reply, unavailable, upstream timed out</td></tr></tbody></table></div>\n<div class=\"box pitfall k\"><b>Pitfall</b><p><b>401</b> means “I do not know who you are”; <b>403</b> means “I know, and you may not”.</p></div>",
+"interview": [],
+"subs": [],
+"lists": []
+},
+{
+"id": "versions-of-http",
+"title": "Versions of HTTP",
+"html": "<div class=\"scroll\"><table><thead><tr><th></th><th>1.1</th><th>2</th><th>3</th></tr></thead><tbody><tr><td>format</td><td>text</td><td>binary frames</td><td>binary frames</td></tr><tr><td>concurrency</td><td>one at a time per connection</td><td>many streams on one</td><td>many streams on one</td></tr><tr><td>header compression</td><td>none</td><td>HPACK</td><td>QPACK</td></tr><tr><td>runs on</td><td>TCP</td><td>TCP (with TLS in browsers)</td><td>QUIC over UDP</td></tr><tr><td>head-of-line blocking</td><td>at HTTP level</td><td>at TCP level</td><td>per stream only</td></tr></tbody></table></div>\n<p>HTTP/1.1 keeps connections open and browsers open several per host. HTTP/2 multiplexes, but one lost TCP segment stalls every stream. <b>QUIC</b> orders each stream separately, combines the transport and TLS handshakes, and keeps a connection alive when a phone changes network.</p>\n<div class=\"box interview k\"><b>Say this in an interview</b><blockquote>HTTP/2 solves request-level head-of-line blocking by multiplexing streams, but TCP loss still blocks them all; HTTP/3 moves to QUIC, where each stream is delivered independently.</blockquote><p class=\"next\"><b>Expect next:</b> Why did browsers open six connections? What is server push? (Largely abandoned.)</p></div>",
+"interview": [
+[
+"HTTP/2 solves request-level head-of-line blocking by multiplexing streams, but TCP loss still blocks them all; HTTP/3 moves to QUIC, where each stream is delivered independently.",
+"Why did browsers open six connections? What is server push? (Largely abandoned.)"
+]
+],
+"subs": [],
+"lists": []
+},
+{
+"id": "caching",
+"title": "Caching",
+"html": "<p>The fastest request is the one never sent.</p>\n<div class=\"scroll\"><table><thead><tr><th>Header</th><th>Effect</th></tr></thead><tbody><tr><td><code>Cache-Control: max-age=60</code></td><td>fresh for 60 s, no request at all</td></tr><tr><td><code>no-cache</code></td><td>may store, but must revalidate before use</td></tr><tr><td><code>no-store</code></td><td>never store</td></tr><tr><td><code>private</code> / <code>public</code></td><td>only the browser / shared caches too</td></tr><tr><td><code>ETag</code> + <code>If-None-Match</code></td><td>revalidate; 304 saves the body</td></tr><tr><td><code>Vary</code></td><td>which request headers make a different copy</td></tr></tbody></table></div>\n<div class=\"box realworld \"><b>In the real world</b><p>The standard recipe: name static files by their content hash (<code>app.3f9a1c.js</code>) and cache them for a year; keep the HTML that refers to them revalidated. A new deploy changes the names, so nothing is stale.</p></div>",
+"interview": [],
+"subs": [],
+"lists": []
+},
+{
+"id": "tls",
+"title": "TLS",
+"html": "<p>TLS gives <b>confidentiality</b> (no one reads), <b>integrity</b> (no one changes undetected) and <b>authentication</b> (you are talking to the named server).</p>\n<figure class=\"fig k\"><div class=\"seq\" style=\"--n:2\"><div class=\"act\"><b>client</b><b>server</b></div><div class=\"msg r\" style=\"--a:0;--b:1\"><span>hello: versions, ciphers, key share, server name</span><i></i></div><div class=\"msg l\" style=\"--a:0;--b:1\"><span>hello: key share</span><i></i></div><div class=\"msg l\" style=\"--a:0;--b:1\"><span>encrypted: certificate, signature, finished</span><i></i></div><div class=\"msg r\" style=\"--a:0;--b:1\"><span>finished, then HTTP</span><i></i></div></div><figcaption>TLS 1.3 needs one round trip.</figcaption></figure>\n<p>The two sides use <b>ephemeral Diffie-Hellman</b> to agree on a secret that never crosses the wire, so stealing the server’s key later does not decrypt recorded traffic (<b>forward secrecy</b>). The certificate’s key only <em>signs</em>, proving identity. Bulk data then uses fast symmetric encryption (<span class=\"see\">→ Module <a href=\"@@M16@@\">16</a></span>).</p>\n<p>Resumed sessions can send data in the first flight (<b>0-RTT</b>), which can be replayed, so use it only for idempotent requests.</p>",
+"interview": [],
+"subs": [],
+"lists": []
+},
+{
+"id": "certificates",
+"title": "Certificates",
+"html": "<p>A certificate binds a <b>name</b> to a <b>public key</b>, signed by a certificate authority. The client checks: a chain up to a trusted root, dates, the name matches, and the signature over the handshake.</p>\n<figure class=\"code\" data-lang=\"bash\"><figcaption><b>My own root and server certificate, checked three ways</b><span>tls.sh</span></figcaption><pre tabindex=\"0\"><code><span class=\"nb\">cd</span> <span class=\"s2\">\"</span><span class=\"k\">$(</span>mktemp -d<span class=\"k\">)</span><span class=\"s2\">\"</span>\nq() { openssl <span class=\"s2\">\"</span><span class=\"nv\">$@</span><span class=\"s2\">\"</span> <span class=\"m\">2</span>&gt;/dev/null; }\nq req -x509 -newkey rsa:2048 -nodes -keyout ca.key -out ca.pem -days <span class=\"m\">2</span> -subj <span class=\"s2\">\"/CN=My Test Root\"</span>\nq req -newkey rsa:2048 -nodes -keyout s.key -out s.csr -subj <span class=\"s2\">\"/CN=shop.test\"</span>\n<span class=\"nb\">printf</span> <span class=\"s1\">'subjectAltName=DNS:shop.test\\n'</span> &gt; ext\nq x509 -req -in s.csr -CA ca.pem -CAkey ca.key -CAcreateserial -days <span class=\"m\">1</span> -extfile ext -out s.pem\nopenssl s_server -accept <span class=\"m\">8443</span> -cert s.pem -key s.key -www -quiet &gt;/dev/null <span class=\"m\">2</span>&gt;&amp;<span class=\"m\">1</span> &amp; <span class=\"nv\">PID</span>=<span class=\"nv\">$!</span>\nsleep <span class=\"m\">1</span>\nprobe() { <span class=\"nb\">echo</span> | openssl s_client -connect <span class=\"m\">127</span>.0.0.1:8443 <span class=\"s2\">\"</span><span class=\"nv\">$@</span><span class=\"s2\">\"</span> <span class=\"m\">2</span>&gt;&amp;<span class=\"m\">1</span> | grep -E <span class=\"s1\">'^(New, |Verify return code|    Verify return code)|Verification'</span> | head -3; }\n<span class=\"nb\">echo</span> <span class=\"s2\">\"== trusting our root, right name\"</span>;  probe -CAfile ca.pem -servername shop.test -verify_hostname shop.test\n<span class=\"nb\">echo</span> <span class=\"s2\">\"== same, but we asked for bank.test\"</span>; probe -CAfile ca.pem -verify_hostname bank.test\n<span class=\"nb\">echo</span> <span class=\"s2\">\"== root not trusted\"</span>;               probe -verify_hostname shop.test\n<span class=\"nb\">kill</span> <span class=\"nv\">$PID</span></code></pre><div class=\"out\"><b>Real output</b><pre tabindex=\"0\">== trusting our root, right name\nVerification: OK\nNew, TLSv1.3, Cipher is TLS_AES_256_GCM_SHA384\nVerify return code: 0 (ok)\n== same, but we asked for bank.test\nVerification error: hostname mismatch\nNew, TLSv1.3, Cipher is TLS_AES_256_GCM_SHA384\nVerify return code: 62 (hostname mismatch)\n== root not trusted\nVerification error: unable to verify the first certificate\nNew, TLSv1.3, Cipher is TLS_AES_256_GCM_SHA384\nVerify return code: 21 (unable to verify the first certificate)</pre></div></figure>\n<p>Note that the handshake still completed in the failing cases: this command-line tool reports and continues. <b>Your client code must reject</b> on failure; libraries and browsers do by default.</p>\n<div class=\"box pitfall k\"><b>Pitfall</b><p>Never “fix” a certificate error by disabling verification. That removes the protection against an attacker in the middle. Install the right root or fix the certificate.</p></div>\n<p><b>HSTS</b> tells a browser to use only HTTPS for a site. TLS hides content, but the server’s address, and usually its name in the first message, remain visible.</p>",
+"interview": [],
+"subs": [],
+"lists": []
+},
+{
+"id": "in-between",
+"title": "In between",
+"html": "<div class=\"scroll\"><table><thead><tr><th>Component</th><th>Sits</th><th>Does</th></tr></thead><tbody><tr><td>forward proxy</td><td>in front of clients</td><td>filtering, anonymity, caching</td></tr><tr><td>reverse proxy</td><td>in front of servers</td><td>TLS termination, routing, compression</td></tr><tr><td>load balancer</td><td>in front of many servers</td><td>spreads requests, health checks</td></tr><tr><td>CDN</td><td>near users worldwide</td><td>caches content, absorbs floods</td></tr><tr><td>API gateway</td><td>in front of services</td><td>authentication, rate limits</td></tr></tbody></table></div>\n<div class=\"scroll\"><table><thead><tr><th></th><th>Layer 4 balancer</th><th>Layer 7 balancer</th></tr></thead><tbody><tr><td>sees</td><td>addresses and ports</td><td>the HTTP request</td></tr><tr><td>can</td><td>forward connections fast</td><td>route by path, header, cookie</td></tr></tbody></table></div>\n<p>Algorithms: round robin, least connections, hashing on a key, and <b>two random choices</b>.</p>\n<figure class=\"code\" data-lang=\"python\" data-run><figcaption><b>Why consistent hashing, and why two choices</b><span>lb.py</span></figcaption><pre tabindex=\"0\"><code><span class=\"kn\">import</span> <span class=\"nn\">hashlib</span>, <span class=\"nn\">bisect</span>, <span class=\"nn\">random</span>\nrandom.seed(<span class=\"mi\">1</span>)\n<span class=\"k\">def</span> <span class=\"nf\">h</span>(s): <span class=\"k\">return</span> <span class=\"nb\">int</span>(hashlib.md5(s.encode()).hexdigest()[:<span class=\"mi\">8</span>], <span class=\"mi\">16</span>)\nkeys = [<span class=\"sa\">f</span><span class=\"s2\">\"user</span><span class=\"si\">{</span>i<span class=\"si\">}</span><span class=\"s2\">\"</span> <span class=\"k\">for</span> i <span class=\"ow\">in</span> <span class=\"nb\">range</span>(<span class=\"mi\">10000</span>)]\n<span class=\"k\">def</span> <span class=\"nf\">modulo</span>(n): <span class=\"k\">return</span> {k: h(k) % n <span class=\"k\">for</span> k <span class=\"ow\">in</span> keys}\n<span class=\"k\">def</span> <span class=\"nf\">ring</span>(n, v=<span class=\"mi\">100</span>):\n    pts = <span class=\"nb\">sorted</span>((h(<span class=\"sa\">f</span><span class=\"s2\">\"s</span><span class=\"si\">{</span>s<span class=\"si\">}</span><span class=\"s2\">#</span><span class=\"si\">{</span>i<span class=\"si\">}</span><span class=\"s2\">\"</span>), s) <span class=\"k\">for</span> s <span class=\"ow\">in</span> <span class=\"nb\">range</span>(n) <span class=\"k\">for</span> i <span class=\"ow\">in</span> <span class=\"nb\">range</span>(v)); pos = [p <span class=\"k\">for</span> p, _ <span class=\"ow\">in</span> pts]\n    <span class=\"k\">return</span> {k: pts[bisect.bisect(pos, h(k)) % <span class=\"nb\">len</span>(pts)][<span class=\"mi\">1</span>] <span class=\"k\">for</span> k <span class=\"ow\">in</span> keys}\n<span class=\"k\">for</span> name, f <span class=\"ow\">in</span> [(<span class=\"s2\">\"hash mod n\"</span>, modulo), (<span class=\"s2\">\"consistent hashing\"</span>, ring)]:\n    a, b = f(<span class=\"mi\">4</span>), f(<span class=\"mi\">5</span>)\n    <span class=\"nb\">print</span>(<span class=\"sa\">f</span><span class=\"s2\">\"</span><span class=\"si\">{</span>name<span class=\"si\">:</span><span class=\"s2\">&lt;19</span><span class=\"si\">}</span><span class=\"s2\"> 4 -&gt; 5 servers moves </span><span class=\"si\">{</span><span class=\"nb\">sum</span>(a[k]!=b[k] <span class=\"k\">for</span> k <span class=\"ow\">in</span> keys)/<span class=\"mi\">100</span><span class=\"si\">:</span><span class=\"s2\">.0f</span><span class=\"si\">}</span><span class=\"s2\">% of keys\"</span>)\n<span class=\"k\">def</span> <span class=\"nf\">sim</span>(pick):\n    load = [<span class=\"mi\">0</span>] * <span class=\"mi\">10</span>\n    <span class=\"k\">for</span> _ <span class=\"ow\">in</span> <span class=\"nb\">range</span>(<span class=\"mi\">100000</span>): load[pick(load)] += <span class=\"mi\">1</span>\n    <span class=\"k\">return</span> <span class=\"nb\">max</span>(load) - <span class=\"nb\">min</span>(load)\n<span class=\"k\">def</span> <span class=\"nf\">two</span>(l):\n    a, b = random.sample(<span class=\"nb\">range</span>(<span class=\"mi\">10</span>), <span class=\"mi\">2</span>); <span class=\"k\">return</span> a <span class=\"k\">if</span> l[a] &lt;= l[b] <span class=\"k\">else</span> b\n<span class=\"nb\">print</span>(<span class=\"s2\">\"spread (max-min) of 100000 requests over 10 servers\"</span>)\n<span class=\"nb\">print</span>(<span class=\"s2\">\"  random choice      :\"</span>, sim(<span class=\"k\">lambda</span> l: random.randrange(<span class=\"mi\">10</span>)))\n<span class=\"nb\">print</span>(<span class=\"s2\">\"  best of two random :\"</span>, sim(two))</code></pre><div class=\"out\"><b>Real output</b><pre tabindex=\"0\">hash mod n          4 -&gt; 5 servers moves 80% of keys\nconsistent hashing  4 -&gt; 5 servers moves 19% of keys\nspread (max-min) of 100000 requests over 10 servers\n  random choice      : 358\n  best of two random : 2</pre></div></figure>\n<p><b>Consistent hashing</b> places servers and keys on a ring; a key goes to the next server clockwise, so adding one server moves only about its share. <b>Virtual nodes</b> even out the arcs.</p>\n<p><b>Sticky sessions</b> pin a user to one server; keeping session state in a shared store is usually better.</p>",
+"interview": [],
+"subs": [],
+"lists": []
+},
+{
+"id": "pushing-data-to-the-client",
+"title": "Pushing data to the client",
+"html": "<div class=\"scroll\"><table><thead><tr><th>Technique</th><th>How</th><th>Use</th></tr></thead><tbody><tr><td>polling</td><td>ask every few seconds</td><td>simple, wasteful</td></tr><tr><td>long polling</td><td>server holds the request until news</td><td>fallback</td></tr><tr><td>server-sent events</td><td>one long response, server to client</td><td>feeds, streaming answers</td></tr><tr><td>WebSocket</td><td>upgrade to a two-way message channel</td><td>chat, games, collaboration</td></tr></tbody></table></div>\n<p>A WebSocket starts as HTTP with an <code>Upgrade</code> header and then speaks its own framing. Plan for reconnection, heartbeats, and which server holds which user (<span class=\"see\">→ Module <a href=\"@@M38@@\">38</a></span>).</p>\n<div class=\"box cricket k\"><b>Cricket</b><p>A CDN is a drinks stand at every end of the ground: nobody walks to the pavilion for water.</p></div>\n<div class=\"weapon k\"><h4>When to use it: Slow page</h4><dl><div class=\"w0\"><dt>Use when</dt><dd>first: fewer and smaller requests, caching, CDN; then server time</dd></div><div class=\"w1\"><dt>Skip when</dt><dd>you cache personal data in a shared cache</dd></div><div class=\"w2\"><dt>Breaks when</dt><dd>missing <code>Vary</code> or <code>private</code> serves one user’s page to another</dd></div><div class=\"w3\"><dt>Never forget</dt><dd>measure before changing: DNS, connect, TLS, wait, download</dd></div><div class=\"w4\"><dt>Related</dt><dd>Modules <a href=\"@@M27@@\">27</a>, <a href=\"@@M37@@\">37</a>, <a href=\"@@M39@@\">39</a></dd></div></dl></div>",
+"interview": [],
+"subs": [],
+"lists": []
+},
+{
+"id": "interview-questions-answered",
+"title": "Interview questions, answered",
+"html": "<h3 id=\"interview-questions-answered-get-versus-post\">GET versus POST?</h3>\n<p>GET reads, is cacheable and bookmarkable, and puts parameters in the URL, which gets logged. POST sends a body and changes state. Neither is private without TLS.</p>\n<h3 id=\"interview-questions-answered-how-do-you-make-a-payment-endpoint-safe-to-retry\">How do you make a payment endpoint safe to retry?</h3>\n<p>The client sends a unique idempotency key; the server stores the key with the result and returns the same result for a repeat.</p>\n<h3 id=\"interview-questions-answered-what-is-the-difference-between-502-and-504\">What is the difference between 502 and 504?</h3>\n<p>502: the proxy got an invalid answer from the server behind it. 504: it got none in time.</p>",
+"interview": [],
+"subs": [
+[
+"interview-questions-answered-get-versus-post",
+"GET versus POST?"
+],
+[
+"interview-questions-answered-how-do-you-make-a-payment-endpoint-safe-to-retry",
+"How do you make a payment endpoint safe to retry?"
+],
+[
+"interview-questions-answered-what-is-the-difference-between-502-and-504",
+"What is the difference between 502 and 504?"
+]
+],
+"lists": []
+},
+{
+"id": "worked-problems",
+"title": "Worked problems",
+"html": "<p><b>P1.</b> RTT 100 ms, new connection, TLS 1.3, one small request: TCP 1 RTT, TLS 1, request and reply 1: about 300 ms plus DNS. QUIC saves one.</p>\n<p><b>P2.</b> Six 50 KB images, HTTP/1.1 on one connection: six sequential round trips. HTTP/2: one.</p>\n<p><b>P3.</b> <code>max-age=60</code> then an update at second 10: clients may show old data for up to 50 s more.</p>",
+"interview": [],
+"subs": [],
+"lists": []
+},
+{
+"id": "one-page-rule-sheet",
+"title": "One-page rule sheet",
+"html": "<div class=\"scroll\"><table class=\"keyed\"><tbody><tr><th scope=\"row\">Safe / idempotent</th><td>no change / repeatable.</td></tr><tr><th scope=\"row\">401 / 403</th><td>who are you / not allowed.</td></tr><tr><th scope=\"row\">HTTP/2</th><td>multiplexed over TCP.</td></tr><tr><th scope=\"row\">HTTP/3</th><td>QUIC over UDP.</td></tr><tr><th scope=\"row\">max-age</th><td>fresh without asking.</td></tr><tr><th scope=\"row\">ETag</th><td>304 if unchanged.</td></tr><tr><th scope=\"row\">TLS 1.3</th><td>1 round trip; forward secrecy.</td></tr><tr><th scope=\"row\">Certificate</th><td>name to key, chain to root.</td></tr><tr><th scope=\"row\">L4 / L7</th><td>ports / requests.</td></tr><tr><th scope=\"row\">Consistent hashing</th><td>little movement.</td></tr><tr><th scope=\"row\">WebSocket</th><td>two-way; SSE one-way.</td></tr></tbody></table></div>",
+"interview": [],
+"subs": [],
+"lists": []
+},
+{
+"id": "self-test",
+"title": "Self-test",
+"html": "<ol><li>Which of GET, POST, PUT are idempotent?</li><li>What does 304 mean?</li><li><code>no-cache</code> versus <code>no-store</code>?</li><li>What head-of-line problem remains in HTTP/2?</li><li>What does a certificate bind?</li><li>What gives forward secrecy?</li><li>What can an L7 balancer do that L4 cannot?</li><li>Why virtual nodes?</li><li>When choose SSE over WebSocket?</li><li>What is the risk of 0-RTT data?</li></ol>\n<h3 id=\"self-test-key\">Key</h3>\n<ol><li>GET and PUT.</li><li>Use your cached copy.</li><li>Revalidate before use, versus never keep.</li><li>TCP’s ordering.</li><li>A name to a public key.</li><li>Ephemeral Diffie-Hellman keys.</li><li>Route on the request’s path or headers.</li><li>To spread load evenly on the ring.</li><li>When only the server needs to push.</li><li>Replay.</li></ol>",
+"interview": [],
+"subs": [
+[
+"self-test-key",
+"Key"
+]
+],
+"lists": [
+[
+"Which of GET, POST, PUT are idempotent?",
+"What does 304 mean?",
+"<code>no-cache</code> versus <code>no-store</code>?",
+"What head-of-line problem remains in HTTP/2?",
+"What does a certificate bind?",
+"What gives forward secrecy?",
+"What can an L7 balancer do that L4 cannot?",
+"Why virtual nodes?",
+"When choose SSE over WebSocket?",
+"What is the risk of 0-RTT data?"
+],
+[
+"GET and PUT.",
+"Use your cached copy.",
+"Revalidate before use, versus never keep.",
+"TCP’s ordering.",
+"A name to a public key.",
+"Ephemeral Diffie-Hellman keys.",
+"Route on the request’s path or headers.",
+"To spread load evenly on the ring.",
+"When only the server needs to push.",
+"Replay."
+]
+]
+},
+{
+"id": "mini-project",
+"title": "Mini project",
+"html": "<p>Write a <b>reverse proxy</b> that forwards requests to two backends in turn.</p>\n<p><b>Stretch goals:</b> (1) health checks that remove a dead backend; (2) a cache honouring <code>max-age</code> and <code>ETag</code>; (3) an <code>X-Request-Id</code> header for tracing; (4) graceful shutdown that finishes requests in flight.</p>",
+"interview": [],
+"subs": [],
+"lists": []
+},
+{
+"id": "where-this-plugs-into-the-series",
+"title": "Where this plugs into the series",
+"html": "<div class=\"scroll\"><table><thead><tr><th>Idea here</th><th>Becomes</th><th>Volume</th></tr></thead><tbody><tr><td>Methods and status</td><td>API design</td><td>28</td></tr><tr><td>Cookies</td><td>sessions and CSRF</td><td>29, 34</td></tr><tr><td>Certificates, keys</td><td>cryptography</td><td>16</td></tr><tr><td>Balancers, CDN</td><td>system design</td><td>37, 38</td></tr><tr><td>The whole path</td><td>one request end to end</td><td>39</td></tr></tbody></table></div>",
+"interview": [],
+"subs": [],
+"lists": []
+}
+]
+}

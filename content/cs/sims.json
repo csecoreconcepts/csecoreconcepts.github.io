@@ -1,0 +1,382 @@
+{
+"v01-01": [
+"request"
+],
+"v02-01": [
+"logic"
+],
+"v02-02": [
+"counting"
+],
+"v02-03": [
+"growth"
+],
+"v02-04": [
+"birthday"
+],
+"v02-05": [
+"bits",
+"float>floating-point"
+],
+"v02-06": [
+"bloom"
+],
+"v03-01": [
+"vector",
+"hash>hash-tables"
+],
+"v03-02": [
+"prefix"
+],
+"v03-03": [
+"twoptr"
+],
+"v03-04": [
+"window"
+],
+"v03-05": [
+"kadane"
+],
+"v03-06": [
+"binary"
+],
+"v03-07": [
+"matrix"
+],
+"v03-08": [
+"sorting"
+],
+"v03-09": [
+"intervals"
+],
+"v03-10": [
+"limiter"
+],
+"v04-01": [
+"reverse",
+"floyd>linked-lists"
+],
+"v04-02": [
+"monostack"
+],
+"v04-03": [
+"traverse"
+],
+"v04-04": [
+"bst"
+],
+"v04-05": [
+"heap"
+],
+"v04-06": [
+"lru",
+"trie>tries",
+"fenwick>range-queries-fenwick-and-segment-trees"
+],
+"v05-01": [
+"bfsdfs"
+],
+"v05-02": [
+"topo"
+],
+"v05-03": [
+"dijkstra"
+],
+"v05-04": [
+"kruskal"
+],
+"v05-05": [
+"grid"
+],
+"v05-06": [
+"maxflow"
+],
+"v06-01": [
+"queens"
+],
+"v06-02": [
+"meetings",
+"greedy>when-greed-works"
+],
+"v06-03": [
+"coins",
+"fib>the-idea"
+],
+"v06-04": [
+"knapsack",
+"edit>dp-on-two-sequences"
+],
+"v06-05": [
+"lis"
+],
+"v06-06": [
+"kmp"
+],
+"v07-01": [
+"adder",
+"bits>numbers-as-bits",
+"gates>gates"
+],
+"v07-02": [
+"fsm",
+"raid>detecting-and-correcting-bit-errors"
+],
+"v07-03": [
+"cpu"
+],
+"v08-01": [
+"float"
+],
+"v08-02": [
+"pipeline"
+],
+"v08-03": [
+"cache",
+"latency>the-hierarchy-and-locality"
+],
+"v09-01": [
+"raid",
+"latency>the-orders-of-magnitude"
+],
+"v09-02": [
+"amdahl"
+],
+"v10-01": [
+"cpu"
+],
+"v10-02": [
+"gc"
+],
+"v10-03": [
+"dfa"
+],
+"v11-01": [
+"states",
+"fork>creating-processes"
+],
+"v11-02": [
+"sched"
+],
+"v11-03": [
+"inversion"
+],
+"v12-01": [
+"vm"
+],
+"v12-02": [
+"paging"
+],
+"v12-03": [
+"journal"
+],
+"v13-01": [
+"race"
+],
+"v13-02": [
+"deadlock",
+"banker>deadlock"
+],
+"v13-03": [
+"amdahl",
+"gil>asynchronous-code"
+],
+"v14-01": [
+"subnet",
+"route>routing"
+],
+"v14-02": [
+"tcp",
+"cwnd>tcp"
+],
+"v14-03": [
+"dns"
+],
+"v15-01": [
+"httpcache"
+],
+"v15-02": [
+"tls",
+"balance>in-between"
+],
+"v16-01": [
+"hashing",
+"crack>password-hashing"
+],
+"v16-02": [
+"dh",
+"rsa>public-key-cryptography"
+],
+"v17-01": [
+"arp"
+],
+"v17-02": [
+"firewall"
+],
+"v17-03": [
+"kerberos"
+],
+"v18-01": [
+"joins"
+],
+"v18-02": [
+"windowfn"
+],
+"v18-03": [
+"normal"
+],
+"v19-01": [
+"btree",
+"composite>composite-indexes"
+],
+"v19-02": [
+"joinalgo",
+"lsm>hash-and-lsm"
+],
+"v20-01": [
+"isolation"
+],
+"v20-02": [
+"mvcc",
+"wal>recovery"
+],
+"v21-01": [
+"dispatch"
+],
+"v21-02": [
+"observer"
+],
+"v22-01": [
+"refcount"
+],
+"v22-02": [
+"move",
+"dispatch>objects-and-virtual-dispatch"
+],
+"v22-03": [
+"dangling"
+],
+"v23-01": [
+"names",
+"generator>lazy-iteration"
+],
+"v23-02": [
+"gil"
+],
+"v24-01": [
+"hash"
+],
+"v24-02": [
+"gc",
+"race>concurrency"
+],
+"v25-01": [
+"closure"
+],
+"v25-02": [
+"eventloop"
+],
+"v26-01": [
+"pipe",
+"chmod>files-and-permissions"
+],
+"v26-02": [
+"git"
+],
+"v27-01": [
+"flex"
+],
+"v27-02": [
+"bubble"
+],
+"v28-01": [
+"rest"
+],
+"v28-02": [
+"pages",
+"idem>idempotency",
+"limiter>rate-limiting"
+],
+"v29-01": [
+"jwt",
+"crack>passwords"
+],
+"v29-02": [
+"oauth"
+],
+"v30-01": [
+"nplus1"
+],
+"v30-02": [
+"cacheaside"
+],
+"v31-01": [
+"bughunt"
+],
+"v31-02": [
+"breaker"
+],
+"v32-01": [
+"layers"
+],
+"v32-02": [
+"release"
+],
+"v33-01": [
+"rerender",
+"keys>keys"
+],
+"v33-02": [
+"request"
+],
+"v34-01": [
+"xss",
+"csrf>cross-site-request-forgery"
+],
+"v34-02": [
+"sqli"
+],
+"v35-01": [
+"chmod"
+],
+"v35-02": [
+"iam"
+],
+"v36-01": [
+"quorum",
+"ring>partitioning"
+],
+"v36-02": [
+"raft",
+"twopc>distributed-transactions"
+],
+"v37-01": [
+"estimate",
+"queueing>spreading-load"
+],
+"v37-02": [
+"inverted",
+"breaker>protecting-the-system",
+"bloom>special-structures"
+],
+"v38-01": [
+"base62",
+"fanout>design-2-news-feed"
+],
+"v38-02": [
+"chat",
+"idem>design-4-payments"
+],
+"v38-03": [
+"chunks",
+"limiter>design-6-rate-limiter-service"
+],
+"v39-01": [
+"request"
+],
+"v40-01": [
+"limits"
+],
+"v40-02": [
+"star"
+]
+}

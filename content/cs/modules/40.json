@@ -1,0 +1,168 @@
+{
+"module": 40,
+"sections": [
+{
+"id": "how-to-use-this-module",
+"title": "How to use this module",
+"html": "<p>The technical content is in the other modules; this one is about delivery. The stories here are <b>templates</b>: fill them with what you actually did and can defend. Company formats differ, so check each one’s.</p>\n<div class=\"scroll\"><table><thead><tr><th>You are asked...</th><th>Go to</th></tr></thead><tbody><tr><td>coding round</td><td>The coding round</td></tr><tr><td>tell me about your project</td><td>Project stories</td></tr><tr><td>tell me about your thesis or final-year project</td><td>Your thesis or final-year project</td></tr><tr><td>tell me about a time</td><td>Behavioural</td></tr><tr><td>puzzles and aptitude</td><td>Puzzles and aptitude</td></tr><tr><td>how to plan the weeks</td><td>Study plans</td></tr><tr><td>résumé</td><td>Résumé</td></tr></tbody></table></div>",
+"interview": [],
+"subs": [],
+"lists": []
+},
+{
+"id": "the-coding-round",
+"title": "The coding round",
+"html": "<figure class=\"fig k\"><ol class=\"chain\"><li>restate</li><li>ask about input and limits</li><li>example by hand</li><li>brute force and its cost</li><li>better idea</li><li>code</li><li>test aloud</li><li>complexity</li></ol><figcaption>The same order every time.</figcaption></figure>\n<div class=\"scroll\"><table><thead><tr><th>Input size n</th><th>Usually acceptable</th></tr></thead><tbody><tr><td>up to about 20</td><td>exponential</td></tr><tr><td>up to a few hundred</td><td>cubic</td></tr><tr><td>a few thousand</td><td>quadratic</td></tr><tr><td>up to about a million</td><td>n log n or linear</td></tr></tbody></table></div>\n<p>These are rules of thumb for one to two seconds in C++.</p>\n<figure class=\"code\" data-lang=\"cpp\" data-run><figcaption><b>What a finished answer looks like, including edge cases</b><span>twosum.cpp</span></figcaption><pre tabindex=\"0\"><code><span class=\"cp\">#include</span> <span class=\"cpf\">&lt;cstdio&gt;</span>\n<span class=\"cp\">#include</span> <span class=\"cpf\">&lt;unordered_map&gt;</span>\n<span class=\"cp\">#include</span> <span class=\"cpf\">&lt;utility&gt;</span>\n<span class=\"cp\">#include</span> <span class=\"cpf\">&lt;vector&gt;</span>\n<span class=\"c1\">// think aloud: brute force O(n^2); remember what we have seen -&gt; O(n) time, O(n) space</span>\nstd::pair&lt;<span class=\"kt\">int</span>,<span class=\"kt\">int</span>&gt; twoSum(<span class=\"k\">const</span> std::vector&lt;<span class=\"kt\">int</span>&gt;&amp; a, <span class=\"kt\">int</span> target) {\n    std::unordered_map&lt;<span class=\"kt\">int</span>,<span class=\"kt\">int</span>&gt; seen;                       <span class=\"c1\">// value -&gt; index</span>\n    <span class=\"k\">for</span> (<span class=\"kt\">int</span> i = <span class=\"mi\">0</span>; i &lt; (<span class=\"kt\">int</span>)a.size(); ++i) {\n        <span class=\"k\">auto</span> it = seen.find(target - a[i]);\n        <span class=\"k\">if</span> (it != seen.end()) <span class=\"k\">return</span> {it-&gt;second, i};\n        seen[a[i]] = i;                                     <span class=\"c1\">// after the check: no reuse</span>\n    }\n    <span class=\"k\">return</span> {<span class=\"mi\">-1</span>, <span class=\"mi\">-1</span>};\n}\n<span class=\"kt\">void</span> show(<span class=\"k\">const</span> std::vector&lt;<span class=\"kt\">int</span>&gt;&amp; a, <span class=\"kt\">int</span> t) {\n    <span class=\"k\">auto</span> [i, j] = twoSum(a, t); std::printf(<span class=\"s\">\"target %d -&gt; (%d, %d)</span><span class=\"se\">\\n</span><span class=\"s\">\"</span>, t, i, j);\n}\n<span class=\"kt\">int</span> main() {                                                <span class=\"c1\">// test normal, edge, none</span>\n    show({<span class=\"mi\">2</span>, <span class=\"mi\">7</span>, <span class=\"mi\">11</span>, <span class=\"mi\">15</span>}, <span class=\"mi\">9</span>);\n    show({<span class=\"mi\">3</span>, <span class=\"mi\">3</span>}, <span class=\"mi\">6</span>);\n    show({<span class=\"mi\">5</span>}, <span class=\"mi\">10</span>);\n    show({}, <span class=\"mi\">0</span>);\n}</code></pre><div class=\"out\"><b>Real output</b><pre tabindex=\"0\">target 9 -&gt; (0, 1)\ntarget 6 -&gt; (0, 1)\ntarget 10 -&gt; (-1, -1)\ntarget 0 -&gt; (-1, -1)</pre></div></figure>\n<p>While writing, narrate decisions, not keystrokes: “I check before inserting so an element is not used twice.” Say when you are stuck and what you are trying; take hints gladly.</p>\n<p><b>C++ habits:</b> <code>const&amp;</code> for large inputs, <code>long long</code> for sums and products, check empty input, reserve when size is known, know what <code>unordered_map</code> costs in the worst case (<span class=\"see\">→ Module <a href=\"@@M22@@\">22</a></span>).</p>\n<div class=\"box cricket k\"><b>Cricket</b><p>An opener leaves the first overs alone to read the pitch; spend the first minutes on the question before playing a shot.</p></div>",
+"interview": [],
+"subs": [],
+"lists": []
+},
+{
+"id": "answering-theory-questions",
+"title": "Answering theory questions",
+"html": "<p><b>Definition, mechanism, example, trade-off</b>, in under two minutes, then stop. If you do not know: say what you do know, reason from it, and label the guess. Never bluff.</p>",
+"interview": [],
+"subs": [],
+"lists": []
+},
+{
+"id": "project-stories",
+"title": "Project stories",
+"html": "<p>Prepare a 30-second and a 3-minute version.</p>\n<div class=\"scroll\"><table><thead><tr><th>Part</th><th>Say</th></tr></thead><tbody><tr><td>problem</td><td>who needed what</td></tr><tr><td>your role</td><td>what you built yourself</td></tr><tr><td>design</td><td>main parts and one diagram</td></tr><tr><td>hard bit</td><td>a real bug or decision, how you resolved it</td></tr><tr><td>result</td><td>a measured number if you have one</td></tr><tr><td>next</td><td>what you would change</td></tr></tbody></table></div>\n<p><b>Template for LinkVault:</b> “LinkVault is a [what] for [whom]. I built [parts] with [stack]. The hardest problem was [problem]; I found it by [method] and fixed it by [change]. It now [measured result]. Next I would [improvement].”</p>\n<p>Expect: why this database? how is login done? what breaks at 1,000 users? what did you not build? Be exact about tutorials and help you used.</p>",
+"interview": [],
+"subs": [],
+"lists": []
+},
+{
+"id": "your-thesis-or-final-year-project",
+"title": "Your thesis or final-year project",
+"html": "<p>Have ready, in plain words: the question, why it matters, how you measured the answer, what you compared, <b>what you actually found</b>, the limitations, and your own contribution.</p>\n<p>Likely questions: how was the data collected and checked? how do you score a result? what did you leave out? what would prove your conclusion wrong? Do not state results you have not obtained.</p>",
+"interview": [],
+"subs": [],
+"lists": []
+},
+{
+"id": "behavioural",
+"title": "Behavioural",
+"html": "<p>Use <b>STAR</b>: situation, task, <b>action</b> (most of the time, and “I” not only “we”), result, plus what you learned.</p>\n<div class=\"scroll\"><table><thead><tr><th>Prepare a story about</th></tr></thead><tbody><tr><td>a failure and recovery</td></tr><tr><td>disagreement with a guide or teammate</td></tr><tr><td>a deadline under pressure</td></tr><tr><td>learning something quickly</td></tr><tr><td>helping someone</td></tr></tbody></table></div>\n<p>Ask your own questions: how is work reviewed, what does a new joiner do first, what does the team find hard?</p>",
+"interview": [],
+"subs": [],
+"lists": []
+},
+{
+"id": "puzzles-and-aptitude",
+"title": "Puzzles and aptitude",
+"html": "<p>Say your approach; try small cases; look for invariants, extremes and symmetry.</p>\n<figure class=\"code\" data-lang=\"python\" data-run><figcaption><b>Eight balls, one heavier, two weighings, checked for every case</b><span>puzzle.py</span></figcaption><pre tabindex=\"0\"><code><span class=\"kn\">from</span> <span class=\"nn\">itertools</span> <span class=\"kn\">import</span> product\n<span class=\"c1\"># 8 balls, one heavier, a two-pan balance: can two weighings always find it?</span>\n<span class=\"k\">def</span> <span class=\"nf\">weigh</span>(heavy, left, right):\n    <span class=\"k\">return</span> <span class=\"s2\">\"L\"</span> <span class=\"k\">if</span> heavy <span class=\"ow\">in</span> left <span class=\"k\">else</span> <span class=\"s2\">\"R\"</span> <span class=\"k\">if</span> heavy <span class=\"ow\">in</span> right <span class=\"k\">else</span> <span class=\"s2\">\"=\"</span>\n<span class=\"k\">def</span> <span class=\"nf\">find</span>(heavy):\n    first = weigh(heavy, [<span class=\"mi\">0</span>,<span class=\"mi\">1</span>,<span class=\"mi\">2</span>], [<span class=\"mi\">3</span>,<span class=\"mi\">4</span>,<span class=\"mi\">5</span>])\n    group = [<span class=\"mi\">0</span>,<span class=\"mi\">1</span>,<span class=\"mi\">2</span>] <span class=\"k\">if</span> first == <span class=\"s2\">\"L\"</span> <span class=\"k\">else</span> [<span class=\"mi\">3</span>,<span class=\"mi\">4</span>,<span class=\"mi\">5</span>] <span class=\"k\">if</span> first == <span class=\"s2\">\"R\"</span> <span class=\"k\">else</span> [<span class=\"mi\">6</span>,<span class=\"mi\">7</span>]\n    second = weigh(heavy, [group[<span class=\"mi\">0</span>]], [group[<span class=\"mi\">1</span>]])\n    <span class=\"k\">return</span> group[<span class=\"mi\">0</span>] <span class=\"k\">if</span> second == <span class=\"s2\">\"L\"</span> <span class=\"k\">else</span> group[<span class=\"mi\">1</span>] <span class=\"k\">if</span> second == <span class=\"s2\">\"R\"</span> <span class=\"k\">else</span> group[<span class=\"mi\">2</span>]\n<span class=\"nb\">print</span>(<span class=\"s2\">\"all 8 cases solved:\"</span>, <span class=\"nb\">all</span>(find(h) == h <span class=\"k\">for</span> h <span class=\"ow\">in</span> <span class=\"nb\">range</span>(<span class=\"mi\">8</span>)))\n<span class=\"nb\">print</span>(<span class=\"s2\">\"outcomes from two weighings:\"</span>, <span class=\"nb\">len</span>(<span class=\"nb\">list</span>(product(<span class=\"s2\">\"LR=\"</span>, repeat=<span class=\"mi\">2</span>))), <span class=\"s2\">\"&gt;= 8 balls\"</span>)</code></pre><div class=\"out\"><b>Real output</b><pre tabindex=\"0\">all 8 cases solved: True\noutcomes from two weighings: 9 &gt;= 8 balls</pre></div></figure>\n<div class=\"scroll\"><table><thead><tr><th>Topic</th><th>Remember</th></tr></thead><tbody><tr><td>percentages</td><td>successive changes multiply</td></tr><tr><td>work</td><td>add rates, not times</td></tr><tr><td>speed</td><td>average over equal distances is the harmonic mean</td></tr><tr><td>probability</td><td>count equally likely cases; use complements</td></tr><tr><td>counting</td><td>order matters: permutation; else combination</td></tr></tbody></table></div>",
+"interview": [],
+"subs": [],
+"lists": []
+},
+{
+"id": "study-plans",
+"title": "Study plans",
+"html": "<p>The series is about 450 hours of estimated study, so short plans must <b>select</b>.</p>\n<div class=\"scroll\"><table><thead><tr><th>Plan</th><th>Do</th></tr></thead><tbody><tr><td>1 week</td><td>rule sheets and self-tests of 3 to 6, 11, 14, 18, 21, 22; one mock a day</td></tr><tr><td>4 weeks</td><td>DSA 3 to 6 with problems; key sections of 11 to 15, 18 to 22; 37, 38; two mocks a week</td></tr><tr><td>12 weeks</td><td>weeks 1 to 4 DSA and C++; 5 to 7 OS, networks, DBMS; 8 and 9 backend and security; 10 and 11 design; 12 revision and mocks</td></tr></tbody></table></div>\n<p>Keep DSA practice going every day in every plan. Revisit a module’s self-test after one day, one week and one month. Keep a <b>mistake log</b>: problem, what you missed, the rule.</p>\n<p><b>The day before:</b> rule sheets, two easy problems, sleep.</p>",
+"interview": [],
+"subs": [],
+"lists": []
+},
+{
+"id": "resume",
+"title": "Résumé",
+"html": "<ul><li>One page; name, contact, education, projects, skills.</li><li>Each bullet: <b>action, what, result</b>: “Built X using Y, which did Z.”</li><li>Numbers only if you measured them.</li><li>List only skills you can be questioned on.</li><li>Link to code that runs, with a readme.</li><li>Tailor the top third to the role.</li></ul>\n<div class=\"weapon k\"><h4>When to use it: Think aloud</h4><dl><div class=\"w0\"><dt>Use when</dt><dd>any live round</dd></div><div class=\"w1\"><dt>Skip when</dt><dd>silence while reading carefully is fine; say so</dd></div><div class=\"w2\"><dt>Breaks when</dt><dd>narrating syntax</dd></div><div class=\"w3\"><dt>Never forget</dt><dd>restate the question first</dd></div><div class=\"w4\"><dt>Related</dt><dd>Modules <a href=\"@@M1@@\">1</a>, <a href=\"@@M22@@\">22</a>, <a href=\"@@M38@@\">38</a></dd></div></dl></div>",
+"interview": [],
+"subs": [],
+"lists": []
+},
+{
+"id": "interview-questions-answered",
+"title": "Interview questions, answered",
+"html": "<h3 id=\"interview-questions-answered-tell-me-about-yourself\">Tell me about yourself.</h3>\n<p>Present, past, next, in about a minute: what you study and work on, one or two relevant things you built, and why this role.</p>\n<h3 id=\"interview-questions-answered-what-is-your-weakness\">What is your weakness?</h3>\n<p>A real one that does not disqualify you, and what you are doing about it.</p>\n<h3 id=\"interview-questions-answered-why-should-we-hire-you\">Why should we hire you?</h3>\n<p>Two strengths, each with evidence, tied to their work.</p>",
+"interview": [],
+"subs": [
+[
+"interview-questions-answered-tell-me-about-yourself",
+"Tell me about yourself."
+],
+[
+"interview-questions-answered-what-is-your-weakness",
+"What is your weakness?"
+],
+[
+"interview-questions-answered-why-should-we-hire-you",
+"Why should we hire you?"
+]
+],
+"lists": []
+},
+{
+"id": "worked-problems",
+"title": "Worked problems",
+"html": "<p><b>P1. Blank on a problem.</b> Do an example by hand, state the brute force, ask which part is repeated work.</p>\n<p><b>P2. A bug appears while testing.</b> Stay calm, trace the smallest failing input, say what you expect at each line.</p>\n<p><b>P3. Asked about a technology on your résumé you barely used.</b> Say how much you used it.</p>",
+"interview": [],
+"subs": [],
+"lists": []
+},
+{
+"id": "one-page-rule-sheet",
+"title": "One-page rule sheet",
+"html": "<div class=\"scroll\"><table class=\"keyed\"><tbody><tr><th scope=\"row\">First</th><td>restate.</td></tr><tr><th scope=\"row\">Before code</th><td>brute force and cost.</td></tr><tr><th scope=\"row\">While coding</th><td>say why.</td></tr><tr><th scope=\"row\">After</th><td>test edges.</td></tr><tr><th scope=\"row\">Unknown</th><td>say so, reason.</td></tr><tr><th scope=\"row\">Stories</th><td>your actions.</td></tr><tr><th scope=\"row\">Numbers</th><td>only measured.</td></tr><tr><th scope=\"row\">Plans</th><td>select, then repeat.</td></tr><tr><th scope=\"row\">Mistakes</th><td>log them.</td></tr><tr><th scope=\"row\">Night before</th><td>sleep.</td></tr></tbody></table></div>",
+"interview": [],
+"subs": [],
+"lists": []
+},
+{
+"id": "self-test",
+"title": "Self-test",
+"html": "<ol><li>What comes before coding?</li><li>n = 100,000: is quadratic likely to pass?</li><li>Where is most of a STAR answer?</li><li>Why check before insert in two sum?</li><li>Average of 30 and 60 km/h over equal distances?</li><li>Plus 10% then minus 10%?</li><li>What goes in a project’s hard bit?</li><li>Should you claim unmeasured speedups?</li><li>How many versions of the project pitch?</li><li>What is a mistake log for?</li></ol>\n<h3 id=\"self-test-key\">Key</h3>\n<ol><li>Clarifying and an approach.</li><li>No.</li><li>Action.</li><li>To avoid using one element twice.</li><li>40.</li><li>Down 1%.</li><li>A real problem and how you solved it.</li><li>No.</li><li>A short and a long one.</li><li>Finding repeated gaps.</li></ol>",
+"interview": [],
+"subs": [
+[
+"self-test-key",
+"Key"
+]
+],
+"lists": [
+[
+"What comes before coding?",
+"n = 100,000: is quadratic likely to pass?",
+"Where is most of a STAR answer?",
+"Why check before insert in two sum?",
+"Average of 30 and 60 km/h over equal distances?",
+"Plus 10% then minus 10%?",
+"What goes in a project’s hard bit?",
+"Should you claim unmeasured speedups?",
+"How many versions of the project pitch?",
+"What is a mistake log for?"
+],
+[
+"Clarifying and an approach.",
+"No.",
+"Action.",
+"To avoid using one element twice.",
+"40.",
+"Down 1%.",
+"A real problem and how you solved it.",
+"No.",
+"A short and a long one.",
+"Finding repeated gaps."
+]
+]
+},
+{
+"id": "mini-project",
+"title": "Mini project",
+"html": "<p>Do <b>four mock interviews</b>, one each of coding, design, project and behavioural, recorded.</p>\n<p><b>Stretch goals:</b> (1) note filler and silences; (2) rewrite your stories; (3) get a friend to push on the weakest point; (4) repeat after a week.</p>",
+"interview": [],
+"subs": [],
+"lists": []
+},
+{
+"id": "where-this-plugs-into-the-series",
+"title": "Where this plugs into the series",
+"html": "<div class=\"scroll\"><table><thead><tr><th>Idea here</th><th>Becomes</th><th>Volume</th></tr></thead><tbody><tr><td>Patterns</td><td>DSA</td><td>3 to 6</td></tr><tr><td>Design rounds</td><td>worked designs</td><td>38</td></tr><tr><td>Full-path question</td><td>one request</td><td>39</td></tr><tr><td>C++ questions</td><td>language depth</td><td>22</td></tr></tbody></table></div>",
+"interview": [],
+"subs": [],
+"lists": []
+}
+]
+}

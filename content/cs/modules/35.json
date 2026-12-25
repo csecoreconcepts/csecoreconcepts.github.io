@@ -1,0 +1,189 @@
+{
+"module": 35,
+"sections": [
+{
+"id": "how-to-use-this-module",
+"title": "How to use this module",
+"html": "<p>Operating system basics are <span class=\"see\">→ Module <a href=\"@@M7@@\">7</a></span> to <span class=\"see\">→ Module <a href=\"@@M10@@\">10</a></span>, network defence <span class=\"see\">→ Module <a href=\"@@M17@@\">17</a></span>, web bugs <span class=\"see\">→ Module <a href=\"@@M34@@\">34</a></span>, deployment <span class=\"see\">→ Module <a href=\"@@M32@@\">32</a></span>. The permission, memory-checker, policy, log and scanner examples ran locally. The policy engine and log are models, not a real cloud.</p>\n<div class=\"scroll\"><table><thead><tr><th>You are asked...</th><th>Go to</th></tr></thead><tbody><tr><td>users and permissions</td><td>Permissions</td></tr><tr><td>what is a sandbox</td><td>Isolation</td></tr><tr><td>buffer overflow</td><td>Memory safety</td></tr><tr><td>secrets</td><td>Secrets</td></tr><tr><td>IAM</td><td>Cloud identity</td></tr><tr><td>dependency attacks</td><td>Supply chain</td></tr><tr><td>incident, threat model</td><td>Response</td></tr></tbody></table></div>",
+"interview": [],
+"subs": [],
+"lists": []
+},
+{
+"id": "principles",
+"title": "Principles",
+"html": "<p><b>Least privilege</b>, <b>defence in depth</b>, <b>fail closed</b>, <b>secure by default</b>, and keep the attack surface small. The goals are <b>confidentiality, integrity, availability</b>.</p>",
+"interview": [],
+"subs": [],
+"lists": []
+},
+{
+"id": "permissions",
+"title": "Permissions",
+"html": "<p>Unix gives owner, group, others each read (4), write (2), execute (1).</p>\n<figure class=\"code\" data-lang=\"bash\"><figcaption><b>The same file, world-readable and then private</b><span>perms.sh</span></figcaption><pre tabindex=\"0\"><code><span class=\"nv\">W</span>=<span class=\"k\">$(</span>mktemp -d<span class=\"k\">)</span>; chmod <span class=\"m\">755</span> <span class=\"s2\">\"</span><span class=\"nv\">$W</span><span class=\"s2\">\"</span>; <span class=\"nb\">cd</span> <span class=\"s2\">\"</span><span class=\"nv\">$W</span><span class=\"s2\">\"</span>\n<span class=\"nb\">echo</span> <span class=\"s2\">\"db_password=example\"</span> &gt; app.env\nchmod <span class=\"m\">644</span> app.env; ls -l app.env | cut -c1-10\nsu nobody -s /bin/sh -c <span class=\"s1\">'cat app.env'</span>\nchmod <span class=\"m\">600</span> app.env; ls -l app.env | cut -c1-10\nsu nobody -s /bin/sh -c <span class=\"s1\">'cat app.env'</span> <span class=\"m\">2</span>&gt;&amp;<span class=\"m\">1</span>\nrm -rf <span class=\"s2\">\"</span><span class=\"nv\">$W</span><span class=\"s2\">\"</span></code></pre><div class=\"out\"><b>Real output</b><pre tabindex=\"0\">-rw-r--r--\ndb_password=example\n-rw-------\ncat: app.env: Permission denied</pre></div></figure>\n<p><code>600</code> stopped another user. <b>root</b> ignores these checks, so services should not run as root. Capabilities split root’s power; <code>sudo</code> should be narrow and logged; SELinux and AppArmor add rules the owner cannot override.</p>\n<div class=\"scroll\"><table><thead><tr><th>Harden a server</th></tr></thead><tbody><tr><td>patch automatically</td></tr><tr><td>SSH keys, no root or password login</td></tr><tr><td>firewall: deny inbound by default</td></tr><tr><td>remove unused services</td></tr><tr><td>encrypt disks and backups</td></tr></tbody></table></div>",
+"interview": [],
+"subs": [],
+"lists": []
+},
+{
+"id": "isolation",
+"title": "Isolation",
+"html": "<div class=\"scroll\"><table><thead><tr><th>Boundary</th><th>Strength</th><th>Note</th></tr></thead><tbody><tr><td>process</td><td>basic</td><td>same kernel and user can interfere</td></tr><tr><td>container</td><td>medium</td><td>shared kernel (<span class=\"see\">→ Module <a href=\"@@M32@@\">32</a></span>)</td></tr><tr><td>virtual machine</td><td>strong</td><td>own kernel</td></tr><tr><td>language sandbox</td><td>narrow</td><td>browser, WebAssembly</td></tr></tbody></table></div>\n<p>Filters such as <b>seccomp</b> limit system calls. A container run as privileged or with the Docker socket mounted is close to root on the host.</p>",
+"interview": [],
+"subs": [],
+"lists": []
+},
+{
+"id": "memory-safety",
+"title": "Memory safety",
+"html": "<p>In C and C++, writing past an array corrupts neighbouring memory and can let an attacker take control.</p>\n<figure class=\"code\" data-lang=\"bash\"><figcaption><b>A checker finds the bug; a checked container stops it</b><span>overflow.sh</span></figcaption><pre tabindex=\"0\"><code><span class=\"nv\">W</span>=<span class=\"k\">$(</span>mktemp -d<span class=\"k\">)</span>; <span class=\"nb\">cd</span> <span class=\"s2\">\"</span><span class=\"nv\">$W</span><span class=\"s2\">\"</span>\ncat &gt; bad.cpp <span class=\"s\">&lt;&lt;'C'</span>\n<span class=\"s\">#include &lt;cstdio&gt;</span>\n<span class=\"s\">int main(int argc, char**) {</span>\n<span class=\"s\">  int runs[4] = {1, 2, 3, 4};</span>\n<span class=\"s\">  int i = argc + 3;                 // 4: one past the end</span>\n<span class=\"s\">  runs[i] = 9;</span>\n<span class=\"s\">  std::printf(\"%d\\n\", runs[0]);</span>\n<span class=\"s\">}</span>\n<span class=\"s\">C</span>\ng++ -g -fsanitize=address,undefined bad.cpp -o bad <span class=\"m\">2</span>&gt;/dev/null\n./bad <span class=\"m\">2</span>&gt;&amp;<span class=\"m\">1</span> | grep -oE <span class=\"s2\">\"index [0-9]+ out of bounds[^']*'int \\[4\\]'|stack-buffer-overflow|WRITE of size [0-9]+\"</span> | head -3\ncat &gt; good.cpp <span class=\"s\">&lt;&lt;'C'</span>\n<span class=\"s\">#include &lt;array&gt;</span>\n<span class=\"s\">#include &lt;cstdio&gt;</span>\n<span class=\"s\">#include &lt;stdexcept&gt;</span>\n<span class=\"s\">int main() {</span>\n<span class=\"s\">  std::array&lt;int, 4&gt; runs{1, 2, 3, 4};</span>\n<span class=\"s\">  try { runs.at(4) = 9; }</span>\n<span class=\"s\">  catch (const std::out_of_range&amp;) { std::puts(\"at(4) threw out_of_range\"); }</span>\n<span class=\"s\">}</span>\n<span class=\"s\">C</span>\ng++ -std=c++20 good.cpp -o good &amp;&amp; ./good\nrm -rf <span class=\"s2\">\"</span><span class=\"nv\">$W</span><span class=\"s2\">\"</span></code></pre><div class=\"out\"><b>Real output</b><pre tabindex=\"0\">index 4 out of bounds for type 'int [4]'\nstack-buffer-overflow\nWRITE of size 4\nat(4) threw out_of_range</pre></div></figure>\n<p>Defences: bounds-checked types (<code>std::vector</code>, <code>at</code>, <code>std::span</code>, <code>std::string</code>), smart pointers (<span class=\"see\">→ Module <a href=\"@@M22@@\">22</a></span>), compiler sanitizers and fuzzing in testing, and memory-safe languages for new code where possible. The system adds <b>ASLR</b>, non-executable memory and stack canaries: they raise the cost, they do not remove the bug.</p>\n<div class=\"box interview k\"><b>Say this in an interview</b><blockquote>A buffer overflow writes outside its bounds; I prevent it with checked containers and catch it with sanitizers and fuzzing.</blockquote><p class=\"next\"><b>Expect next:</b> What is use after free? What does ASLR do?</p></div>",
+"interview": [
+[
+"A buffer overflow writes outside its bounds; I prevent it with checked containers and catch it with sanitizers and fuzzing.",
+"What is use after free? What does ASLR do?"
+]
+],
+"subs": [],
+"lists": []
+},
+{
+"id": "secrets",
+"title": "Secrets",
+"html": "<p>Keep them in a secret manager or environment, never in code; give each service its own; short-lived is better than long-lived; rotate; audit access.</p>\n<figure class=\"code\" data-lang=\"python\" data-run><figcaption><b>A tiny secret scanner</b><span>scan.py</span></figcaption><pre tabindex=\"0\"><code><span class=\"kn\">import</span> <span class=\"nn\">re</span>\nRULES = {<span class=\"s2\">\"cloud access key id\"</span>: <span class=\"sa\">r</span><span class=\"s2\">\"AKIA[0-9A-Z]</span><span class=\"si\">{16}</span><span class=\"s2\">\"</span>,\n         <span class=\"s2\">\"private key block\"</span>:   <span class=\"sa\">r</span><span class=\"s2\">\"-----BEGIN [A-Z ]*PRIVATE KEY-----\"</span>,\n         <span class=\"s2\">\"hard-coded password\"</span>: <span class=\"sa\">r</span><span class=\"s2\">\"(?i)password\\s*=\\s*['</span><span class=\"se\">\\\"</span><span class=\"s2\">][^'</span><span class=\"se\">\\\"</span><span class=\"s2\">]{4,}['</span><span class=\"se\">\\\"</span><span class=\"s2\">]\"</span>}\nsrc = [<span class=\"s1\">'key = \"AKIAIOSFODNN7EXAMPLE\"'</span>, <span class=\"s2\">\"pw = os.environ['DB_PASSWORD']\"</span>,\n       <span class=\"s2\">\"password = 'monsoon2024'\"</span>, <span class=\"s2\">\"token = get_token()\"</span>]\n<span class=\"k\">for</span> n, line <span class=\"ow\">in</span> <span class=\"nb\">enumerate</span>(src, <span class=\"mi\">1</span>):\n    <span class=\"k\">for</span> name, rx <span class=\"ow\">in</span> RULES.items():\n        <span class=\"k\">if</span> re.search(rx, line): <span class=\"nb\">print</span>(<span class=\"sa\">f</span><span class=\"s2\">\"line </span><span class=\"si\">{</span>n<span class=\"si\">}</span><span class=\"s2\">: </span><span class=\"si\">{</span>name<span class=\"si\">}</span><span class=\"s2\">\"</span>)</code></pre><div class=\"out\"><b>Real output</b><pre tabindex=\"0\">line 1: cloud access key id\nline 3: hard-coded password</pre></div></figure>\n<p>Real scanners (gitleaks, GitHub secret scanning) know many more formats and check history. It catches only the patterns written into it.</p>",
+"interview": [],
+"subs": [],
+"lists": []
+},
+{
+"id": "cloud-identity",
+"title": "Cloud identity",
+"html": "<p><b>IAM</b> answers: which principal may do which action on which resource.</p>\n<figure class=\"code\" data-lang=\"python\" data-run><figcaption><b>Default deny, explicit deny wins</b><span>iam.py</span></figcaption><pre tabindex=\"0\"><code><span class=\"kn\">from</span> <span class=\"nn\">fnmatch</span> <span class=\"kn\">import</span> fnmatch\npolicy = [(<span class=\"s2\">\"Allow\"</span>, <span class=\"s2\">\"s3:Get*\"</span>,    <span class=\"s2\">\"bucket/reports/*\"</span>),\n          (<span class=\"s2\">\"Allow\"</span>, <span class=\"s2\">\"s3:*\"</span>,       <span class=\"s2\">\"bucket/tmp/*\"</span>),\n          (<span class=\"s2\">\"Deny\"</span>,  <span class=\"s2\">\"s3:*\"</span>,       <span class=\"s2\">\"bucket/reports/salary*\"</span>)]\n<span class=\"k\">def</span> <span class=\"nf\">decide</span>(action, res):\n    hits = [e <span class=\"k\">for</span> e, a, r <span class=\"ow\">in</span> policy <span class=\"k\">if</span> fnmatch(action, a) <span class=\"ow\">and</span> fnmatch(res, r)]\n    <span class=\"k\">return</span> <span class=\"s2\">\"DENY (explicit)\"</span> <span class=\"k\">if</span> <span class=\"s2\">\"Deny\"</span> <span class=\"ow\">in</span> hits <span class=\"k\">else</span> <span class=\"s2\">\"ALLOW\"</span> <span class=\"k\">if</span> hits <span class=\"k\">else</span> <span class=\"s2\">\"DENY (default)\"</span>\n<span class=\"k\">for</span> a, r <span class=\"ow\">in</span> ((<span class=\"s2\">\"s3:GetObject\"</span>, <span class=\"s2\">\"bucket/reports/q1.pdf\"</span>), (<span class=\"s2\">\"s3:GetObject\"</span>, <span class=\"s2\">\"bucket/reports/salary.csv\"</span>),\n             (<span class=\"s2\">\"s3:PutObject\"</span>, <span class=\"s2\">\"bucket/reports/q1.pdf\"</span>), (<span class=\"s2\">\"s3:PutObject\"</span>, <span class=\"s2\">\"bucket/tmp/x\"</span>)):\n    <span class=\"nb\">print</span>(<span class=\"sa\">f</span><span class=\"s2\">\"</span><span class=\"si\">{</span>a<span class=\"si\">:</span><span class=\"s2\">13</span><span class=\"si\">}</span><span class=\"s2\"> </span><span class=\"si\">{</span>r<span class=\"si\">:</span><span class=\"s2\">26</span><span class=\"si\">}</span><span class=\"s2\"> </span><span class=\"si\">{</span>decide(a, r)<span class=\"si\">}</span><span class=\"s2\">\"</span>)</code></pre><div class=\"out\"><b>Real output</b><pre tabindex=\"0\">s3:GetObject  bucket/reports/q1.pdf      ALLOW\ns3:GetObject  bucket/reports/salary.csv  DENY (explicit)\ns3:PutObject  bucket/reports/q1.pdf      DENY (default)\ns3:PutObject  bucket/tmp/x               ALLOW</pre></div></figure>\n<p>This follows the usual evaluation idea; real clouds have more layers. Give machines <b>roles</b> with temporary credentials instead of stored keys. Use MFA for people, separate accounts for production, and never leave storage public by accident.</p>\n<p><b>Shared responsibility:</b> the provider secures the facilities and the service; you secure your data, identities and configuration. Most cloud leaks are configuration.</p>",
+"interview": [],
+"subs": [],
+"lists": []
+},
+{
+"id": "supply-chain",
+"title": "Supply chain",
+"html": "<div class=\"scroll\"><table><thead><tr><th>Risk</th><th>Defence</th></tr></thead><tbody><tr><td>malicious or hijacked package</td><td>lock files, review, pin hashes</td></tr><tr><td>typosquatted name</td><td>check the name and publisher</td></tr><tr><td>compromised build pipeline</td><td>least privilege, pinned actions</td></tr><tr><td>tampered artifact</td><td>signing, provenance, SBOM</td></tr></tbody></table></div>\n<p>An <b>SBOM</b> lists what is inside, so you can answer “are we affected?” quickly.</p>\n<div class=\"box cricket k\"><b>Cricket</b><p>Least privilege: the twelfth man carries drinks; he does not get to set the field.</p></div>",
+"interview": [],
+"subs": [],
+"lists": []
+},
+{
+"id": "logging",
+"title": "Logging",
+"html": "<p>Record logins, permission changes, admin actions and data exports, in a store the application cannot rewrite.</p>\n<figure class=\"code\" data-lang=\"python\" data-run><figcaption><b>A hash chain makes edits visible</b><span>auditlog.py</span></figcaption><pre tabindex=\"0\"><code><span class=\"kn\">import</span> <span class=\"nn\">hashlib</span>\n<span class=\"k\">def</span> <span class=\"nf\">link</span>(prev, msg): <span class=\"k\">return</span> hashlib.sha256((prev + msg).encode()).hexdigest()\nlog, h = [], <span class=\"s2\">\"0\"</span>\n<span class=\"k\">for</span> msg <span class=\"ow\">in</span> (<span class=\"s2\">\"asha logged in\"</span>, <span class=\"s2\">\"asha exported users\"</span>, <span class=\"s2\">\"asha logged out\"</span>):\n    h = link(h, msg); log.append([msg, h])\n<span class=\"k\">def</span> <span class=\"nf\">verify</span>(entries):\n    h = <span class=\"s2\">\"0\"</span>\n    <span class=\"k\">for</span> i, (msg, stored) <span class=\"ow\">in</span> <span class=\"nb\">enumerate</span>(entries):\n        h = link(h, msg)\n        <span class=\"k\">if</span> h != stored: <span class=\"k\">return</span> <span class=\"sa\">f</span><span class=\"s2\">\"tampered at entry </span><span class=\"si\">{</span>i<span class=\"si\">}</span><span class=\"s2\">\"</span>\n    <span class=\"k\">return</span> <span class=\"s2\">\"chain ok\"</span>\n<span class=\"nb\">print</span>(verify(log))\nlog[<span class=\"mi\">1</span>][<span class=\"mi\">0</span>] = <span class=\"s2\">\"asha viewed help\"</span>\n<span class=\"nb\">print</span>(verify(log))</code></pre><div class=\"out\"><b>Real output</b><pre tabindex=\"0\">chain ok\ntampered at entry 1</pre></div></figure>\n<p>The chain shows tampering only if the latest hash is kept somewhere the attacker cannot change.</p>",
+"interview": [],
+"subs": [],
+"lists": []
+},
+{
+"id": "response",
+"title": "Response",
+"html": "<figure class=\"fig k\"><ol class=\"chain\"><li>prepare</li><li>identify</li><li>contain</li><li>remove the cause</li><li>recover</li><li>review</li></ol><figcaption>The usual incident cycle.</figcaption></figure>\n<p>Preserve evidence before wiping; rotate credentials; tell affected people and authorities as law requires (in India, CERT-In has reporting deadlines; check current rules).</p>",
+"interview": [],
+"subs": [],
+"lists": []
+},
+{
+"id": "threat-modelling",
+"title": "Threat modelling",
+"html": "<p>Ask: what are we building, what can go wrong, what will we do, did we do enough?</p>\n<div class=\"scroll\"><table><thead><tr><th>STRIDE</th><th>Violates</th><th>Example defence</th></tr></thead><tbody><tr><td>spoofing</td><td>authenticity</td><td>strong sign-in</td></tr><tr><td>tampering</td><td>integrity</td><td>signatures</td></tr><tr><td>repudiation</td><td>accountability</td><td>audit logs</td></tr><tr><td>information disclosure</td><td>confidentiality</td><td>encryption, access control</td></tr><tr><td>denial of service</td><td>availability</td><td>limits, redundancy</td></tr><tr><td>elevation of privilege</td><td>authorisation</td><td>least privilege</td></tr></tbody></table></div>\n<div class=\"weapon k\"><h4>When to use it: Least privilege</h4><dl><div class=\"w0\"><dt>Use when</dt><dd>every account and service</dd></div><div class=\"w1\"><dt>Skip when</dt><dd>never skip</dd></div><div class=\"w2\"><dt>Breaks when</dt><dd>wildcard permissions “for now”</dd></div><div class=\"w3\"><dt>Never forget</dt><dd>review and remove</dd></div><div class=\"w4\"><dt>Related</dt><dd>Modules <a href=\"@@M29@@\">29</a>, <a href=\"@@M32@@\">32</a>, <a href=\"@@M34@@\">34</a></dd></div></dl></div>",
+"interview": [],
+"subs": [],
+"lists": []
+},
+{
+"id": "interview-questions-answered",
+"title": "Interview questions, answered",
+"html": "<h3 id=\"interview-questions-answered-container-or-vm-for-untrusted-code\">Container or VM for untrusted code?</h3>\n<p>A VM or a hardened sandbox; a plain container shares the kernel.</p>\n<h3 id=\"interview-questions-answered-what-is-zero-trust\">What is zero trust?</h3>\n<p>No request is trusted for being inside the network; verify identity and permission each time.</p>\n<h3 id=\"interview-questions-answered-encryption-at-rest-protects-against-what\">Encryption at rest protects against what?</h3>\n<p>Stolen disks and backups, not an attacker using your running application.</p>",
+"interview": [],
+"subs": [
+[
+"interview-questions-answered-container-or-vm-for-untrusted-code",
+"Container or VM for untrusted code?"
+],
+[
+"interview-questions-answered-what-is-zero-trust",
+"What is zero trust?"
+],
+[
+"interview-questions-answered-encryption-at-rest-protects-against-what",
+"Encryption at rest protects against what?"
+]
+],
+"lists": []
+},
+{
+"id": "worked-problems",
+"title": "Worked problems",
+"html": "<p><b>P1. A key was pushed to GitHub.</b> Revoke it, issue a new one, check access logs, then clean history.</p>\n<p><b>P2. A storage bucket is public.</b> Block public access, find what was read, notify as needed.</p>\n<p><b>P3. Threat model the LinkVault upload feature.</b> Large files (denial), malicious content (tampering), others reading them (disclosure).</p>",
+"interview": [],
+"subs": [],
+"lists": []
+},
+{
+"id": "one-page-rule-sheet",
+"title": "One-page rule sheet",
+"html": "<div class=\"scroll\"><table class=\"keyed\"><tbody><tr><th scope=\"row\">Privilege</th><td>least.</td></tr><tr><th scope=\"row\">Root</th><td>not for services.</td></tr><tr><th scope=\"row\">Deny</th><td>by default.</td></tr><tr><th scope=\"row\">Memory</th><td>checked types, sanitizers.</td></tr><tr><th scope=\"row\">Secrets</th><td>managed and rotated.</td></tr><tr><th scope=\"row\">Cloud</th><td>roles, not keys.</td></tr><tr><th scope=\"row\">Deps</th><td>lock and verify.</td></tr><tr><th scope=\"row\">Logs</th><td>tamper-evident.</td></tr><tr><th scope=\"row\">Backups</th><td>offline copy, restore tested.</td></tr><tr><th scope=\"row\">Incident</th><td>contain, then learn.</td></tr></tbody></table></div>",
+"interview": [],
+"subs": [],
+"lists": []
+},
+{
+"id": "self-test",
+"title": "Self-test",
+"html": "<ol><li>What does mode 600 allow?</li><li>Explicit allow and deny both match?</li><li>What does ASLR do?</li><li>Why roles over keys?</li><li>What is an SBOM?</li><li>First step after a leaked secret?</li><li>What is STRIDE?</li><li>Does a hash chain prevent edits?</li><li>What is defence in depth?</li><li>CIA stands for?</li></ol>\n<h3 id=\"self-test-key\">Key</h3>\n<ol><li>Owner read and write only.</li><li>Deny.</li><li>Randomises memory addresses.</li><li>Temporary credentials, nothing stored.</li><li>A list of software components.</li><li>Revoke it.</li><li>Six threat categories.</li><li>No, it reveals them.</li><li>Several independent layers.</li><li>Confidentiality, integrity, availability.</li></ol>",
+"interview": [],
+"subs": [
+[
+"self-test-key",
+"Key"
+]
+],
+"lists": [
+[
+"What does mode 600 allow?",
+"Explicit allow and deny both match?",
+"What does ASLR do?",
+"Why roles over keys?",
+"What is an SBOM?",
+"First step after a leaked secret?",
+"What is STRIDE?",
+"Does a hash chain prevent edits?",
+"What is defence in depth?",
+"CIA stands for?"
+],
+[
+"Owner read and write only.",
+"Deny.",
+"Randomises memory addresses.",
+"Temporary credentials, nothing stored.",
+"A list of software components.",
+"Revoke it.",
+"Six threat categories.",
+"No, it reveals them.",
+"Several independent layers.",
+"Confidentiality, integrity, availability."
+]
+]
+},
+{
+"id": "mini-project",
+"title": "Mini project",
+"html": "<p><b>Harden a small Linux VM or container</b> you own and document each change.</p>\n<p><b>Stretch goals:</b> (1) threat model LinkVault; (2) secret scanning in CI; (3) restore from backup; (4) write a one-page incident plan.</p>",
+"interview": [],
+"subs": [],
+"lists": []
+},
+{
+"id": "where-this-plugs-into-the-series",
+"title": "Where this plugs into the series",
+"html": "<div class=\"scroll\"><table><thead><tr><th>Idea here</th><th>Becomes</th><th>Volume</th></tr></thead><tbody><tr><td>Permissions</td><td>operating systems</td><td>7, 10</td></tr><tr><td>Network controls</td><td>network security</td><td>17</td></tr><tr><td>Pipeline safety</td><td>deployment</td><td>32</td></tr><tr><td>Redundancy</td><td>distributed systems</td><td>36</td></tr></tbody></table></div>",
+"interview": [],
+"subs": [],
+"lists": []
+}
+]
+}

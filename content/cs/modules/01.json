@@ -1,0 +1,132 @@
+{
+"module": 1,
+"sections": [
+{
+"id": "how-to-use-this-module",
+"title": "How to use this module",
+"html": "<p>Read this first, and again at the end. It was written last, so it describes what the other 39 modules actually contain.</p>\n<div class=\"scroll\"><table><thead><tr><th>You are asked...</th><th>Go to</th></tr></thead><tbody><tr><td>the big picture</td><td>The layers</td></tr><tr><td>what should I read next</td><td>Reading routes</td></tr><tr><td>how topics connect</td><td>Ideas that repeat</td></tr><tr><td>find a module</td><td>All modules</td></tr></tbody></table></div>",
+"interview": [],
+"subs": [],
+"lists": []
+},
+{
+"id": "the-layers",
+"title": "The layers",
+"html": "<figure class=\"fig k\"><ol class=\"stackfig\"><li>People and interviews: 40</li><li>Large systems: 36 to 39</li><li>Applications and security: 27 to 35</li><li>Languages and tools: 21 to 26</li><li>Data: 18 to 20</li><li>Networks and cryptography: 14 to 17</li><li>Operating systems: 11 to 13</li><li>Machine: 7 to 10</li><li>Algorithms: 3 to 6</li><li>Mathematics: 2</li></ol><figcaption>Each layer stands on the ones below it.</figcaption></figure>\n<p>A click travels down the layers and back up: the browser builds a request, the network carries it, the operating system wakes the server, the server’s code looks up data with an algorithm on a storage device, and the answer returns. <span class=\"see\">→ Module <a href=\"@@M39@@\">39</a></span> follows it step by step.</p>",
+"interview": [],
+"subs": [],
+"lists": []
+},
+{
+"id": "ideas-that-repeat",
+"title": "Ideas that repeat",
+"html": "<p>Learn an idea once and you will meet it everywhere. This is the most useful page of the series.</p>\n<div class=\"scroll\"><table><thead><tr><th>Idea</th><th>Where it appears</th></tr></thead><tbody><tr><td>caching</td><td>CPU cache 8, page cache 12, DNS 14, HTTP 15, Redis 30, CDN 37</td></tr><tr><td>indexing</td><td>arrays 3, trees 4, B+ tree 19, inverted index 37</td></tr><tr><td>hashing</td><td>hash tables 4, crypto 16, passwords 29, consistent hashing 36</td></tr><tr><td>queues</td><td>BFS 5, scheduling 11, jobs 31, streams 37</td></tr><tr><td>locks and atomicity</td><td>CPU 8, threads 13, transactions 20, leases 36</td></tr><tr><td>least privilege</td><td>OS 11, network 17, web 34, cloud 35</td></tr><tr><td>layering and abstraction</td><td>gates 7, networks 14, APIs 28</td></tr><tr><td>retries and idempotency</td><td>TCP 13, APIs 28, backends 31, payments 38</td></tr><tr><td>trade-off: space for time</td><td>DP 6, indexes 19, caches 37</td></tr><tr><td>failure is normal</td><td>disks 9, networks 13, distributed 36</td></tr></tbody></table></div>\n<p>One small demonstration of an idea crossing layers: the algorithm is the same, only the memory access order changes.</p>\n<figure class=\"code\" data-lang=\"cpp\" data-run><figcaption><b>Summing the same 16 million integers two ways</b><span>idea.cpp</span></figcaption><pre tabindex=\"0\"><code><span class=\"cp\">#include</span> <span class=\"cpf\">&lt;chrono&gt;</span>\n<span class=\"cp\">#include</span> <span class=\"cpf\">&lt;cstdio&gt;</span>\n<span class=\"cp\">#include</span> <span class=\"cpf\">&lt;vector&gt;</span>\n<span class=\"kt\">int</span> <span class=\"nf\">main</span>() {\n    <span class=\"k\">const</span> <span class=\"kt\">int</span> N = <span class=\"mi\">4096</span>;\n    std::vector&lt;<span class=\"kt\">int</span>&gt; a(N * N, <span class=\"mi\">1</span>);\n    <span class=\"k\">auto</span> run = [&amp;](<span class=\"kt\">bool</span> byRow) {\n        <span class=\"k\">auto</span> t = std::chrono::steady_clock::now();\n        <span class=\"kt\">long</span> <span class=\"kt\">long</span> s = <span class=\"mi\">0</span>;\n        <span class=\"k\">for</span> (<span class=\"kt\">int</span> i = <span class=\"mi\">0</span>; i &lt; N; ++i)\n            <span class=\"k\">for</span> (<span class=\"kt\">int</span> j = <span class=\"mi\">0</span>; j &lt; N; ++j) s += byRow ? a[i * N + j] : a[j * N + i];\n        <span class=\"kt\">double</span> ms = std::chrono::duration&lt;<span class=\"kt\">double</span>, std::milli&gt;(std::chrono::steady_clock::now() - t).count();\n        std::printf(<span class=\"s\">\"%-9s sum=%lld  %.0f ms</span><span class=\"se\">\\n</span><span class=\"s\">\"</span>, byRow ? <span class=\"s\">\"by row\"</span> : <span class=\"s\">\"by column\"</span>, s, ms);\n    };\n    run(<span class=\"nb\">true</span>); run(<span class=\"nb\">false</span>);\n}</code></pre><div class=\"out\"><b>Real output</b><pre tabindex=\"0\">by row    sum=16777216  40 ms\nby column sum=16777216  332 ms</pre></div></figure>\n<p>Both do the same number of additions, yet walking by column took several times longer on this machine, because it defeats the cache (<span class=\"see\">→ Module <a href=\"@@M8@@\">8</a></span>). Complexity analysis (<span class=\"see\">→ Module <a href=\"@@M3@@\">3</a></span>) alone would not show this. Timings are from one run on a shared cloud machine.</p>\n<div class=\"box cricket k\"><b>Cricket</b><p>The scorecard says both batters made 50; the ball-by-ball shows one ran every run the hard way. Same result, very different effort.</p></div>",
+"interview": [],
+"subs": [],
+"lists": []
+},
+{
+"id": "reading-routes",
+"title": "Reading routes",
+"html": "<div class=\"scroll\"><table><thead><tr><th>Goal</th><th>Route</th></tr></thead><tbody><tr><td>coding interviews</td><td>3 <span class=\"katex\"><span class=\"katex-mathml\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mo>&gt;</mo></mrow><annotation encoding=\"application/x-tex\">&gt;</annotation></semantics></math></span><span class=\"katex-html\" aria-hidden=\"true\"><span class=\"katex-base\"><span class=\"katex-strut\" style=\"height:0.5782em;vertical-align:-0.0391em;\"></span><span class=\"mrel\">&gt;</span></span></span></span> 4 <span class=\"katex\"><span class=\"katex-mathml\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mo>&gt;</mo></mrow><annotation encoding=\"application/x-tex\">&gt;</annotation></semantics></math></span><span class=\"katex-html\" aria-hidden=\"true\"><span class=\"katex-base\"><span class=\"katex-strut\" style=\"height:0.5782em;vertical-align:-0.0391em;\"></span><span class=\"mrel\">&gt;</span></span></span></span> 5 <span class=\"katex\"><span class=\"katex-mathml\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mo>&gt;</mo></mrow><annotation encoding=\"application/x-tex\">&gt;</annotation></semantics></math></span><span class=\"katex-html\" aria-hidden=\"true\"><span class=\"katex-base\"><span class=\"katex-strut\" style=\"height:0.5782em;vertical-align:-0.0391em;\"></span><span class=\"mrel\">&gt;</span></span></span></span> 6, with 22 alongside</td></tr><tr><td>core CS rounds</td><td>11 to 15, 18 to 20, 21</td></tr><tr><td>backend and full stack</td><td>25, 27, 28, 29, 30, 31, 32, 33, 34</td></tr><tr><td>system design</td><td>36, 37, 38, 39</td></tr><tr><td>security</td><td>16, 17, 34, 35</td></tr><tr><td>from the ground up</td><td>2 to 40 in order</td></tr></tbody></table></div>\n<figure class=\"fig k\"><ol class=\"chain\"><li>2 maths</li><li>3 to 6 algorithms</li><li>7 to 13 machine and OS</li><li>14 to 20 networks and data</li><li>21 to 26 languages</li><li>27 to 35 building</li><li>36 to 39 systems</li><li>40 interviews</li></ol><figcaption>The default order.</figcaption></figure>\n<p><b>The project thread:</b> LinkVault runs through the mini projects, from the list page (27) to the API (28), accounts (29), database (30), jobs (31), deployment (32), front end (33), audit (34), scaling (37) and a traced request (39). Build it as you read.</p>\n<p><b>How each module works:</b> a situation table, explanations with programs and their output, interview lines, weapon cards, worked problems, a one-page rule sheet, a self-test and a mini project.</p>\n<p><b>Not covered:</b> machine learning and generative AI (planned as a separate series), and mobile and game development.</p>",
+"interview": [],
+"subs": [],
+"lists": []
+},
+{
+"id": "all-modules",
+"title": "All modules",
+"html": "<div class=\"scroll\"><table><thead><tr><th>Vol.</th><th>Title</th></tr></thead><tbody><tr><td>2</td><td>Maths for CS</td></tr><tr><td>3</td><td>DSA 1: Complexity and Array Patterns</td></tr><tr><td>4</td><td>DSA 2: Linear Structures and Trees</td></tr><tr><td>5</td><td>DSA 3: Graphs</td></tr><tr><td>6</td><td>DSA 4: Recursion, Greedy and DP</td></tr><tr><td>7</td><td>Digital Logic and CPU Design</td></tr><tr><td>8</td><td>Computer Architecture</td></tr><tr><td>9</td><td>Storage, I/O and GPUs</td></tr><tr><td>10</td><td>How Code Runs and Theory</td></tr><tr><td>11</td><td>OS 1: Processes, Threads, Scheduling</td></tr><tr><td>12</td><td>OS 2: Memory, Files and I/O</td></tr><tr><td>13</td><td>Concurrency and Deadlocks</td></tr><tr><td>14</td><td>Networks 1: IP, TCP, UDP, DNS</td></tr><tr><td>15</td><td>Networks 2: HTTP, TLS, Load Balancing</td></tr><tr><td>16</td><td>Cryptography</td></tr><tr><td>17</td><td>Network Security</td></tr><tr><td>18</td><td>DBMS 1: Relational Model and SQL</td></tr><tr><td>19</td><td>DBMS 2: Storage, Indexes, Query Plans</td></tr><tr><td>20</td><td>DBMS 3: Transactions and NoSQL</td></tr><tr><td>21</td><td>OOP, Design Patterns and LLD</td></tr><tr><td>22</td><td>C++ in Depth</td></tr><tr><td>23</td><td>Python in Depth</td></tr><tr><td>24</td><td>Java in Depth</td></tr><tr><td>25</td><td>JavaScript and TypeScript</td></tr><tr><td>26</td><td>Linux, Shell and Git</td></tr><tr><td>27</td><td>The Browser: HTML, CSS and DOM</td></tr><tr><td>28</td><td>HTTP APIs with Node and Express</td></tr><tr><td>29</td><td>Authentication and Authorisation</td></tr><tr><td>30</td><td>Databases in Practice</td></tr><tr><td>31</td><td>Reliable Backends</td></tr><tr><td>32</td><td>Deployment and Cloud</td></tr><tr><td>33</td><td>MERN and React</td></tr><tr><td>34</td><td>Web and Application Security</td></tr><tr><td>35</td><td>System and Cloud Security</td></tr><tr><td>36</td><td>Distributed Systems</td></tr><tr><td>37</td><td>System Design Building Blocks</td></tr><tr><td>38</td><td>System Design: Worked Designs</td></tr><tr><td>39</td><td>One Request, End to End</td></tr><tr><td>40</td><td>Interview Craft</td></tr></tbody></table></div>",
+"interview": [],
+"subs": [],
+"lists": []
+},
+{
+"id": "interview-questions-answered",
+"title": "Interview questions, answered",
+"html": "<h3 id=\"interview-questions-answered-how-do-you-learn-a-new-area-quickly\">How do you learn a new area quickly?</h3>\n<p>Find the few ideas that repeat, map them to what you know, build something small, and test yourself after a gap.</p>\n<h3 id=\"interview-questions-answered-what-connects-the-operating-system-and-the-database\">What connects the operating system and the database?</h3>\n<p>Both manage memory pages, caching, concurrency and durable writes; a database often does its own version of each.</p>",
+"interview": [],
+"subs": [
+[
+"interview-questions-answered-how-do-you-learn-a-new-area-quickly",
+"How do you learn a new area quickly?"
+],
+[
+"interview-questions-answered-what-connects-the-operating-system-and-the-database",
+"What connects the operating system and the database?"
+]
+],
+"lists": []
+},
+{
+"id": "worked-problems",
+"title": "Worked problems",
+"html": "<p><b>P1. A loop is fast on small input and slow on large, same complexity.</b> Suspect the cache or disk.</p>\n<p><b>P2. Explain caching to cover three layers.</b> CPU, database buffer pool, CDN: same idea, different distance and invalidation.</p>\n<p><b>P3. Where would you look for a security hole?</b> At every boundary between layers where data becomes code or authority.</p>",
+"interview": [],
+"subs": [],
+"lists": []
+},
+{
+"id": "one-page-rule-sheet",
+"title": "One-page rule sheet",
+"html": "<div class=\"scroll\"><table class=\"keyed\"><tbody><tr><th scope=\"row\">Layers</th><td>each rests on the one below.</td></tr><tr><th scope=\"row\">Ideas</th><td>learn once, reuse.</td></tr><tr><th scope=\"row\">Cache</th><td>keep near what you use.</td></tr><tr><th scope=\"row\">Index</th><td>pay on write to read faster.</td></tr><tr><th scope=\"row\">Retry</th><td>only if idempotent.</td></tr><tr><th scope=\"row\">Trust</th><td>check at every boundary.</td></tr><tr><th scope=\"row\">Trade-off</th><td>name the cost.</td></tr><tr><th scope=\"row\">Measure</th><td>before claiming speed.</td></tr><tr><th scope=\"row\">Build</th><td>while reading.</td></tr><tr><th scope=\"row\">Test</th><td>yourself after a gap.</td></tr></tbody></table></div>",
+"interview": [],
+"subs": [],
+"lists": []
+},
+{
+"id": "self-test",
+"title": "Self-test",
+"html": "<ol><li>Why was column traversal slower?</li><li>Name three places caching appears.</li><li>Which module traces a request?</li><li>What does an index trade?</li><li>Where are transactions?</li><li>Which module is C++ in depth?</li><li>When is retrying safe?</li><li>What is not covered?</li><li>Route for system design?</li><li>What is under applications?</li></ol>\n<h3 id=\"self-test-key\">Key</h3>\n<ol><li>Poor cache use.</li><li>CPU, database, CDN.</li><li>39.</li><li>Space and write cost for read speed.</li><li>Volumes 18 and 20.</li><li>22.</li><li>When the action is idempotent.</li><li>ML and GenAI, mobile and game development.</li><li>36 to 39.</li><li>Languages, data, networks, OS and the machine.</li></ol>",
+"interview": [],
+"subs": [
+[
+"self-test-key",
+"Key"
+]
+],
+"lists": [
+[
+"Why was column traversal slower?",
+"Name three places caching appears.",
+"Which module traces a request?",
+"What does an index trade?",
+"Where are transactions?",
+"Which module is C++ in depth?",
+"When is retrying safe?",
+"What is not covered?",
+"Route for system design?",
+"What is under applications?"
+],
+[
+"Poor cache use.",
+"CPU, database, CDN.",
+"39.",
+"Space and write cost for read speed.",
+"Volumes 18 and 20.",
+"22.",
+"When the action is idempotent.",
+"ML and GenAI, mobile and game development.",
+"36 to 39.",
+"Languages, data, networks, OS and the machine."
+]
+]
+},
+{
+"id": "mini-project",
+"title": "Mini project",
+"html": "<p>Draw <b>your own map</b> from memory on one page, then compare it with this module.</p>\n<p><b>Stretch goals:</b> (1) add your weak areas; (2) add one more repeating idea; (3) redo it in a month.</p>",
+"interview": [],
+"subs": [],
+"lists": []
+},
+{
+"id": "where-this-plugs-into-the-series",
+"title": "Where this plugs into the series",
+"html": "<div class=\"scroll\"><table><thead><tr><th>Idea here</th><th>Becomes</th><th>Volume</th></tr></thead><tbody><tr><td>Each layer</td><td>its module</td><td>2 to 39</td></tr><tr><td>Delivery</td><td>interview craft</td><td>40</td></tr><tr><td>The trace</td><td>one request</td><td>39</td></tr></tbody></table></div>",
+"interview": [],
+"subs": [],
+"lists": []
+}
+]
+}

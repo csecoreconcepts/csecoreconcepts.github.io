@@ -1,0 +1,246 @@
+{
+"module": 17,
+"sections": [
+{
+"id": "how-to-use-this-module",
+"title": "How to use this module",
+"html": "<p><span class=\"see\">→ Module <a href=\"@@M14@@\">14</a></span>, <span class=\"see\">→ Module <a href=\"@@M15@@\">15</a></span> built the network assuming everyone behaves. This module drops that assumption. It uses the tools of <span class=\"see\">→ Module <a href=\"@@M16@@\">16</a></span> and sits beside application security (<span class=\"see\">→ Module <a href=\"@@M34@@\">34</a></span>) and system security (<span class=\"see\">→ Module <a href=\"@@M35@@\">35</a></span>). It is about <b>defence</b>: how each attack class works in outline, how to notice it and how to stop it. Test only systems you own or are authorised in writing to test.</p>\n<div class=\"scroll\"><table><thead><tr><th>You are asked...</th><th>Go to</th></tr></thead><tbody><tr><td>think about threats</td><td>Threat modelling</td></tr><tr><td>attacks on a local network</td><td>Layer by layer: link</td></tr><tr><td>spoofing and hijacking</td><td>Layer by layer: internet</td></tr><tr><td>DNS poisoning</td><td>Layer by layer: names</td></tr><tr><td>interception and TLS</td><td>Layer by layer: transport</td></tr><tr><td>firewalls, IDS, IPS</td><td>Controls</td></tr><tr><td>VPN, Wi-Fi</td><td>Secure access</td></tr><tr><td>DDoS</td><td>Availability</td></tr><tr><td>zero trust</td><td>Architecture</td></tr></tbody></table></div>",
+"interview": [],
+"subs": [],
+"lists": []
+},
+{
+"id": "threat-modelling",
+"title": "Threat modelling",
+"html": "<p>Ask four questions: what are we building, what can go wrong, what will we do about it, did we do it well?</p>\n<div class=\"scroll\"><table><thead><tr><th>Property (CIA)</th><th>Attack on it</th></tr></thead><tbody><tr><td>confidentiality</td><td>eavesdropping</td></tr><tr><td>integrity</td><td>tampering, spoofing</td></tr><tr><td>availability</td><td>denial of service</td></tr></tbody></table></div>\n<p><b>STRIDE</b> is a checklist: spoofing, tampering, repudiation, information disclosure, denial of service, elevation of privilege. <b>Attack surface</b> is everything an attacker can reach; shrinking it is the cheapest defence.</p>\n<div class=\"scroll\"><table><thead><tr><th>Position of attacker</th><th>Can typically</th></tr></thead><tbody><tr><td>off path</td><td>send forged packets blindly, flood</td></tr><tr><td>same local network</td><td>see broadcasts, try to redirect traffic</td></tr><tr><td>on path (router, access point)</td><td>read, drop, delay and alter</td></tr><tr><td>authenticated insider</td><td>whatever their rights allow</td></tr></tbody></table></div>\n<p><b>Principles:</b> least privilege, <b>defence in depth</b>, default deny, fail closed, keep it simple, assume breach.</p>\n<figure class=\"fig k\"><ol class=\"chain\"><li>scan and study</li><li>initial access</li><li>escalate privileges</li><li>move sideways</li><li>collect or damage</li></ol><figcaption>A typical intrusion. Every stage is a chance to detect and stop it.</figcaption></figure>",
+"interview": [],
+"subs": [],
+"lists": []
+},
+{
+"id": "link-layer",
+"title": "Link layer",
+"html": "<p>The local network was designed on trust.</p>\n<div class=\"scroll\"><table><thead><tr><th>Attack</th><th>Weakness</th><th>Defence</th></tr></thead><tbody><tr><td>ARP spoofing</td><td>any host may claim any IP</td><td>dynamic ARP inspection, encryption end to end</td></tr><tr><td>MAC flooding</td><td>switch tables are finite</td><td>port security (limit addresses per port)</td></tr><tr><td>rogue DHCP server</td><td>clients accept the first answer</td><td>DHCP snooping</td></tr><tr><td>VLAN hopping</td><td>loose switch configuration</td><td>disable automatic trunking</td></tr><tr><td>plugging in a strange device</td><td>open ports</td><td>802.1X port authentication</td></tr></tbody></table></div>\n<figure class=\"code\" data-lang=\"python\" data-run><figcaption><b>The check a switch makes against ARP forgery</b><span>spoof.py</span></figcaption><pre tabindex=\"0\"><code><span class=\"c1\"># Dynamic ARP inspection, as a switch does it: compare ARP replies with DHCP bindings</span>\nbindings = {<span class=\"s2\">\"10.0.0.1\"</span>: <span class=\"s2\">\"aa:aa:aa:00:00:01\"</span>, <span class=\"s2\">\"10.0.0.20\"</span>: <span class=\"s2\">\"bb:bb:bb:00:00:20\"</span>}\n<span class=\"k\">for</span> ip, mac <span class=\"ow\">in</span> [(<span class=\"s2\">\"10.0.0.20\"</span>, <span class=\"s2\">\"bb:bb:bb:00:00:20\"</span>), (<span class=\"s2\">\"10.0.0.1\"</span>, <span class=\"s2\">\"cc:cc:cc:66:66:66\"</span>)]:\n    good = bindings.get(ip) == mac\n    <span class=\"nb\">print</span>(<span class=\"sa\">f</span><span class=\"s2\">\"ARP '</span><span class=\"si\">{</span>ip<span class=\"si\">}</span><span class=\"s2\"> is at </span><span class=\"si\">{</span>mac<span class=\"si\">}</span><span class=\"s2\">':\"</span>, <span class=\"s2\">\"forward\"</span> <span class=\"k\">if</span> good <span class=\"k\">else</span> <span class=\"s2\">\"DROP and log (claims to be the gateway)\"</span>)</code></pre><div class=\"out\"><b>Real output</b><pre tabindex=\"0\">ARP '10.0.0.20 is at bb:bb:bb:00:00:20': forward\nARP '10.0.0.1 is at cc:cc:cc:66:66:66': DROP and log (claims to be the gateway)</pre></div></figure>\n<p><b>Segmentation</b> (VLANs, subnets, security groups) limits how far one compromised machine can reach.</p>",
+"interview": [],
+"subs": [],
+"lists": []
+},
+{
+"id": "internet-layer-and-routing",
+"title": "Internet layer and routing",
+"html": "<ul><li><b>IP spoofing:</b> the source address is just a field. Networks should drop packets leaving with addresses that are not theirs (<b>ingress filtering</b>).</li><li><b>ICMP abuse and reflection:</b> forged source makes others’ replies hit the victim.</li><li><b>BGP hijacking:</b> a network announces prefixes it does not own. Defence: route origin validation (RPKI) and filtering.</li><li><b>Session hijacking:</b> an on-path party injects into a TCP stream. Randomised sequence numbers stop blind injection; only <b>cryptography</b> stops an on-path one.</li></ul>",
+"interview": [],
+"subs": [],
+"lists": []
+},
+{
+"id": "names",
+"title": "Names",
+"html": "<p><b>DNS spoofing or cache poisoning</b> makes a resolver store a wrong address. Defences: random source ports and query ids, <b>DNSSEC</b> signatures, DNS over TLS/HTTPS to the resolver. <b>Domain takeover</b> happens when a record still points to a service you no longer own, and <b>look-alike domains</b> fool people rather than machines. Lock your registrar account with multi-factor authentication.</p>\n<div class=\"box realworld \"><b>In the real world</b><p>Because TLS checks the <em>name</em> against a certificate, a poisoned DNS answer alone cannot impersonate an HTTPS site without also obtaining a valid certificate.</p></div>",
+"interview": [],
+"subs": [],
+"lists": []
+},
+{
+"id": "transport-and-tls",
+"title": "Transport and TLS",
+"html": "<div class=\"scroll\"><table><thead><tr><th>Attack</th><th>Defence</th></tr></thead><tbody><tr><td>SYN flood</td><td>SYN cookies, upstream filtering</td></tr><tr><td>port scanning</td><td>close unused ports; detect and alert</td></tr><tr><td>interception on open networks</td><td>TLS everywhere</td></tr><tr><td>downgrade to plain HTTP</td><td>HSTS, redirect, secure cookies</td></tr><tr><td>downgrade to old protocol versions</td><td>disable TLS 1.0 and 1.1 and weak ciphers</td></tr><tr><td>rogue certificates</td><td>certificate transparency monitoring, CAA records</td></tr><tr><td>stolen server key</td><td>forward secrecy limits past exposure; revoke and rotate</td></tr></tbody></table></div>\n<p><b>Mutual TLS</b> has the client present a certificate too: common between services.</p>\n<div class=\"box pitfall k\"><b>Pitfall</b><p>An internal network is not automatically safe. Unencrypted database and service traffic inside is readable by whoever gets one foothold.</p></div>",
+"interview": [],
+"subs": [],
+"lists": []
+},
+{
+"id": "firewalls",
+"title": "Firewalls",
+"html": "<div class=\"scroll\"><table><thead><tr><th>Type</th><th>Decides using</th></tr></thead><tbody><tr><td>packet filter</td><td>addresses, ports, protocol</td></tr><tr><td>stateful</td><td>the above plus connection state</td></tr><tr><td>application / web application firewall</td><td>the content of requests</td></tr><tr><td>next generation</td><td>identity, application, signatures</td></tr></tbody></table></div>\n<figure class=\"code\" data-lang=\"python\" data-run><figcaption><b>First match wins, state allows replies, default is deny</b><span>firewall.py</span></figcaption><pre tabindex=\"0\"><code><span class=\"kn\">import</span> <span class=\"nn\">ipaddress</span> <span class=\"k\">as</span> <span class=\"nn\">ip</span>\nRULES = [  <span class=\"c1\"># first match wins; last line is default deny</span>\n    (<span class=\"s2\">\"allow\"</span>, <span class=\"s2\">\"tcp\"</span>, <span class=\"s2\">\"0.0.0.0/0\"</span>, <span class=\"mi\">443</span>), (<span class=\"s2\">\"allow\"</span>, <span class=\"s2\">\"tcp\"</span>, <span class=\"s2\">\"0.0.0.0/0\"</span>, <span class=\"mi\">80</span>),\n    (<span class=\"s2\">\"allow\"</span>, <span class=\"s2\">\"tcp\"</span>, <span class=\"s2\">\"10.0.5.0/24\"</span>, <span class=\"mi\">22</span>), (<span class=\"s2\">\"deny\"</span>, <span class=\"s2\">\"any\"</span>, <span class=\"s2\">\"0.0.0.0/0\"</span>, <span class=\"kc\">None</span>)]\nconns = {(<span class=\"s2\">\"10.0.0.9\"</span>, <span class=\"mi\">51000</span>, <span class=\"s2\">\"93.0.0.1\"</span>, <span class=\"mi\">443</span>)}          <span class=\"c1\"># connections we opened</span>\n<span class=\"k\">def</span> <span class=\"nf\">check</span>(proto, src, sport, dst, dport):\n    <span class=\"k\">if</span> (dst, dport, src, sport) <span class=\"ow\">in</span> conns: <span class=\"k\">return</span> <span class=\"s2\">\"allow (reply to our connection)\"</span>\n    <span class=\"k\">for</span> i, (act, p, net, port) <span class=\"ow\">in</span> <span class=\"nb\">enumerate</span>(RULES, <span class=\"mi\">1</span>):\n        <span class=\"k\">if</span> p <span class=\"ow\">in</span> (proto, <span class=\"s2\">\"any\"</span>) <span class=\"ow\">and</span> ip.ip_address(src) <span class=\"ow\">in</span> ip.ip_network(net) <span class=\"ow\">and</span> port <span class=\"ow\">in</span> (<span class=\"kc\">None</span>, dport):\n            <span class=\"k\">return</span> <span class=\"sa\">f</span><span class=\"s2\">\"</span><span class=\"si\">{</span>act<span class=\"si\">}</span><span class=\"s2\"> (rule </span><span class=\"si\">{</span>i<span class=\"si\">}</span><span class=\"s2\">)\"</span>\n<span class=\"k\">for</span> c <span class=\"ow\">in</span> [(<span class=\"s2\">\"tcp\"</span>,<span class=\"s2\">\"198.51.100.7\"</span>,<span class=\"mi\">40000</span>,<span class=\"s2\">\"10.0.0.9\"</span>,<span class=\"mi\">443</span>), (<span class=\"s2\">\"tcp\"</span>,<span class=\"s2\">\"198.51.100.7\"</span>,<span class=\"mi\">40001</span>,<span class=\"s2\">\"10.0.0.9\"</span>,<span class=\"mi\">22</span>),\n          (<span class=\"s2\">\"tcp\"</span>,<span class=\"s2\">\"10.0.5.14\"</span>,<span class=\"mi\">40002</span>,<span class=\"s2\">\"10.0.0.9\"</span>,<span class=\"mi\">22</span>), (<span class=\"s2\">\"tcp\"</span>,<span class=\"s2\">\"10.0.0.9\"</span>,<span class=\"mi\">40003</span>,<span class=\"s2\">\"10.0.0.9\"</span>,<span class=\"mi\">5432</span>),\n          (<span class=\"s2\">\"tcp\"</span>,<span class=\"s2\">\"93.0.0.1\"</span>,<span class=\"mi\">443</span>,<span class=\"s2\">\"10.0.0.9\"</span>,<span class=\"mi\">51000</span>)]:\n    <span class=\"nb\">print</span>(<span class=\"sa\">f</span><span class=\"s2\">\"</span><span class=\"si\">{</span>c[<span class=\"mi\">1</span>]<span class=\"si\">:</span><span class=\"s2\">&gt;13</span><span class=\"si\">}</span><span class=\"s2\"> -&gt; port </span><span class=\"si\">{</span>c[<span class=\"mi\">4</span>]<span class=\"si\">:</span><span class=\"s2\">&lt;5</span><span class=\"si\">}</span><span class=\"s2\"> </span><span class=\"si\">{</span>check(*c)<span class=\"si\">}</span><span class=\"s2\">\"</span>)</code></pre><div class=\"out\"><b>Real output</b><pre tabindex=\"0\"> 198.51.100.7 -&gt; port 443   allow (rule 1)\n 198.51.100.7 -&gt; port 22    deny (rule 4)\n    10.0.5.14 -&gt; port 22    allow (rule 3)\n     10.0.0.9 -&gt; port 5432  deny (rule 4)\n     93.0.0.1 -&gt; port 51000 allow (reply to our connection)</pre></div></figure>\n<p>Filter <b>outbound</b> traffic too: it limits what stolen code can call home to. A <b>DMZ</b> holds public servers in a zone that cannot freely reach the inside. <b>NAT is not a firewall.</b></p>",
+"interview": [],
+"subs": [],
+"lists": []
+},
+{
+"id": "detection",
+"title": "Detection",
+"html": "<p>An <b>IDS</b> watches and alerts; an <b>IPS</b> sits in line and blocks.</p>\n<div class=\"scroll\"><table><thead><tr><th>Method</th><th>Strength</th><th>Weakness</th></tr></thead><tbody><tr><td>signatures</td><td>precise for known attacks</td><td>blind to new ones</td></tr><tr><td>anomaly</td><td>can catch new behaviour</td><td>false alarms</td></tr></tbody></table></div>\n<figure class=\"code\" data-lang=\"python\" data-run><figcaption><b>Two simple rules on a synthetic connection log</b><span>detect.py</span></figcaption><pre tabindex=\"0\"><code><span class=\"kn\">import</span> <span class=\"nn\">collections</span>, <span class=\"nn\">random</span>\nrandom.seed(<span class=\"mi\">7</span>)\nlog = [(t, <span class=\"sa\">f</span><span class=\"s2\">\"203.0.113.</span><span class=\"si\">{</span>random.randint(<span class=\"mi\">1</span>,<span class=\"mi\">40</span>)<span class=\"si\">}</span><span class=\"s2\">\"</span>, random.choice([<span class=\"mi\">80</span>, <span class=\"mi\">443</span>]), <span class=\"s2\">\"ok\"</span>) <span class=\"k\">for</span> t <span class=\"ow\">in</span> <span class=\"nb\">range</span>(<span class=\"mi\">0</span>, <span class=\"mi\">600</span>, <span class=\"mi\">3</span>)]\nlog += [(<span class=\"mi\">100</span> + i, <span class=\"s2\">\"198.51.100.66\"</span>, p, <span class=\"s2\">\"refused\"</span>) <span class=\"k\">for</span> i, p <span class=\"ow\">in</span> <span class=\"nb\">enumerate</span>(<span class=\"nb\">range</span>(<span class=\"mi\">20</span>, <span class=\"mi\">45</span>))]        <span class=\"c1\"># probing ports</span>\nlog += [(<span class=\"mi\">300</span> + i*<span class=\"mi\">2</span>, <span class=\"s2\">\"192.0.2.13\"</span>, <span class=\"mi\">22</span>, <span class=\"s2\">\"auth_fail\"</span>) <span class=\"k\">for</span> i <span class=\"ow\">in</span> <span class=\"nb\">range</span>(<span class=\"mi\">30</span>)]                        <span class=\"c1\"># password guessing</span>\nports, fails = collections.defaultdict(<span class=\"nb\">set</span>), collections.defaultdict(<span class=\"nb\">list</span>)\nalerts = {}\n<span class=\"k\">for</span> t, src, port, result <span class=\"ow\">in</span> <span class=\"nb\">sorted</span>(log):\n    <span class=\"k\">if</span> result == <span class=\"s2\">\"refused\"</span>:\n        ports[src].add(port)\n        <span class=\"k\">if</span> <span class=\"nb\">len</span>(ports[src]) == <span class=\"mi\">10</span>: alerts[(src, <span class=\"s2\">\"port scan\"</span>)] = t\n    <span class=\"k\">if</span> result == <span class=\"s2\">\"auth_fail\"</span>:\n        fails[src] = [x <span class=\"k\">for</span> x <span class=\"ow\">in</span> fails[src] <span class=\"k\">if</span> t - x &lt; <span class=\"mi\">60</span>] + [t]\n        <span class=\"k\">if</span> <span class=\"nb\">len</span>(fails[src]) == <span class=\"mi\">5</span>: alerts.setdefault((src, <span class=\"s2\">\"brute force\"</span>), t)\n<span class=\"nb\">print</span>(<span class=\"nb\">len</span>(log), <span class=\"s2\">\"events\"</span>)\n<span class=\"k\">for</span> (src, kind), t <span class=\"ow\">in</span> alerts.items(): <span class=\"nb\">print</span>(<span class=\"sa\">f</span><span class=\"s2\">\"ALERT t=</span><span class=\"si\">{</span>t<span class=\"si\">:</span><span class=\"s2\">&gt;3</span><span class=\"si\">}</span><span class=\"s2\">s </span><span class=\"si\">{</span>kind<span class=\"si\">:</span><span class=\"s2\">&lt;11</span><span class=\"si\">}</span><span class=\"s2\"> from </span><span class=\"si\">{</span>src<span class=\"si\">}</span><span class=\"s2\">\"</span>)</code></pre><div class=\"out\"><b>Real output</b><pre tabindex=\"0\">255 events\nALERT t=109s port scan   from 198.51.100.66\nALERT t=308s brute force from 192.0.2.13</pre></div></figure>\n<p>Real attackers go slowly to stay under thresholds. <b>Alert fatigue</b> makes a noisy detector useless. Collect logs centrally, keep clocks synchronised, and protect logs from change. A <b>honeypot</b> is a decoy whose every contact is suspicious.</p>",
+"interview": [],
+"subs": [],
+"lists": []
+},
+{
+"id": "secure-access",
+"title": "Secure access",
+"html": "<p>A <b>VPN</b> builds an encrypted tunnel so that a remote machine joins a private network (IPsec, WireGuard, TLS-based). It protects the path, not a compromised endpoint. <b>SSH</b> with keys, password login disabled, and access through a bastion host is the usual way to administer servers.</p>\n<h3 id=\"secure-access-wi-fi\">Wi-Fi</h3>\n<div class=\"scroll\"><table><thead><tr><th></th><th>Status</th></tr></thead><tbody><tr><td>open</td><td>no encryption</td></tr><tr><td>WEP, WPA</td><td>broken or obsolete</td></tr><tr><td>WPA2 personal</td><td>acceptable with a long random passphrase</td></tr><tr><td>WPA3</td><td>stronger handshake, resists offline guessing</td></tr><tr><td>enterprise (802.1X)</td><td>per-user credentials</td></tr></tbody></table></div>\n<p>An <b>evil twin</b> access point imitates a familiar network name; verify the server certificate in enterprise setups and rely on TLS. Turn off WPS.</p>",
+"interview": [],
+"subs": [
+[
+"secure-access-wi-fi",
+"Wi-Fi"
+]
+],
+"lists": []
+},
+{
+"id": "denial-of-service",
+"title": "Denial of service",
+"html": "<div class=\"scroll\"><table><thead><tr><th>Kind</th><th>Targets</th><th>Defence</th></tr></thead><tbody><tr><td>volumetric</td><td>bandwidth</td><td>CDN, scrubbing provider, anycast</td></tr><tr><td>protocol</td><td>connection tables</td><td>SYN cookies, timeouts</td></tr><tr><td>application</td><td>expensive requests</td><td>rate limits, caching, quotas, timeouts</td></tr></tbody></table></div>\n<p><b>Reflection and amplification</b> send small forged requests to open servers that send large replies to the victim. Do not run open resolvers or similar services.</p>\n<figure class=\"code\" data-lang=\"python\" data-run><figcaption><b>A token bucket: 5 per second, bursts of 10</b><span>bucket.py</span></figcaption><pre tabindex=\"0\"><code><span class=\"k\">def</span> <span class=\"nf\">run</span>(rate, burst, arrivals):\n    tokens, last, ok = burst, <span class=\"mf\">0.0</span>, <span class=\"mi\">0</span>\n    <span class=\"k\">for</span> t <span class=\"ow\">in</span> arrivals:\n        tokens = <span class=\"nb\">min</span>(burst, tokens + (t - last) * rate); last = t\n        <span class=\"k\">if</span> tokens &gt;= <span class=\"mi\">1</span>: tokens -= <span class=\"mi\">1</span>; ok += <span class=\"mi\">1</span>\n    <span class=\"k\">return</span> ok\nnormal = [i * <span class=\"mf\">0.5</span> <span class=\"k\">for</span> i <span class=\"ow\">in</span> <span class=\"nb\">range</span>(<span class=\"mi\">20</span>)]           <span class=\"c1\"># 2 requests a second for 10 s</span>\nflood = [i * <span class=\"mf\">0.001</span> <span class=\"k\">for</span> i <span class=\"ow\">in</span> <span class=\"nb\">range</span>(<span class=\"mi\">10000</span>)]       <span class=\"c1\"># 1000 a second for 10 s</span>\n<span class=\"nb\">print</span>(<span class=\"s2\">\"normal client:\"</span>, run(<span class=\"mi\">5</span>, <span class=\"mi\">10</span>, normal), <span class=\"s2\">\"of\"</span>, <span class=\"nb\">len</span>(normal), <span class=\"s2\">\"allowed\"</span>)\n<span class=\"nb\">print</span>(<span class=\"s2\">\"flooding one :\"</span>, run(<span class=\"mi\">5</span>, <span class=\"mi\">10</span>, flood), <span class=\"s2\">\"of\"</span>, <span class=\"nb\">len</span>(flood), <span class=\"s2\">\"allowed\"</span>)</code></pre><div class=\"out\"><b>Real output</b><pre tabindex=\"0\">normal client: 20 of 20 allowed\nflooding one : 59 of 10000 allowed</pre></div></figure>\n<p>Rate limiting by address alone fails against thousands of sources; combine identity, cost per request and upstream filtering (<span class=\"see\">→ Module <a href=\"@@M37@@\">37</a></span>).</p>\n<div class=\"box interview k\"><b>Say this in an interview</b><blockquote>Defend availability in layers: absorb volume at the edge, protect connection state, and rate limit expensive application paths; no single box does all three.</blockquote><p class=\"next\"><b>Expect next:</b> What is a botnet? What is amplification? Where would you put the limiter?</p></div>",
+"interview": [
+[
+"Defend availability in layers: absorb volume at the edge, protect connection state, and rate limit expensive application paths; no single box does all three.",
+"What is a botnet? What is amplification? Where would you put the limiter?"
+]
+],
+"subs": [],
+"lists": []
+},
+{
+"id": "zero-trust",
+"title": "Zero trust",
+"html": "<p>The old model trusted anything inside the perimeter. <b>Zero trust</b> verifies every request by identity and device, grants the least access for the shortest time, encrypts everywhere, and assumes the network is hostile. Phishing-resistant multi-factor authentication (security keys, passkeys) matters more than any single network box.</p>\n<div class=\"box cricket k\"><b>Cricket</b><p>Defence in depth is a field setting: bowler, keeper, slips and boundary riders. No single fielder covers every shot.</p></div>\n<div class=\"weapon k\"><h4>When to use it: A service is exposed</h4><dl><div class=\"w0\"><dt>Use when</dt><dd>close it, or put authentication and TLS in front</dd></div><div class=\"w1\"><dt>Skip when</dt><dd>you rely on an obscure port for safety</dd></div><div class=\"w2\"><dt>Breaks when</dt><dd>default credentials or an open database bound to all interfaces</dd></div><div class=\"w3\"><dt>Never forget</dt><dd>what listens publicly? check, do not assume</dd></div><div class=\"w4\"><dt>Related</dt><dd>Modules <a href=\"@@M14@@\">14</a>, <a href=\"@@M32@@\">32</a>, <a href=\"@@M35@@\">35</a></dd></div></dl></div>",
+"interview": [],
+"subs": [],
+"lists": []
+},
+{
+"id": "email-authentication",
+"title": "Email authentication",
+"html": "<p>Plain SMTP lets anyone write any sender address. Three DNS records fix most of it.</p>\n<div class=\"scroll\"><table><thead><tr><th>Record</th><th>Says</th></tr></thead><tbody><tr><td>SPF</td><td>which servers may send mail for this domain</td></tr><tr><td>DKIM</td><td>a signature over the message, checked with a key in DNS</td></tr><tr><td>DMARC</td><td>what to do when the checks fail for the visible sender, and where to report</td></tr></tbody></table></div>\n<p><b>Phishing</b> remains the most common way in. These records stop exact-domain forgery, not look-alike domains or a hijacked real account.</p>",
+"interview": [],
+"subs": [],
+"lists": []
+},
+{
+"id": "ipsec-wireguard-and-tls-tunnels",
+"title": "IPsec, WireGuard and TLS tunnels",
+"html": "<div class=\"scroll\"><table><thead><tr><th></th><th>IPsec</th><th>WireGuard</th><th>TLS-based VPN</th></tr></thead><tbody><tr><td>layer</td><td>network</td><td>network</td><td>over TCP or UDP</td></tr><tr><td>character</td><td>flexible, complex</td><td>small, fixed modern cryptography</td><td>passes most firewalls</td></tr></tbody></table></div>\n<p>IPsec <b>transport mode</b> protects the payload between two hosts; <b>tunnel mode</b> wraps the whole packet, as between two offices. <b>ESP</b> encrypts and authenticates; <b>AH</b> only authenticates.</p>\n<div class=\"box pitfall k\"><b>Pitfall</b><p>Tunnelling TCP inside TCP stacks two retransmission schemes and can collapse under loss; prefer UDP-based tunnels.</p></div>",
+"interview": [],
+"subs": [],
+"lists": []
+},
+{
+"id": "authentication-on-a-network-kerberos",
+"title": "Authentication on a network: Kerberos",
+"html": "<p>Passwords never cross the network after login. A trusted <b>key distribution centre</b> issues a ticket-granting ticket, then a ticket for each service, each encrypted so that only the intended party can read it. It depends on synchronised clocks, and the centre is the crown jewel to protect.</p>\n<figure class=\"fig k\"><div class=\"seq\" style=\"--n:3\"><div class=\"act\"><b>user</b><b>KDC</b><b>service</b></div><div class=\"msg r\" style=\"--a:0;--b:1\"><span>prove identity</span><i></i></div><div class=\"msg l\" style=\"--a:0;--b:1\"><span>ticket-granting ticket</span><i></i></div><div class=\"msg r\" style=\"--a:0;--b:1\"><span>ticket for the file service?</span><i></i></div><div class=\"msg l\" style=\"--a:0;--b:1\"><span>service ticket</span><i></i></div><div class=\"msg r\" style=\"--a:0;--b:2\"><span>present service ticket</span><i></i></div></div><figcaption>Tickets instead of repeated passwords.</figcaption></figure>",
+"interview": [],
+"subs": [],
+"lists": []
+},
+{
+"id": "reading-a-packet",
+"title": "Reading a packet",
+"html": "<p>Defenders confirm what is really happening with <code>tcpdump</code> or Wireshark, on traffic they are authorised to capture.</p>\n<figure class=\"code\" data-lang=\"python\" data-run><figcaption><b>Decoding the headers of one SYN packet by hand</b><span>capture.py</span></figcaption><pre tabindex=\"0\"><code><span class=\"kn\">import</span> <span class=\"nn\">struct</span>, <span class=\"nn\">socket</span>\n<span class=\"c1\"># Decode one IPv4 + TCP header from raw bytes, as a packet analyser does.</span>\nraw = <span class=\"nb\">bytes</span>.fromhex(<span class=\"s2\">\"4500002c1c4640004006b1e6c0a8010ac6336442\"</span> <span class=\"s2\">\"c3501600000003e80000000060027210e32c0000\"</span> <span class=\"s2\">\"020405b4\"</span>)\nver_ihl, _, total, _, frag, ttl, proto, _, s, d = struct.unpack(<span class=\"s2\">\"!BBHHHBBH4s4s\"</span>, raw[:<span class=\"mi\">20</span>])\nihl = (ver_ihl &amp; <span class=\"mi\">15</span>) * <span class=\"mi\">4</span>\nsp, dp, seq, ack, off, flags, win = struct.unpack(<span class=\"s2\">\"!HHIIBBH\"</span>, raw[ihl:ihl+<span class=\"mi\">16</span>])\nnames = [n <span class=\"k\">for</span> i, n <span class=\"ow\">in</span> <span class=\"nb\">enumerate</span>([<span class=\"s2\">\"FIN\"</span>,<span class=\"s2\">\"SYN\"</span>,<span class=\"s2\">\"RST\"</span>,<span class=\"s2\">\"PSH\"</span>,<span class=\"s2\">\"ACK\"</span>,<span class=\"s2\">\"URG\"</span>]) <span class=\"k\">if</span> flags &amp; (<span class=\"mi\">1</span> &lt;&lt; i)]\n<span class=\"nb\">print</span>(<span class=\"sa\">f</span><span class=\"s2\">\"IPv</span><span class=\"si\">{</span>ver_ihl&gt;&gt;<span class=\"mi\">4</span><span class=\"si\">}</span><span class=\"s2\"> ttl=</span><span class=\"si\">{</span>ttl<span class=\"si\">}</span><span class=\"s2\"> proto=</span><span class=\"si\">{</span>proto<span class=\"si\">}</span><span class=\"s2\"> len=</span><span class=\"si\">{</span>total<span class=\"si\">}</span><span class=\"s2\"> DF=</span><span class=\"si\">{</span><span class=\"nb\">bool</span>(frag &amp; <span class=\"mh\">0x4000</span>)<span class=\"si\">}</span><span class=\"s2\">\"</span>)\n<span class=\"nb\">print</span>(<span class=\"sa\">f</span><span class=\"s2\">\"</span><span class=\"si\">{</span>socket.inet_ntoa(s)<span class=\"si\">}</span><span class=\"s2\">:</span><span class=\"si\">{</span>sp<span class=\"si\">}</span><span class=\"s2\"> -&gt; </span><span class=\"si\">{</span>socket.inet_ntoa(d)<span class=\"si\">}</span><span class=\"s2\">:</span><span class=\"si\">{</span>dp<span class=\"si\">}</span><span class=\"s2\"> flags=</span><span class=\"si\">{</span><span class=\"s1\">'+'</span>.join(names)<span class=\"si\">}</span><span class=\"s2\"> seq=</span><span class=\"si\">{</span>seq<span class=\"si\">}</span><span class=\"s2\"> window=</span><span class=\"si\">{</span>win<span class=\"si\">}</span><span class=\"s2\">\"</span>)</code></pre><div class=\"out\"><b>Real output</b><pre tabindex=\"0\">IPv4 ttl=64 proto=6 len=44 DF=True\n192.168.1.10:50000 -&gt; 198.51.100.66:5632 flags=SYN seq=1000 window=29200</pre></div></figure>\n<p>A burst of SYNs with no completing ACKs suggests a flood or a scan; many RSTs suggest closed ports being probed; steady small connections to one unknown address at regular intervals suggest malware calling home.</p>\n<div class=\"scroll\"><table><thead><tr><th>Port that should rarely face the internet</th><th>Service</th></tr></thead><tbody><tr><td>22, 3389</td><td>SSH, remote desktop</td></tr><tr><td>23</td><td>Telnet: unencrypted, do not use</td></tr><tr><td>445</td><td>Windows file sharing</td></tr><tr><td>3306, 5432, 27017</td><td>databases</td></tr><tr><td>6379, 9200</td><td>Redis, Elasticsearch</td></tr></tbody></table></div>",
+"interview": [],
+"subs": [],
+"lists": []
+},
+{
+"id": "incident-response",
+"title": "Incident response",
+"html": "<figure class=\"fig k\"><ol class=\"chain\"><li>prepare</li><li>detect</li><li>contain</li><li>eradicate</li><li>recover</li><li>learn</li></ol><figcaption>The loop. Practise it before you need it.</figcaption></figure>\n<p>Decide in advance who is called, where logs are, how to isolate a host and how to restore. Write the timeline as you go. Reviews should be <b>blameless</b>: the goal is to fix the system.</p>",
+"interview": [],
+"subs": [],
+"lists": []
+},
+{
+"id": "checklist-for-a-small-web-application",
+"title": "Checklist for a small web application",
+"html": "<ul><li>Only ports 443 (and 80 for redirect) open to the world.</li><li>Database and cache reachable only from the application.</li><li>TLS with HSTS; certificates renewed automatically.</li><li>SSH keys only; administrative access restricted.</li><li>Updates applied; unused services removed.</li><li>Central logs, alerts on failed logins, backups tested by restoring.</li></ul>",
+"interview": [],
+"subs": [],
+"lists": []
+},
+{
+"id": "interview-questions-answered",
+"title": "Interview questions, answered",
+"html": "<h3 id=\"interview-questions-answered-difference-between-ids-and-firewall\">Difference between IDS and firewall?</h3>\n<p>A firewall enforces which traffic may pass; an IDS looks at traffic or logs for signs of attack and raises alerts.</p>\n<h3 id=\"interview-questions-answered-does-a-vpn-make-you-anonymous\">Does a VPN make you anonymous?</h3>\n<p>No. It moves trust from the local network to the VPN operator and the destination still sees what you log in as.</p>\n<h3 id=\"interview-questions-answered-a-server-is-making-odd-outbound-connections-what-now\">A server is making odd outbound connections. What now?</h3>\n<p>Isolate it from the network without wiping it, preserve logs and disk, find how access was gained, rotate every secret it held, rebuild from a known-good source, and write up what to change.</p>",
+"interview": [],
+"subs": [
+[
+"interview-questions-answered-difference-between-ids-and-firewall",
+"Difference between IDS and firewall?"
+],
+[
+"interview-questions-answered-does-a-vpn-make-you-anonymous",
+"Does a VPN make you anonymous?"
+],
+[
+"interview-questions-answered-a-server-is-making-odd-outbound-connections-what-now",
+"A server is making odd outbound connections. What now?"
+]
+],
+"lists": []
+},
+{
+"id": "worked-problems",
+"title": "Worked problems",
+"html": "<p><b>P1.</b> Rules “allow tcp any 22” placed after “deny any”: never matched. Order matters.</p>\n<p><b>P2.</b> A token bucket with rate 5, burst 10: in 10 s at most <span class=\"katex\"><span class=\"katex-mathml\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>10</mn><mo>+</mo><mn>5</mn><mo>×</mo><mn>10</mn><mo>=</mo><mn>60</mn></mrow><annotation encoding=\"application/x-tex\">10+5\\times10=60</annotation></semantics></math></span><span class=\"katex-html\" aria-hidden=\"true\"><span class=\"katex-base\"><span class=\"katex-strut\" style=\"height:0.7278em;vertical-align:-0.0833em;\"></span><span class=\"mord\">10</span><span class=\"mspace\" style=\"margin-right:0.2222em;\"></span><span class=\"mbin\">+</span><span class=\"mspace\" style=\"margin-right:0.2222em;\"></span></span><span class=\"katex-base\"><span class=\"katex-strut\" style=\"height:0.7278em;vertical-align:-0.0833em;\"></span><span class=\"mord\">5</span><span class=\"mspace\" style=\"margin-right:0.2222em;\"></span><span class=\"mbin\">×</span><span class=\"mspace\" style=\"margin-right:0.2222em;\"></span></span><span class=\"katex-base\"><span class=\"katex-strut\" style=\"height:0.6444em;\"></span><span class=\"mord\">10</span><span class=\"mspace\" style=\"margin-right:0.2778em;\"></span><span class=\"mrel\">=</span><span class=\"mspace\" style=\"margin-right:0.2778em;\"></span></span><span class=\"katex-base\"><span class=\"katex-strut\" style=\"height:0.6444em;\"></span><span class=\"mord\">60</span></span></span></span> requests; the run allowed 59.</p>\n<p><b>P3.</b> Amplification: 60-byte request, 3000-byte reply: factor 50.</p>",
+"interview": [],
+"subs": [],
+"lists": []
+},
+{
+"id": "one-page-rule-sheet",
+"title": "One-page rule sheet",
+"html": "<div class=\"scroll\"><table class=\"keyed\"><tbody><tr><th scope=\"row\">CIA</th><td>secret, unaltered, available.</td></tr><tr><th scope=\"row\">Surface</th><td>close what you do not need.</td></tr><tr><th scope=\"row\">Local network</th><td>ARP and DHCP trust everyone.</td></tr><tr><th scope=\"row\">DNS</th><td>DNSSEC; TLS still checks names.</td></tr><tr><th scope=\"row\">Firewall</th><td>first match, default deny, stateful.</td></tr><tr><th scope=\"row\">IDS / IPS</th><td>alert / block.</td></tr><tr><th scope=\"row\">VPN</th><td>protects the path only.</td></tr><tr><th scope=\"row\">DDoS</th><td>edge, state, application.</td></tr><tr><th scope=\"row\">Zero trust</th><td>verify every request.</td></tr><tr><th scope=\"row\">Test</th><td>only with authorisation.</td></tr></tbody></table></div>",
+"interview": [],
+"subs": [],
+"lists": []
+},
+{
+"id": "self-test",
+"title": "Self-test",
+"html": "<ol><li>What does ARP spoofing exploit?</li><li>Which control stops a rogue DHCP server?</li><li>Why does HSTS matter?</li><li>Stateful firewall: why are replies allowed?</li><li>Signature versus anomaly detection?</li><li>What is amplification?</li><li>Is NAT a security control?</li><li>What does mutual TLS add?</li><li>First step for a compromised server?</li><li>Name the STRIDE letter D.</li><li>What stops exact-domain email forgery?</li><li>IPsec tunnel versus transport mode?</li></ol>\n<h3 id=\"self-test-key\">Key</h3>\n<ol><li>ARP accepts unauthenticated claims.</li><li>DHCP snooping.</li><li>It stops fallback to plain HTTP.</li><li>The connection is remembered.</li><li>Known patterns versus unusual behaviour.</li><li>A small forged request causes a large reply to the victim.</li><li>Not a substitute for a firewall.</li><li>Client authentication by certificate.</li><li>Isolate it while preserving evidence.</li><li>Denial of service.</li><li>SPF, DKIM and DMARC together.</li><li>Whole packet wrapped, versus only the payload protected.</li></ol>",
+"interview": [],
+"subs": [
+[
+"self-test-key",
+"Key"
+]
+],
+"lists": [
+[
+"What does ARP spoofing exploit?",
+"Which control stops a rogue DHCP server?",
+"Why does HSTS matter?",
+"Stateful firewall: why are replies allowed?",
+"Signature versus anomaly detection?",
+"What is amplification?",
+"Is NAT a security control?",
+"What does mutual TLS add?",
+"First step for a compromised server?",
+"Name the STRIDE letter D.",
+"What stops exact-domain email forgery?",
+"IPsec tunnel versus transport mode?"
+],
+[
+"ARP accepts unauthenticated claims.",
+"DHCP snooping.",
+"It stops fallback to plain HTTP.",
+"The connection is remembered.",
+"Known patterns versus unusual behaviour.",
+"A small forged request causes a large reply to the victim.",
+"Not a substitute for a firewall.",
+"Client authentication by certificate.",
+"Isolate it while preserving evidence.",
+"Denial of service.",
+"SPF, DKIM and DMARC together.",
+"Whole packet wrapped, versus only the payload protected."
+]
+]
+},
+{
+"id": "mini-project",
+"title": "Mini project",
+"html": "<p><b>Threat-model LinkVault.</b> Draw its data flows, list threats with STRIDE, rank them, and choose controls.</p>\n<p><b>Stretch goals:</b> (1) write the firewall rules or security groups for it; (2) add login rate limiting and test it; (3) write an incident runbook for a leaked database password.</p>",
+"interview": [],
+"subs": [],
+"lists": []
+},
+{
+"id": "where-this-plugs-into-the-series",
+"title": "Where this plugs into the series",
+"html": "<div class=\"scroll\"><table><thead><tr><th>Idea here</th><th>Becomes</th><th>Volume</th></tr></thead><tbody><tr><td>Rate limiting</td><td>API design, system design</td><td>28, 37</td></tr><tr><td>Web application firewall</td><td>web security</td><td>34</td></tr><tr><td>Least privilege</td><td>IAM and containers</td><td>35</td></tr><tr><td>TLS, mutual TLS</td><td>service to service</td><td>36, 37</td></tr><tr><td>Logs and alerts</td><td>observability</td><td>31</td></tr></tbody></table></div>",
+"interview": [],
+"subs": [],
+"lists": []
+}
+]
+}

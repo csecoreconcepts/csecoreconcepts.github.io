@@ -1,0 +1,189 @@
+{
+"module": 28,
+"sections": [
+{
+"id": "how-to-use-this-module",
+"title": "How to use this module",
+"html": "<p>HTTP itself is <span class=\"see\">→ Module <a href=\"@@M15@@\">15</a></span>; the runtime and event loop are <span class=\"see\">→ Module <a href=\"@@M25@@\">25</a></span>. Login is <span class=\"see\">→ Module <a href=\"@@M29@@\">29</a></span>, storage <span class=\"see\">→ Module <a href=\"@@M30@@\">30</a></span>, failure handling <span class=\"see\">→ Module <a href=\"@@M31@@\">31</a></span>. Every program here ran on Node with Express 5.</p>\n<div class=\"scroll\"><table><thead><tr><th>You are asked...</th><th>Go to</th></tr></thead><tbody><tr><td>REST, methods, status codes</td><td>Designing the resources</td></tr><tr><td>what is middleware</td><td>Express</td></tr><tr><td>validation and errors</td><td>Errors</td></tr><tr><td>offset or cursor</td><td>Pagination</td></tr><tr><td>payment retried twice</td><td>Idempotency</td></tr><tr><td>GraphQL or gRPC</td><td>Other styles</td></tr></tbody></table></div>",
+"interview": [],
+"subs": [],
+"lists": []
+},
+{
+"id": "designing-the-resources",
+"title": "Designing the resources",
+"html": "<p>Name <b>nouns</b>, plural; let the HTTP method be the verb. <code>GET /users/7/links</code>, not <code>/getUserLinks</code>.</p>\n<div class=\"scroll\"><table><thead><tr><th>Method</th><th>Meaning</th><th>Safe</th><th>Idempotent</th></tr></thead><tbody><tr><td>GET</td><td>read</td><td>yes</td><td>yes</td></tr><tr><td>POST</td><td>create or act</td><td>no</td><td>no</td></tr><tr><td>PUT</td><td>replace</td><td>no</td><td>yes</td></tr><tr><td>PATCH</td><td>change part</td><td>no</td><td>not necessarily</td></tr><tr><td>DELETE</td><td>remove</td><td>no</td><td>yes</td></tr></tbody></table></div>\n<p><b>Idempotent</b> means doing it twice leaves the same state as once. The status may differ.</p>\n<div class=\"scroll\"><table><thead><tr><th>Code</th><th>Use when</th></tr></thead><tbody><tr><td>200, 201, 204</td><td>ok, created, done with no body</td></tr><tr><td>400</td><td>cannot parse the request</td></tr><tr><td>401, 403</td><td>who are you; you may not</td></tr><tr><td>404, 409</td><td>not found; conflicts with current state</td></tr><tr><td>422</td><td>parsed but invalid</td></tr><tr><td>429</td><td>too many requests</td></tr><tr><td>500, 502, 503, 504</td><td>my bug; bad upstream; unavailable; upstream too slow</td></tr></tbody></table></div>",
+"interview": [],
+"subs": [],
+"lists": []
+},
+{
+"id": "express",
+"title": "Express",
+"html": "<p>A request passes through a chain of <b>middleware</b>; each does a job and calls <code>next()</code>, or answers. An error handler takes four arguments.</p>\n<figure class=\"fig k\"><ol class=\"chain\"><li>body parser</li><li>logging</li><li>authentication</li><li>validation</li><li>handler</li><li>error handler</li></ol><figcaption>The order matters.</figcaption></figure>\n<figure class=\"code\" data-lang=\"javascript\"><figcaption><b>A small API, exercised by real requests</b><span>rest.js</span></figcaption><pre tabindex=\"0\"><code><span class=\"kd\">const</span> <span class=\"nx\">express</span> = <span class=\"nx\">require</span>(<span class=\"s1\">'express'</span>);\n<span class=\"kd\">const</span> <span class=\"nx\">app</span> = <span class=\"nx\">express</span>();\n<span class=\"nx\">app</span>.<span class=\"nx\">use</span>(<span class=\"nx\">express</span>.<span class=\"nx\">json</span>({<span class=\"nx\">limit</span>: <span class=\"s1\">'10kb'</span>}));\n<span class=\"kd\">const</span> <span class=\"nx\">links</span> = []; <span class=\"kd\">let</span> <span class=\"nx\">nextId</span> = <span class=\"mf\">1</span>;\n<span class=\"kd\">const</span> <span class=\"nx\">trace</span> = [];\n<span class=\"nx\">app</span>.<span class=\"nx\">use</span>((<span class=\"nx\">req</span>, <span class=\"nx\">res</span>, <span class=\"nx\">next</span>) =&gt; { <span class=\"nx\">trace</span>.<span class=\"nx\">push</span>(<span class=\"s1\">'log'</span>); <span class=\"nx\">next</span>(); });\n<span class=\"kd\">const</span> <span class=\"nx\">fail</span> = (<span class=\"nx\">status</span>, <span class=\"nx\">message</span>) =&gt; <span class=\"nb\">Object</span>.<span class=\"nx\">assign</span>(<span class=\"ow\">new</span> <span class=\"ne\">Error</span>(<span class=\"nx\">message</span>), {<span class=\"nx\">status</span>});\n<span class=\"kd\">function</span> <span class=\"nx\">validate</span>(<span class=\"nx\">req</span>, <span class=\"nx\">res</span>, <span class=\"nx\">next</span>) {\n  <span class=\"kd\">const</span> {<span class=\"nx\">url</span>} = <span class=\"nx\">req</span>.<span class=\"nx\">body</span> ?? {};\n  <span class=\"k\">if</span> (<span class=\"ow\">typeof</span> <span class=\"nx\">url</span> !== <span class=\"s1\">'string'</span> || !<span class=\"sr\">/^https?:\\/\\//</span>.<span class=\"nx\">test</span>(<span class=\"nx\">url</span>)) <span class=\"k\">return</span> <span class=\"nx\">next</span>(<span class=\"nx\">fail</span>(<span class=\"mf\">422</span>, <span class=\"s1\">'url must be http(s)'</span>));\n  <span class=\"nx\">next</span>();\n}\n<span class=\"nx\">app</span>.<span class=\"nx\">post</span>(<span class=\"s1\">'/links'</span>, <span class=\"nx\">validate</span>, (<span class=\"nx\">req</span>, <span class=\"nx\">res</span>) =&gt; {\n  <span class=\"kd\">const</span> <span class=\"nx\">link</span> = {<span class=\"nx\">id</span>: <span class=\"nx\">nextId</span>++, <span class=\"nx\">url</span>: <span class=\"nx\">req</span>.<span class=\"nx\">body</span>.<span class=\"nx\">url</span>};\n  <span class=\"nx\">links</span>.<span class=\"nx\">push</span>(<span class=\"nx\">link</span>);\n  <span class=\"nx\">res</span>.<span class=\"nx\">status</span>(<span class=\"mf\">201</span>).<span class=\"nx\">location</span>(<span class=\"s1\">'/links/'</span> + <span class=\"nx\">link</span>.<span class=\"nx\">id</span>).<span class=\"nx\">json</span>(<span class=\"nx\">link</span>);\n});\n<span class=\"nx\">app</span>.<span class=\"nx\">get</span>(<span class=\"s1\">'/links/:id'</span>, (<span class=\"nx\">req</span>, <span class=\"nx\">res</span>, <span class=\"nx\">next</span>) =&gt; {\n  <span class=\"kd\">const</span> <span class=\"nx\">link</span> = <span class=\"nx\">links</span>.<span class=\"nx\">find</span>(<span class=\"nx\">l</span> =&gt; <span class=\"nx\">l</span>.<span class=\"nx\">id</span> === <span class=\"nb\">Number</span>(<span class=\"nx\">req</span>.<span class=\"nx\">params</span>.<span class=\"nx\">id</span>));\n  <span class=\"nx\">link</span> ? <span class=\"nx\">res</span>.<span class=\"nx\">json</span>(<span class=\"nx\">link</span>) : <span class=\"nx\">next</span>(<span class=\"nx\">fail</span>(<span class=\"mf\">404</span>, <span class=\"s1\">'no such link'</span>));\n});\n<span class=\"nx\">app</span>.<span class=\"ow\">delete</span>(<span class=\"s1\">'/links/:id'</span>, (<span class=\"nx\">req</span>, <span class=\"nx\">res</span>) =&gt; {\n  <span class=\"kd\">const</span> <span class=\"nx\">i</span> = <span class=\"nx\">links</span>.<span class=\"nx\">findIndex</span>(<span class=\"nx\">l</span> =&gt; <span class=\"nx\">l</span>.<span class=\"nx\">id</span> === <span class=\"nb\">Number</span>(<span class=\"nx\">req</span>.<span class=\"nx\">params</span>.<span class=\"nx\">id</span>));\n  <span class=\"k\">if</span> (<span class=\"nx\">i</span> &gt;= <span class=\"mf\">0</span>) <span class=\"nx\">links</span>.<span class=\"nx\">splice</span>(<span class=\"nx\">i</span>, <span class=\"mf\">1</span>);\n  <span class=\"nx\">res</span>.<span class=\"nx\">status</span>(<span class=\"mf\">204</span>).<span class=\"nx\">end</span>();\n});\n<span class=\"nx\">app</span>.<span class=\"nx\">get</span>(<span class=\"s1\">'/boom'</span>, <span class=\"k\">async</span> () =&gt; { <span class=\"k\">throw</span> <span class=\"ow\">new</span> <span class=\"ne\">Error</span>(<span class=\"s1\">'database password is hunter2'</span>); });\n<span class=\"nx\">app</span>.<span class=\"nx\">use</span>((<span class=\"nx\">err</span>, <span class=\"nx\">req</span>, <span class=\"nx\">res</span>, <span class=\"nx\">next</span>) =&gt; {\n  <span class=\"kd\">const</span> <span class=\"nx\">status</span> = <span class=\"nx\">err</span>.<span class=\"nx\">status</span> ?? <span class=\"mf\">500</span>;\n  <span class=\"nx\">res</span>.<span class=\"nx\">status</span>(<span class=\"nx\">status</span>).<span class=\"nx\">json</span>({<span class=\"nx\">error</span>: <span class=\"nx\">status</span> === <span class=\"mf\">500</span> ? <span class=\"s1\">'internal error'</span> : <span class=\"nx\">err</span>.<span class=\"nx\">message</span>});\n});\n\n<span class=\"kd\">const</span> <span class=\"nx\">server</span> = <span class=\"nx\">app</span>.<span class=\"nx\">listen</span>(<span class=\"mf\">0</span>, <span class=\"k\">async</span> () =&gt; {\n  <span class=\"kd\">const</span> <span class=\"nx\">base</span> = <span class=\"s1\">'http://127.0.0.1:'</span> + <span class=\"nx\">server</span>.<span class=\"nx\">address</span>().<span class=\"nx\">port</span>;\n  <span class=\"kd\">const</span> <span class=\"nx\">call</span> = <span class=\"k\">async</span> (<span class=\"nx\">method</span>, <span class=\"nx\">path</span>, <span class=\"nx\">body</span>) =&gt; {\n    <span class=\"kd\">const</span> <span class=\"nx\">r</span> = <span class=\"k\">await</span> <span class=\"nx\">fetch</span>(<span class=\"nx\">base</span> + <span class=\"nx\">path</span>, {<span class=\"nx\">method</span>, <span class=\"nx\">body</span>,\n      <span class=\"nx\">headers</span>: <span class=\"nx\">body</span> ? {<span class=\"s1\">'content-type'</span>: <span class=\"s1\">'application/json'</span>} : {}});\n    <span class=\"kd\">const</span> <span class=\"nx\">t</span> = <span class=\"k\">await</span> <span class=\"nx\">r</span>.<span class=\"nx\">text</span>();\n    <span class=\"nx\">console</span>.<span class=\"nx\">log</span>(<span class=\"nx\">method</span>.<span class=\"nx\">padEnd</span>(<span class=\"mf\">6</span>), <span class=\"nx\">path</span>.<span class=\"nx\">padEnd</span>(<span class=\"mf\">9</span>), <span class=\"nx\">r</span>.<span class=\"nx\">status</span>, <span class=\"nx\">t</span>.<span class=\"nx\">startsWith</span>(<span class=\"s1\">'&lt;'</span>) ? <span class=\"s1\">'(html)'</span> : <span class=\"nx\">t</span>);\n  };\n  <span class=\"k\">await</span> <span class=\"nx\">call</span>(<span class=\"s1\">'POST'</span>, <span class=\"s1\">'/links'</span>, <span class=\"s1\">'{\"url\":\"https://example.com\"}'</span>);\n  <span class=\"k\">await</span> <span class=\"nx\">call</span>(<span class=\"s1\">'POST'</span>, <span class=\"s1\">'/links'</span>, <span class=\"s1\">'{\"url\":\"javascript:alert(1)\"}'</span>);\n  <span class=\"k\">await</span> <span class=\"nx\">call</span>(<span class=\"s1\">'POST'</span>, <span class=\"s1\">'/links'</span>, <span class=\"s1\">'{bad json'</span>);\n  <span class=\"k\">await</span> <span class=\"nx\">call</span>(<span class=\"s1\">'GET'</span>, <span class=\"s1\">'/links/1'</span>);\n  <span class=\"k\">await</span> <span class=\"nx\">call</span>(<span class=\"s1\">'DELETE'</span>, <span class=\"s1\">'/links/1'</span>);\n  <span class=\"k\">await</span> <span class=\"nx\">call</span>(<span class=\"s1\">'DELETE'</span>, <span class=\"s1\">'/links/1'</span>);\n  <span class=\"k\">await</span> <span class=\"nx\">call</span>(<span class=\"s1\">'GET'</span>, <span class=\"s1\">'/links/1'</span>);\n  <span class=\"k\">await</span> <span class=\"nx\">call</span>(<span class=\"s1\">'GET'</span>, <span class=\"s1\">'/boom'</span>);\n  <span class=\"nx\">server</span>.<span class=\"nx\">close</span>();\n});</code></pre><div class=\"out\"><b>Real output</b><pre tabindex=\"0\">POST   /links    201 {\"id\":1,\"url\":\"https://example.com\"}\nPOST   /links    422 {\"error\":\"url must be http(s)\"}\nPOST   /links    400 {\"error\":\"Expected property name or '}' in JSON at position 1 (line 1 column 2)\"}\nGET    /links/1  200 {\"id\":1,\"url\":\"https://example.com\"}\nDELETE /links/1  204 \nDELETE /links/1  204 \nGET    /links/1  404 {\"error\":\"no such link\"}\nGET    /boom     500 {\"error\":\"internal error\"}</pre></div></figure>\n<p>Note the second DELETE: still 204, same state. Note the malformed JSON reply: the parser’s own message reached the client. In production, send your own text.</p>\n<p>In Express 5, a rejected promise from an <code>async</code> handler reaches the error handler by itself; in Express 4 you must catch it and call <code>next</code>.</p>",
+"interview": [],
+"subs": [],
+"lists": []
+},
+{
+"id": "errors",
+"title": "Errors",
+"html": "<ul><li>Validate at the edge: type, length, range, format. Use a schema library (zod, Joi, ajv).</li><li>One error shape for the whole API, with a stable code; RFC 9457 “problem details” is a standard one.</li><li>Log the detail; return a safe message. The <code>/boom</code> route shows a secret staying on the server.</li><li>Limit body size; accept only the fields you expect, never the whole body into the database (mass assignment, <span class=\"see\">→ Module <a href=\"@@M34@@\">34</a></span>).</li></ul>\n<div class=\"box interview k\"><b>Say this in an interview</b><blockquote>Middleware is a pipeline of functions around the handler; cross-cutting work such as auth, logging and errors lives there.</blockquote><p class=\"next\"><b>Expect next:</b> What happens if next is never called? Where does an async error go?</p></div>",
+"interview": [
+[
+"Middleware is a pipeline of functions around the handler; cross-cutting work such as auth, logging and errors lives there.",
+"What happens if next is never called? Where does an async error go?"
+]
+],
+"subs": [],
+"lists": []
+},
+{
+"id": "pagination",
+"title": "Pagination",
+"html": "<figure class=\"code\" data-lang=\"python\" data-run><figcaption><b>A new post arrives between page one and page two</b><span>paging.py</span></figcaption><pre tabindex=\"0\"><code><span class=\"kn\">import</span> <span class=\"nn\">sqlite3</span>\ndb = sqlite3.connect(<span class=\"s2\">\":memory:\"</span>)\ndb.execute(<span class=\"s2\">\"create table p(id integer primary key, title text)\"</span>)\ndb.executemany(<span class=\"s2\">\"insert into p values(?,?)\"</span>, [(i, <span class=\"sa\">f</span><span class=\"s2\">\"post </span><span class=\"si\">{</span>i<span class=\"si\">}</span><span class=\"s2\">\"</span>) <span class=\"k\">for</span> i <span class=\"ow\">in</span> <span class=\"nb\">range</span>(<span class=\"mi\">1</span>, <span class=\"mi\">11</span>)])\n\n<span class=\"k\">def</span> <span class=\"nf\">offset_page</span>(n):\n    <span class=\"k\">return</span> [r[<span class=\"mi\">0</span>] <span class=\"k\">for</span> r <span class=\"ow\">in</span> db.execute(<span class=\"s2\">\"select id from p order by id desc limit 3 offset ?\"</span>, (n * <span class=\"mi\">3</span>,))]\n<span class=\"k\">def</span> <span class=\"nf\">cursor_page</span>(after):\n    <span class=\"k\">return</span> [r[<span class=\"mi\">0</span>] <span class=\"k\">for</span> r <span class=\"ow\">in</span> db.execute(<span class=\"s2\">\"select id from p where id &lt; ? order by id desc limit 3\"</span>, (after,))]\n\na = offset_page(<span class=\"mi\">0</span>); c = cursor_page(<span class=\"mi\">10</span>**<span class=\"mi\">9</span>)\n<span class=\"nb\">print</span>(<span class=\"s2\">\"first page        offset:\"</span>, a, <span class=\"s2\">\" cursor:\"</span>, c)\ndb.execute(<span class=\"s2\">\"insert into p values(11, 'new post')\"</span>)\n<span class=\"nb\">print</span>(<span class=\"s2\">\"after a new post  offset:\"</span>, offset_page(<span class=\"mi\">1</span>), <span class=\"s2\">\" cursor:\"</span>, cursor_page(c[-<span class=\"mi\">1</span>]))</code></pre><div class=\"out\"><b>Real output</b><pre tabindex=\"0\">first page        offset: [10, 9, 8]  cursor: [10, 9, 8]\nafter a new post  offset: [8, 7, 6]  cursor: [7, 6, 5]</pre></div></figure>\n<p>Offset paging repeated post 8 after the insert, and large offsets still read the skipped rows. <b>Cursor</b> (keyset) paging continues from the last item seen, using an index (<span class=\"see\">→ Module <a href=\"@@M19@@\">19</a></span>); it cannot jump to page 40.</p>\n<div class=\"box cricket k\"><b>Cricket</b><p>Offset is saying “show me from the fourth over”; if an over is added earlier you see a ball again. A cursor says “from the ball after this one”.</p></div>",
+"interview": [],
+"subs": [],
+"lists": []
+},
+{
+"id": "idempotency",
+"title": "Idempotency",
+"html": "<p>A client that times out does not know whether the server acted. It retries. For POSTs that matter, the client sends an <b>idempotency key</b>.</p>\n<figure class=\"code\" data-lang=\"javascript\"><figcaption><b>The same payment sent twice</b><span>idem.js</span></figcaption><pre tabindex=\"0\"><code><span class=\"kd\">const</span> <span class=\"nx\">store</span> = <span class=\"ow\">new</span> <span class=\"nb\">Map</span>();          <span class=\"c1\">// key -&gt; {fingerprint, response}</span>\n<span class=\"kd\">let</span> <span class=\"nx\">charges</span> = <span class=\"mf\">0</span>;\n<span class=\"kd\">function</span> <span class=\"nx\">pay</span>(<span class=\"nx\">key</span>, <span class=\"nx\">body</span>) {\n  <span class=\"kd\">const</span> <span class=\"nx\">print</span> = <span class=\"nb\">JSON</span>.<span class=\"nx\">stringify</span>(<span class=\"nx\">body</span>);\n  <span class=\"kd\">const</span> <span class=\"nx\">seen</span> = <span class=\"nx\">store</span>.<span class=\"nx\">get</span>(<span class=\"nx\">key</span>);\n  <span class=\"k\">if</span> (<span class=\"nx\">seen</span>) <span class=\"k\">return</span> <span class=\"nx\">seen</span>.<span class=\"nx\">print</span> === <span class=\"nx\">print</span> ? <span class=\"nx\">seen</span>.<span class=\"nx\">res</span> : {<span class=\"nx\">status</span>: <span class=\"mf\">422</span>, <span class=\"nx\">error</span>: <span class=\"s1\">'key reused'</span>};\n  <span class=\"kd\">const</span> <span class=\"nx\">res</span> = {<span class=\"nx\">status</span>: <span class=\"mf\">201</span>, <span class=\"nx\">chargeId</span>: ++<span class=\"nx\">charges</span>, <span class=\"nx\">amount</span>: <span class=\"nx\">body</span>.<span class=\"nx\">amount</span>};\n  <span class=\"nx\">store</span>.<span class=\"nx\">set</span>(<span class=\"nx\">key</span>, {<span class=\"nx\">print</span>, <span class=\"nx\">res</span>});\n  <span class=\"k\">return</span> <span class=\"nx\">res</span>;\n}\n<span class=\"nx\">console</span>.<span class=\"nx\">log</span>(<span class=\"s1\">'first  '</span>, <span class=\"nb\">JSON</span>.<span class=\"nx\">stringify</span>(<span class=\"nx\">pay</span>(<span class=\"s1\">'k1'</span>, {<span class=\"nx\">amount</span>: <span class=\"mf\">500</span>})));\n<span class=\"nx\">console</span>.<span class=\"nx\">log</span>(<span class=\"s1\">'retry  '</span>, <span class=\"nb\">JSON</span>.<span class=\"nx\">stringify</span>(<span class=\"nx\">pay</span>(<span class=\"s1\">'k1'</span>, {<span class=\"nx\">amount</span>: <span class=\"mf\">500</span>})));\n<span class=\"nx\">console</span>.<span class=\"nx\">log</span>(<span class=\"s1\">'changed'</span>, <span class=\"nb\">JSON</span>.<span class=\"nx\">stringify</span>(<span class=\"nx\">pay</span>(<span class=\"s1\">'k1'</span>, {<span class=\"nx\">amount</span>: <span class=\"mf\">900</span>})));\n<span class=\"nx\">console</span>.<span class=\"nx\">log</span>(<span class=\"s1\">'charges made:'</span>, <span class=\"nx\">charges</span>);</code></pre><div class=\"out\"><b>Real output</b><pre tabindex=\"0\">first   {\"status\":201,\"chargeId\":1,\"amount\":500}\nretry   {\"status\":201,\"chargeId\":1,\"amount\":500}\nchanged {\"status\":422,\"error\":\"key reused\"}\ncharges made: 1</pre></div></figure>\n<p>A real version stores the key in the database with a unique constraint, in the same transaction as the effect, so two concurrent retries cannot both succeed (<span class=\"see\">→ Module <a href=\"@@M18@@\">18</a></span>). A map in memory, as here, is lost on restart and races across servers.</p>",
+"interview": [],
+"subs": [],
+"lists": []
+},
+{
+"id": "versioning-and-change",
+"title": "Versioning and change",
+"html": "<p>Adding an optional field is safe; removing or renaming one breaks clients. Version in the path (<code>/v2/</code>) or a header, keep the old one running, announce an end date.</p>",
+"interview": [],
+"subs": [],
+"lists": []
+},
+{
+"id": "caching-and-concurrency",
+"title": "Caching and concurrency",
+"html": "<p><code>Cache-Control</code> sets freshness; an <code>ETag</code> lets a client ask “changed?” and get <code>304</code> (<span class=\"see\">→ Module <a href=\"@@M15@@\">15</a></span>). <code>If-Match</code> with the ETag on PUT refuses to overwrite someone else’s edit (<code>412</code>).</p>",
+"interview": [],
+"subs": [],
+"lists": []
+},
+{
+"id": "rate-limiting",
+"title": "Rate limiting",
+"html": "<div class=\"scroll\"><table><thead><tr><th>Algorithm</th><th>Idea</th></tr></thead><tbody><tr><td>fixed window</td><td>count per minute; bursts at the edge</td></tr><tr><td>sliding window</td><td>count over the last 60 seconds</td></tr><tr><td>token bucket</td><td>tokens refill; allows controlled bursts</td></tr></tbody></table></div>\n<p>Answer <code>429</code> with <code>Retry-After</code>. Across several servers, keep the counter in Redis (<span class=\"see\">→ Module <a href=\"@@M37@@\">37</a></span>).</p>",
+"interview": [],
+"subs": [],
+"lists": []
+},
+{
+"id": "other-styles",
+"title": "Other styles",
+"html": "<p><b>GraphQL:</b> one endpoint; the client names the fields it wants; a typed schema.</p>\n<figure class=\"code\" data-lang=\"javascript\"><figcaption><b>Resolvers run only for requested fields</b><span>gql.js</span></figcaption><pre tabindex=\"0\"><code><span class=\"kd\">const</span> {<span class=\"nx\">graphql</span>, <span class=\"nx\">buildSchema</span>} = <span class=\"nx\">require</span>(<span class=\"s1\">'graphql'</span>);\n<span class=\"kd\">const</span> <span class=\"nx\">schema</span> = <span class=\"nx\">buildSchema</span>(<span class=\"sb\">`</span>\n<span class=\"sb\">  type User { id: Int!, name: String! }</span>\n<span class=\"sb\">  type Link { url: String!, owner: User! }</span>\n<span class=\"sb\">  type Query { links: [Link!]! }`</span>);\n<span class=\"kd\">let</span> <span class=\"nx\">lookups</span> = <span class=\"mf\">0</span>;\n<span class=\"kd\">const</span> <span class=\"nx\">users</span> = {<span class=\"mf\">1</span>: {<span class=\"nx\">id</span>: <span class=\"mf\">1</span>, <span class=\"nx\">name</span>: <span class=\"s1\">'Asha'</span>}, <span class=\"mf\">2</span>: {<span class=\"nx\">id</span>: <span class=\"mf\">2</span>, <span class=\"nx\">name</span>: <span class=\"s1\">'Ravi'</span>}};\n<span class=\"kd\">const</span> <span class=\"nx\">load</span> = <span class=\"nx\">id</span> =&gt; { <span class=\"nx\">lookups</span>++; <span class=\"k\">return</span> <span class=\"nx\">users</span>[<span class=\"nx\">id</span>]; };\n<span class=\"kd\">const</span> <span class=\"nx\">links</span> = [<span class=\"mf\">1</span>, <span class=\"mf\">2</span>, <span class=\"mf\">1</span>, <span class=\"mf\">1</span>].<span class=\"nx\">map</span>((<span class=\"nx\">uid</span>, <span class=\"nx\">i</span>) =&gt; ({<span class=\"nx\">url</span>: <span class=\"s1\">'/l'</span> + <span class=\"nx\">i</span>, <span class=\"nx\">owner</span>: () =&gt; <span class=\"nx\">load</span>(<span class=\"nx\">uid</span>)}));\n(<span class=\"k\">async</span> () =&gt; {\n  <span class=\"kd\">let</span> <span class=\"nx\">r</span> = <span class=\"k\">await</span> <span class=\"nx\">graphql</span>({<span class=\"nx\">schema</span>, <span class=\"nx\">source</span>: <span class=\"s1\">'{ links { url } }'</span>, <span class=\"nx\">rootValue</span>: {<span class=\"nx\">links</span>}});\n  <span class=\"nx\">console</span>.<span class=\"nx\">log</span>(<span class=\"nb\">JSON</span>.<span class=\"nx\">stringify</span>(<span class=\"nx\">r</span>.<span class=\"nx\">data</span>), <span class=\"s1\">'user lookups:'</span>, <span class=\"nx\">lookups</span>);\n  <span class=\"nx\">r</span> = <span class=\"k\">await</span> <span class=\"nx\">graphql</span>({<span class=\"nx\">schema</span>, <span class=\"nx\">source</span>: <span class=\"s1\">'{ links { owner { name } } }'</span>, <span class=\"nx\">rootValue</span>: {<span class=\"nx\">links</span>}});\n  <span class=\"nx\">console</span>.<span class=\"nx\">log</span>(<span class=\"s1\">'asking for owner: lookups ='</span>, <span class=\"nx\">lookups</span>, <span class=\"s1\">'(the N+1 problem)'</span>);\n  <span class=\"nx\">r</span> = <span class=\"k\">await</span> <span class=\"nx\">graphql</span>({<span class=\"nx\">schema</span>, <span class=\"nx\">source</span>: <span class=\"s1\">'{ links { secret } }'</span>, <span class=\"nx\">rootValue</span>: {<span class=\"nx\">links</span>}});\n  <span class=\"nx\">console</span>.<span class=\"nx\">log</span>(<span class=\"nx\">r</span>.<span class=\"nx\">errors</span>[<span class=\"mf\">0</span>].<span class=\"nx\">message</span>);\n})();</code></pre><div class=\"out\"><b>Real output</b><pre tabindex=\"0\">{\"links\":[{\"url\":\"/l0\"},{\"url\":\"/l1\"},{\"url\":\"/l2\"},{\"url\":\"/l3\"}]} user lookups: 0\nasking for owner: lookups = 4 (the N+1 problem)\nCannot query field \"secret\" on type \"Link\".</pre></div></figure>\n<p>Each owner was looked up separately: the <b>N+1 problem</b>, solved by batching (DataLoader). GraphQL also needs limits on query depth and cost, and HTTP caching is harder.</p>\n<p><b>gRPC:</b> calls a function on another machine; messages in Protocol Buffers over HTTP/2; streaming both ways.</p>\n<figure class=\"code\" data-lang=\"javascript\"><figcaption><b>A real call over localhost</b><span>grpcdemo.js</span></figcaption><pre tabindex=\"0\"><code><span class=\"kd\">const</span> <span class=\"nx\">fs</span> = <span class=\"nx\">require</span>(<span class=\"s1\">'fs'</span>);\n<span class=\"kd\">const</span> <span class=\"nx\">nm</span> = <span class=\"s1\">''</span>;\n<span class=\"kd\">const</span> <span class=\"nx\">grpc</span> = <span class=\"nx\">require</span>(<span class=\"nx\">nm</span> + <span class=\"s1\">'@grpc/grpc-js'</span>);\n<span class=\"kd\">const</span> <span class=\"nx\">loader</span> = <span class=\"nx\">require</span>(<span class=\"nx\">nm</span> + <span class=\"s1\">'@grpc/proto-loader'</span>);\n<span class=\"nx\">fs</span>.<span class=\"nx\">writeFileSync</span>(<span class=\"s1\">'/tmp/math.proto'</span>, <span class=\"sb\">`syntax = \"proto3\";</span>\n<span class=\"sb\">service Math { rpc Square (Num) returns (Num); }</span>\n<span class=\"sb\">message Num { int32 value = 1; }`</span>);\n<span class=\"kd\">const</span> {<span class=\"nb\">Math</span>: <span class=\"nx\">MathSvc</span>} = <span class=\"nx\">grpc</span>.<span class=\"nx\">loadPackageDefinition</span>(<span class=\"nx\">loader</span>.<span class=\"nx\">loadSync</span>(<span class=\"s1\">'/tmp/math.proto'</span>));\n<span class=\"kd\">const</span> <span class=\"nx\">server</span> = <span class=\"ow\">new</span> <span class=\"nx\">grpc</span>.<span class=\"nx\">Server</span>();\n<span class=\"nx\">server</span>.<span class=\"nx\">addService</span>(<span class=\"nx\">MathSvc</span>.<span class=\"nx\">service</span>, {\n  <span class=\"nx\">Square</span>: (<span class=\"nx\">call</span>, <span class=\"nx\">done</span>) =&gt; <span class=\"nx\">done</span>(<span class=\"kc\">null</span>, {<span class=\"nx\">value</span>: <span class=\"nx\">call</span>.<span class=\"nx\">request</span>.<span class=\"nx\">value</span> ** <span class=\"mf\">2</span>})});\n<span class=\"nx\">server</span>.<span class=\"nx\">bindAsync</span>(<span class=\"s1\">'127.0.0.1:0'</span>, <span class=\"nx\">grpc</span>.<span class=\"nx\">ServerCredentials</span>.<span class=\"nx\">createInsecure</span>(), (<span class=\"nx\">e</span>, <span class=\"nx\">port</span>) =&gt; {\n  <span class=\"kd\">const</span> <span class=\"nx\">client</span> = <span class=\"ow\">new</span> <span class=\"nx\">MathSvc</span>(<span class=\"s1\">'127.0.0.1:'</span> + <span class=\"nx\">port</span>, <span class=\"nx\">grpc</span>.<span class=\"nx\">credentials</span>.<span class=\"nx\">createInsecure</span>());\n  <span class=\"nx\">client</span>.<span class=\"nx\">Square</span>({<span class=\"nx\">value</span>: <span class=\"mf\">12</span>}, (<span class=\"nx\">err</span>, <span class=\"nx\">out</span>) =&gt; {\n    <span class=\"nx\">console</span>.<span class=\"nx\">log</span>(<span class=\"s1\">'Square(12) ='</span>, <span class=\"nx\">out</span>.<span class=\"nx\">value</span>);\n    <span class=\"nx\">console</span>.<span class=\"nx\">log</span>(<span class=\"s1\">'{value:12} as protobuf:'</span>, <span class=\"nx\">MathSvc</span>.<span class=\"nx\">service</span>.<span class=\"nx\">Square</span>.<span class=\"nx\">requestSerialize</span>({<span class=\"nx\">value</span>: <span class=\"mf\">12</span>}).<span class=\"nx\">length</span>,\n      <span class=\"s1\">'bytes; as JSON:'</span>, <span class=\"nb\">JSON</span>.<span class=\"nx\">stringify</span>({<span class=\"nx\">value</span>: <span class=\"mf\">12</span>}).<span class=\"nx\">length</span>, <span class=\"s1\">'bytes'</span>);\n    <span class=\"nx\">client</span>.<span class=\"nx\">close</span>(); <span class=\"nx\">server</span>.<span class=\"nx\">forceShutdown</span>();\n  });\n});</code></pre><div class=\"out\"><b>Real output</b><pre tabindex=\"0\">Square(12) = 144\n{value:12} as protobuf: 2 bytes; as JSON: 12 bytes</pre></div></figure>\n<div class=\"scroll\"><table><thead><tr><th></th><th>REST</th><th>GraphQL</th><th>gRPC</th></tr></thead><tbody><tr><td>good for</td><td>public APIs</td><td>varied clients, nested data</td><td>service to service</td></tr><tr><td>format</td><td>usually JSON</td><td>JSON</td><td>protobuf</td></tr><tr><td>caching</td><td>easy</td><td>harder</td><td>rare</td></tr><tr><td>browser</td><td>native</td><td>native</td><td>needs a proxy</td></tr></tbody></table></div>\n<p><b>Webhooks</b> reverse the direction: the server calls you. Verify the signature, answer quickly, and expect duplicates.</p>",
+"interview": [],
+"subs": [],
+"lists": []
+},
+{
+"id": "documentation-and-testing",
+"title": "Documentation and testing",
+"html": "<p>Describe REST APIs with <b>OpenAPI</b>; generate docs and clients from it. Test through HTTP with the database in a known state (<span class=\"see\">→ Module <a href=\"@@M31@@\">31</a></span>).</p>\n<div class=\"weapon k\"><h4>When to use it: REST resource design</h4><dl><div class=\"w0\"><dt>Use when</dt><dd>public or CRUD-like API</dd></div><div class=\"w1\"><dt>Skip when</dt><dd>tight internal streaming</dd></div><div class=\"w2\"><dt>Breaks when</dt><dd>verbs in paths, 200 for errors</dd></div><div class=\"w3\"><dt>Never forget</dt><dd>retries happen</dd></div><div class=\"w4\"><dt>Related</dt><dd>Modules <a href=\"@@M15@@\">15</a>, <a href=\"@@M31@@\">31</a>, <a href=\"@@M34@@\">34</a></dd></div></dl></div>",
+"interview": [],
+"subs": [],
+"lists": []
+},
+{
+"id": "interview-questions-answered",
+"title": "Interview questions, answered",
+"html": "<h3 id=\"interview-questions-answered-put-versus-patch\">PUT versus PATCH?</h3>\n<p>PUT sends the whole new representation; PATCH sends changes.</p>\n<h3 id=\"interview-questions-answered-401-versus-403\">401 versus 403?</h3>\n<p>401: not authenticated. 403: authenticated but not allowed.</p>\n<h3 id=\"interview-questions-answered-why-can-post-be-dangerous-to-retry\">Why can POST be dangerous to retry?</h3>\n<p>It may create a second resource or charge; use an idempotency key.</p>",
+"interview": [],
+"subs": [
+[
+"interview-questions-answered-put-versus-patch",
+"PUT versus PATCH?"
+],
+[
+"interview-questions-answered-401-versus-403",
+"401 versus 403?"
+],
+[
+"interview-questions-answered-why-can-post-be-dangerous-to-retry",
+"Why can POST be dangerous to retry?"
+]
+],
+"lists": []
+},
+{
+"id": "worked-problems",
+"title": "Worked problems",
+"html": "<p><b>P1. Design “like a post”.</b> <code>PUT /posts/9/likes/me</code> and <code>DELETE</code> on the same: both idempotent, and a unique (post, user) key.</p>\n<p><b>P2. A report takes two minutes.</b> <code>POST /reports</code> returns <code>202</code> with a status URL; a worker does it (<span class=\"see\">→ Module <a href=\"@@M31@@\">31</a></span>).</p>\n<p><b>P3. 10 requests per second, bursts of 20.</b> Token bucket: capacity 20, refill 10 per second.</p>",
+"interview": [],
+"subs": [],
+"lists": []
+},
+{
+"id": "one-page-rule-sheet",
+"title": "One-page rule sheet",
+"html": "<div class=\"scroll\"><table class=\"keyed\"><tbody><tr><th scope=\"row\">Nouns</th><td>the method is the verb.</td></tr><tr><th scope=\"row\">Status</th><td>tell the truth.</td></tr><tr><th scope=\"row\">Validate</th><td>at the edge, allow-list.</td></tr><tr><th scope=\"row\">Errors</th><td>one shape, no internals.</td></tr><tr><th scope=\"row\">Cursor</th><td>for growing lists.</td></tr><tr><th scope=\"row\">Idempotency key</th><td>for POSTs that matter.</td></tr><tr><th scope=\"row\">Change</th><td>add, do not remove.</td></tr><tr><th scope=\"row\">429</th><td>with Retry-After.</td></tr><tr><th scope=\"row\">GraphQL</th><td>watch N+1.</td></tr><tr><th scope=\"row\">gRPC</th><td>inside the system.</td></tr></tbody></table></div>",
+"interview": [],
+"subs": [],
+"lists": []
+},
+{
+"id": "self-test",
+"title": "Self-test",
+"html": "<ol><li>Is DELETE idempotent?</li><li>Code for a new resource?</li><li>What does an Express error handler look like?</li><li>Why did offset paging repeat an item?</li><li>What must accompany an idempotency key?</li><li>What is N+1?</li><li>Code for too many requests?</li><li>What does gRPC send?</li><li>What is ETag for?</li><li>Status for accepted, not yet done?</li></ol>\n<h3 id=\"self-test-key\">Key</h3>\n<ol><li>Yes.</li><li>201, with Location.</li><li>Four arguments, err first.</li><li>An insert shifted positions.</li><li>The same request body; reject a mismatch.</li><li>One query for a list, then one per item.</li><li>429.</li><li>Protocol Buffers over HTTP/2.</li><li>Revalidation and safe updates.</li><li>202.</li></ol>",
+"interview": [],
+"subs": [
+[
+"self-test-key",
+"Key"
+]
+],
+"lists": [
+[
+"Is DELETE idempotent?",
+"Code for a new resource?",
+"What does an Express error handler look like?",
+"Why did offset paging repeat an item?",
+"What must accompany an idempotency key?",
+"What is N+1?",
+"Code for too many requests?",
+"What does gRPC send?",
+"What is ETag for?",
+"Status for accepted, not yet done?"
+],
+[
+"Yes.",
+"201, with Location.",
+"Four arguments, err first.",
+"An insert shifted positions.",
+"The same request body; reject a mismatch.",
+"One query for a list, then one per item.",
+"429.",
+"Protocol Buffers over HTTP/2.",
+"Revalidation and safe updates.",
+"202."
+]
+]
+},
+{
+"id": "mini-project",
+"title": "Mini project",
+"html": "<p>Build the <b>LinkVault API</b>: create, list with cursor, update, delete, tags.</p>\n<p><b>Stretch goals:</b> (1) schema validation; (2) rate limit; (3) OpenAPI file; (4) idempotency keys stored in PostgreSQL.</p>",
+"interview": [],
+"subs": [],
+"lists": []
+},
+{
+"id": "where-this-plugs-into-the-series",
+"title": "Where this plugs into the series",
+"html": "<div class=\"scroll\"><table><thead><tr><th>Idea here</th><th>Becomes</th><th>Volume</th></tr></thead><tbody><tr><td>Identity on requests</td><td>authentication</td><td>29</td></tr><tr><td>Stored data</td><td>databases in practice</td><td>30</td></tr><tr><td>Retries, queues</td><td>reliability</td><td>31</td></tr><tr><td>Rate limits, gateway</td><td>system design</td><td>37</td></tr></tbody></table></div>",
+"interview": [],
+"subs": [],
+"lists": []
+}
+]
+}

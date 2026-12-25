@@ -1,0 +1,152 @@
+{
+"module": 32,
+"sections": [
+{
+"id": "how-to-use-this-module",
+"title": "How to use this module",
+"html": "<p>Processes and containers build on <span class=\"see\">→ Module <a href=\"@@M7@@\">7</a></span> and <span class=\"see\">→ Module <a href=\"@@M9@@\">9</a></span>, Git on <span class=\"see\">→ Module <a href=\"@@M26@@\">26</a></span>, the app on <span class=\"see\">→ Module <a href=\"@@M28@@\">28</a></span> to <span class=\"see\">→ Module <a href=\"@@M31@@\">31</a></span>. The Docker example built and ran a real image offline. <b>CI, Kubernetes, cloud services, Render and Vercel were not run</b>: they are described from their documented behaviour and change often.</p>\n<div class=\"scroll\"><table><thead><tr><th>You are asked...</th><th>Go to</th></tr></thead><tbody><tr><td>what is a container</td><td>Containers</td></tr><tr><td>write a Dockerfile</td><td>Writing Dockerfiles</td></tr><tr><td>CI/CD</td><td>Pipelines</td></tr><tr><td>env vars and secrets</td><td>Configuration</td></tr><tr><td>cloud models</td><td>Cloud basics</td></tr><tr><td>bad release</td><td>Releases and rollback</td></tr></tbody></table></div>",
+"interview": [],
+"subs": [],
+"lists": []
+},
+{
+"id": "containers",
+"title": "Containers",
+"html": "<p>A <b>container</b> is a normal process with its own view of the system (<b>namespaces</b>) and limits (<b>cgroups</b>), sharing the host kernel. A virtual machine has its own kernel. An <b>image</b> is a stack of read-only layers; a container adds a writable layer that is discarded with it.</p>\n<figure class=\"code\" data-lang=\"bash\"><figcaption><b>A one-layer image built from an empty base, run and stopped</b><span>docker.sh</span></figcaption><pre tabindex=\"0\"><code><span class=\"nv\">W</span>=<span class=\"k\">$(</span>mktemp -d<span class=\"k\">)</span> &amp;&amp; <span class=\"nb\">cd</span> <span class=\"s2\">\"</span><span class=\"nv\">$W</span><span class=\"s2\">\"</span>\ncat &gt; app.c <span class=\"s\">&lt;&lt;'C'</span>\n<span class=\"s\">#include &lt;signal.h&gt;</span>\n<span class=\"s\">#include &lt;stdio.h&gt;</span>\n<span class=\"s\">#include &lt;stdlib.h&gt;</span>\n<span class=\"s\">#include &lt;unistd.h&gt;</span>\n<span class=\"s\">static void bye(int s){ (void)s; write(1,\"SIGTERM: draining, exit\\n\",24); _exit(0); }</span>\n<span class=\"s\">int main(void){</span>\n<span class=\"s\">  signal(SIGTERM, bye);</span>\n<span class=\"s\">  printf(\"pid %d, mode=%s\\n\", getpid(), getenv(\"MODE\")); fflush(stdout);</span>\n<span class=\"s\">  for(;;) pause();</span>\n<span class=\"s\">}</span>\n<span class=\"s\">C</span>\ngcc -static -Os -w -o app app.c\n<span class=\"nb\">printf</span> <span class=\"s1\">'FROM scratch\\nCOPY app /app\\nENV MODE=production\\nUSER 1000\\nENTRYPOINT [\"/app\"]\\n'</span> &gt; Dockerfile\ndocker build -q -t demo:1 . &gt;/dev/null &amp;&amp; <span class=\"nb\">echo</span> <span class=\"s2\">\"built demo:1\"</span>\ndocker image inspect demo:1 --format <span class=\"s1\">'layers: {{len .RootFS.Layers}}  user: {{.Config.User}}'</span>\ndocker run -d --name d1 --network none demo:1 &gt;/dev/null; sleep <span class=\"m\">1</span>; docker logs d1\ndocker stop d1 &gt;/dev/null; docker logs d1 | tail -1\ndocker inspect d1 --format <span class=\"s1\">'exit code: {{.State.ExitCode}}'</span>\ndocker rm d1 &gt;/dev/null\ndocker run -d --name d2 --network none -e <span class=\"nv\">MODE</span>=staging demo:1 &gt;/dev/null; sleep <span class=\"m\">1</span>; docker logs d2\ndocker rm -f d2 &gt;/dev/null\ndocker build --progress=plain -t demo:1 . <span class=\"m\">2</span>&gt;&amp;<span class=\"m\">1</span> | grep -c CACHED | sed <span class=\"s1\">'s/^/cached steps on rebuild: /'</span>\ndocker rmi demo:1 &gt;/dev/null; rm -rf <span class=\"s2\">\"</span><span class=\"nv\">$W</span><span class=\"s2\">\"</span></code></pre><div class=\"out\"><b>Real output</b><pre tabindex=\"0\">built demo:1\nlayers: 1  user: 1000\npid 1, mode=production\nSIGTERM: draining, exit\nexit code: 0\npid 1, mode=staging\ncached steps on rebuild: 1</pre></div></figure>\n<p>The process was <b>PID 1</b> and handled SIGTERM to exit cleanly. PID 1 gets no default action for SIGTERM, so a program without a handler would be killed only after the stop timeout.</p>",
+"interview": [],
+"subs": [],
+"lists": []
+},
+{
+"id": "writing-dockerfiles",
+"title": "Writing Dockerfiles",
+"html": "<figure class=\"code\" data-lang=\"\"><figcaption><b>Text</b><span></span></figcaption><pre tabindex=\"0\"><code>FROM node:22-slim\nWORKDIR /app\nCOPY package*.json ./\nRUN npm ci --omit=dev          # cached until the lock file changes\nCOPY . .\nUSER node\nEXPOSE 3000\nCMD [\"node\", \"server.js\"]</code></pre></figure>\n<p>(Illustrative: the base image could not be downloaded here.)</p>\n<ul><li>Copy dependency files first so installs stay cached.</li><li>Use <code>.dockerignore</code>; never bake secrets into layers, since deleting later does not remove them.</li><li>Use a small base, multi-stage builds, a non-root user, pinned versions.</li><li>Data belongs in volumes or a database, not the container.</li></ul>\n<p><b>Compose</b> starts several services (app, database, Redis) with one file for development. <b>Kubernetes</b> runs containers across machines: <em>Deployment</em> keeps replicas, <em>Service</em> gives a stable address, probes restart or remove unhealthy pods. Learn it when you need it.</p>\n<div class=\"box cricket k\"><b>Cricket</b><p>An image is the team sheet; a container is one match played from it. Lose the match and the sheet is unchanged.</p></div>",
+"interview": [],
+"subs": [],
+"lists": []
+},
+{
+"id": "pipelines",
+"title": "Pipelines",
+"html": "<figure class=\"fig k\"><ol class=\"chain\"><li>push</li><li>install</li><li>lint and test</li><li>build image once</li><li>deploy to staging</li><li>checks</li><li>production</li></ol><figcaption>Build once, promote the same artifact.</figcaption></figure>\n<p><b>CI</b> tests every change; <b>continuous delivery</b> keeps it releasable; <b>continuous deployment</b> releases it automatically.</p>\n<figure class=\"code\" data-lang=\"\"><figcaption><b>Text</b><span></span></figcaption><pre tabindex=\"0\"><code>on: [push]\njobs:\n  test:\n    runs-on: ubuntu-latest\n    steps:\n      - uses: actions/checkout@v4\n      - uses: actions/setup-node@v4\n        with: {node-version: 22}\n      - run: npm ci\n      - run: npm test</code></pre></figure>\n<p>Give pipelines the least permissions; pin third-party actions; keep secrets in the platform’s secret store.</p>",
+"interview": [],
+"subs": [],
+"lists": []
+},
+{
+"id": "configuration",
+"title": "Configuration",
+"html": "<p>Same build everywhere; differences come from the environment. Fail at start if something is missing.</p>\n<figure class=\"code\" data-lang=\"python\" data-run><figcaption><b>Refuse to start with missing settings</b><span>config.py</span></figcaption><pre tabindex=\"0\"><code><span class=\"kn\">import</span> <span class=\"nn\">os</span>\n<span class=\"k\">def</span> <span class=\"nf\">load</span>(env):\n    missing = [k <span class=\"k\">for</span> k <span class=\"ow\">in</span> (<span class=\"s2\">\"DATABASE_URL\"</span>, <span class=\"s2\">\"SESSION_SECRET\"</span>) <span class=\"k\">if</span> <span class=\"ow\">not</span> env.get(k)]\n    <span class=\"k\">if</span> missing: <span class=\"k\">raise</span> <span class=\"ne\">SystemExit</span>(<span class=\"s2\">\"refusing to start, missing: \"</span> + <span class=\"s2\">\", \"</span>.join(missing))\n    <span class=\"k\">return</span> {<span class=\"s2\">\"port\"</span>: <span class=\"nb\">int</span>(env.get(<span class=\"s2\">\"PORT\"</span>, <span class=\"s2\">\"3000\"</span>))}\n<span class=\"k\">for</span> env <span class=\"ow\">in</span> ({<span class=\"s2\">\"DATABASE_URL\"</span>: <span class=\"s2\">\"x\"</span>}, {<span class=\"s2\">\"DATABASE_URL\"</span>: <span class=\"s2\">\"x\"</span>, <span class=\"s2\">\"SESSION_SECRET\"</span>: <span class=\"s2\">\"y\"</span>, <span class=\"s2\">\"PORT\"</span>: <span class=\"s2\">\"8080\"</span>}):\n    <span class=\"k\">try</span>: <span class=\"nb\">print</span>(<span class=\"s2\">\"started\"</span>, load(env))\n    <span class=\"k\">except</span> <span class=\"ne\">SystemExit</span> <span class=\"k\">as</span> e: <span class=\"nb\">print</span>(e)</code></pre><div class=\"out\"><b>Real output</b><pre tabindex=\"0\">refusing to start, missing: SESSION_SECRET\nstarted {'port': 8080}</pre></div></figure>\n<p>Secrets never go in Git. If one leaks, <b>rotate it</b>: removing the commit is not enough. Front-end variables are public, because they are shipped to the browser.</p>",
+"interview": [],
+"subs": [],
+"lists": []
+},
+{
+"id": "cloud-basics",
+"title": "Cloud basics",
+"html": "<div class=\"scroll\"><table><thead><tr><th>Model</th><th>You manage</th><th>Example</th></tr></thead><tbody><tr><td>virtual machine (IaaS)</td><td>OS upwards</td><td>EC2, Compute Engine</td></tr><tr><td>container service</td><td>the image</td><td>Cloud Run, ECS</td></tr><tr><td>platform (PaaS)</td><td>the code</td><td>Render</td></tr><tr><td>functions (serverless)</td><td>a function</td><td>Lambda</td></tr><tr><td>static and edge hosting</td><td>files and front-end functions</td><td>Vercel, Netlify</td></tr></tbody></table></div>\n<div class=\"scroll\"><table><thead><tr><th>Need</th><th>Service type</th></tr></thead><tbody><tr><td>files</td><td>object storage</td></tr><tr><td>database</td><td>managed database</td></tr><tr><td>names, TLS, caching</td><td>DNS, load balancer, CDN</td></tr><tr><td>permissions</td><td>IAM roles (<span class=\"see\">→ Module <a href=\"@@M35@@\">35</a></span>)</td></tr></tbody></table></div>\n<p>Regions contain availability zones; spread across zones to survive one failing. Watch costs: set a budget alert.</p>\n<p><b>Render</b> suits a long-running Node API with a managed database; <b>Vercel</b> suits a React or Next.js front end with short functions. Free tiers may sleep when idle (cold start); check current terms.</p>\n<p><b>Infrastructure as code</b> (Terraform) records servers in files, reviewed like code.</p>",
+"interview": [],
+"subs": [],
+"lists": []
+},
+{
+"id": "releases-and-rollback",
+"title": "Releases and rollback",
+"html": "<div class=\"scroll\"><table><thead><tr><th>Strategy</th><th>How</th><th>Trade</th></tr></thead><tbody><tr><td>rolling</td><td>replace instances gradually</td><td>two versions live</td></tr><tr><td>blue-green</td><td>switch all traffic between two sets</td><td>double capacity</td></tr><tr><td>canary</td><td>a small share first, watch, widen</td><td>needs good metrics</td></tr><tr><td>feature flag</td><td>code shipped, switched off</td><td>flags to clean up</td></tr></tbody></table></div>\n<figure class=\"code\" data-lang=\"bash\"><figcaption><b>Versioned releases and an automatic rollback, on a model</b><span>release.sh</span></figcaption><pre tabindex=\"0\"><code><span class=\"nv\">W</span>=<span class=\"k\">$(</span>mktemp -d<span class=\"k\">)</span> &amp;&amp; <span class=\"nb\">cd</span> <span class=\"s2\">\"</span><span class=\"nv\">$W</span><span class=\"s2\">\"</span>\nmkdir releases; <span class=\"k\">for</span> v <span class=\"k\">in</span> v1 v2; <span class=\"k\">do</span> mkdir releases/<span class=\"nv\">$v</span>; <span class=\"nb\">echo</span> <span class=\"s2\">\"app </span><span class=\"nv\">$v</span><span class=\"s2\">\"</span> &gt; releases/<span class=\"nv\">$v</span>/index; <span class=\"k\">done</span>\nln -sfn releases/v1 current; <span class=\"nb\">echo</span> <span class=\"s2\">\"live: </span><span class=\"k\">$(</span>cat current/index<span class=\"k\">)</span><span class=\"s2\">\"</span>\nln -sfn releases/v2 current; <span class=\"nb\">echo</span> <span class=\"s2\">\"deploy: </span><span class=\"k\">$(</span>cat current/index<span class=\"k\">)</span><span class=\"s2\">\"</span>\nhealth() { grep -q <span class=\"s2\">\"v1\"</span> current/index; }        <span class=\"c1\"># pretend v2 fails its check</span>\n<span class=\"k\">if</span> ! health; <span class=\"k\">then</span> ln -sfn releases/v1 current; <span class=\"nb\">echo</span> <span class=\"s2\">\"health check failed, rolled back\"</span>; <span class=\"k\">fi</span>\n<span class=\"nb\">echo</span> <span class=\"s2\">\"live: </span><span class=\"k\">$(</span>cat current/index<span class=\"k\">)</span><span class=\"s2\">\"</span>\nrm -rf <span class=\"s2\">\"</span><span class=\"nv\">$W</span><span class=\"s2\">\"</span></code></pre><div class=\"out\"><b>Real output</b><pre tabindex=\"0\">live: app v1\ndeploy: app v2\nhealth check failed, rolled back\nlive: app v1</pre></div></figure>\n<p>Keep database changes backward compatible (<span class=\"see\">→ Module <a href=\"@@M30@@\">30</a></span>), because code rolls back easily and data does not.</p>\n<div class=\"weapon k\"><h4>When to use it: Canary</h4><dl><div class=\"w0\"><dt>Use when</dt><dd>real traffic, risky change</dd></div><div class=\"w1\"><dt>Skip when</dt><dd>too little traffic to measure</dd></div><div class=\"w2\"><dt>Breaks when</dt><dd>no health signal</dd></div><div class=\"w3\"><dt>Never forget</dt><dd>rollback must be tested</dd></div><div class=\"w4\"><dt>Related</dt><dd>Modules <a href=\"@@M31@@\">31</a>, <a href=\"@@M37@@\">37</a></dd></div></dl></div>",
+"interview": [],
+"subs": [],
+"lists": []
+},
+{
+"id": "interview-questions-answered",
+"title": "Interview questions, answered",
+"html": "<h3 id=\"interview-questions-answered-container-versus-vm\">Container versus VM?</h3>\n<p>A container shares the host kernel and isolates processes; a VM runs its own kernel on virtual hardware.</p>\n<h3 id=\"interview-questions-answered-why-build-the-image-once\">Why build the image once?</h3>\n<p>What you tested is what you ship.</p>\n<h3 id=\"interview-questions-answered-what-happens-on-a-rolling-deploy-to-in-flight-requests\">What happens on a rolling deploy to in-flight requests?</h3>\n<p>The old instance stops receiving new traffic, finishes what it has, then exits.</p>",
+"interview": [],
+"subs": [
+[
+"interview-questions-answered-container-versus-vm",
+"Container versus VM?"
+],
+[
+"interview-questions-answered-why-build-the-image-once",
+"Why build the image once?"
+],
+[
+"interview-questions-answered-what-happens-on-a-rolling-deploy-to-in-flight-requests",
+"What happens on a rolling deploy to in-flight requests?"
+]
+],
+"lists": []
+},
+{
+"id": "worked-problems",
+"title": "Worked problems",
+"html": "<p><b>P1. The image is 1.2 GB.</b> Slim base, multi-stage build, no development dependencies.</p>\n<p><b>P2. Works locally, fails on the platform with “port”.</b> Listen on the <code>PORT</code> variable and on <code>0.0.0.0</code>.</p>\n<p><b>P3. A release breaks signup.</b> Roll back first; then reproduce with the logs.</p>",
+"interview": [],
+"subs": [],
+"lists": []
+},
+{
+"id": "one-page-rule-sheet",
+"title": "One-page rule sheet",
+"html": "<div class=\"scroll\"><table class=\"keyed\"><tbody><tr><th scope=\"row\">Container</th><td>a process with walls.</td></tr><tr><th scope=\"row\">Image</th><td>immutable, layered.</td></tr><tr><th scope=\"row\">User</th><td>not root.</td></tr><tr><th scope=\"row\">Secrets</th><td>outside image and Git.</td></tr><tr><th scope=\"row\">CI</th><td>every push.</td></tr><tr><th scope=\"row\">Artifact</th><td>build once.</td></tr><tr><th scope=\"row\">Config</th><td>from environment, check at start.</td></tr><tr><th scope=\"row\">Health</th><td>liveness and readiness.</td></tr><tr><th scope=\"row\">Rollback</th><td>rehearsed.</td></tr><tr><th scope=\"row\">Schema</th><td>backward compatible.</td></tr></tbody></table></div>",
+"interview": [],
+"subs": [],
+"lists": []
+},
+{
+"id": "self-test",
+"title": "Self-test",
+"html": "<ol><li>What isolates a container?</li><li>Why copy package files first?</li><li>Is a removed secret gone from an earlier layer?</li><li>What signal does stop send first?</li><li>CI means?</li><li>Where do front-end env values end up?</li><li>Canary means?</li><li>Why multiple zones?</li><li>What is IaC?</li><li>A leaked key: first action?</li></ol>\n<h3 id=\"self-test-key\">Key</h3>\n<ol><li>Namespaces and cgroups.</li><li>Layer caching.</li><li>No.</li><li>SIGTERM.</li><li>Integrating and testing every change.</li><li>In the public bundle.</li><li>A small share of traffic first.</li><li>Survive one failing.</li><li>Infrastructure described in versioned files.</li><li>Revoke and rotate.</li></ol>",
+"interview": [],
+"subs": [
+[
+"self-test-key",
+"Key"
+]
+],
+"lists": [
+[
+"What isolates a container?",
+"Why copy package files first?",
+"Is a removed secret gone from an earlier layer?",
+"What signal does stop send first?",
+"CI means?",
+"Where do front-end env values end up?",
+"Canary means?",
+"Why multiple zones?",
+"What is IaC?",
+"A leaked key: first action?"
+],
+[
+"Namespaces and cgroups.",
+"Layer caching.",
+"No.",
+"SIGTERM.",
+"Integrating and testing every change.",
+"In the public bundle.",
+"A small share of traffic first.",
+"Survive one failing.",
+"Infrastructure described in versioned files.",
+"Revoke and rotate."
+]
+]
+},
+{
+"id": "mini-project",
+"title": "Mini project",
+"html": "<p><b>Deploy LinkVault</b>: Dockerfile, CI with tests, a hosted database, health check, and a written rollback step.</p>\n<p><b>Stretch goals:</b> (1) preview deployments per branch; (2) a canary or flag; (3) an uptime alert; (4) measure image size before and after multi-stage.</p>",
+"interview": [],
+"subs": [],
+"lists": []
+},
+{
+"id": "where-this-plugs-into-the-series",
+"title": "Where this plugs into the series",
+"html": "<div class=\"scroll\"><table><thead><tr><th>Idea here</th><th>Becomes</th><th>Volume</th></tr></thead><tbody><tr><td>Namespaces, cgroups</td><td>operating systems</td><td>9</td></tr><tr><td>IAM, supply chain</td><td>cloud security</td><td>35</td></tr><tr><td>Load balancing</td><td>system design</td><td>37</td></tr><tr><td>Health checks</td><td>reliability</td><td>31</td></tr></tbody></table></div>",
+"interview": [],
+"subs": [],
+"lists": []
+}
+]
+}

@@ -1,0 +1,17 @@
+{
+ "name": "Blueprint for CS",
+ "base_url": "https://csecoreconcepts.github.io",
+ "youtube_channel": "",
+ "series": [
+  {
+   "id": "cs",
+   "status": "live"
+  },
+  {
+   "id": "ml",
+   "name": "Machine Learning",
+   "status": "planned"
+  }
+ ],
+ "repo": "https://github.com/csecoreconcepts/csecoreconcepts.github.io"
+}

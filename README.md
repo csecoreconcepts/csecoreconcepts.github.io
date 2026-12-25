@@ -1,15 +1,16 @@
 # Blueprint for CS: the website
 
-`dist/` is the finished site. Upload that folder and it works. No server, database or paid service is needed.
+Live at https://csecoreconcepts.github.io
 
-## Put it online, and update it later
-    bash deploy.sh
-It builds the site, creates the repository `csecoreconcepts.github.io` if needed, and uploads. The address is https://csecoreconcepts.github.io.
-The first time, your browser opens so that you can sign in to GitHub. Never paste a token anywhere.
-With videos:  `STATE=/path/to/blueprint-for-cs/state.json bash deploy.sh`
+## Update the site
+Change any file here on GitHub and commit it to `main`. GitHub rebuilds the site and puts it online by itself,
+usually within a couple of minutes. Follow it in the **Actions** tab: green means it is live. If something is broken, such as a link,
+the build stops with a list of problems and the old site stays online.
 
-Without the terminal: open app.netlify.com/drop and drag the `dist` folder onto the page. If the address changes, put it in
-`content/site.json` as `base_url` and build again.
+To replace many files at once, upload a file named `site.zip` to the main page of the repository.
+It is unpacked automatically. (It adds and replaces files; it does not delete any.)
+
+To see it on your own computer: `python3 build.py`, then open `dist/index.html`.
 
 ## Change something
 | You want to | Edit |
@@ -21,18 +22,17 @@ Without the terminal: open app.netlify.com/drop and drag the `dist` folder onto 
 | a simulation | `src/static/sims/*.js` |
 | colours and layout | `src/static/site.css` |
 
-Then run `python3 build.py`. It needs only Python 3.8 or newer. It checks every link and stops with a list if something is broken.
+The builder, `build.py`, needs only Python 3.8 or newer.
 
 ## Show your YouTube videos
-    python3 build.py --state /path/to/blueprint-for-cs/state.json
-Lessons whose video is uploaded get a "Watch the video" button. Run it again whenever new videos are up.
+Open `content/cs/lessons.json`, find the lesson, and put the video address in `"youtube": ""`. A "Watch the video" button appears.
 
 ## Add another series (for example Machine Learning)
 1. Copy the shape of `content/cs/` to `content/ml/`: `series.json`, `lessons.json`, `sims.json`, `modules/01.json` and so on.
 2. In `content/site.json`, change the ml entry to `{"id": "ml", "status": "live"}`.
 3. Put its pictures in `content/figures/` with names starting `ml-`.
 4. Give each new subject a colour in `site.css`: `[data-s=ml]{--s:light-dark(#3f6b12,#a9d46a)}`.
-5. Run `python3 build.py`.
+5. Commit. The site rebuilds.
 
 Every module file needs the sections "How to use this module", "One-page rule sheet", "Self-test" and
 "Where this plugs into the series". Lesson ids must not repeat inside a series. `@@M5@@` in a link means module 5 of the same series.

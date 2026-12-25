@@ -69,7 +69,8 @@
    "About 100"
   ],
   "w": "2 to the power 30 is about 1.07 billion. This is why binary search over a billion items takes about 30 steps.",
-  "id": "x02-3"
+  "id": "x02-3",
+  "lesson": "v02-03"
  },
  {
   "t": 2,
@@ -97,7 +98,8 @@
    "0 12"
   ],
   "w": "12 is 1100. x & (x-1) clears the lowest set bit, leaving 1000. x & -x keeps only that bit, 0100.",
-  "id": "x02-5"
+  "id": "x02-5",
+  "lesson": "v02-05"
  },
  {
   "t": 3,
@@ -109,7 +111,8 @@
    "Check every pair of characters for a match"
   ],
   "w": "Once a repeat appears, no longer window with the same left edge can work, so the left edge only ever moves forward.",
-  "id": "x03-1"
+  "id": "x03-1",
+  "lesson": "v03-04"
  },
  {
   "t": 3,
@@ -147,7 +150,8 @@
    "Nothing, this is correct"
   ],
   "w": "Two indexes near 2 billion add to more than an int holds. Write lo + (hi - lo) / 2.",
-  "id": "x03-4"
+  "id": "x03-4",
+  "lesson": "v03-06"
  },
  {
   "t": 3,
@@ -159,7 +163,8 @@
    "Binary search over the start index"
   ],
   "w": "A window needs sums that only grow as it widens. Negative numbers break that. Running totals do not care.",
-  "id": "x03-5"
+  "id": "x03-5",
+  "lesson": "v03-02"
  },
  {
   "t": 4,
@@ -171,7 +176,8 @@
    "A hash map"
   ],
   "w": "The last bracket opened must be the first one closed. That is exactly what a stack gives you.",
-  "id": "x04-1"
+  "id": "x04-1",
+  "lesson": "v04-02"
  },
  {
   "t": 4,
@@ -183,7 +189,8 @@
    "An error on 3"
   ],
   "w": "Every new key is bigger, so it always goes right. Sorted input is the worst case, and the reason balanced trees exist.",
-  "id": "x04-2"
+  "id": "x04-2",
+  "lesson": "v04-04"
  },
  {
   "t": 4,
@@ -195,7 +202,8 @@
    "Ten hash maps"
   ],
   "w": "The smallest of your current top ten sits at the root, ready to be replaced. Memory stays at 10 numbers.",
-  "id": "x04-3"
+  "id": "x04-3",
+  "lesson": "v04-05"
  },
  {
   "t": 4,
@@ -233,7 +241,8 @@
    "Kruskal's algorithm"
   ],
   "w": "With equal costs, breadth-first search reaches each city by a shortest route the first time it sees it.",
-  "id": "x05-1"
+  "id": "x05-1",
+  "lesson": "v05-01"
  },
  {
   "t": 5,
@@ -269,7 +278,8 @@
    "Up to a billion"
   ],
   "w": "Each square is visited once. BFS is linear in the size of the graph, here a million squares.",
-  "id": "x05-4"
+  "id": "x05-4",
+  "lesson": "v05-01"
  },
  {
   "t": 5,
@@ -305,7 +315,8 @@
    "It keeps every earlier answer in memory for ever"
   ],
   "w": "fib(48) is computed twice, fib(47) three times, and so on. Remember each answer once and it becomes instant.",
-  "id": "x06-2"
+  "id": "x06-2",
+  "lesson": "v06-03"
  },
  {
   "t": 6,
@@ -343,7 +354,8 @@
    "XOR"
   ],
   "w": "Tie its inputs together and you get NOT. From NOT and NAND come AND, OR and the rest. A whole CPU can be NAND gates.",
-  "id": "x07-1"
+  "id": "x07-1",
+  "lesson": "v07-01"
  },
  {
   "t": 7,
@@ -367,7 +379,8 @@
    "Only with a second CPU"
   ],
   "w": "x × 13 is x×8 + x×4 + x. It is long multiplication in binary.",
-  "id": "x07-3"
+  "id": "x07-3",
+  "lesson": "v07-01"
  },
  {
   "t": 7,
@@ -427,7 +440,8 @@
    "L2 cache"
   ],
   "w": "A register is instant, L1 takes about a nanosecond, and main memory close to 100. The CPU could do hundreds of steps while it waits.",
-  "id": "x08-4"
+  "id": "x08-4",
+  "lesson": "v08-03"
  },
  {
   "t": 9,
@@ -439,7 +453,8 @@
    "No, a power failure always loses the last file"
   ],
   "w": "write() usually hands data to the operating system. Only fsync asks for it to reach the disk.",
-  "id": "x09-1"
+  "id": "x09-1",
+  "lesson": "v09-01"
  },
  {
   "t": 9,
@@ -537,7 +552,8 @@
    "1"
   ],
   "w": "After the first fork there are two processes. Both run the second fork, so four processes reach printf.",
-  "id": "x11-1"
+  "id": "x11-1",
+  "lesson": "v11-01"
  },
  {
   "t": 11,
@@ -549,7 +565,8 @@
    "The browser restarts itself quickly"
   ],
   "w": "Processes have separate memory. If the tabs were only threads, one bad write could take all of them down.",
-  "id": "x11-2"
+  "id": "x11-2",
+  "lesson": "v11-01"
  },
  {
   "t": 11,
@@ -669,7 +686,8 @@
    "Drop the oldest worker and start a new one"
   ],
   "w": "An unlimited queue hides the problem until memory runs out. A limit pushes the pressure back to the source.",
-  "id": "x13-4"
+  "id": "x13-4",
+  "lesson": "v13-03"
  },
  {
   "t": 14,
@@ -693,7 +711,8 @@
    "Slow the speaker down"
   ],
   "w": "Old sound is useless. That is why calls prefer UDP, while files and web pages need TCP's promise.",
-  "id": "x14-2"
+  "id": "x14-2",
+  "lesson": "v14-03"
  },
  {
   "t": 14,
@@ -753,7 +772,8 @@
    "In the user's Wi-Fi network"
   ],
   "w": "502 means the balancer asked the app and got a bad answer or none. Read the app's logs.",
-  "id": "x15-3"
+  "id": "x15-3",
+  "lesson": "v15-02"
  },
  {
   "t": 15,
@@ -825,7 +845,8 @@
    "A port scan"
   ],
   "w": "Each fake SYN reserves space for a handshake that never finishes. SYN cookies avoid storing anything until it does.",
-  "id": "x17-1"
+  "id": "x17-1",
+  "lesson": "v17-01"
  },
  {
   "t": 17,
@@ -849,7 +870,8 @@
    "The café seeing the sites you visit"
   ],
   "w": "It protects the path to the VPN server. What waits at the other end is still your problem.",
-  "id": "x17-3"
+  "id": "x17-3",
+  "lesson": "v17-02"
  },
  {
   "t": 17,
@@ -935,7 +957,8 @@
    "Joins between tables"
   ],
   "w": "Each index is another structure to keep in order on every write. Index the queries that you really run.",
-  "id": "x19-2"
+  "id": "x19-2",
+  "lesson": "v19-01"
  },
  {
   "t": 19,
@@ -947,7 +970,8 @@
    "No, indexes only work on number columns"
   ],
   "w": "Fetching 95% of the rows one by one through an index costs more than one straight pass.",
-  "id": "x19-3"
+  "id": "x19-3",
+  "lesson": "v19-02"
  },
  {
   "t": 19,
@@ -1069,7 +1093,8 @@
    "It does not compile"
   ],
   "w": "greet takes its argument by value, so only the A part of b is copied. This is slicing. Take a reference instead.",
-  "id": "x22-1"
+  "id": "x22-1",
+  "lesson": "v22-01"
  },
  {
   "t": 22,
@@ -1083,7 +1108,8 @@
    "A vector cannot hold references"
   ],
   "w": "A full vector moves to a new block when it grows. The old reference still points to the old block.",
-  "id": "x22-2"
+  "id": "x22-2",
+  "lesson": "v22-03"
  },
  {
   "t": 22,
@@ -1109,7 +1135,8 @@
    "It works"
   ],
   "w": "An unsigned number is never below 0. After 0 comes about 4 billion, and v[i] reads far outside the vector.",
-  "id": "x22-4"
+  "id": "x22-4",
+  "lesson": "v22-03"
  },
  {
   "t": 22,
@@ -1121,7 +1148,8 @@
    "The base part is destroyed two times"
   ],
   "w": "Officially the behaviour is undefined. In practice the derived destructor is skipped, and what it owned leaks.",
-  "id": "x22-5"
+  "id": "x22-5",
+  "lesson": "v22-01"
  },
  {
   "t": 23,
@@ -1225,7 +1253,8 @@
    "It stops checking types once the program has warmed up"
   ],
   "w": "The virtual machine watches which paths run most and compiles those to machine code.",
-  "id": "x24-4"
+  "id": "x24-4",
+  "lesson": "v24-02"
  },
  {
   "t": 25,
@@ -1253,7 +1282,8 @@
    "0 0 0"
   ],
   "w": "var gives the whole loop one i, and it is 3 before any timer runs. let gives each turn its own.",
-  "id": "x25-2"
+  "id": "x25-2",
+  "lesson": "v25-01"
  },
  {
   "t": 25,
@@ -1361,7 +1391,8 @@
    "Nobody, a click works the same everywhere"
   ],
   "w": "A real button can be focused, pressed with Enter and announced. A div gives you none of that for free.",
-  "id": "x27-3"
+  "id": "x27-3",
+  "lesson": "v27-02"
  },
  {
   "t": 27,
@@ -1397,7 +1428,8 @@
    "The name is saved twice"
   ],
   "w": "Accept only the fields you listed. Saving whatever arrives is called mass assignment.",
-  "id": "x28-2"
+  "id": "x28-2",
+  "lesson": "v28-01"
  },
  {
   "t": 28,
@@ -1409,7 +1441,8 @@
    "301"
   ],
   "w": "Send a Retry-After header with it, so good clients know how long to wait.",
-  "id": "x28-3"
+  "id": "x28-3",
+  "lesson": "v28-02"
  },
  {
   "t": 28,
@@ -1421,7 +1454,8 @@
    "HTTP allows one request at a time"
   ],
   "w": "While the calculation runs, the event loop cannot turn. Move it to a worker thread or a job queue.",
-  "id": "x28-4"
+  "id": "x28-4",
+  "lesson": "v28-01"
  },
  {
   "t": 29,
@@ -1433,7 +1467,8 @@
    "A longer order number that nobody can guess"
   ],
   "w": "Being logged in says who you are. Whether you may see this order is a separate question, asked every time.",
-  "id": "x29-1"
+  "id": "x29-1",
+  "lesson": "v29-02"
  },
  {
   "t": 29,
@@ -1613,7 +1648,8 @@
    "In the front-end code, where the app can read it"
   ],
   "w": "Anything baked into an image or committed can be read by everyone who has a copy.",
-  "id": "x32-4"
+  "id": "x32-4",
+  "lesson": "v32-02"
  },
  {
   "t": 33,
@@ -1675,7 +1711,8 @@
    "It opens a new connection for every user"
   ],
   "w": "The name ' OR '1'='1 returns every user. Send the value separately, as a parameter.",
-  "id": "x34-1"
+  "id": "x34-1",
+  "lesson": "v34-02"
  },
  {
   "t": 34,
@@ -1735,7 +1772,8 @@
    "They become read-only"
   ],
   "w": "Keep one copy that the running system cannot change, and practise restoring it.",
-  "id": "x35-2"
+  "id": "x35-2",
+  "lesson": "v35-02"
  },
  {
   "t": 35,
@@ -1819,7 +1857,8 @@
    "Only the writes made at that moment"
   ],
   "w": "This is a cache stampede. Let one request refill the entry while the others wait or use the old value.",
-  "id": "x37-1"
+  "id": "x37-1",
+  "lesson": "v37-01"
  },
  {
   "t": 37,
@@ -1831,7 +1870,8 @@
    "They must be identical machines inside"
   ],
   "w": "Then any server can take any request. Sessions live in a shared store or in a token.",
-  "id": "x37-2"
+  "id": "x37-2",
+  "lesson": "v37-01"
  },
  {
   "t": 37,
@@ -1891,7 +1931,8 @@
    "Explaining how you would scale to millions"
   ],
   "w": "Ten users and ten million users need different designs. Without the numbers there is nothing to argue from.",
-  "id": "x38-3"
+  "id": "x38-3",
+  "lesson": "v38-01"
  },
  {
   "t": 38,
@@ -1963,7 +2004,8 @@
    "Start with the hardest version to impress them"
   ],
   "w": "They are watching how you think. A hidden limit, such as negative numbers, often changes the answer.",
-  "id": "x40-1"
+  "id": "x40-1",
+  "lesson": "v40-01"
  },
  {
   "t": 40,

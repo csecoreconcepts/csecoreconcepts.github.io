@@ -1,5 +1,5 @@
 {
- "name": "Blueprint for CS",
+ "name": "CSE Concepts",
  "base_url": "https://csecoreconcepts.github.io",
  "youtube_channel": "",
  "series": [
@@ -9,9 +9,10 @@
   },
   {
    "id": "ml",
-   "name": "Machine Learning",
+   "name": "Machine learning",
    "status": "planned"
   }
  ],
- "repo": "https://github.com/csecoreconcepts/csecoreconcepts.github.io"
+ "repo": "https://github.com/csecoreconcepts/csecoreconcepts.github.io",
+ "tagline": "Computer science you can see"
 }

@@ -3,7 +3,7 @@ import json,re,pathlib,base64,html,shutil,posixpath
 H=pathlib.Path(__file__).resolve().parent.parent; D=H/'dist'; O=H/'preview'
 if O.exists(): shutil.rmtree(O)
 (O/'assets/sims').mkdir(parents=True)
-for f in ['sim.js','app.js','cards.js','index.js','icon.svg']+['sims/'+p.name for p in (D/'assets/sims').glob('*.js')]: shutil.copy(D/'assets'/f,O/'assets'/f)
+for f in ['sim.js','app.js','practice.js','questions.js','cards.js','index.js','icon.svg','logo.svg']+['sims/'+p.name for p in (D/'assets/sims').glob('*.js')]: shutil.copy(D/'assets'/f,O/'assets'/f)
 def css(p):
     t=p.read_text(encoding='utf-8'); return re.sub(r'url\((fonts/[^)]+\.woff2)\)',lambda m:'url(data:font/woff2;base64,'+base64.b64encode((p.parent/m[1]).read_bytes()).decode()+')',t)
 (O/'assets/site.css').write_text(css(D/'assets/site.css')); (O/'assets/katex.css').write_text(css(D/'assets/katex/katex.min.css'))
@@ -11,7 +11,7 @@ figs=[{'n':p.name,'d':p.read_text(encoding='utf-8') if p.suffix=='.svg' else 'da
 line=lambda a:'[\n'+',\n'.join(json.dumps(x,ensure_ascii=False) for x in a)+'\n]'
 (O/'assets/figs.json').write_text(line(figs),encoding='utf-8')
 rid=lambda p:p[:-5].replace('/','--')
-pages=[str(p.relative_to(D)) for p in D.rglob('*.html') if p.name!='404.html']; G={}
+pages=[str(p.relative_to(D)) for p in D.rglob('*.html') if p.name!='404.html' and '<title>Moved' not in p.read_text(encoding='utf-8')[:200]]; G={}
 for p in pages:
     t=(D/p).read_text(encoding='utf-8'); base=posixpath.dirname(p)
     body=re.search(r'<body ([^>]*)>(.*?)(?:<script src=|</body>)',t,re.S); title=html.unescape(re.search(r'<title>(.*?)</title>',t)[1])
@@ -20,16 +20,17 @@ for p in pages:
         if re.match(r'https?:|#',u): return m[0]
         f,_,s=u.partition('#'); q=posixpath.normpath(posixpath.join(base,f))
         return f'href="#{rid(q)}"'+(f' data-sec="{s}"' if s else '') if q in pages else m[0]
-    h=re.sub(r'href="([^"]*)"',ln,body[2]); h=re.sub(r'src="[^"]*assets/fig/([^"]+)"',r'data-fig="\1"',h); h=re.sub(r'src="(?:\.\./)+assets/','src="assets/',h)
-    k='core' if p.count('/')<2 else re.search(r'data-s="([\w-]+)"',body[1])[1]
+    h=re.sub(r'href="([^"]*)"',ln,body[2]); h=re.sub(r'src="[^"]*assets/fig/([^"]+)"',r'data-fig="\1"',h); h=re.sub(r'(src|href)="(?:\.\./)+assets/',r'\1="assets/',h)
+    k='core' if '/' not in p else re.search(r'data-s="([\w-]+)"',body[1])[1]
     G.setdefault(k,[]).append(dict(id=rid(p),path=p,title=title,attrs=dict(re.findall(r'(data-[\w-]+)="([^"]*)"',body[1])),html=h))
 for k,v in G.items(): (O/f'assets/pages-{k}.json').write_text(line(v),encoding='utf-8')
 M={x['id']:k for k,v in G.items() for x in v}; home=next(x for x in G['core'] if x['id']=='index'); meta=re.search(r'<meta name="claude:search".*?>',(D/'index.html').read_text(encoding='utf-8'))[0]
-sims=''.join(f'<script src="assets/{f}"></script>' for f in ['sim.js']+sorted('sims/'+p.name for p in (O/'assets/sims').glob('*.js')))
+sims=''.join(f'<script src="assets/{f}"></script>' for f in ['practice.js','sim.js']+sorted('sims/'+p.name for p in (O/'assets/sims').glob('*.js')))
+EARLY=re.search(r'<script>try\{.*?</script>',(D/'index.html').read_text(encoding='utf-8'))[0]
 (O/'index.html').write_text(f'''<!DOCTYPE html>
 <html lang="en" data-root=""><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{html.escape(home["title"])}</title>{meta}
 <link rel="icon" href="assets/icon.svg"><link rel="stylesheet" href="assets/site.css">
-<script>try{{const p=JSON.parse(localStorage.getItem('blueprint-for-cs')||'{{}}'),d=document.documentElement;if(['dark','light','sepia'].includes(p.theme))d.dataset.theme=p.theme;if(['s','l','xl'].includes(p.size))d.dataset.size=p.size}}catch(e){{}}</script></head>
+{EARLY}</head>
 <body>{home["html"]}
 {sims}
 <script>

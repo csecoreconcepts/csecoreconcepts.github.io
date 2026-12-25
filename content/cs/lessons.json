@@ -2,17 +2,13 @@
  {
   "id": "v01-01",
   "module": 1,
-  "subject": "start",
-  "number": 1,
-  "topic": "Introduction",
-  "hook": "Computer Science in One Map",
+  "topic": "The layers of a computer",
+  "hook": "One Click Through a Whole Computer",
   "lead": "Two loops do the same work, but one is far slower. Why? The answer shows how computer science fits together.",
-  "learn": "Follow one click down through every layer and back, meet the ideas that repeat everywhere, and choose what to study first for interviews.",
+  "learn": "Follow one click down through every layer and back, and meet the ideas that repeat everywhere.",
   "sections": [
    "the-layers",
-   "ideas-that-repeat",
-   "reading-routes",
-   "all-modules"
+   "ideas-that-repeat"
   ],
   "quiz": [
    [
@@ -24,13 +20,12 @@
     "Caching: keep a copy close to where it is used."
    ]
   ],
-  "youtube": ""
+  "youtube": "",
+  "old": "introduction"
  },
  {
   "id": "v02-01",
   "module": 2,
-  "subject": "maths",
-  "number": 1,
   "topic": "Logic and proof",
   "hook": "Logic and Proof for Coding Interviews",
   "lead": "Testing shows your code works for some inputs. A proof shows it works for all of them.",
@@ -54,8 +49,6 @@
  {
   "id": "v02-02",
   "module": 2,
-  "subject": "maths",
-  "number": 2,
   "topic": "Counting",
   "hook": "Counting: Will Brute Force Fit?",
   "lead": "How big is the search space? That number tells you which algorithm to use.",
@@ -78,8 +71,6 @@
  {
   "id": "v02-03",
   "module": 2,
-  "subject": "maths",
-  "number": 3,
   "topic": "Growth and Big-O",
   "hook": "Big-O, Logs and Recurrences Made Visual",
   "lead": "Big-O does not mean \"worst case\". So what does it mean?",
@@ -104,8 +95,6 @@
  {
   "id": "v02-04",
   "module": 2,
-  "subject": "maths",
-  "number": 4,
   "topic": "Probability",
   "hook": "Probability for Programmers",
   "lead": "In a room of just 23 people, there's a better than even chance that two share a birthday. The same maths explains hash collisions.",
@@ -129,8 +118,6 @@
  {
   "id": "v02-05",
   "module": 2,
-  "subject": "maths",
-  "number": 5,
   "topic": "Numbers and bits",
   "hook": "Why 0.1 + 0.2 Isn't 0.3",
   "lead": "Your computer can't store 0.1 exactly. That small fact causes real bugs.",
@@ -155,8 +142,6 @@
  {
   "id": "v02-06",
   "module": 2,
-  "subject": "maths",
-  "number": 6,
   "topic": "Bloom filter project",
   "hook": "Build a Bloom Filter: All the Maths in One Project",
   "lead": "How can an app say \"I've never seen this link\" without checking its database?",
@@ -180,8 +165,6 @@
  {
   "id": "v03-01",
   "module": 3,
-  "subject": "dsa",
-  "number": 1,
   "topic": "Arrays and hash tables",
   "hook": "Why Is push_back O(1)? Arrays and Hash Tables",
   "lead": "One push_back can copy the whole array. So why do we call it O(1)?",
@@ -205,8 +188,6 @@
  {
   "id": "v03-02",
   "module": 3,
-  "subject": "dsa",
-  "number": 2,
   "topic": "Prefix sums and hashing",
   "hook": "Prefix Sums and Two Sum",
   "lead": "Find the sum of any range without a loop.",
@@ -230,8 +211,6 @@
  {
   "id": "v03-03",
   "module": 3,
-  "subject": "dsa",
-  "number": 3,
   "topic": "Two pointers",
   "hook": "Two Pointers: Which One Moves?",
   "lead": "Two pointers, one sorted array. Which one moves, and why is it safe to throw a number away forever?",
@@ -250,8 +229,6 @@
  {
   "id": "v03-04",
   "module": 3,
-  "subject": "dsa",
-  "number": 4,
   "topic": "Sliding window",
   "hook": "Sliding Window: Never Restart",
   "lead": "A loop inside a loop that is still O(n). How?",
@@ -270,8 +247,6 @@
  {
   "id": "v03-05",
   "module": 3,
-  "subject": "dsa",
-  "number": 5,
   "topic": "Kadane and one-pass scans",
   "hook": "Kadane and Other One-Pass Tricks",
   "lead": "Extend the run, or start again? That one question solves maximum subarray in a single pass.",
@@ -291,8 +266,6 @@
  {
   "id": "v03-06",
   "module": 3,
-  "subject": "dsa",
-  "number": 6,
   "topic": "Binary search",
   "hook": "Binary Search Without an Array",
   "lead": "Binary search does not need an array. It needs a question whose answers go NO, NO, YES, YES.",
@@ -315,8 +288,6 @@
  {
   "id": "v03-07",
   "module": 3,
-  "subject": "dsa",
-  "number": 7,
   "topic": "Matrices and strings",
   "hook": "Rotate, Spiral, Palindrome: Matrices and Strings",
   "lead": "Rotate a grid by 90 degrees without using a second one.",
@@ -336,8 +307,6 @@
  {
   "id": "v03-08",
   "module": 3,
-  "subject": "dsa",
-  "number": 8,
   "topic": "Sorting",
   "hook": "Sorting: Pick a Pivot",
   "lead": "The same 2,000 sorted numbers: one quicksort made about 26,000 comparisons, another made 1,999,000.",
@@ -360,8 +329,6 @@
  {
   "id": "v03-09",
   "module": 3,
-  "subject": "dsa",
-  "number": 9,
   "topic": "Intervals",
   "hook": "Intervals: How Many Rooms?",
   "lead": "Five meetings. How many rooms do you need?",
@@ -385,8 +352,6 @@
  {
   "id": "v03-10",
   "module": 3,
-  "subject": "dsa",
-  "number": 10,
   "topic": "Interview method and rate limiter",
   "hook": "Solve a Problem You Have Never Seen",
   "lead": "A question you have never seen, and 35 minutes. What do you do first?",
@@ -416,8 +381,6 @@
  {
   "id": "v04-01",
   "module": 4,
-  "subject": "dsa",
-  "number": 11,
   "topic": "Linked lists",
   "hook": "Linked Lists: Same Big-O, 40x Slower",
   "lead": "Two lists, the same O(n) loop, and one is about 40 times slower. Why?",
@@ -440,8 +403,6 @@
  {
   "id": "v04-02",
   "module": 4,
-  "subject": "dsa",
-  "number": 12,
   "topic": "Stacks and monotonic stacks",
   "hook": "Stacks and the Monotonic Stack Trick",
   "lead": "One stack trick solves next greater element, largest rectangle and sliding window maximum.",
@@ -464,8 +425,6 @@
  {
   "id": "v04-03",
   "module": 4,
-  "subject": "dsa",
-  "number": 13,
   "topic": "Queues and tree traversal",
   "hook": "Queues and Trees: Four Ways to Walk a Tree",
   "lead": "The same tree, read in four different orders. Each one is useful for something else.",
@@ -489,8 +448,6 @@
  {
   "id": "v04-04",
   "module": 4,
-  "subject": "dsa",
-  "number": 14,
   "topic": "Binary search trees",
   "hook": "Sorted Input Breaks Your Tree: BST and AVL",
   "lead": "Insert 100,000 sorted keys and a simple tree becomes 100,000 levels deep. A balanced one stays at 17.",
@@ -513,8 +470,6 @@
  {
   "id": "v04-05",
   "module": 4,
-  "subject": "dsa",
-  "number": 15,
   "topic": "Heaps",
   "hook": "Heaps: Top K, Running Median and Priority Queues",
   "lead": "You don't need to sort a million numbers to find the best ten.",
@@ -537,8 +492,6 @@
  {
   "id": "v04-06",
   "module": 4,
-  "subject": "dsa",
-  "number": 16,
   "topic": "Tries, range trees and LRU",
   "hook": "Tries, Fenwick Trees and the LRU Cache",
   "lead": "Autocomplete, fast range sums, and the cache design question asked everywhere.",
@@ -563,8 +516,6 @@
  {
   "id": "v05-01",
   "module": 5,
-  "subject": "dsa",
-  "number": 17,
   "topic": "Graphs and BFS",
   "hook": "Graphs and BFS: Shortest Path in a Maze",
   "lead": "A maze, a puzzle and a friend network are the same problem.",
@@ -588,8 +539,6 @@
  {
   "id": "v05-02",
   "module": 5,
-  "subject": "dsa",
-  "number": 18,
   "topic": "DFS and topological sort",
   "hook": "DFS, Cycles and Topological Sort",
   "lead": "Your build tool, your course plan and your package manager all solve this problem.",
@@ -613,8 +562,6 @@
  {
   "id": "v05-03",
   "module": 5,
-  "subject": "dsa",
-  "number": 19,
   "topic": "Dijkstra and Bellman-Ford",
   "hook": "Dijkstra, and the Edge That Breaks It",
   "lead": "Dijkstra is correct, fast, and wrong the moment one edge is negative.",
@@ -638,8 +585,6 @@
  {
   "id": "v05-04",
   "module": 5,
-  "subject": "dsa",
-  "number": 20,
   "topic": "Union-find and spanning trees",
   "hook": "Union-Find and Minimum Spanning Trees",
   "lead": "One small rule cut the average search from 10,020 hops to 1.",
@@ -663,8 +608,6 @@
  {
   "id": "v05-05",
   "module": 5,
-  "subject": "dsa",
-  "number": 21,
   "topic": "A star and special shortest paths",
   "hook": "A* Search: 10x Less Work, Same Path",
   "lead": "Dijkstra looked at 31,701 cells. A* found an equally short path after 2,931.",
@@ -687,8 +630,6 @@
  {
   "id": "v05-06",
   "module": 5,
-  "subject": "dsa",
-  "number": 22,
   "topic": "Flow, Euler paths and strong components",
   "hook": "Max Flow, Euler Paths and Strong Components",
   "lead": "Pipes, one-stroke puzzles and friend circles: three graph ideas worth knowing by name.",
@@ -713,8 +654,6 @@
  {
   "id": "v06-01",
   "module": 6,
-  "subject": "dsa",
-  "number": 23,
   "topic": "Recursion and backtracking",
   "hook": "Recursion and Backtracking: 19 Million to 2,000",
   "lead": "Same puzzle, same 92 answers. One version visits 19 million positions, the other about 2,000.",
@@ -738,8 +677,6 @@
  {
   "id": "v06-02",
   "module": 6,
-  "subject": "dsa",
-  "number": 24,
   "topic": "Greedy",
   "hook": "Greedy Algorithms: The Sensible Rule That Fails",
   "lead": "Three rules sound sensible. Two of them are wrong. Can you tell which?",
@@ -763,8 +700,6 @@
  {
   "id": "v06-03",
   "module": 6,
-  "subject": "dsa",
-  "number": 25,
   "topic": "Dynamic programming basics",
   "hook": "Dynamic Programming: 2.7 Million Calls to 59",
   "lead": "fib(30) took 2.7 million calls. With memory it took 59. That is dynamic programming.",
@@ -789,8 +724,6 @@
  {
   "id": "v06-04",
   "module": 6,
-  "subject": "dsa",
-  "number": 26,
   "topic": "Knapsack and edit distance",
   "hook": "Knapsack and Edit Distance Explained",
   "lead": "One loop direction decides whether you can take an item once or for ever.",
@@ -814,8 +747,6 @@
  {
   "id": "v06-05",
   "module": 6,
-  "subject": "dsa",
-  "number": 27,
   "topic": "Advanced DP",
   "hook": "LIS, Interval, Tree and Bitmask DP",
   "lead": "The same answer, 276, in 485 ms or in 0.7 ms.",
@@ -842,8 +773,6 @@
  {
   "id": "v06-06",
   "module": 6,
-  "subject": "dsa",
-  "number": 28,
   "topic": "String matching and hard problems",
   "hook": "KMP, Rolling Hash and NP-Hard Problems",
   "lead": "99 million comparisons, or 299,000. The trick is never re-reading what you already know.",
@@ -868,8 +797,6 @@
  {
   "id": "v07-01",
   "module": 7,
-  "subject": "hardware",
-  "number": 1,
   "topic": "Bits, gates and adders",
   "hook": "From NAND to Addition: How Computers Calculate",
   "lead": "Every calculation your computer makes can be built from a single kind of gate.",
@@ -895,8 +822,6 @@
  {
   "id": "v07-02",
   "module": 7,
-  "subject": "hardware",
-  "number": 2,
   "topic": "Memory, clocks and state machines",
   "hook": "How Hardware Remembers: Latches, Clocks and State",
   "lead": "Gates have no memory. So how does a computer remember a single bit?",
@@ -925,8 +850,6 @@
  {
   "id": "v07-03",
   "module": 7,
-  "subject": "hardware",
-  "number": 3,
   "topic": "A tiny CPU",
   "hook": "Inside a CPU: Fetch, Decode, Execute",
   "lead": "A CPU repeats three steps, billions of times a second.",
@@ -953,8 +876,6 @@
  {
   "id": "v08-01",
   "module": 8,
-  "subject": "hardware",
-  "number": 4,
   "topic": "Numbers and assembly",
   "hook": "What Your C++ Becomes: Floats and Assembly",
   "lead": "0.1 + 0.2 is not 0.3, and your for loop is a handful of machine instructions. Look underneath.",
@@ -978,8 +899,6 @@
  {
   "id": "v08-02",
   "module": 8,
-  "subject": "hardware",
-  "number": 5,
   "topic": "Pipelines and branch prediction",
   "hook": "Why Sorted Data Runs 14x Faster",
   "lead": "The same loop, the same numbers, the same answer. Sorting first made it 14 times faster.",
@@ -1005,8 +924,6 @@
  {
   "id": "v08-03",
   "module": 8,
-  "subject": "hardware",
-  "number": 6,
   "topic": "Caches and false sharing",
   "hook": "CPU Caches: Same Loop, 6.6x Slower",
   "lead": "Swap two loop variables and the same program runs almost 7 times slower.",
@@ -1032,8 +949,6 @@
  {
   "id": "v09-01",
   "module": 9,
-  "subject": "hardware",
-  "number": 7,
   "topic": "Disks, SSDs and RAID",
   "hook": "Hard Disks, SSDs and RAID Explained",
   "lead": "Lose a disk and RAID rebuilds it. Delete a file and RAID deletes it everywhere.",
@@ -1059,8 +974,6 @@
  {
   "id": "v09-02",
   "module": 9,
-  "subject": "hardware",
-  "number": 8,
   "topic": "Interrupts, DMA and GPUs",
   "hook": "How Data Moves: Interrupts, DMA and GPUs",
   "lead": "Your write \"succeeded\". The data may still not be on the disk.",
@@ -1086,8 +999,6 @@
  {
   "id": "v10-01",
   "module": 10,
-  "subject": "hardware",
-  "number": 9,
   "topic": "Compiling, linking and running",
   "hook": "What Happens When You Press Compile",
   "lead": "\"Undefined reference\" is not a compile error. Knowing why saves hours.",
@@ -1112,8 +1023,6 @@
  {
   "id": "v10-02",
   "module": 10,
-  "subject": "hardware",
-  "number": 10,
   "topic": "Stack, heap and garbage collection",
   "hook": "Stack, Heap and Garbage Collection",
   "lead": "Two objects point at each other and nobody else needs them. One collector never frees them.",
@@ -1137,8 +1046,6 @@
  {
   "id": "v10-03",
   "module": 10,
-  "subject": "hardware",
-  "number": 11,
   "topic": "Automata and what cannot be computed",
   "hook": "Regex, Parsers and the Unsolvable Problem",
   "lead": "One small regex can freeze a server. And one simple question can never be answered by any program.",
@@ -1163,8 +1070,6 @@
  {
   "id": "v11-01",
   "module": 11,
-  "subject": "os",
-  "number": 1,
   "topic": "Processes and threads",
   "hook": "Processes, Threads and fork()",
   "lead": "Three fork() calls in a row. How many processes do you have?",
@@ -1190,8 +1095,6 @@
  {
   "id": "v11-02",
   "module": 11,
-  "subject": "os",
-  "number": 2,
   "topic": "CPU scheduling",
   "hook": "CPU Scheduling: Who Runs Next?",
   "lead": "Four jobs, one CPU. The order you choose cuts the waiting time almost in half.",
@@ -1215,8 +1118,6 @@
  {
   "id": "v11-03",
   "module": 11,
-  "subject": "os",
-  "number": 3,
   "topic": "IPC, containers and priority inversion",
   "hook": "How Containers Work, and Other OS Secrets",
   "lead": "A container is not a small virtual machine. It's a normal process with a restricted view.",
@@ -1246,8 +1147,6 @@
  {
   "id": "v12-01",
   "module": 12,
-  "subject": "os",
-  "number": 4,
   "topic": "Virtual memory",
   "hook": "Virtual Memory: Every Address Is a Lie",
   "lead": "The address your pointer prints is not where the data is.",
@@ -1272,8 +1171,6 @@
  {
   "id": "v12-02",
   "module": 12,
-  "subject": "os",
-  "number": 5,
   "topic": "Page replacement",
   "hook": "More Memory, More Faults? Page Replacement",
   "lead": "Give FIFO an extra frame and it gets worse. Really.",
@@ -1297,8 +1194,6 @@
  {
   "id": "v12-03",
   "module": 12,
-  "subject": "os",
-  "number": 6,
   "topic": "Files, journaling and epoll",
   "hook": "Files, Crashes and 10,000 Connections",
   "lead": "You deleted a huge log file and the disk is still full. Here's why.",
@@ -1323,8 +1218,6 @@
  {
   "id": "v13-01",
   "module": 13,
-  "subject": "os",
-  "number": 7,
   "topic": "Race conditions and locks",
   "hook": "Race Conditions: Where Did 903,207 Go?",
   "lead": "Four threads add one, a million times each. The total should be 4,000,000. It wasn't.",
@@ -1350,8 +1243,6 @@
  {
   "id": "v13-02",
   "module": 13,
-  "subject": "os",
-  "number": 8,
   "topic": "Deadlock",
   "hook": "Deadlock: Four Conditions and One Fix",
   "lead": "Thread 1 waits for thread 2. Thread 2 waits for thread 1. Forever.",
@@ -1375,8 +1266,6 @@
  {
   "id": "v13-03",
   "module": 13,
-  "subject": "os",
-  "number": 9,
   "topic": "Atomics, pools and async",
   "hook": "Async, Thread Pools and Amdahl's Law",
   "lead": "Three waits took 0.6 seconds one after another, and 0.2 together. One wrong call made it 0.6 again.",
@@ -1401,8 +1290,6 @@
  {
   "id": "v14-01",
   "module": 14,
-  "subject": "networks",
-  "number": 1,
   "topic": "IP addresses, routing and NAT",
   "hook": "IP Addresses, Subnets and NAT Made Simple",
   "lead": "Your laptop's address is probably the same as your neighbour's. So how does the internet find you?",
@@ -1428,8 +1315,6 @@
  {
   "id": "v14-02",
   "module": 14,
-  "subject": "networks",
-  "number": 2,
   "topic": "TCP",
   "hook": "TCP: How the Internet Never Loses Your Data",
   "lead": "The network loses, repeats and reorders your data. TCP hides all of it.",
@@ -1452,8 +1337,6 @@
  {
   "id": "v14-03",
   "module": 14,
-  "subject": "networks",
-  "number": 3,
   "topic": "UDP, DNS and sockets",
   "hook": "UDP, DNS and Sockets: The First 50 Milliseconds",
   "lead": "Before any page loads, your computer has to ask where it lives.",
@@ -1478,8 +1361,6 @@
  {
   "id": "v15-01",
   "module": 15,
-  "subject": "networks",
-  "number": 4,
   "topic": "HTTP and caching",
   "hook": "HTTP Explained: Methods, Status Codes and Caching",
   "lead": "The fastest request is the one you never send.",
@@ -1505,8 +1386,6 @@
  {
   "id": "v15-02",
   "module": 15,
-  "subject": "networks",
-  "number": 5,
   "topic": "TLS, load balancers and live updates",
   "hook": "HTTPS, Load Balancers and CDNs",
   "lead": "Add one server the wrong way and 80% of your cache is useless.",
@@ -1532,8 +1411,6 @@
  {
   "id": "v16-01",
   "module": 16,
-  "subject": "security",
-  "number": 1,
   "topic": "Hashes, MACs and passwords",
   "hook": "Hashing Is Not Encryption",
   "lead": "Never encrypt passwords. And never hash them with a fast hash either.",
@@ -1559,8 +1436,6 @@
  {
   "id": "v16-02",
   "module": 16,
-  "subject": "security",
-  "number": 2,
   "topic": "Encryption, keys and trust",
   "hook": "Encryption: How Strangers Share a Secret",
   "lead": "Two strangers agree on a secret while everyone is listening.",
@@ -1587,8 +1462,6 @@
  {
   "id": "v17-01",
   "module": 17,
-  "subject": "security",
-  "number": 3,
   "topic": "Attacks on a network and their defences",
   "hook": "How Networks Are Attacked, and How to Defend",
   "lead": "Local networks were built on trust. Any machine can claim to be the gateway.",
@@ -1615,8 +1488,6 @@
  {
   "id": "v17-02",
   "module": 17,
-  "subject": "security",
-  "number": 4,
   "topic": "Firewalls, detection and zero trust",
   "hook": "Firewalls, Detection and Zero Trust",
   "lead": "10,000 requests arrived in a flood. 59 got through.",
@@ -1643,8 +1514,6 @@
  {
   "id": "v17-03",
   "module": 17,
-  "subject": "security",
-  "number": 5,
   "topic": "Email, Kerberos and incident response",
   "hook": "Phishing, Packets and Incident Response",
   "lead": "Plain email lets anyone write any sender. Three small records fix most of that.",
@@ -1672,8 +1541,6 @@
  {
   "id": "v18-01",
   "module": 18,
-  "subject": "databases",
-  "number": 1,
   "topic": "SQL joins, grouping and NULL",
   "hook": "SQL: Joins, GROUP BY and the NULL Trap",
   "lead": "Ask for every row where x is not 1, and SQL quietly leaves one out.",
@@ -1700,8 +1567,6 @@
  {
   "id": "v18-02",
   "module": 18,
-  "subject": "databases",
-  "number": 2,
   "topic": "Window functions and SQL interviews",
   "hook": "SQL Window Functions and Interview Questions",
   "lead": "Two players are tied at third. Is the next one fourth or fifth?",
@@ -1726,8 +1591,6 @@
  {
   "id": "v18-03",
   "module": 18,
-  "subject": "databases",
-  "number": 3,
   "topic": "Normalisation and schema design",
   "hook": "Database Design: Store Every Fact Once",
   "lead": "Change a team's name in one row, forget another, and your database now disagrees with itself.",
@@ -1752,8 +1615,6 @@
  {
   "id": "v19-01",
   "module": 19,
-  "subject": "databases",
-  "number": 4,
   "topic": "Indexes and B+ trees",
   "hook": "Database Indexes: 1 Billion Rows, 4 Steps",
   "lead": "Finding one row in a billion takes about four steps. Here's how.",
@@ -1778,8 +1639,6 @@
  {
   "id": "v19-02",
   "module": 19,
-  "subject": "databases",
-  "number": 5,
   "topic": "Query plans, joins and LSM trees",
   "hook": "EXPLAIN: Why Is My Query Slow?",
   "lead": "The database read about 150,000 rows per worker to keep 163. EXPLAIN shows you.",
@@ -1806,8 +1665,6 @@
  {
   "id": "v20-01",
   "module": 20,
-  "subject": "databases",
-  "number": 6,
   "topic": "Transactions and isolation",
   "hook": "Transactions: Where Did the Money Go?",
   "lead": "Two payments left the same account. The database kept only one.",
@@ -1832,8 +1689,6 @@
  {
   "id": "v20-02",
   "module": 20,
-  "subject": "databases",
-  "number": 7,
   "topic": "MVCC, recovery and NoSQL",
   "hook": "Crash Recovery, MVCC and When to Use NoSQL",
   "lead": "Pull the plug in the middle of a write. A good database still knows what it promised.",
@@ -1861,8 +1716,6 @@
  {
   "id": "v21-01",
   "module": 21,
-  "subject": "coding",
-  "number": 1,
   "topic": "OOP and SOLID",
   "hook": "OOP and SOLID With Real Code",
   "lead": "In maths a square is a rectangle. In code, that can be a bug.",
@@ -1887,8 +1740,6 @@
  {
   "id": "v21-02",
   "module": 21,
-  "subject": "coding",
-  "number": 2,
   "topic": "Design patterns and low-level design",
   "hook": "Design Patterns and the Parking Lot Interview",
   "lead": "\"Design a parking lot.\" You have 40 minutes. Where do you start?",
@@ -1916,8 +1767,6 @@
  {
   "id": "v22-01",
   "module": 22,
-  "subject": "coding",
-  "number": 3,
   "topic": "Pointers, RAII and smart pointers",
   "hook": "C++ Memory: Pointers, RAII and Smart Pointers",
   "lead": "Modern C++ code almost never needs to write delete.",
@@ -1942,8 +1791,6 @@
  {
   "id": "v22-02",
   "module": 22,
-  "subject": "coding",
-  "number": 4,
   "topic": "Move semantics, templates and the STL",
   "hook": "C++ Moves, Templates and STL Traps",
   "lead": "std::move doesn't move anything. And one missing word can make a vector copy everything.",
@@ -1969,8 +1816,6 @@
  {
   "id": "v22-03",
   "module": 22,
-  "subject": "coding",
-  "number": 5,
   "topic": "Undefined behaviour and contest C++",
   "hook": "C++ Undefined Behaviour and DSA Traps",
   "lead": "Your program printed the right answer. It was still broken.",
@@ -1996,8 +1841,6 @@
  {
   "id": "v23-01",
   "module": 23,
-  "subject": "coding",
-  "number": 6,
   "topic": "The Python model",
   "hook": "Python Traps: Mutable Defaults and Shared Lists",
   "lead": "Change one list and another one changes too. Python isn't broken.",
@@ -2022,8 +1865,6 @@
  {
   "id": "v23-02",
   "module": 23,
-  "subject": "coding",
-  "number": 7,
   "topic": "Classes, the GIL and speed",
   "hook": "Python Classes, the GIL and Speed",
   "lead": "Change a list to a set and one lookup became about 1,400 times faster.",
@@ -2050,8 +1891,6 @@
  {
   "id": "v24-01",
   "module": 24,
-  "subject": "coding",
-  "number": 8,
   "topic": "Java objects and collections",
   "hook": "Java: Why 127 == 127 but 128 != 128",
   "lead": "Two boxed numbers with the same value. One pair is equal with ==, the other isn't.",
@@ -2078,8 +1917,6 @@
  {
   "id": "v24-02",
   "module": 24,
-  "subject": "coding",
-  "number": 9,
   "topic": "Java memory, threads and Spring",
   "hook": "Java Threads, Garbage Collection and Spring",
   "lead": "Four threads counted to 400,000. The answer was 399,860.",
@@ -2104,8 +1941,6 @@
  {
   "id": "v25-01",
   "module": 25,
-  "subject": "coding",
-  "number": 10,
   "topic": "JavaScript values and closures",
   "hook": "JavaScript: Why [1, 10, 9] Is \"Sorted\"",
   "lead": "JavaScript sorts 1, 9, 10 into 1, 10, 9. It has a reason.",
@@ -2131,8 +1966,6 @@
  {
   "id": "v25-02",
   "module": 25,
-  "subject": "coding",
-  "number": 11,
   "topic": "Event loop, promises and TypeScript",
   "hook": "The JavaScript Event Loop, Finally Clear",
   "lead": "setTimeout with 0 milliseconds still runs last. Can you predict the order?",
@@ -2158,8 +1991,6 @@
  {
   "id": "v26-01",
   "module": 26,
-  "subject": "coding",
-  "number": 12,
   "topic": "Linux and the shell",
   "hook": "Linux for Developers: Debug a Dead Server",
   "lead": "The server is down and everyone is waiting. Ask these five questions in order.",
@@ -2185,8 +2016,6 @@
  {
   "id": "v26-02",
   "module": 26,
-  "subject": "coding",
-  "number": 13,
   "topic": "Git from the inside",
   "hook": "Git From the Inside: Nothing Is Really Lost",
   "lead": "You ran reset --hard and your work is gone. Probably not.",
@@ -2211,8 +2040,6 @@
  {
   "id": "v27-01",
   "module": 27,
-  "subject": "web",
-  "number": 1,
   "topic": "HTML and CSS layout",
   "hook": "HTML and CSS: 200px Wide? It's 250",
   "lead": "You set the width to 200 pixels. The browser draws 250. Here's why.",
@@ -2239,8 +2066,6 @@
  {
   "id": "v27-02",
   "module": 27,
-  "subject": "web",
-  "number": 2,
   "topic": "The DOM, events and rendering",
   "hook": "The DOM: Clicks, Bubbles and Rendering",
   "lead": "A thousand rows, a delete button in each, and only one listener.",
@@ -2266,8 +2091,6 @@
  {
   "id": "v28-01",
   "module": 28,
-  "subject": "web",
-  "number": 3,
   "topic": "REST APIs with Express",
   "hook": "Build a REST API: Status Codes and Middleware",
   "lead": "Delete the same link twice. What should the second answer be?",
@@ -2292,8 +2115,6 @@
  {
   "id": "v28-02",
   "module": 28,
-  "subject": "web",
-  "number": 4,
   "topic": "Pagination, idempotency, GraphQL and gRPC",
   "hook": "Charged Twice? Idempotency, Paging and GraphQL",
   "lead": "The payment timed out, so the user tapped again. Were they charged twice?",
@@ -2322,8 +2143,6 @@
  {
   "id": "v29-01",
   "module": 29,
-  "subject": "web",
-  "number": 5,
   "topic": "Passwords and sessions",
   "hook": "How Login Really Works",
   "lead": "A fast hash lets an attacker try 1.7 million passwords a second. A slow one allows 17.",
@@ -2349,8 +2168,6 @@
  {
   "id": "v29-02",
   "module": 29,
-  "subject": "web",
-  "number": 6,
   "topic": "OAuth, passkeys and permissions",
   "hook": "Sign in With Google, Passkeys and Permissions",
   "lead": "Change one number in the URL and read someone else's invoice. This is one of the most common serious API bugs.",
@@ -2375,8 +2192,6 @@
  {
   "id": "v30-01",
   "module": 30,
-  "subject": "web",
-  "number": 7,
   "topic": "PostgreSQL from code",
   "hook": "51 Queries or 1? Databases From Code",
   "lead": "The page looks simple. Behind it, the code runs 51 queries.",
@@ -2404,8 +2219,6 @@
  {
   "id": "v30-02",
   "module": 30,
-  "subject": "web",
-  "number": 8,
   "topic": "MongoDB and Redis",
   "hook": "Redis and MongoDB: When to Use Them",
   "lead": "Five requests came in. The database was asked only once.",
@@ -2429,8 +2242,6 @@
  {
   "id": "v31-01",
   "module": 31,
-  "subject": "web",
-  "number": 9,
   "topic": "Testing and logging",
   "hook": "Testing and Logging That Actually Help",
   "lead": "One test passed, one failed, and the failure found a real bug.",
@@ -2455,8 +2266,6 @@
  {
   "id": "v31-02",
   "module": 31,
-  "subject": "web",
-  "number": 10,
   "topic": "Queues, retries and circuit breakers",
   "hook": "Queues, Retries and Circuit Breakers",
   "lead": "Three layers, three tries each. One slow service just got 27 calls instead of one.",
@@ -2481,8 +2290,6 @@
  {
   "id": "v32-01",
   "module": 32,
-  "subject": "web",
-  "number": 11,
   "topic": "Docker",
   "hook": "Docker From Scratch",
   "lead": "Move one line in your Dockerfile and rebuilds stop reinstalling everything.",
@@ -2507,8 +2314,6 @@
  {
   "id": "v32-02",
   "module": 32,
-  "subject": "web",
-  "number": 12,
   "topic": "CI/CD, cloud and rollbacks",
   "hook": "Ship It Safely: CI/CD, Cloud and Rollbacks",
   "lead": "Version 2 is broken and users are waiting. How fast can you go back?",
@@ -2533,8 +2338,6 @@
  {
   "id": "v33-01",
   "module": 33,
-  "subject": "web",
-  "number": 13,
   "topic": "React rendering, state and effects",
   "hook": "React State: Why 1 + 1 + 1 = 1",
   "lead": "Call setN(n + 1) three times and the count goes up by one.",
@@ -2560,8 +2363,6 @@
  {
   "id": "v33-02",
   "module": 33,
-  "subject": "web",
-  "number": 14,
   "topic": "Data fetching and MERN end to end",
   "hook": "MERN: One Click From React to the Database",
   "lead": "You type fast, and the results shown belong to an older search.",
@@ -2587,8 +2388,6 @@
  {
   "id": "v34-01",
   "module": 34,
-  "subject": "security",
-  "number": 6,
   "topic": "XSS, CSRF and CORS",
   "hook": "XSS, CSRF and CORS Without the Confusion",
   "lead": "XSS, CSRF and CORS sound alike. They're three different things.",
@@ -2614,8 +2413,6 @@
  {
   "id": "v34-02",
   "module": 34,
-  "subject": "security",
-  "number": 7,
   "topic": "Injection, access control and SSRF",
   "hook": "Injection, SSRF and Broken Access Control",
   "lead": "Five addresses were given to a server to fetch. Only one was safe.",
@@ -2643,8 +2440,6 @@
  {
   "id": "v35-01",
   "module": 35,
-  "subject": "security",
-  "number": 8,
   "topic": "Permissions, isolation and memory safety",
   "hook": "System Security: Permissions to Buffer Overflows",
   "lead": "One number decides whether every user on the machine can read your password file.",
@@ -2670,8 +2465,6 @@
  {
   "id": "v35-02",
   "module": 35,
-  "subject": "security",
-  "number": 9,
   "topic": "Cloud identity, supply chain and response",
   "hook": "Cloud Security: Leaked Keys and IAM",
   "lead": "Your cloud key is on GitHub. You have minutes. What comes first?",
@@ -2699,8 +2492,6 @@
  {
   "id": "v36-01",
   "module": 36,
-  "subject": "system-design",
-  "number": 1,
   "topic": "Replication, sharding and CAP",
   "hook": "Distributed Systems: 80% or 18% of Your Data",
   "lead": "You add a fifth server. How much data has to move?",
@@ -2726,8 +2517,6 @@
  {
   "id": "v36-02",
   "module": 36,
-  "subject": "system-design",
-  "number": 2,
   "topic": "Clocks, consensus and sagas",
   "hook": "Who Is the Leader? Consensus and Sagas",
   "lead": "Two of five servers are gone. The rest keep working. Lose one more and they must stop.",
@@ -2754,8 +2543,6 @@
  {
   "id": "v37-01",
   "module": 37,
-  "subject": "system-design",
-  "number": 3,
   "topic": "Estimation, scaling and caching",
   "hook": "System Design Basics: Estimate, Scale, Cache",
   "lead": "10 million users. How many requests a second is that? Do it in your head.",
@@ -2781,8 +2568,6 @@
  {
   "id": "v37-02",
   "module": 37,
-  "subject": "system-design",
-  "number": 4,
   "topic": "Queues, rate limits, bloom filters and search",
   "hook": "Rate Limiters, Bloom Filters and Search",
   "lead": "Eight requests at once. Five pass, three don't. Build the rule that decides.",
@@ -2809,8 +2594,6 @@
  {
   "id": "v38-01",
   "module": 38,
-  "subject": "system-design",
-  "number": 5,
   "topic": "URL shortener and news feed",
   "hook": "Design a URL Shortener and a News Feed",
   "lead": "One account posts five times and creates 25 million feed updates.",
@@ -2835,8 +2618,6 @@
  {
   "id": "v38-02",
   "module": 38,
-  "subject": "system-design",
-  "number": 6,
   "topic": "Chat and payments",
   "hook": "Design WhatsApp-Style Chat and Payments",
   "lead": "A message sent twice should appear once. A payment sent twice must charge once.",
@@ -2860,8 +2641,6 @@
  {
   "id": "v38-03",
   "module": 38,
-  "subject": "system-design",
-  "number": 7,
   "topic": "File storage and rate limiter service",
   "hook": "Design Dropbox-Style File Storage",
   "lead": "You changed one word in a file. Only one piece of six needs uploading.",
@@ -2886,8 +2665,6 @@
  {
   "id": "v39-01",
   "module": 39,
-  "subject": "system-design",
-  "number": 8,
   "topic": "One request, end to end",
   "hook": "What Happens When You Type a URL?",
   "lead": "You press Enter. In under a second, almost everything in computer science happens.",
@@ -2914,8 +2691,6 @@
  {
   "id": "v40-01",
   "module": 40,
-  "subject": "interviews",
-  "number": 1,
   "topic": "The coding round",
   "hook": "How to Solve Coding Interviews Out Loud",
   "lead": "Most people start coding too early. Do these four things first.",
@@ -2940,8 +2715,6 @@
  {
   "id": "v40-02",
   "module": 40,
-  "subject": "interviews",
-  "number": 2,
   "topic": "Projects, behavioural and plans",
   "hook": "Project Stories, HR Questions and Study Plans",
   "lead": "\"Tell me about your project.\" Most answers lose the interviewer in thirty seconds.",

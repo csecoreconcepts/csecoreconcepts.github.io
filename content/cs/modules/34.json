@@ -4,7 +4,7 @@
 {
 "id": "how-to-use-this-module",
 "title": "How to use this module",
-"html": "<p>Cryptography is <span class=\"see\">→ Module <a href=\"@@M16@@\">16</a></span>, network attacks <span class=\"see\">→ Module <a href=\"@@M17@@\">17</a></span>, login <span class=\"see\">→ Module <a href=\"@@M29@@\">29</a></span>, systems and cloud <span class=\"see\">→ Module <a href=\"@@M35@@\">35</a></span>. All demonstrations ran locally against my own toy servers. <b>Test only systems you own or have written permission to test.</b></p>\n<div class=\"scroll\"><table><thead><tr><th>You are asked...</th><th>Go to</th></tr></thead><tbody><tr><td>XSS</td><td>Cross-site scripting</td></tr><tr><td>CSRF</td><td>Cross-site request forgery</td></tr><tr><td>CORS errors</td><td>Same origin and CORS</td></tr><tr><td>SQL injection</td><td>Injection</td></tr><tr><td>broken access control</td><td>Access control</td></tr><tr><td>SSRF, uploads</td><td>Server-side traps</td></tr><tr><td>OWASP list</td><td>The checklist</td></tr></tbody></table></div>",
+"html": "<p>Cryptography is <span class=\"see\">→ <a href=\"@@M16@@\">16</a></span>, network attacks <span class=\"see\">→ <a href=\"@@M17@@\">17</a></span>, login <span class=\"see\">→ <a href=\"@@M29@@\">29</a></span>, systems and cloud <span class=\"see\">→ <a href=\"@@M35@@\">35</a></span>. All demonstrations ran locally against my own toy servers. <b>Test only systems you own or have written permission to test.</b></p>\n<div class=\"scroll\"><table><thead><tr><th>You are asked...</th><th>Go to</th></tr></thead><tbody><tr><td>XSS</td><td>Cross-site scripting</td></tr><tr><td>CSRF</td><td>Cross-site request forgery</td></tr><tr><td>CORS errors</td><td>Same origin and CORS</td></tr><tr><td>SQL injection</td><td>Injection</td></tr><tr><td>broken access control</td><td>Access control</td></tr><tr><td>SSRF, uploads</td><td>Server-side traps</td></tr><tr><td>OWASP list</td><td>The checklist</td></tr></tbody></table></div>",
 "interview": [],
 "subs": [],
 "lists": []
@@ -49,7 +49,7 @@
 {
 "id": "injection",
 "title": "Injection",
-"html": "<div class=\"scroll\"><table><thead><tr><th>Kind</th><th>Defence</th></tr></thead><tbody><tr><td>SQL</td><td>parameterised queries (<span class=\"see\">→ Module <a href=\"@@M30@@\">30</a></span>)</td></tr><tr><td>NoSQL</td><td>type checks, reject operators</td></tr><tr><td>OS command</td><td>no shell; pass an argument list</td></tr><tr><td>template</td><td>never compile user input</td></tr><tr><td>path</td><td>resolve, then check it stays inside</td></tr></tbody></table></div>",
+"html": "<div class=\"scroll\"><table><thead><tr><th>Kind</th><th>Defence</th></tr></thead><tbody><tr><td>SQL</td><td>parameterised queries (<span class=\"see\">→ <a href=\"@@M30@@\">30</a></span>)</td></tr><tr><td>NoSQL</td><td>type checks, reject operators</td></tr><tr><td>OS command</td><td>no shell; pass an argument list</td></tr><tr><td>template</td><td>never compile user input</td></tr><tr><td>path</td><td>resolve, then check it stays inside</td></tr></tbody></table></div>",
 "interview": [],
 "subs": [],
 "lists": []
@@ -57,7 +57,7 @@
 {
 "id": "access-control",
 "title": "Access control",
-"html": "<p>The most common serious class. Check <b>every request, every object, on the server</b>; deny by default (<span class=\"see\">→ Module <a href=\"@@M29@@\">29</a></span>). Watch for: changing ids, hidden admin routes, fields a user should not set (<code>role</code>), and missing checks on a second endpoint for the same data.</p>",
+"html": "<p>The most common serious class. Check <b>every request, every object, on the server</b>; deny by default (<span class=\"see\">→ <a href=\"@@M29@@\">29</a></span>). Watch for: changing ids, hidden admin routes, fields a user should not set (<code>role</code>), and missing checks on a second endpoint for the same data.</p>",
 "interview": [],
 "subs": [],
 "lists": []
@@ -81,7 +81,7 @@
 {
 "id": "dependencies-and-secrets",
 "title": "Dependencies and secrets",
-"html": "<p>Commit the lock file, update regularly, run <code>npm audit</code> or <code>pip-audit</code>, be wary of new or look-alike packages and install scripts. Keep secrets out of Git and front-end bundles; rotate leaked ones (<span class=\"see\">→ Module <a href=\"@@M35@@\">35</a></span>).</p>",
+"html": "<p>Commit the lock file, update regularly, run <code>npm audit</code> or <code>pip-audit</code>, be wary of new or look-alike packages and install scripts. Keep secrets out of Git and front-end bundles; rotate leaked ones (<span class=\"see\">→ <a href=\"@@M35@@\">35</a></span>).</p>",
 "interview": [],
 "subs": [],
 "lists": []
@@ -89,7 +89,7 @@
 {
 "id": "the-checklist",
 "title": "The checklist",
-"html": "<p>The <b>OWASP Top 10</b> and <b>ASVS</b> are the standard references; the lists are revised, so read the current edition. Recurring themes: access control, misconfiguration, supply chain, weak cryptography, injection, insecure design, authentication failures, integrity, logging and monitoring, and error handling.</p>\n<ul><li>Threat model new features (<span class=\"see\">→ Module <a href=\"@@M35@@\">35</a></span>).</li><li>Rate limit login and costly endpoints.</li><li>Log security events without secrets; alert on them.</li><li>Have a way for people to report a problem.</li></ul>\n<div class=\"weapon k\"><h4>When to use it: Output encoding and parameters</h4><dl><div class=\"w0\"><dt>Use when</dt><dd>any data from outside</dd></div><div class=\"w1\"><dt>Skip when</dt><dd>trusting it “because it came from our database”</dd></div><div class=\"w2\"><dt>Breaks when</dt><dd>sinks such as innerHTML, shell, raw SQL</dd></div><div class=\"w3\"><dt>Never forget</dt><dd>the server enforces</dd></div><div class=\"w4\"><dt>Related</dt><dd>Modules <a href=\"@@M16@@\">16</a>, <a href=\"@@M29@@\">29</a>, <a href=\"@@M35@@\">35</a></dd></div></dl></div>",
+"html": "<p>The <b>OWASP Top 10</b> and <b>ASVS</b> are the standard references; the lists are revised, so read the current edition. Recurring themes: access control, misconfiguration, supply chain, weak cryptography, injection, insecure design, authentication failures, integrity, logging and monitoring, and error handling.</p>\n<ul><li>Threat model new features (<span class=\"see\">→ <a href=\"@@M35@@\">35</a></span>).</li><li>Rate limit login and costly endpoints.</li><li>Log security events without secrets; alert on them.</li><li>Have a way for people to report a problem.</li></ul>\n<div class=\"weapon k\"><h4>When to use it: Output encoding and parameters</h4><dl><div class=\"w0\"><dt>Use when</dt><dd>any data from outside</dd></div><div class=\"w1\"><dt>Skip when</dt><dd>trusting it “because it came from our database”</dd></div><div class=\"w2\"><dt>Breaks when</dt><dd>sinks such as innerHTML, shell, raw SQL</dd></div><div class=\"w3\"><dt>Never forget</dt><dd>the server enforces</dd></div><div class=\"w4\"><dt>Related</dt><dd><a href=\"@@M16@@\">16</a>, <a href=\"@@M29@@\">29</a>, <a href=\"@@M35@@\">35</a></dd></div></dl></div>",
 "interview": [],
 "subs": [],
 "lists": []
@@ -172,7 +172,7 @@
 {
 "id": "mini-project",
 "title": "Mini project",
-"html": "<p><b>Audit your own LinkVault</b> against this module and write findings with fixes.</p>\n<p><b>Stretch goals:</b> (1) add CSP without breaking the app; (2) tests for another user’s object; (3) dependency audit in CI; (4) practise on a deliberately vulnerable lab such as OWASP Juice Shop, run locally.</p>",
+"html": "<p><b>Audit an app you have built</b> against this page and write findings with fixes.</p>\n<p><b>Stretch goals:</b> (1) add CSP without breaking the app; (2) tests for another user’s object; (3) dependency audit in CI; (4) practise on a deliberately vulnerable lab such as OWASP Juice Shop, run locally.</p>",
 "interview": [],
 "subs": [],
 "lists": []
@@ -180,7 +180,7 @@
 {
 "id": "where-this-plugs-into-the-series",
 "title": "Where this plugs into the series",
-"html": "<div class=\"scroll\"><table><thead><tr><th>Idea here</th><th>Becomes</th><th>Volume</th></tr></thead><tbody><tr><td>Sessions</td><td>authentication</td><td>29</td></tr><tr><td>Secrets, supply chain</td><td>system security</td><td>35</td></tr><tr><td>Network attacks</td><td>network security</td><td>17</td></tr><tr><td>Headers</td><td>HTTP</td><td>15</td></tr></tbody></table></div>",
+"html": "<div class=\"scroll\"><table><thead><tr><th>Idea here</th><th>Becomes</th><th>Continue in</th></tr></thead><tbody><tr><td>Sessions</td><td>authentication</td><td><a href=\"@@M29@@\">29</a></td></tr><tr><td>Secrets, supply chain</td><td>system security</td><td><a href=\"@@M35@@\">35</a></td></tr><tr><td>Network attacks</td><td>network security</td><td><a href=\"@@M17@@\">17</a></td></tr><tr><td>Headers</td><td>HTTP</td><td><a href=\"@@M15@@\">15</a></td></tr></tbody></table></div>",
 "interview": [],
 "subs": [],
 "lists": []

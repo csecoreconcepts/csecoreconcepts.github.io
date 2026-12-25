@@ -1,0 +1,2004 @@
+[
+ {
+  "t": 1,
+  "q": "A page takes two seconds to load, and the server says it answered in 40 ms. Where do you look first?",
+  "o": [
+   "The network and the browser's own work",
+   "The database indexes",
+   "The server's CPU",
+   "The sorting algorithm on the server"
+  ],
+  "w": "The server's part is 40 ms. The other 1,960 ms is connecting, downloading, parsing and drawing.",
+  "id": "x01-1"
+ },
+ {
+  "t": 1,
+  "q": "Two loops do exactly the same number of additions over one big grid. One takes several times longer. What is the likely reason?",
+  "o": [
+   "It jumps around in memory, so the CPU cache rarely helps",
+   "It has a larger Big O, so it must take more steps overall",
+   "It keeps more variables, and each one costs extra time",
+   "The additions near the end of a big grid are more expensive"
+  ],
+  "w": "Big O counts steps. It says nothing about how far each step has to reach for its data.",
+  "id": "x01-2"
+ },
+ {
+  "t": 1,
+  "q": "CPU caches, Redis and CDNs all make the same bet. Which one?",
+  "o": [
+   "Something used now will probably be used again soon",
+   "The data will never change once it has been read",
+   "The nearest copy of data is always the correct one",
+   "Most programs write far more often than they read"
+  ],
+  "w": "That bet is called locality. When it fails, a cache is just extra work.",
+  "id": "x01-3"
+ },
+ {
+  "t": 2,
+  "q": "There are 23 people in a room. How likely is it that two share a birthday?",
+  "o": [
+   "About 50%",
+   "About 6%",
+   "About 23%",
+   "About 90%"
+  ],
+  "w": "23 people make 253 pairs, and each pair is a chance to match. The same maths tells you when hashes start to collide.",
+  "id": "x02-1"
+ },
+ {
+  "t": 2,
+  "q": "A test is 99% accurate, and the disease affects 1 person in 1,000. Your test is positive. How worried should you be?",
+  "o": [
+   "About a 9% chance you have it",
+   "A 99% chance, the test says so",
+   "About a 50% chance either way",
+   "About a 1% chance you have it"
+  ],
+  "w": "In 100,000 people, 99 sick people test positive, and so do about 999 healthy ones. 99 out of 1,098 is about 9%.",
+  "id": "x02-2"
+ },
+ {
+  "t": 2,
+  "q": "You double a number until it passes one billion, starting at 1. How many doublings?",
+  "o": [
+   "About 30",
+   "About 1,000",
+   "About 500 million",
+   "About 100"
+  ],
+  "w": "2 to the power 30 is about 1.07 billion. This is why binary search over a billion items takes about 30 steps.",
+  "id": "x02-3"
+ },
+ {
+  "t": 2,
+  "q": "What does this print?",
+  "code": "print(0.1 + 0.2 == 0.3)",
+  "lang": "python",
+  "o": [
+   "False",
+   "True",
+   "0.3",
+   "An error"
+  ],
+  "w": "None of the three has an exact binary form, and the small errors do not cancel. Compare floats with a tolerance.",
+  "id": "x02-4"
+ },
+ {
+  "t": 2,
+  "q": "What does this print?",
+  "code": "x = 12\nprint(x & (x - 1), x & -x)",
+  "lang": "python",
+  "o": [
+   "8 4",
+   "4 8",
+   "12 1",
+   "0 12"
+  ],
+  "w": "12 is 1100. x & (x-1) clears the lowest set bit, leaving 1000. x & -x keeps only that bit, 0100.",
+  "id": "x02-5"
+ },
+ {
+  "t": 3,
+  "q": "You need the longest stretch of a string with no repeated character. Which idea fits?",
+  "o": [
+   "A window that grows on the right and shrinks on the left",
+   "Sort the characters first, then count the repeats",
+   "A binary search for the first repeated character",
+   "Check every pair of characters for a match"
+  ],
+  "w": "Once a repeat appears, no longer window with the same left edge can work, so the left edge only ever moves forward.",
+  "id": "x03-1"
+ },
+ {
+  "t": 3,
+  "q": "Array [2, 7, 11, 15] is sorted and you want two numbers that add to 9. The ends add to 17. What do you do?",
+  "o": [
+   "Move the right end left",
+   "Move the left end right",
+   "Move both ends",
+   "Start again from the middle"
+  ],
+  "w": "15 is too big even with the smallest number, so 15 can be thrown away for good.",
+  "id": "x03-2"
+ },
+ {
+  "t": 3,
+  "q": "Pushing to a full vector copies everything to a bigger block. Why is push_back still called O(1)?",
+  "o": [
+   "Copies are rare enough that the average per push is constant",
+   "The new block is already filled in by the operating system",
+   "The vector never really moves, it only grows at the end",
+   "The compiler removes copies when optimisation is on"
+  ],
+  "w": "The space doubles, so n pushes copy fewer than 2n items in total. That average is called amortised cost.",
+  "id": "x03-3"
+ },
+ {
+  "t": 3,
+  "q": "What goes wrong here when the array is large?",
+  "code": "int mid = (lo + hi) / 2;",
+  "lang": "cpp",
+  "o": [
+   "lo + hi can overflow int",
+   "mid can be equal to lo",
+   "The division rounds up",
+   "Nothing, this is correct"
+  ],
+  "w": "Two indexes near 2 billion add to more than an int holds. Write lo + (hi - lo) / 2.",
+  "id": "x03-4"
+ },
+ {
+  "t": 3,
+  "q": "You must find any subarray that sums to k, and the numbers can be negative. Which tool works?",
+  "o": [
+   "Running totals stored in a hash map",
+   "A window that slides over the array",
+   "Two pointers starting at both ends",
+   "Binary search over the start index"
+  ],
+  "w": "A window needs sums that only grow as it widens. Negative numbers break that. Running totals do not care.",
+  "id": "x03-5"
+ },
+ {
+  "t": 4,
+  "q": "You must check that brackets like {[()]} close in the right order. Which structure?",
+  "o": [
+   "A stack",
+   "A queue",
+   "A heap",
+   "A hash map"
+  ],
+  "w": "The last bracket opened must be the first one closed. That is exactly what a stack gives you.",
+  "id": "x04-1"
+ },
+ {
+  "t": 4,
+  "q": "You insert 1, 2, 3, 4, 5 into a plain binary search tree, in that order. What do you get?",
+  "o": [
+   "A chain five nodes deep",
+   "A perfectly balanced tree",
+   "A heap",
+   "An error on 3"
+  ],
+  "w": "Every new key is bigger, so it always goes right. Sorted input is the worst case, and the reason balanced trees exist.",
+  "id": "x04-2"
+ },
+ {
+  "t": 4,
+  "q": "You need the 10 largest of a billion numbers that arrive one at a time. What do you keep?",
+  "o": [
+   "A min-heap of 10 numbers",
+   "A max-heap of everything",
+   "A sorted list of everything",
+   "Ten hash maps"
+  ],
+  "w": "The smallest of your current top ten sits at the root, ready to be replaced. Memory stays at 10 numbers.",
+  "id": "x04-3"
+ },
+ {
+  "t": 4,
+  "q": "An LRU cache must find, move and evict in O(1). Which pair does it?",
+  "o": [
+   "Hash map and doubly linked list",
+   "Two stacks, one for old items",
+   "A heap with an array of keys",
+   "A balanced tree with a queue"
+  ],
+  "w": "The map finds the node at once. The list moves it to the front and drops the last one, with no shifting.",
+  "id": "x04-4"
+ },
+ {
+  "t": 4,
+  "q": "What does this print?",
+  "code": "#include <iostream>\n#include <queue>\nint main() {\n    std::priority_queue<int> pq;\n    for (int x : {3, 1, 4, 1, 5}) pq.push(x);\n    pq.pop();\n    std::cout << pq.top();\n}",
+  "lang": "cpp",
+  "o": [
+   "4",
+   "1",
+   "5",
+   "3"
+  ],
+  "w": "C++'s priority_queue is a max-heap. 5 leaves first, so 4 is on top.",
+  "id": "x04-5"
+ },
+ {
+  "t": 5,
+  "q": "Every road takes one hour. You want the fewest hours between two cities. What is enough?",
+  "o": [
+   "Breadth-first search",
+   "Depth-first search",
+   "Topological sort",
+   "Kruskal's algorithm"
+  ],
+  "w": "With equal costs, breadth-first search reaches each city by a shortest route the first time it sees it.",
+  "id": "x05-1"
+ },
+ {
+  "t": 5,
+  "q": "One road pays you money, so its cost is negative. Why can Dijkstra now be wrong?",
+  "o": [
+   "It fixes a distance as final too early",
+   "It can only work on directed graphs",
+   "It needs all the costs to be different",
+   "Its heap cannot store negative numbers"
+  ],
+  "w": "It assumes that going further never makes a route cheaper. A negative edge breaks that promise.",
+  "id": "x05-2"
+ },
+ {
+  "t": 5,
+  "q": "Course A needs B, B needs C, and C needs A. What will a topological sort tell you?",
+  "o": [
+   "There is no valid order",
+   "The order is A, then B, C",
+   "The order is C, then B, A",
+   "Any order at all will work"
+  ],
+  "w": "The three wait for each other in a cycle. The same check finds circular imports and deadlocks.",
+  "id": "x05-3"
+ },
+ {
+  "t": 5,
+  "q": "A maze has 1,000 by 1,000 squares. About how many squares might BFS visit?",
+  "o": [
+   "A million at most",
+   "A thousand at most",
+   "About twenty",
+   "Up to a billion"
+  ],
+  "w": "Each square is visited once. BFS is linear in the size of the graph, here a million squares.",
+  "id": "x05-4"
+ },
+ {
+  "t": 5,
+  "q": "You keep merging friend groups and asking \"are these two connected?\". Which structure is built for this?",
+  "o": [
+   "Union-find",
+   "A stack",
+   "A trie",
+   "A min-heap"
+  ],
+  "w": "Each group has one representative. Two people are connected if their representatives match, which takes almost constant time.",
+  "id": "x05-5"
+ },
+ {
+  "t": 6,
+  "q": "Coins are 1, 3 and 4. You must pay 6 with the fewest coins. Always taking the largest coin gives 4+1+1. What does this show?",
+  "o": [
+   "Greedy can be wrong, since 3+3 is better",
+   "Greedy is always right for coins",
+   "6 cannot be paid",
+   "Dynamic programming would also give 3 coins"
+  ],
+  "w": "Grabbing the largest coin is not always safe. Trying each last coin and remembering answers gives 2.",
+  "id": "x06-1"
+ },
+ {
+  "t": 6,
+  "q": "Plain recursive Fibonacci is very slow for n = 50. What is the real problem?",
+  "o": [
+   "It solves the same small problems again and again",
+   "Each recursive call is slow on modern processors",
+   "The numbers become too large to add quickly",
+   "It keeps every earlier answer in memory for ever"
+  ],
+  "w": "fib(48) is computed twice, fib(47) three times, and so on. Remember each answer once and it becomes instant.",
+  "id": "x06-2"
+ },
+ {
+  "t": 6,
+  "q": "You choose meetings to fit as many as possible in one room. Which one first?",
+  "o": [
+   "The one that ends first",
+   "The shortest",
+   "The one that starts first",
+   "The one with fewest overlaps"
+  ],
+  "w": "Ending early leaves the most room for the rest. Swapping it into any best plan never makes the plan worse.",
+  "id": "x06-3"
+ },
+ {
+  "t": 6,
+  "q": "What does this print?",
+  "code": "def f(n, seen={}):\n    if n < 2: return n\n    if n not in seen:\n        seen[n] = f(n - 1) + f(n - 2)\n    return seen[n]\nprint(f(10))",
+  "lang": "python",
+  "o": [
+   "55",
+   "89",
+   "34",
+   "10"
+  ],
+  "w": "The answers are remembered in seen, so each n is computed once. f(10) is the tenth Fibonacci number, 55.",
+  "id": "x06-4"
+ },
+ {
+  "t": 7,
+  "q": "Which single gate can build every other gate?",
+  "o": [
+   "NAND",
+   "AND",
+   "OR",
+   "XOR"
+  ],
+  "w": "Tie its inputs together and you get NOT. From NOT and NAND come AND, OR and the rest. A whole CPU can be NAND gates.",
+  "id": "x07-1"
+ },
+ {
+  "t": 7,
+  "q": "An 8-bit signed number holds 127. You add 1. What does it hold now?",
+  "o": [
+   "-128",
+   "128",
+   "0",
+   "-1"
+  ],
+  "w": "01111111 plus 1 is 10000000, which means -128 in two's complement.",
+  "id": "x07-2"
+ },
+ {
+  "t": 7,
+  "q": "A CPU has no multiply instruction. Can it still multiply?",
+  "o": [
+   "Yes, with shifts and adds",
+   "No, never",
+   "Only powers of two",
+   "Only with a second CPU"
+  ],
+  "w": "x × 13 is x×8 + x×4 + x. It is long multiplication in binary.",
+  "id": "x07-3"
+ },
+ {
+  "t": 7,
+  "q": "What tells the CPU which instruction comes next?",
+  "o": [
+   "The program counter",
+   "The instruction cache",
+   "The accumulator",
+   "The system clock"
+  ],
+  "w": "It holds the address of the next instruction. A jump is nothing more than writing a new value into it.",
+  "id": "x07-4"
+ },
+ {
+  "t": 8,
+  "q": "Sorting an array first made a simple if-loop over it much faster. What changed?",
+  "o": [
+   "The branch became easy to predict",
+   "The loop now runs fewer times",
+   "The array takes less memory now",
+   "The compiler skipped half the work"
+  ],
+  "w": "On sorted data the if goes one way for a long run, then the other. On random data the CPU guesses wrong about half the time.",
+  "id": "x08-1"
+ },
+ {
+  "t": 8,
+  "q": "Two threads update two different counters that sit side by side, and both get slow. Why?",
+  "o": [
+   "Both counters share one cache line",
+   "Both counters overflow very often",
+   "Two threads may never write at once",
+   "Counters are slow without a mutex"
+  ],
+  "w": "Each write takes the whole 64-byte line away from the other core. This is false sharing. Space them apart.",
+  "id": "x08-2"
+ },
+ {
+  "t": 8,
+  "q": "Half of a program can run in parallel. You buy a machine with 1,000 cores. What is the best speed-up?",
+  "o": [
+   "Just under 2 times",
+   "About 500 times",
+   "About 1,000 times",
+   "About 32 times"
+  ],
+  "w": "The other half still takes its full time. This limit is Amdahl's law.",
+  "id": "x08-3"
+ },
+ {
+  "t": 8,
+  "q": "Which one is slowest to reach?",
+  "o": [
+   "Main memory",
+   "L1 cache",
+   "A register",
+   "L2 cache"
+  ],
+  "w": "A register is instant, L1 takes about a nanosecond, and main memory close to 100. The CPU could do hundreds of steps while it waits.",
+  "id": "x08-4"
+ },
+ {
+  "t": 9,
+  "q": "Your program called write() and got success. Then the power failed. Is the data safe?",
+  "o": [
+   "Not surely, it may have been only in memory",
+   "Yes, success means it is stored on the disk",
+   "Yes, as long as the file was smaller than 4 KB",
+   "No, a power failure always loses the last file"
+  ],
+  "w": "write() usually hands data to the operating system. Only fsync asks for it to reach the disk.",
+  "id": "x09-1"
+ },
+ {
+  "t": 9,
+  "q": "Four disks run in RAID 5 and one dies. What happens?",
+  "o": [
+   "Nothing is lost, the missing data is rebuilt",
+   "A quarter of the files are gone for good",
+   "Everything is lost, since all disks work together",
+   "Only the files written most recently are lost"
+  ],
+  "w": "The parity is the XOR of the others, so any one missing block can be worked out again. A second failure would hurt.",
+  "id": "x09-2"
+ },
+ {
+  "t": 9,
+  "q": "Which job suits a GPU best?",
+  "o": [
+   "The same sum on ten million numbers",
+   "Following a linked list of a million nodes",
+   "Parsing one small JSON file very often",
+   "Waiting for a thousand network replies"
+  ],
+  "w": "A GPU has thousands of simple lanes that do the same step together. One long chain of steps gains nothing.",
+  "id": "x09-3"
+ },
+ {
+  "t": 9,
+  "q": "Why does an SSD not simply overwrite a page in place?",
+  "o": [
+   "It must erase a whole block first",
+   "Pages on an SSD are read-only",
+   "The controller is too slow for that",
+   "The file system does not allow it"
+  ],
+  "w": "So it writes elsewhere, marks the old page as stale and cleans up later. That hidden work is garbage collection.",
+  "id": "x09-4"
+ },
+ {
+  "t": 10,
+  "q": "\"undefined reference to foo()\" appears. Which step failed?",
+  "o": [
+   "Linking",
+   "Preprocessing",
+   "Compiling",
+   "Running"
+  ],
+  "w": "The compiler trusted your declaration. The linker looked for the actual function in all the object files and did not find it.",
+  "id": "x10-1"
+ },
+ {
+  "t": 10,
+  "q": "Can someone write a program that decides, for every program, whether it ever stops?",
+  "o": [
+   "No, it is proved impossible",
+   "Yes, but it would be very slow",
+   "Yes, with enough memory and time",
+   "Only for programs without loops"
+  ],
+  "w": "Feed such a decider a program that does the opposite of its verdict, and it contradicts itself.",
+  "id": "x10-2"
+ },
+ {
+  "t": 10,
+  "q": "Why can a plain regular expression not check that brackets are balanced to any depth?",
+  "o": [
+   "It has no memory for counting depth",
+   "It cannot match special characters",
+   "It would take too long on real code",
+   "It reads the text from right to left only"
+  ],
+  "w": "It is a machine with a fixed number of states. Unlimited depth needs unlimited counting, so it needs a stack.",
+  "id": "x10-3"
+ },
+ {
+  "t": 10,
+  "q": "A garbage-collected program still runs out of memory after a week. How?",
+  "o": [
+   "Something still points to data nobody needs",
+   "The collector runs only once, when the program starts",
+   "Objects made in a loop can never be collected",
+   "Stack frames are kept until the program ends"
+  ],
+  "w": "The collector frees what cannot be reached. A forgotten cache or listener keeps everything it holds reachable.",
+  "id": "x10-4"
+ },
+ {
+  "t": 11,
+  "q": "How many lines does this print?",
+  "code": "#include <stdio.h>\n#include <unistd.h>\nint main(void) {\n    fork();\n    fork();\n    printf(\"hi\\n\");\n    return 0;\n}",
+  "lang": "c",
+  "o": [
+   "4",
+   "2",
+   "3",
+   "1"
+  ],
+  "w": "After the first fork there are two processes. Both run the second fork, so four processes reach printf.",
+  "id": "x11-1"
+ },
+ {
+  "t": 11,
+  "q": "One browser tab crashes and the rest keep working. What makes that possible?",
+  "o": [
+   "Each tab runs in its own process",
+   "Each tab runs in its own thread",
+   "All tabs share one large stack",
+   "The browser restarts itself quickly"
+  ],
+  "w": "Processes have separate memory. If the tabs were only threads, one bad write could take all of them down.",
+  "id": "x11-2"
+ },
+ {
+  "t": 11,
+  "q": "A short job arrives just after a very long one, and the CPU serves in order of arrival. What is this called?",
+  "o": [
+   "The convoy effect",
+   "A race condition",
+   "Thrashing",
+   "Priority inversion"
+  ],
+  "w": "Short jobs crawl behind the long one, like cars behind a truck. Time slices fix it.",
+  "id": "x11-3"
+ },
+ {
+  "t": 11,
+  "q": "A child process finished, but its entry is still in the process table. What did the parent forget?",
+  "o": [
+   "To call wait",
+   "To call fork",
+   "To free its memory",
+   "To send SIGKILL"
+  ],
+  "w": "The entry keeps the exit code until the parent collects it. Until then the child is a zombie.",
+  "id": "x11-4"
+ },
+ {
+  "t": 12,
+  "q": "A program asks for 8 GB on a machine with 4 GB of RAM, and it works. Why?",
+  "o": [
+   "Pages get real memory only when they are touched",
+   "Half of the request is stored inside the CPU cache",
+   "The request was silently cut down to 4 GB",
+   "The other programs were stopped to make room"
+  ],
+  "w": "The program receives addresses, not memory. Real pages arrive one at a time, at the first use.",
+  "id": "x12-1"
+ },
+ {
+  "t": 12,
+  "q": "You delete a 10 GB log file, but the disk is still full. Why?",
+  "o": [
+   "A running program still has it open",
+   "Deleting a large file takes several hours",
+   "The free space is counted once a day",
+   "Log files can only be emptied, not deleted"
+  ],
+  "w": "Deleting removes the name. The space comes back when the last open handle closes, so restart or signal the program.",
+  "id": "x12-2"
+ },
+ {
+  "t": 12,
+  "q": "The disk light never stops and nothing gets done. Memory is full. What is happening?",
+  "o": [
+   "Thrashing",
+   "Deadlock",
+   "Fragmentation",
+   "Overclocking"
+  ],
+  "w": "The system spends its time swapping pages in and out, because the running programs need more pages than fit.",
+  "id": "x12-3"
+ },
+ {
+  "t": 12,
+  "q": "How can one thread serve 10,000 open connections?",
+  "o": [
+   "It asks the system which ones are ready",
+   "It loops over all of them as fast as it can",
+   "It starts one small process for each of them",
+   "It closes the slowest ones every second"
+  ],
+  "w": "epoll returns only the connections with something to do. Most connections are idle most of the time.",
+  "id": "x12-4"
+ },
+ {
+  "t": 13,
+  "q": "Two threads each run count++ a million times on a plain shared int. What is the final value?",
+  "o": [
+   "Anything, often below 2 million",
+   "Exactly 2 million, every time",
+   "Exactly 1 million, every time",
+   "Always more than 2 million"
+  ],
+  "w": "count++ is a read, an add and a write. Two threads can read the same value and lose one of the additions.",
+  "id": "x13-1"
+ },
+ {
+  "t": 13,
+  "q": "Thread 1 locks A then B. Thread 2 locks B then A. What is the simplest fix?",
+  "o": [
+   "Both lock in the same order",
+   "Add a third lock around both",
+   "Give each thread its own CPU",
+   "Unlock them in reverse order"
+  ],
+  "w": "A deadlock needs a circle of waiting. With one fixed order, no circle can form.",
+  "id": "x13-2"
+ },
+ {
+  "t": 13,
+  "q": "Why is waiting on a condition variable written with while, not if?",
+  "o": [
+   "The thread can wake when the condition is not true",
+   "A while loop is faster than an if in this place",
+   "The lock is only released by the while loop",
+   "It wakes the other waiting threads as well"
+  ],
+  "w": "Another thread may have taken the item first, and wake-ups can happen for no reason. So check again.",
+  "id": "x13-3"
+ },
+ {
+  "t": 13,
+  "q": "A queue fills faster than its workers empty it. What is the healthy choice?",
+  "o": [
+   "Limit it, and slow down or refuse the senders",
+   "Let it grow, since the workers will catch up later",
+   "Add more memory every time that it gets full",
+   "Drop the oldest worker and start a new one"
+  ],
+  "w": "An unlimited queue hides the problem until memory runs out. A limit pushes the pressure back to the source.",
+  "id": "x13-4"
+ },
+ {
+  "t": 14,
+  "q": "You type a name in the browser and it says \"server not found\". Which step failed?",
+  "o": [
+   "DNS",
+   "TLS",
+   "HTTP",
+   "The database"
+  ],
+  "w": "The name never became an address, so no connection was even tried.",
+  "id": "x14-1"
+ },
+ {
+  "t": 14,
+  "q": "You are on a video call and one packet is lost. What should the app do?",
+  "o": [
+   "Skip it and play the next one",
+   "Wait until it arrives again",
+   "Restart the call",
+   "Slow the speaker down"
+  ],
+  "w": "Old sound is useless. That is why calls prefer UDP, while files and web pages need TCP's promise.",
+  "id": "x14-2"
+ },
+ {
+  "t": 14,
+  "q": "\"Connection refused\" comes back at once. What does it tell you?",
+  "o": [
+   "The machine answered, but nothing listens on that port",
+   "The machine is switched off or not connected at all",
+   "The name could not be turned into an address",
+   "The server did not accept your user name or password"
+  ],
+  "w": "A refusal is an answer. A firewall that drops packets would give silence and then a timeout.",
+  "id": "x14-3"
+ },
+ {
+  "t": 14,
+  "q": "How many usable host addresses are in a /24 network?",
+  "o": [
+   "254",
+   "256",
+   "24",
+   "255"
+  ],
+  "w": "8 bits are left for hosts, which is 256 addresses. The first names the network and the last is broadcast.",
+  "id": "x14-4"
+ },
+ {
+  "t": 15,
+  "q": "A user pays, the reply is lost, and the app sends POST again. How do you avoid charging twice?",
+  "o": [
+   "An idempotency key sent with both tries",
+   "Use GET instead of POST for payments",
+   "Wait longer before trying again",
+   "Keep payments in a second database"
+  ],
+  "w": "The server sees the same key, knows the work is done and returns the first result.",
+  "id": "x15-1"
+ },
+ {
+  "t": 15,
+  "q": "You ship a new app.js, but users still run the old one. What is the usual fix?",
+  "o": [
+   "Put a hash of the content in the file name",
+   "Ask users to press refresh after each release",
+   "Turn off caching for the whole website",
+   "Move the site to a new domain each time"
+  ],
+  "w": "A new name is a new file, so no cache has an old copy. The files can then be cached for a year.",
+  "id": "x15-2"
+ },
+ {
+  "t": 15,
+  "q": "Your load balancer shows 502. Where is the problem most likely?",
+  "o": [
+   "Behind it, in the app server",
+   "In the user's own browser",
+   "In the DNS records",
+   "In the user's Wi-Fi network"
+  ],
+  "w": "502 means the balancer asked the app and got a bad answer or none. Read the app's logs.",
+  "id": "x15-3"
+ },
+ {
+  "t": 15,
+  "q": "What does the certificate in TLS prove?",
+  "o": [
+   "That this server may speak for this domain name",
+   "That the company behind the site is honest",
+   "That the site has been checked for security bugs",
+   "That the site is hosted in the right country"
+  ],
+  "w": "A phishing site can have a perfectly valid certificate, for its own domain.",
+  "id": "x15-4"
+ },
+ {
+  "t": 16,
+  "q": "A site stores passwords with plain SHA-256. Why is that weak?",
+  "o": [
+   "It is fast, so attackers can guess billions a second",
+   "SHA-256 has been broken, and hashes can be reversed",
+   "Its output is too short to hold a long password",
+   "It needs a secret key, and that key can be stolen"
+  ],
+  "w": "Use a slow, salted hash made for passwords, such as Argon2 or bcrypt.",
+  "id": "x16-1"
+ },
+ {
+  "t": 16,
+  "q": "You want to send a secret to someone you have never met, over a line everyone can hear. What makes it possible?",
+  "o": [
+   "Public-key cryptography",
+   "A much longer password",
+   "Base64 encoding",
+   "A faster secret cipher"
+  ],
+  "w": "They publish one key for locking and keep the other for unlocking. Nothing secret travels.",
+  "id": "x16-2"
+ },
+ {
+  "t": 16,
+  "q": "An API token looks like eyJhbGciOi... What does Base64 do for its safety?",
+  "o": [
+   "Nothing, anyone can read it",
+   "It encrypts it",
+   "It signs it",
+   "It hides it from the server"
+  ],
+  "w": "Base64 is only a way of writing bytes. A JWT is signed, not hidden, so put no secrets in it.",
+  "id": "x16-3"
+ },
+ {
+  "t": 16,
+  "q": "You must detect whether a message was changed on the way by someone who does not know your key. What do you add?",
+  "o": [
+   "An HMAC",
+   "A checksum",
+   "A timestamp",
+   "Base64"
+  ],
+  "w": "Anyone can recompute a checksum after changing the message. An HMAC needs the shared key.",
+  "id": "x16-4"
+ },
+ {
+  "t": 17,
+  "q": "Your server has thousands of half-open TCP connections and real users cannot get in. What is this?",
+  "o": [
+   "A SYN flood",
+   "SQL injection",
+   "Phishing",
+   "A port scan"
+  ],
+  "w": "Each fake SYN reserves space for a handshake that never finishes. SYN cookies avoid storing anything until it does.",
+  "id": "x17-1"
+ },
+ {
+  "t": 17,
+  "q": "Where should the database server sit?",
+  "o": [
+   "In a private network, reachable only from the app",
+   "On a public address, protected by a strong password",
+   "In front of the load balancer, to answer faster",
+   "On the web server itself, so both share one address"
+  ],
+  "w": "What cannot be reached cannot be attacked directly. Passwords are the second wall, not the first.",
+  "id": "x17-2"
+ },
+ {
+  "t": 17,
+  "q": "A VPN connects you to a café's Wi-Fi safely. What does it not protect you from?",
+  "o": [
+   "A fake website that you log in to",
+   "Other people reading the Wi-Fi traffic",
+   "The café changing your pages",
+   "The café seeing the sites you visit"
+  ],
+  "w": "It protects the path to the VPN server. What waits at the other end is still your problem.",
+  "id": "x17-3"
+ },
+ {
+  "t": 17,
+  "q": "What is the first step before scanning a network for open ports?",
+  "o": [
+   "Written permission from its owner",
+   "A list of the newest known exploits",
+   "A VPN that hides your own address",
+   "A scanner that leaves few traces"
+  ],
+  "w": "The tool is the same for a defender and an attacker. Permission is the difference, in law too.",
+  "id": "x17-4"
+ },
+ {
+  "t": 18,
+  "q": "How many rows come back?",
+  "code": "-- users: Asha, Ravi, Meena\n-- orders: Asha has 2, Ravi has 1\nSELECT u.name, o.id\nFROM users u LEFT JOIN orders o ON o.user_id = u.id;",
+  "lang": "sql",
+  "o": [
+   "4",
+   "3",
+   "6",
+   "2"
+  ],
+  "w": "Asha appears twice, Ravi once, and LEFT JOIN keeps Meena with an empty order.",
+  "id": "x18-1"
+ },
+ {
+  "t": 18,
+  "q": "You want users whose phone is missing, and WHERE phone = NULL returns nothing. Why?",
+  "o": [
+   "Comparing with NULL is never true",
+   "NULL has to be written in quotes",
+   "The column needs an index for that",
+   "phone is a reserved word in SQL"
+  ],
+  "w": "NULL means unknown, and unknown = unknown is unknown. Write phone IS NULL.",
+  "id": "x18-2"
+ },
+ {
+  "t": 18,
+  "q": "You need only the cities with more than 100 customers. Where does the condition go?",
+  "o": [
+   "HAVING, after GROUP BY",
+   "WHERE, before GROUP BY",
+   "ORDER BY",
+   "SELECT"
+  ],
+  "w": "WHERE filters single rows. The count exists only after grouping.",
+  "id": "x18-3"
+ },
+ {
+  "t": 18,
+  "q": "A student can take many courses, and a course has many students. How do you store this?",
+  "o": [
+   "A third table with one row per pair",
+   "A list of course ids in the student row",
+   "A column for each course",
+   "Two copies of the students table"
+  ],
+  "w": "The pair is a fact of its own, and it can hold its own data, such as the grade.",
+  "id": "x18-4"
+ },
+ {
+  "t": 19,
+  "q": "There is an index on (city, age). Which query cannot use it well?",
+  "o": [
+   "WHERE age = 30",
+   "WHERE city = 'Pune'",
+   "WHERE city = 'Pune' AND age = 30",
+   "WHERE city = 'Pune' ORDER BY age"
+  ],
+  "w": "It is sorted by city first, like a phone book by surname. Ages are scattered through every city.",
+  "id": "x19-1"
+ },
+ {
+  "t": 19,
+  "q": "You add an index on every column to be safe. What gets worse?",
+  "o": [
+   "Every insert and update",
+   "Every read of a single row",
+   "Sorting on those columns",
+   "Joins between tables"
+  ],
+  "w": "Each index is another structure to keep in order on every write. Index the queries that you really run.",
+  "id": "x19-2"
+ },
+ {
+  "t": 19,
+  "q": "The database ignores your index on status, where 95% of rows are 'active'. Is it wrong?",
+  "o": [
+   "No, reading the whole table is cheaper",
+   "Yes, an index is always the faster way",
+   "Yes, the index is broken, so rebuild it",
+   "No, indexes only work on number columns"
+  ],
+  "w": "Fetching 95% of the rows one by one through an index costs more than one straight pass.",
+  "id": "x19-3"
+ },
+ {
+  "t": 19,
+  "q": "A B+ tree holds 100 million keys. About how many levels must a lookup go through?",
+  "o": [
+   "4",
+   "27",
+   "1,000",
+   "100"
+  ],
+  "w": "Each page holds hundreds of keys, so the tree is very wide and very flat. The top levels are already in memory.",
+  "id": "x19-4"
+ },
+ {
+  "t": 20,
+  "q": "Two people book the last seat at the same moment, and both succeed. What was missing?",
+  "o": [
+   "A check and an update done as one atomic step",
+   "A server fast enough to handle both in order",
+   "A longer session for each of the two users",
+   "An index on the table that holds the seats"
+  ],
+  "w": "Both read \"1 left\" before either wrote. Lock the row, or update only WHERE seats > 0 and look at the count.",
+  "id": "x20-1"
+ },
+ {
+  "t": 20,
+  "q": "The power fails in the middle of a transfer. How does the database know what to undo?",
+  "o": [
+   "It wrote its plan to a log first",
+   "It asks the client to send it again",
+   "It compares the data with a backup",
+   "It works it out from the balances"
+  ],
+  "w": "The log reaches the disk before the data does. On restart it is replayed, and unfinished work is rolled back.",
+  "id": "x20-2"
+ },
+ {
+  "t": 20,
+  "q": "Under snapshot isolation, two on-call doctors each see the other on duty, and both go off. What is this?",
+  "o": [
+   "Write skew",
+   "A dirty read",
+   "A deadlock",
+   "A lost connection"
+  ],
+  "w": "They changed different rows, so no conflict was noticed. The rule covers both rows, so it needs serializable isolation or a lock.",
+  "id": "x20-3"
+ },
+ {
+  "t": 20,
+  "q": "You store chat messages, always read by room and time, at a huge write rate. What fits well?",
+  "o": [
+   "A wide-column store keyed by room",
+   "A graph of users and messages",
+   "One JSON file for each user",
+   "A relational table with no index"
+  ],
+  "w": "Pick a store by how you read. Here every read is one room, in time order.",
+  "id": "x20-4"
+ },
+ {
+  "t": 21,
+  "q": "Square inherits from Rectangle, and setWidth on a Square also changes its height. Tests for Rectangle now fail. Which rule broke?",
+  "o": [
+   "A subclass must work wherever its parent does",
+   "Every class needs an interface of its own",
+   "A class should have only one reason to change",
+   "Fields must be private and have no setters"
+  ],
+  "w": "This is the Liskov substitution principle. \"Is a\" in English is not always \"is a\" in code.",
+  "id": "x21-1"
+ },
+ {
+  "t": 21,
+  "q": "A payment class has an if for cards, UPI, wallets, and a new one each month. Which pattern helps?",
+  "o": [
+   "Strategy",
+   "Singleton",
+   "Observer",
+   "Adapter"
+  ],
+  "w": "Each method becomes its own class behind one interface. A new one is added without touching the old code.",
+  "id": "x21-2"
+ },
+ {
+  "t": 21,
+  "q": "Your class creates its own database connection inside its constructor. What becomes hard?",
+  "o": [
+   "Testing it without a real database",
+   "Using it from two different files",
+   "Giving it a clear and short name",
+   "Compiling it without warnings"
+  ],
+  "w": "Pass the connection in from outside. A test can then pass a fake one. That is all dependency injection means.",
+  "id": "x21-3"
+ },
+ {
+  "t": 21,
+  "q": "Many parts of an app must react when an order is placed, and the order code should not know them. Which pattern?",
+  "o": [
+   "Observer",
+   "Factory",
+   "Decorator",
+   "Builder"
+  ],
+  "w": "The order announces the event, and whoever subscribed hears it. New listeners need no change in the order code.",
+  "id": "x21-4"
+ },
+ {
+  "t": 22,
+  "q": "What does this print?",
+  "code": "#include <iostream>\nstruct A { virtual void hi() { std::cout << \"A\"; } };\nstruct B : A { void hi() override { std::cout << \"B\"; } };\nvoid greet(A a) { a.hi(); }\nint main() { B b; greet(b); }",
+  "lang": "cpp",
+  "o": [
+   "A",
+   "B",
+   "AB",
+   "It does not compile"
+  ],
+  "w": "greet takes its argument by value, so only the A part of b is copied. This is slicing. Take a reference instead.",
+  "id": "x22-1"
+ },
+ {
+  "t": 22,
+  "q": "What is wrong here?",
+  "code": "std::vector<int> v{1, 2, 3};\nint& first = v[0];\nv.push_back(4);\nstd::cout << first;",
+  "lang": "cpp",
+  "o": [
+   "first may point to freed memory",
+   "first is a copy, so it never changes",
+   "push_back needs an iterator here",
+   "A vector cannot hold references"
+  ],
+  "w": "A full vector moves to a new block when it grows. The old reference still points to the old block.",
+  "id": "x22-2"
+ },
+ {
+  "t": 22,
+  "q": "What does this print?",
+  "code": "#include <iostream>\n#include <memory>\nint main() {\n    auto a = std::make_shared<int>(7);\n    { auto b = a; std::cout << a.use_count(); }\n    std::cout << a.use_count();\n}",
+  "lang": "cpp",
+  "o": [
+   "21",
+   "22",
+   "11",
+   "12"
+  ],
+  "w": "Inside the braces two pointers share the number. When b leaves, the count drops back to 1.",
+  "id": "x22-3"
+ },
+ {
+  "t": 22,
+  "q": "You loop with for (unsigned i = v.size() - 1; i >= 0; --i). What happens?",
+  "o": [
+   "It never stops properly",
+   "It skips the last item",
+   "It runs once",
+   "It works"
+  ],
+  "w": "An unsigned number is never below 0. After 0 comes about 4 billion, and v[i] reads far outside the vector.",
+  "id": "x22-4"
+ },
+ {
+  "t": 22,
+  "q": "A base class has no virtual destructor, and you delete a derived object through a base pointer. What can happen?",
+  "o": [
+   "The derived part is not cleaned up",
+   "Nothing, the compiler handles that",
+   "The program will not compile at all",
+   "The base part is destroyed two times"
+  ],
+  "w": "Officially the behaviour is undefined. In practice the derived destructor is skipped, and what it owned leaks.",
+  "id": "x22-5"
+ },
+ {
+  "t": 23,
+  "q": "What does this print?",
+  "code": "def add(x, box=[]):\n    box.append(x)\n    return box\nadd(1)\nprint(add(2))",
+  "lang": "python",
+  "o": [
+   "[1, 2]",
+   "[2]",
+   "[1]",
+   "[2, 1]"
+  ],
+  "w": "The default list is created once, when the function is defined, and then shared by every call. Use None and create it inside.",
+  "id": "x23-1"
+ },
+ {
+  "t": 23,
+  "q": "What does this print?",
+  "code": "fs = [lambda: i for i in range(3)]\nprint([f() for f in fs])",
+  "lang": "python",
+  "o": [
+   "[2, 2, 2]",
+   "[0, 1, 2]",
+   "[0, 0, 0]",
+   "[3, 3, 3]"
+  ],
+  "w": "Each function looks i up when it is called, and by then the loop has left it at 2. Write lambda i=i: i to keep each value.",
+  "id": "x23-2"
+ },
+ {
+  "t": 23,
+  "q": "You run a heavy calculation in four Python threads, and it is no faster. Why?",
+  "o": [
+   "Only one thread runs Python code at a time",
+   "Python threads all run on a single shared stack",
+   "Four threads are too few to make a difference",
+   "Threads only become fast inside async functions"
+  ],
+  "w": "That is the global interpreter lock of standard CPython. Use processes for calculation, and threads for waiting.",
+  "id": "x23-3"
+ },
+ {
+  "t": 23,
+  "q": "What does this print?",
+  "code": "a = [1, 2, 3]\nb = a\nb += [4]\nprint(len(a), a is b)",
+  "lang": "python",
+  "o": [
+   "4 True",
+   "3 False",
+   "4 False",
+   "3 True"
+  ],
+  "w": "For a list, += changes the same object. a and b are two names for one list.",
+  "id": "x23-4"
+ },
+ {
+  "t": 24,
+  "q": "What does this print?",
+  "code": "public class Main {\n    public static void main(String[] x) {\n        Integer a = 127, b = 127, c = 1000, d = 1000;\n        System.out.print((a == b) + \" \" + (c == d));\n    }\n}",
+  "lang": "java",
+  "o": [
+   "true false",
+   "true true",
+   "false false",
+   "false true"
+  ],
+  "w": "== compares objects. Java keeps ready-made Integers from -128 to 127, so only the small ones are shared. Use equals.",
+  "id": "x24-1"
+ },
+ {
+  "t": 24,
+  "q": "You put an object in a HashMap, change a field used by hashCode, and look it up again. What happens?",
+  "o": [
+   "It is probably not found",
+   "It moves by itself",
+   "The map throws an error",
+   "The value becomes null"
+  ],
+  "w": "It still sits in the bucket of its old hash. Keys should not change. Records and strings are safe.",
+  "id": "x24-2"
+ },
+ {
+  "t": 24,
+  "q": "A Spring method marked @Transactional is called by another method of the same class. Why is there no transaction?",
+  "o": [
+   "The call never passes through the proxy",
+   "The method must be private to work here",
+   "A transaction needs two separate classes",
+   "The annotation works only on interfaces"
+  ],
+  "w": "Spring wraps the bean from outside. A call on this goes straight to the real object.",
+  "id": "x24-3"
+ },
+ {
+  "t": 24,
+  "q": "Why can Java, which starts slowly, end up nearly as fast as C++ on long jobs?",
+  "o": [
+   "It compiles hot code while running, using what it observed",
+   "It turns the program into C++ before the first run begins",
+   "It switches the garbage collector off for long-running jobs",
+   "It stops checking types once the program has warmed up"
+  ],
+  "w": "The virtual machine watches which paths run most and compiles those to machine code.",
+  "id": "x24-4"
+ },
+ {
+  "t": 25,
+  "q": "In what order do these print?",
+  "code": "console.log('A');\nsetTimeout(() => console.log('B'), 0);\nPromise.resolve().then(() => console.log('C'));\nconsole.log('D');",
+  "lang": "js",
+  "o": [
+   "A D C B",
+   "A B C D",
+   "A D B C",
+   "A C D B"
+  ],
+  "w": "First all the plain code, then waiting promises, then timers, even one with zero delay.",
+  "id": "x25-1"
+ },
+ {
+  "t": 25,
+  "q": "What does this print?",
+  "code": "for (var i = 0; i < 3; i++) setTimeout(() => console.log(i));",
+  "lang": "js",
+  "o": [
+   "3 3 3",
+   "0 1 2",
+   "2 2 2",
+   "0 0 0"
+  ],
+  "w": "var gives the whole loop one i, and it is 3 before any timer runs. let gives each turn its own.",
+  "id": "x25-2"
+ },
+ {
+  "t": 25,
+  "q": "You load three things one after another with await, each taking a second. How do you make it one second in total?",
+  "o": [
+   "Start all three, then await Promise.all",
+   "Wrap each of the three in its own try",
+   "Replace every await with a then call",
+   "Put the three calls in a for loop"
+  ],
+  "w": "Await in a row means each waits for the last. Start them together, and the waits overlap.",
+  "id": "x25-3"
+ },
+ {
+  "t": 25,
+  "q": "TypeScript says your API reply has type User, yet at run time name is missing. How?",
+  "o": [
+   "Types are gone at run time and check nothing",
+   "The compiler was set to ignore missing fields",
+   "User has to be a class and not an interface",
+   "The reply was too large to be checked in time"
+  ],
+  "w": "A type on outside data is only your claim. Check the data with a schema at the border.",
+  "id": "x25-4"
+ },
+ {
+  "t": 26,
+  "q": "You committed a password and pushed it. You then delete it in a new commit. Are you safe?",
+  "o": [
+   "No, change the password now",
+   "Yes, it is gone",
+   "Yes, if the repository is small",
+   "Only after 24 hours"
+  ],
+  "w": "The old commit is still in the history, and bots scan pushes within minutes. The leaked secret must be replaced.",
+  "id": "x26-1"
+ },
+ {
+  "t": 26,
+  "q": "A test that passed last month fails, with 1,000 commits in between. How do you find the guilty one quickly?",
+  "o": [
+   "git bisect, about 10 tests",
+   "git blame on every file",
+   "Read all the commits",
+   "git reset to last month"
+  ],
+  "w": "Test the middle and throw away half each time. 2 to the power 10 is 1,024.",
+  "id": "x26-2"
+ },
+ {
+  "t": 26,
+  "q": "You undo a commit that your team has already pulled. Which command is polite?",
+  "o": [
+   "git revert",
+   "git reset --hard and force push",
+   "git rebase",
+   "git clean"
+  ],
+  "w": "Revert adds a new commit that cancels the old one. Rewriting shared history breaks everyone else's copy.",
+  "id": "x26-3"
+ },
+ {
+  "t": 26,
+  "q": "\"Address already in use\" on port 3000. What do you do first?",
+  "o": [
+   "Find which process is listening there",
+   "Restart the computer and try again",
+   "Run your server as administrator",
+   "Reinstall Node and its packages"
+  ],
+  "w": "ss -ltnp shows the program and its process id. It is often your own old server.",
+  "id": "x26-4"
+ },
+ {
+  "t": 27,
+  "q": "You show a user's comment with innerHTML. What can go wrong?",
+  "o": [
+   "The comment can contain a script that runs",
+   "The comment loses its line breaks and colours",
+   "The browser refuses to show long comments",
+   "Nothing, a comment is only ever plain text"
+  ],
+  "w": "Text becomes code at that border. Use textContent, and the browser will show it as plain text.",
+  "id": "x27-1"
+ },
+ {
+  "t": 27,
+  "q": "A list has 1,000 rows, each with a delete button. What is better than 1,000 listeners?",
+  "o": [
+   "One listener on the list",
+   "A timer that checks clicks",
+   "One listener per ten rows",
+   "A page reload"
+  ],
+  "w": "Clicks rise from the button to its parents. One listener on the parent hears all of them, new rows too.",
+  "id": "x27-2"
+ },
+ {
+  "t": 27,
+  "q": "A div with a click handler looks like a button. Who cannot use it?",
+  "o": [
+   "People who use a keyboard or a screen reader",
+   "People who visit the page on a small phone",
+   "People who have a slow internet connection",
+   "Nobody, a click works the same everywhere"
+  ],
+  "w": "A real button can be focused, pressed with Enter and announced. A div gives you none of that for free.",
+  "id": "x27-3"
+ },
+ {
+  "t": 27,
+  "q": "A page jumps down just as you tap, because an image loaded. What fixes it?",
+  "o": [
+   "Give the image its width and height",
+   "Load the image a second time later",
+   "Put the image in a smaller file",
+   "Hide the image until you scroll"
+  ],
+  "w": "The browser then reserves the space before the image arrives.",
+  "id": "x27-4"
+ },
+ {
+  "t": 28,
+  "q": "A user asks for page 5,000 of a list with OFFSET, and it is slow. What scales better?",
+  "o": [
+   "Ask for the items after the last one seen",
+   "Ask for a much bigger page each time",
+   "Keep page 5,000 in the server's cache",
+   "Copy the list into a second table"
+  ],
+  "w": "OFFSET reads and throws away everything before it. A cursor starts at the right place in the index.",
+  "id": "x28-1"
+ },
+ {
+  "t": 28,
+  "q": "Someone sends {\"name\": \"Ravi\", \"isAdmin\": true} to your profile endpoint. What should happen?",
+  "o": [
+   "isAdmin is ignored or refused",
+   "It is saved with the rest",
+   "The server returns a 500",
+   "The name is saved twice"
+  ],
+  "w": "Accept only the fields you listed. Saving whatever arrives is called mass assignment.",
+  "id": "x28-2"
+ },
+ {
+  "t": 28,
+  "q": "Which status tells the client \"you are sending too many requests, slow down\"?",
+  "o": [
+   "429",
+   "404",
+   "500",
+   "301"
+  ],
+  "w": "Send a Retry-After header with it, so good clients know how long to wait.",
+  "id": "x28-3"
+ },
+ {
+  "t": 28,
+  "q": "One request does a heavy calculation in Node, and every other user waits. Why?",
+  "o": [
+   "One thread runs everyone's code",
+   "Node lets only one user log in",
+   "The database is locked for reading",
+   "HTTP allows one request at a time"
+  ],
+  "w": "While the calculation runs, the event loop cannot turn. Move it to a worker thread or a job queue.",
+  "id": "x28-4"
+ },
+ {
+  "t": 29,
+  "q": "A user changes /orders/41 to /orders/42 and sees someone else's order. What is missing?",
+  "o": [
+   "A check that this order belongs to this user",
+   "A password that is much harder to guess",
+   "An encrypted connection between the two",
+   "A longer order number that nobody can guess"
+  ],
+  "w": "Being logged in says who you are. Whether you may see this order is a separate question, asked every time.",
+  "id": "x29-1"
+ },
+ {
+  "t": 29,
+  "q": "Why should a login error not say \"no such email\"?",
+  "o": [
+   "It tells attackers which emails have accounts",
+   "It makes the page slower for everyone else",
+   "It confuses users who have two accounts",
+   "It breaks the rules for HTTP status codes"
+  ],
+  "w": "Use one message for both cases, such as \"email or password is wrong\".",
+  "id": "x29-2"
+ },
+ {
+  "t": 29,
+  "q": "A stolen JWT is valid for 30 days. How do you log the thief out?",
+  "o": [
+   "You cannot easily, so keep them short-lived",
+   "Delete the cookie in the user's own browser",
+   "Change the user's password in the database",
+   "Restart the server, which clears all tokens"
+  ],
+  "w": "The server checks only the signature. Short tokens with a refresh token that you can cancel solve this.",
+  "id": "x29-3"
+ },
+ {
+  "t": 29,
+  "q": "Which cookie flag stops page scripts from reading the session?",
+  "o": [
+   "HttpOnly",
+   "Secure",
+   "SameSite",
+   "Path"
+  ],
+  "w": "The browser still sends it, but JavaScript cannot see it. Secure and SameSite guard other doors.",
+  "id": "x29-4"
+ },
+ {
+  "t": 30,
+  "q": "You load 50 posts, then run one query per post for its author. The page is slow. What is this called?",
+  "o": [
+   "The N+1 problem",
+   "A deadlock",
+   "Sharding",
+   "A cold cache"
+  ],
+  "w": "51 trips to the database. A join or one query with IN brings all the authors at once.",
+  "id": "x30-1"
+ },
+ {
+  "t": 30,
+  "q": "You must rename a column in a live system. What is the safe order?",
+  "o": [
+   "Add the new one, copy, switch the code, drop the old one",
+   "Rename it at midnight, when few people use the system",
+   "Drop it, add it with the new name, and restore a backup",
+   "Change the code first, and rename the column a week later"
+  ],
+  "w": "For a while old and new code run side by side, and both must work.",
+  "id": "x30-2"
+ },
+ {
+  "t": 30,
+  "q": "You update a user in the database. What do you do with the cached copy?",
+  "o": [
+   "Delete it, and let the next read refill it",
+   "Leave it, since it will be right again later",
+   "Write it twice, in case the first one fails",
+   "Restart the cache after every single update"
+  ],
+  "w": "Deleting is simpler and safer than updating both, because two writers cannot leave a stale value for long.",
+  "id": "x30-3"
+ },
+ {
+  "t": 30,
+  "q": "Every request opens a new database connection. What hurts under load?",
+  "o": [
+   "Connecting is slow and the database has a limit",
+   "Queries from different users get mixed together",
+   "Each new connection locks the whole database",
+   "Nothing, one connection per request is normal"
+  ],
+  "w": "A pool keeps a few connections open and lends them out.",
+  "id": "x30-4"
+ },
+ {
+  "t": 31,
+  "q": "A service you call is down, and all clients retry at once, every second. What happens when it comes back?",
+  "o": [
+   "The flood knocks it down again",
+   "It is faster than before",
+   "Nothing special",
+   "The clients stop by themselves"
+  ],
+  "w": "Wait longer after each failure, and add some randomness so clients do not come back together.",
+  "id": "x31-1"
+ },
+ {
+  "t": 31,
+  "q": "Your queue promises \"at least once\" delivery. What must your worker handle?",
+  "o": [
+   "The same job arriving twice",
+   "Jobs in random languages",
+   "Jobs that never arrive",
+   "Exactly one job a day"
+  ],
+  "w": "Make the work safe to repeat, for example by remembering the ids that are done.",
+  "id": "x31-2"
+ },
+ {
+  "t": 31,
+  "q": "Average response time is 80 ms, but users complain. Which number do you look at?",
+  "o": [
+   "The 99th percentile",
+   "The minimum",
+   "The number of servers",
+   "The average again"
+  ],
+  "w": "One request in a hundred may take 5 seconds, and the average hides it. Users who make many requests meet it often.",
+  "id": "x31-3"
+ },
+ {
+  "t": 31,
+  "q": "A bug report arrives with exact steps. What do you write first?",
+  "o": [
+   "A test that fails because of it",
+   "The fix, while it is still fresh",
+   "A comment that explains the bug",
+   "A longer log line in that place"
+  ],
+  "w": "The failing test proves that you understand the bug, and later proves that it is gone and stays gone.",
+  "id": "x31-4"
+ },
+ {
+  "t": 32,
+  "q": "Each small code change reinstalls every package in your Docker build. What do you change?",
+  "o": [
+   "Copy the package list and install before copying the code",
+   "Delete the build cache before every single build you start",
+   "Use a bigger base image with more tools already inside it",
+   "Copy all the code first and install the packages at the end"
+  ],
+  "w": "Layers are reused until something they depend on changes. Your code changes daily, your packages do not.",
+  "id": "x32-1"
+ },
+ {
+  "t": 32,
+  "q": "A container was replaced, and yesterday's uploads are gone. Why?",
+  "o": [
+   "They were stored inside the container",
+   "Docker clears uploaded files every night",
+   "The new image was built without a cache",
+   "The new container used a different port"
+  ],
+  "w": "Containers are thrown away. Data belongs in a volume, a database or object storage.",
+  "id": "x32-2"
+ },
+ {
+  "t": 32,
+  "q": "You release a new version to 5% of users first. What is it called?",
+  "o": [
+   "A canary release",
+   "A rolling restart",
+   "A blue-green switch",
+   "A cold start"
+  ],
+  "w": "If the errors rise, only 5% notice and you go back.",
+  "id": "x32-3"
+ },
+ {
+  "t": 32,
+  "q": "Where should the production database password live?",
+  "o": [
+   "In a secret store, given to the app when it starts",
+   "In the Dockerfile, so that every build has the same",
+   "In Git, as long as the repository is private",
+   "In the front-end code, where the app can read it"
+  ],
+  "w": "Anything baked into an image or committed can be read by everyone who has a copy.",
+  "id": "x32-4"
+ },
+ {
+  "t": 33,
+  "q": "You call setCount(count + 1) twice in one click. Count was 0. What does it become?",
+  "o": [
+   "1",
+   "2",
+   "0",
+   "3"
+  ],
+  "w": "Both calls saw count as 0. Use setCount(c => c + 1) to build on the latest value.",
+  "id": "x33-1"
+ },
+ {
+  "t": 33,
+  "q": "You use the array index as key in a list, then delete the first row. What can go wrong?",
+  "o": [
+   "Text typed in one row shows up in another",
+   "The whole list disappears for a short moment",
+   "React stops with an error about missing rows",
+   "The last row can never be deleted any more"
+  ],
+  "w": "React thinks row 0 is still row 0. Use an id that belongs to the item.",
+  "id": "x33-2"
+ },
+ {
+  "t": 33,
+  "q": "An effect starts a timer but returns nothing. The component leaves the page. What happens?",
+  "o": [
+   "The timer keeps running",
+   "React stops the timer",
+   "The page reloads",
+   "The effect runs backwards"
+  ],
+  "w": "Return a cleanup function that clears it.",
+  "id": "x33-3"
+ },
+ {
+  "t": 33,
+  "q": "You change state with user.name = 'Asha', and the screen does not change. Why?",
+  "o": [
+   "React sees the same object and assumes nothing changed",
+   "A name inside an object can never be changed in React",
+   "The component needs a second render to notice it",
+   "The browser is still showing a cached copy of it"
+  ],
+  "w": "Make a new object: setUser({...user, name: 'Asha'}).",
+  "id": "x33-4"
+ },
+ {
+  "t": 34,
+  "q": "What is wrong with this?",
+  "code": "db.query(\"SELECT * FROM users WHERE name = '\" + name + \"'\")",
+  "lang": "js",
+  "o": [
+   "Input can change the meaning of the query",
+   "It reads every column when one is enough",
+   "It works only when the name is in English",
+   "It opens a new connection for every user"
+  ],
+  "w": "The name ' OR '1'='1 returns every user. Send the value separately, as a parameter.",
+  "id": "x34-1"
+ },
+ {
+  "t": 34,
+  "q": "You are logged in to your bank. Another site makes your browser send a transfer request. Which attack is it?",
+  "o": [
+   "CSRF",
+   "XSS",
+   "SQL injection",
+   "Phishing"
+  ],
+  "w": "The browser adds your cookies by itself. SameSite cookies and a secret token in the form stop it.",
+  "id": "x34-2"
+ },
+ {
+  "t": 34,
+  "q": "Your server fetches any URL a user gives it, to show a preview. What is the danger?",
+  "o": [
+   "It can be sent to addresses inside your own network",
+   "The preview may show a page that is out of date now",
+   "The user can see how your page is built inside",
+   "A very long address can fill the database quickly"
+  ],
+  "w": "This is SSRF. In a cloud, one such request can reach the service that hands out credentials.",
+  "id": "x34-3"
+ },
+ {
+  "t": 34,
+  "q": "The delete button is hidden for normal users. Is the delete endpoint safe?",
+  "o": [
+   "Only if the server checks too",
+   "Yes, they cannot see it",
+   "Yes, if the page uses HTTPS",
+   "Yes, if the button is removed from the HTML"
+  ],
+  "w": "Anyone can send the request without your page. The server decides, always.",
+  "id": "x34-4"
+ },
+ {
+  "t": 35,
+  "q": "A cloud key with full rights leaks from a build script. What would have limited the damage?",
+  "o": [
+   "A key that may do only what the build needs",
+   "A key that is twice as long as the old one",
+   "A key with a name that does not say its use",
+   "A second key with the same rights as backup"
+  ],
+  "w": "This is least privilege. Assume that a key will leak one day, and decide now what it can do.",
+  "id": "x35-1"
+ },
+ {
+  "t": 35,
+  "q": "Your backups are on a drive that is always connected. Ransomware strikes. What happens to them?",
+  "o": [
+   "They are encrypted too",
+   "They are safe",
+   "They restore themselves",
+   "They become read-only"
+  ],
+  "w": "Keep one copy that the running system cannot change, and practise restoring it.",
+  "id": "x35-2"
+ },
+ {
+  "t": 35,
+  "q": "How is a container different from a virtual machine, for security?",
+  "o": [
+   "It shares the host's kernel",
+   "It has no network of its own",
+   "It always runs as the root user",
+   "It encrypts all of its files"
+  ],
+  "w": "A kernel bug can let a container out. A virtual machine has a much thicker wall.",
+  "id": "x35-3"
+ },
+ {
+  "t": 35,
+  "q": "A server was broken into. Your first move is to:",
+  "o": [
+   "Isolate it and keep the evidence",
+   "Wipe it and install it again",
+   "Leave it running and wait",
+   "Change its name and address"
+  ],
+  "w": "Wiping destroys the only record of how they came in, and they may come in again the same way.",
+  "id": "x35-4"
+ },
+ {
+  "t": 36,
+  "q": "A node stops answering. Is it dead?",
+  "o": [
+   "You cannot tell, it may only be slow",
+   "Yes, if it is silent for one second",
+   "Yes, unless it answers a second ping",
+   "No, the network must be broken"
+  ],
+  "w": "A lost message, a pause and a crash look the same from outside. Timeouts are only a guess.",
+  "id": "x36-1"
+ },
+ {
+  "t": 36,
+  "q": "There are 5 copies of your data. You write to 3. How many must you read to be sure to see the latest write?",
+  "o": [
+   "3",
+   "1",
+   "2",
+   "5"
+  ],
+  "w": "3 + 3 is more than 5, so any read group shares at least one copy with any write group.",
+  "id": "x36-2"
+ },
+ {
+  "t": 36,
+  "q": "You store users by id modulo 4 servers, and add a fifth. What happens?",
+  "o": [
+   "Most users must move",
+   "A fifth of the users move",
+   "Nobody moves",
+   "Only new users move"
+  ],
+  "w": "Nearly every remainder changes. Consistent hashing moves only about a fifth.",
+  "id": "x36-3"
+ },
+ {
+  "t": 36,
+  "q": "The network splits your system in two. What are you forced to choose between?",
+  "o": [
+   "Staying available and staying consistent",
+   "Saving money and saving time in the repair",
+   "Serving reads and serving writes to users",
+   "Keeping the old users and the new users"
+  ],
+  "w": "That is the CAP theorem. When the network is healthy, you can have both.",
+  "id": "x36-4"
+ },
+ {
+  "t": 37,
+  "q": "One famous user's profile gets 100,000 reads a second, and its cache entry expires. What hits the database?",
+  "o": [
+   "Thousands of identical queries at once",
+   "A single query that refills the entry",
+   "Nothing, the cache answers from memory",
+   "Only the writes made at that moment"
+  ],
+  "w": "This is a cache stampede. Let one request refill the entry while the others wait or use the old value.",
+  "id": "x37-1"
+ },
+ {
+  "t": 37,
+  "q": "You want to add servers freely behind a load balancer. What must be true of them?",
+  "o": [
+   "They keep no user state of their own",
+   "They must all share one large database",
+   "They must be in the same data centre",
+   "They must be identical machines inside"
+  ],
+  "w": "Then any server can take any request. Sessions live in a shared store or in a token.",
+  "id": "x37-2"
+ },
+ {
+  "t": 37,
+  "q": "Sending a welcome email makes sign-up take 3 seconds. What do you do?",
+  "o": [
+   "Put the email on a queue and answer at once",
+   "Send the email first and create the account later",
+   "Show a longer loading animation to the user",
+   "Add an index to the table that stores emails"
+  ],
+  "w": "The user needs the account now and the email soon. Only the first part must finish before the reply.",
+  "id": "x37-3"
+ },
+ {
+  "t": 37,
+  "q": "An app has 10 million users a day, each making 10 requests. About how many requests a second?",
+  "o": [
+   "About 1,200",
+   "About 100",
+   "About 100,000",
+   "About 10 million"
+  ],
+  "w": "100 million over 86,400 seconds is about 1,160. Plan for a peak several times higher.",
+  "id": "x37-4"
+ },
+ {
+  "t": 38,
+  "q": "You design a URL shortener. Seven characters from 62 give how many codes?",
+  "o": [
+   "About 3.5 trillion",
+   "About 434",
+   "About 3.5 million",
+   "About 62 billion"
+  ],
+  "w": "62 to the power 7 is about 3.5 × 10^12. At 100 million new links a day that lasts for decades.",
+  "id": "x38-1"
+ },
+ {
+  "t": 38,
+  "q": "A celebrity with 50 million followers posts. Why not copy the post into every follower's feed at once?",
+  "o": [
+   "50 million writes for one post",
+   "The post is too long",
+   "Followers would see it twice",
+   "Copies are illegal"
+  ],
+  "w": "Do it for normal users. For the few huge accounts, fetch their posts when a feed is read.",
+  "id": "x38-2"
+ },
+ {
+  "t": 38,
+  "q": "In a system design interview, what comes first?",
+  "o": [
+   "Asking what it must do and for how many",
+   "Drawing the boxes that you always draw",
+   "Choosing between SQL and NoSQL stores",
+   "Explaining how you would scale to millions"
+  ],
+  "w": "Ten users and ten million users need different designs. Without the numbers there is nothing to argue from.",
+  "id": "x38-3"
+ },
+ {
+  "t": 38,
+  "q": "A payment provider's reply times out. Did the payment go through?",
+  "o": [
+   "Unknown, so ask again with the same key",
+   "No, so charge the customer a second time",
+   "Yes, providers always finish the payment",
+   "No, so show an error and forget about it"
+  ],
+  "w": "A timeout tells you nothing about the other side. The same key makes asking again safe.",
+  "id": "x38-4"
+ },
+ {
+  "t": 39,
+  "q": "You type a URL and press Enter. What must happen before the first byte of HTTP can be sent?",
+  "o": [
+   "DNS, then a connection, then TLS",
+   "HTML, then CSS, then JavaScript",
+   "TLS, then DNS, then a connection",
+   "HTTP, then a cookie, then DNS"
+  ],
+  "w": "Name to address, a connection to that address, then keys. Only then does the request travel.",
+  "id": "x39-1"
+ },
+ {
+  "t": 39,
+  "q": "The second visit to the same site is much faster. Which part is usually not repeated?",
+  "o": [
+   "Downloading files the browser already has",
+   "Sending the request over the network to it",
+   "Drawing the page on the screen for the user",
+   "Running the JavaScript that the page contains"
+  ],
+  "w": "Caching removes whole trips, and the fastest request is the one that is never made.",
+  "id": "x39-2"
+ },
+ {
+  "t": 39,
+  "q": "Your user is 200 ms away from the server. The server becomes twice as fast, from 20 ms to 10. What does the user notice?",
+  "o": [
+   "Almost nothing",
+   "The page is twice as fast",
+   "It is ten times faster",
+   "It gets slower"
+  ],
+  "w": "The distance dominates. Save round trips, or move the content closer with a CDN.",
+  "id": "x39-3"
+ },
+ {
+  "t": 39,
+  "q": "The page shows 504. Which story fits?",
+  "o": [
+   "The proxy waited for the app and gave up",
+   "The page does not exist on this server any more",
+   "The user has to log in before seeing the page",
+   "The browser is too old for this kind of page"
+  ],
+  "w": "504 is a timeout behind the proxy. Look for a slow query or a call that hangs.",
+  "id": "x39-4"
+ },
+ {
+  "t": 40,
+  "q": "The interviewer gives a problem and you know the answer at once. What do you do first?",
+  "o": [
+   "Repeat it, ask about limits, then say your plan",
+   "Write the finished code at once, without talking",
+   "Say that you have seen it before, and then stop",
+   "Start with the hardest version to impress them"
+  ],
+  "w": "They are watching how you think. A hidden limit, such as negative numbers, often changes the answer.",
+  "id": "x40-1"
+ },
+ {
+  "t": 40,
+  "q": "You are stuck for two minutes. What helps you most?",
+  "o": [
+   "Say what you tried and work a small example aloud",
+   "Stay silent until the full solution is clear to you",
+   "Ask for another problem that suits you better",
+   "Write down the final code and hope that it is right"
+  ],
+  "w": "The interviewer can only help, or give credit, for thinking that they can hear.",
+  "id": "x40-2"
+ },
+ {
+  "t": 40,
+  "q": "\"Tell me about a project.\" Which opening is strongest?",
+  "o": [
+   "The problem, your part, and the hardest decision",
+   "A complete list of every library that you have used",
+   "The full history of the idea, from the first day",
+   "\"It was a team effort, and we all did everything\""
+  ],
+  "w": "They want to know what you did and why. The tools come up by themselves in the questions.",
+  "id": "x40-3"
+ },
+ {
+  "t": 40,
+  "q": "You are asked something you do not know. What is best?",
+  "o": [
+   "Say so, then reason from what you do know",
+   "Give a confident answer and hope that it is right",
+   "Change the subject to something you know well",
+   "Say sorry several times and ask to move on"
+  ],
+  "w": "A clear guess with a reason shows skill. A bluff is easy to notice, and it spoils your other answers.",
+  "id": "x40-4"
+ }
+]

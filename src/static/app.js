@@ -1,52 +1,58 @@
 /* Progress, spaced review, search, code buttons. Everything the learner saves stays in this browser. */
 {
 const root=document.documentElement.dataset.root||'',$=(q,e=document)=>e.querySelector(q),$$=(q,e=document)=>[...e.querySelectorAll(q)];
-const KEY='blueprint-for-cs';let P={done:{},cards:{},notes:{},last:null};
+const KEY='blueprint-for-cs';let P={done:{},cards:{},notes:{},log:{},days:{},str:{},best:{},last:null};
 try{P={...P,...JSON.parse(localStorage.getItem(KEY)||'{}')}}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(P))}catch(e){}};
 const today=()=>{const d=new Date();return Math.floor((d-d.getTimezoneOffset()*6e4)/864e5)};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const load=f=>new Promise((ok,no)=>{const s=document.createElement('script');s.src=root+'assets/'+f;s.onload=ok;s.onerror=no;document.head.append(s)});
-/* theme and quick view */
-$$('[data-set]').forEach(r=>{const k=r.dataset.set,cur=()=>document.documentElement.dataset[k]||(k==='theme'?'light':''),mark=()=>$$('button',r).forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===cur()));mark();
-  r.onclick=e=>{const b=e.target.closest('button');if(!b)return;P[k]=b.dataset.v;b.dataset.v?document.documentElement.dataset[k]=b.dataset.v:delete document.documentElement.dataset[k];save();mark()}});
-document.addEventListener('click',e=>{const a=$('.aa[open]');if(a&&!a.contains(e.target))a.open=false});
+/* display: page colour, font, size, spacing, line length */
+const H=document.documentElement,panel=$('#display'),dsp=$('#dsp'),DARK=['dark','black'],isDark=()=>DARK.includes(P.theme)||(P.theme==='auto'&&matchMedia('(prefers-color-scheme:dark)').matches);
+const look=()=>{for(const k of['theme','font','lh','wd'])P[k]?H.dataset[k]=P[k]:delete H.dataset[k];P.fs?H.style.setProperty('--fs',P.fs+'px'):H.style.removeProperty('--fs');
+  $$('[data-set]').forEach(r=>$$('button',r).forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===(P[r.dataset.set]||(r.dataset.set==='theme'?'light':'')))));$('#mode')?.setAttribute('aria-pressed',isDark());const z=$('#fsz');if(z)z.value=P.fs||parseFloat(getComputedStyle(H).getPropertyValue('--fs'));const m=$('meta[name=theme-color]');if(m)m.content=getComputedStyle(document.body).backgroundColor};
+$$('[data-set]').forEach(r=>r.onclick=e=>{const b=e.target.closest('button');if(!b)return;P[r.dataset.set]=b.dataset.v;if(r.dataset.set==='theme')DARK.includes(b.dataset.v)?P.dk=b.dataset.v:b.dataset.v!=='auto'&&(P.lt=b.dataset.v);save();look()});
+const flip=()=>{P.theme=isDark()?P.lt||'light':P.dk||'dark';save();look()};$('#mode')?.addEventListener('click',flip);
+$('#fsz')?.addEventListener('input',e=>{P.fs=+e.target.value;save();look()});$('#dreset')?.addEventListener('click',()=>{for(const k of['theme','font','fs','lh','wd','lt','dk'])delete P[k];save();look()});
+const shut=()=>{panel.hidden=true;dsp.setAttribute('aria-expanded',false)};dsp?.addEventListener('click',()=>{panel.hidden=!panel.hidden;dsp.setAttribute('aria-expanded',!panel.hidden)});
+if(panel){const here=panel;document.addEventListener('click',e=>{if(here.isConnected&&!here.hidden&&!here.contains(e.target)&&!dsp.contains(e.target))shut()});addEventListener('keydown',e=>{if(!here.isConnected)return;if(e.key==='Escape'&&!here.hidden){shut();dsp.focus()}if(e.key==='d'&&!e.altKey&&!e.ctrlKey&&!e.metaKey&&!/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)&&!$('dialog[open]'))flip()});look()}
 const quick=$('#quick');if(quick){const set=()=>{document.body.classList.toggle('quick',!!P.quick);quick.setAttribute('aria-pressed',!!P.quick);quick.textContent=P.quick?'Full lesson':'Short version'};set();quick.onclick=()=>{P.quick=!P.quick;save();set()}}
 /* progress */
 function paint(){
   $$('[data-l]').forEach(e=>e.classList.toggle('is-done',!!P.done[e.dataset.l]));
-  $$('[data-ls]').forEach(e=>{const L=e.dataset.ls.split(' '),n=L.filter(x=>P.done[x]).length;const b=$('.pbar i',e);if(b)b.style.width=100*n/L.length+'%';const t=$('.cnt',e);if(t)t.textContent=n?`${n} of ${L.length} done`:t.dataset.t||(t.dataset.t=t.textContent);if(e.classList.contains('st'))e.classList.toggle('is-done',n===L.length)});
+  $$('[data-ls]').forEach(e=>{const L=e.dataset.ls.split(' '),n=L.filter(x=>P.done[x]).length;const b=$('.pbar i',e);if(b)b.style.width=100*n/L.length+'%';const t=$('.cnt',e);if(t){t.dataset.t||=t.textContent;t.textContent=n?`${n} of ${L.length} lessons done`:t.dataset.t}e.classList.toggle('begun',n>0);if(e.classList.contains('st'))e.classList.toggle('is-done',n===L.length)});
   const d=$('#done');if(d){const on=!!P.done[d.dataset.id];d.setAttribute('aria-pressed',on);d.textContent=on?'Done':'Mark as done'}
-  const due=$$('.due'),n=Object.values(P.cards).filter(c=>c.d<=today()).length;due.forEach(e=>e.textContent=n?`${n} question${n>1?'s':''} due today`:'No questions due today');
+  const due=$$('.due'),n=Object.values(P.cards).filter(c=>c.d<=today()).length;due.forEach(e=>e.textContent=n?`${n} question${n>1?'s':''} waiting for you today.`:'Nothing is due. Questions you miss will come back here.');
 }
 $('#done')?.addEventListener('click',e=>{const i=e.target.dataset.id;P.done[i]?delete P.done[i]:P.done[i]=today();save();paint()});
 const page=document.body.dataset.lesson;if(page){P.last={u:document.body.dataset.url,t:document.body.dataset.title};save()}
 const cont=$('#cont');if(cont&&P.last?.u&&/^[\w\-/.]+$/.test(P.last.u)){cont.href=root+P.last.u;cont.textContent='Continue: '+P.last.t}
+const cs=$('#cstart');if(cs){const o=cs.dataset.order.split(' ').map(x=>x.split(':')),n=o.find(x=>!P.done[x[0]]);if(!n)cs.textContent='Read it again';else if(n!==o[0]){cs.href=n[1]+'.html';cs.textContent='Continue the course'}}
 const mn=$('#mynotes');if(mn){mn.value=P.notes[page]?.t||'';mn.oninput=()=>{mn.value.trim()?P.notes[page]={t:mn.value.slice(0,20000),u:P.last.u,n:P.last.t}:delete P.notes[page];save()}}
-/* question cards, reviewed after 1, 3, 7, 16 and 35 days */
+/* questions: what you miss returns the next day, what you know after 1, 3, 7, 16 and 35 days */
 const GAP=[0,1,3,7,16,35];
-function card(q){ // q = {i,q,a,n?,s?,u?} with trusted html from the site's own data
-  const e=document.createElement('div');e.className='qa';e.innerHTML=`<p class="q">${q.q}</p><div class="ans" hidden><p>${q.a}</p>${q.n?`<p class="said"><b>Expect next:</b> ${q.n}</p>`:''}</div><div class="row"><button type="button" data-a="show">Show answer</button></div>`;wire(e,q.i);return e}
-function wire(e,id){e.addEventListener('click',ev=>{const a=ev.target.dataset?.a;if(!a)return;const r=$('.row',e);
+const rate=(id,ok,course)=>{const c=P.cards[id]||{b:0};c.b=ok?Math.min(5,c.b+1):0;c.d=today()+(ok?GAP[c.b]:1);P.cards[id]=c;const t=today();P.log[t]=(P.log[t]||0)+1;if(course){const s=P.str[course]||=[0,0];s[0]+=ok?1:0;s[1]++}save();paint();return ok&&GAP[c.b]>1?`in ${GAP[c.b]} days`:'tomorrow'};
+function card(q){ // trusted html from the site's own data
+  const e=document.createElement('div');e.className='qa';e.innerHTML=`<p class="q">${q.q}</p><div class="ans" hidden><p>${q.a}</p>${q.n?`<p class="said"><b>Expect next:</b> ${q.n}</p>`:''}</div><div class="row"><button type="button" data-a="show">Show answer</button></div>`;wire(e,q.i,q.s);return e}
+function wire(e,id,course=document.body.dataset.s){e.addEventListener('click',ev=>{const a=ev.target.dataset?.a;if(!a)return;const r=$('.row',e);
   if(a==='show'){$('.ans',e).hidden=false;r.innerHTML='<button type="button" class="yes" data-a="yes">I knew it</button><button type="button" class="no" data-a="no">Not yet</button>';r.firstChild.focus();return}
-  const c=P.cards[id]||{b:0};c.b=a==='yes'?Math.min(5,c.b+1):0;c.d=today()+(a==='yes'?GAP[c.b]:1);P.cards[id]=c;save();r.innerHTML=`<span class="said">Comes back ${a==='yes'&&GAP[c.b]>1?`in ${GAP[c.b]} days`:'tomorrow'} in Practice.</span>`;paint();e.dispatchEvent(new CustomEvent('rated',{bubbles:true}))})}
+  const w=rate(id,a==='yes',course);r.innerHTML=`<span class="said">Comes back ${w} in Practice.</span>`;e.dispatchEvent(new CustomEvent('rated',{bubbles:true,detail:a==='yes'}))})}
+const mix=(a,r=Math.random)=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+/* one choice question; the right answer is first in the data and is shuffled here */
+function choice(e,q,o={}){e.classList.add('mcq');e.innerHTML=`${o.where?`<p class="said">${esc(o.where)}</p>`:''}<p class="q">${esc(q.q)}</p>${q.code?`<pre tabindex="0"><code>${esc(q.code)}</code></pre>`:''}<div class="opts4${q.o.every(x=>x.length<16)?' short':''}">${mix(q.o.map((t,k)=>[t,k]),o.rnd).map(([t,k],n)=>`<button type="button" data-k="${k}"><i>${'ABCD'[n]}</i><span>${esc(t)}</span></button>`).join('')}</div><div class="why" hidden></div>`;
+  $('.opts4',e).onclick=ev=>{const b=ev.target.closest('button');if(!b||e.dataset.did)return;e.dataset.did=1;const ok=b.dataset.k==='0';$$('.opts4 button',e).forEach(x=>{x.disabled=true;if(x.dataset.k==='0')x.classList.add('right');else if(x===b)x.classList.add('wrong')});const w=rate(q.i,ok,q.c),y=$('.why',e);y.hidden=false;y.innerHTML=`<p><b>${ok?'Yes.':'Not quite.'}</b> ${esc(q.w)}</p><p class="said">${ok?'':`Comes back ${w}. `}${o.link===false?'':`<a href="${root+q.u}">Lesson: ${esc(q.t)}</a>`}</p>`;o.done?.(ok,y)}}
+$$('.mcq[data-q]').forEach(e=>choice(e,JSON.parse(e.dataset.q),{link:false}));
+const daily=(QS,day=today())=>{let s=day*2654435761>>>0;const r=()=>{s=s+0x6D2B79F5>>>0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296},seen={},out=[];for(const q of mix(QS,r)){if((seen[q.c]||0)>=1)continue;seen[q.c]=1;out.push(q);if(out.length===8)break}return[out,r]};
+const oh=$('#onehome');if(oh)load('questions.js').then(()=>{const[q]=daily(window.QS);choice(oh,q.find(x=>!x.code)||q[0],{where:window.COURSES[q.find(x=>!x.code).c]})});
+/* home page: change the simulation */
+const tabs=$('.tabs');if(tabs)tabs.onclick=async e=>{const b=e.target.closest('button');if(!b)return;$$('button',tabs).forEach(x=>x.setAttribute('aria-pressed',x===b));if(!$(`script[src$="${b.dataset.f}"]`))await load('sims/'+b.dataset.f);const o=$('.demo .sim'),n=document.createElement('div');n.className='sim';n.dataset.sim=b.dataset.demo;n.dataset.auto='';n.innerHTML=`<header><h3>${b.dataset.t}</h3><p>${b.dataset.d}</p></header>`;o.replaceWith(n);mountSim(n)};
 $$('.qa[data-i]').forEach(e=>wire(e,e.dataset.i));
 const an=$('#allnotes');if(an){const N=Object.values(P.notes);an.innerHTML=N.length?'':'<p class="muted">Notes you write at the end of a lesson are collected here.</p>';N.forEach(x=>{const d=document.createElement('div'),a=document.createElement('a'),t=document.createElement('p');d.className='qa';a.href=root+(/^[\w\-/.]+$/.test(x.u)?x.u:'');a.textContent=x.n;t.style.whiteSpace='pre-wrap';t.textContent=x.t;d.append(a,t);an.append(d)})}
-/* practice page */
-const deck=$('#deck');if(deck)load('cards.js').then(()=>{const C=window.CARDS,by=new Map(C.map(c=>[c.i,c]));let mode='due',sub='all',Q=[],k=0;
-  const draw=()=>{deck.innerHTML='';if(k>=Q.length){deck.innerHTML=`<p class="lead">${Q.length?'That is the whole set. Well done.':mode==='due'?'Nothing is due. Answer questions in a lesson, or choose "Random questions".':'No cards here yet.'}</p>`;$('#pos').textContent='';return}$('#pos').textContent=`${k+1} of ${Q.length}`;const q=Q[k],e=card(q);deck.append(e);const p=document.createElement('p');p.innerHTML=`<a href="${root+q.u}">${esc(q.t)}</a>`;p.className='said';e.append(p);
-    if(mode==='talk'){let s=120;const t=document.createElement('p');t.className='bigmsg';const f=()=>{if(!t.isConnected&&s<120)return clearInterval(T);t.textContent=`Say it aloud: ${s>0?`${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}`:'time is up'}`;s--};e.insertBefore(t,$('.ans',e));f();const T=setInterval(()=>{if(s<0||!t.isConnected)clearInterval(T);else f()},1000)}};
-  const pick=()=>{let L=C.filter(c=>sub==='all'||c.s===sub);if(mode==='due')L=L.filter(c=>P.cards[c.i]&&P.cards[c.i].d<=today());else{L=L.filter(c=>mode==='talk'?c.k==='talk':c.k!=='talk');for(let i=L.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[L[i],L[j]]=[L[j],L[i]]}L=L.slice(0,20)}Q=L;k=0;draw()};
-  $$('[data-mode]').forEach(b=>b.onclick=()=>{mode=b.dataset.mode;$$('[data-mode]').forEach(x=>x.setAttribute('aria-pressed',x===b));pick()});$('#sub').onchange=e=>{sub=e.target.value;pick()};
-  deck.addEventListener('rated',()=>setTimeout(()=>{k++;draw();$('button',deck)?.focus()},700));$('#skip').onclick=()=>{if(k<Q.length){k++;draw()}};
-  const known=Object.values(P.cards);$('#stat').textContent=`Lessons done: ${Object.keys(P.done).length}. Questions answered: ${known.length}. Known well: ${known.filter(c=>c.b>=3).length}.`;
-  if(!known.some(c=>c.d<=today())){mode='mix';$$('[data-mode]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.mode==='mix'))}pick();
-  $('#export').onclick=()=>{const t=$('#code');t.value=JSON.stringify(P);t.select();navigator.clipboard?.writeText(t.value).then(()=>$('#moved').textContent='Copied.',()=>$('#moved').textContent='Select the text and copy it.')};
-  $('#import').onclick=()=>{try{const x=JSON.parse($('#code').value),ok=/^[\w\-]+$/;if(typeof x.done!=='object'||typeof x.cards!=='object')throw 0;Object.keys(x.done).filter(i=>ok.test(i)).forEach(i=>P.done[i]=+x.done[i]||today());Object.entries(x.cards).forEach(([i,c])=>{if(by.has(i)&&(!P.cards[i]||c.b>P.cards[i].b))P.cards[i]={b:Math.max(0,Math.min(5,c.b|0)),d:c.d|0}});Object.entries(x.notes||{}).forEach(([i,n])=>{if(ok.test(i)&&n&&typeof n.t==='string'&&!P.notes[i])P.notes[i]={t:n.t.slice(0,20000),u:String(n.u),n:String(n.n)}});save();paint();$('#moved').textContent='Progress added.'}catch(e){$('#moved').textContent='That text is not a progress code.'}};
-});
-/* roadmap: goal and planner */
-const goal=$('#goal');if(goal){const st=$$('.st'),hrs=$('#hrs');const f=()=>{const o=goal.selectedOptions[0],M=o.dataset.m.split(' ');let h=0,l=0;st.forEach(s=>{const on=M.includes(s.dataset.m);s.classList.toggle('off',!on);if(on){const L=s.dataset.ls.split(' '),left=L.filter(x=>!P.done[x]).length/L.length;h+=s.dataset.h*left;l+=L.length}});$$('.line').forEach(u=>u.hidden=!u.querySelector('.st:not(.off)'));$$('.stage-h').forEach(u=>u.hidden=u.nextElementSibling.hidden);const w=Math.max(1,+hrs.value),wk=Math.ceil(h/w),d=new Date();d.setDate(d.getDate()+wk*7);$('#hv').textContent=w;$('#plan').textContent=h<1?'You have finished this route.':`${M.length} modules, ${l} lessons, about ${Math.round(h)} hours of study left. At ${w} hours a week you finish in about ${wk} week${wk>1?'s':''}, around ${d.toLocaleDateString('en-IN',{day:'numeric',month:'long',year:'numeric'})}.`;$('#abt').textContent=o.dataset.a;P.goal=goal.value;P.hrs=w;save()};
-  if(P.hrs)hrs.value=P.hrs;const hs=window.SEC||location.hash.slice(1);if([...goal.options].some(o=>o.value===hs))goal.value=hs;else if(P.goal)goal.value=P.goal;goal.onchange=f;hrs.oninput=f;f()}
+/* the practice page builds on these */
+window.KIT={P,save,today,rate,card,choice,mix,daily,load,esc,paint,root,$,$$};if($('#lobby'))window.practice?.();
+/* paths: goal and planner */
+const goals=$('.goals');if(goals){const st=$$('.st'),line=$('.line'),hrs=$('#hrs'),R=$$('input',goals);const f=()=>{const o=R.find(x=>x.checked)||R[0],M=o.dataset.m.split(' ');let h=0,l=0;st.forEach(s=>{const k=M.indexOf(s.dataset.m);s.classList.toggle('off',k<0);if(k>=0){s.style.order=k;const L=s.dataset.ls.split(' ');h+=s.dataset.h*L.filter(x=>!P.done[x]).length/L.length;l+=L.length}});M.forEach(m=>line.append(st.find(s=>s.dataset.m===m)));const w=Math.max(1,+hrs.value),wk=Math.ceil(h/w),d=new Date();d.setDate(d.getDate()+wk*7);$('#hv').textContent=w;$('#plan').textContent=h<1?'You have finished this path.':`${l} lessons and about ${Math.round(h)} hours left, exercises included. You would finish in ${wk} week${wk>1?'s':''}, around ${d.toLocaleDateString('en-IN',{day:'numeric',month:'long',year:'numeric'})}.`;P.goal=o.value;P.hrs=w;save()};
+  if(P.hrs)hrs.value=P.hrs;const want=window.SEC||location.hash.slice(1),r=R.find(x=>x.value===want)||R.find(x=>x.value===P.goal);if(r)r.checked=true;goals.onchange=f;hrs.oninput=f;f()}
 /* simulation list filter */
 const sf=$('#sf');if(sf)sf.oninput=()=>{const q=sf.value.toLowerCase().trim();$$('.simlist a').forEach(a=>a.hidden=q&&!a.textContent.toLowerCase().includes(q));$$('.simg').forEach(g=>g.hidden=![...g.querySelectorAll('a')].some(a=>!a.hidden))};
 /* code */

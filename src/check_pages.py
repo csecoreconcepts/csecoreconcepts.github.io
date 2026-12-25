@@ -5,7 +5,7 @@ D=pathlib.Path(__file__).resolve().parent.parent/'dist'
 class Q(http.server.SimpleHTTPRequestHandler):
     def log_message(s,*a): pass
 srv=http.server.ThreadingHTTPServer(('127.0.0.1',8123),functools.partial(Q,directory=str(D))); threading.Thread(target=srv.serve_forever,daemon=True).start()
-pages=sorted(str(p.relative_to(D)) for p in D.rglob('*.html')); bad=0
+pages=sorted(str(p.relative_to(D)) for p in D.rglob('*.html') if '<title>Moved</title>' not in p.read_text(encoding='utf-8')[:200]); bad=0
 with sync_playwright() as p:
     b=p.chromium.launch()
     for w,h in((360,780),(1280,860)):

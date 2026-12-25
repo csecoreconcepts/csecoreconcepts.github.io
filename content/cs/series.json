@@ -1,28 +1,54 @@
 {
  "id": "cs",
- "name": "Computer Science",
- "subjects": [
+ "name": "Computer science",
+ "courses": [
   {
    "id": "start",
-   "name": "Start here",
-   "short": "Start",
-   "modules": [
+   "name": "The big picture",
+   "slug": "big-picture",
+   "about": "See how one click travels through every layer of a computer system, and which ideas keep coming back.",
+   "learn": [
+    "Draw the layers of a computer system from memory",
+    "Say why the same amount of work can take very different time",
+    "Recognise caching, hashing and queues wherever they appear"
+   ],
+   "helps": [],
+   "next": "dsa",
+   "topics": [
     1
    ]
   },
   {
    "id": "maths",
-   "name": "Maths",
-   "short": "Maths",
-   "modules": [
+   "name": "Maths for programmers",
+   "slug": "maths",
+   "about": "The part of maths that code really uses: counting, growth, chance, proof and binary.",
+   "learn": [
+    "Tell from the input size whether an idea is fast enough",
+    "Explain why an algorithm is correct, not only that it passed",
+    "Handle floats, overflow and bit tricks with confidence"
+   ],
+   "helps": [],
+   "next": "dsa",
+   "topics": [
     2
    ]
   },
   {
    "id": "dsa",
    "name": "Data structures and algorithms",
-   "short": "DSA",
-   "modules": [
+   "slug": "dsa",
+   "about": "The patterns behind coding interview questions, each one with the reason it works.",
+   "learn": [
+    "Choose a data structure by what must be cheap",
+    "Recognise two pointers, windows, graphs and DP in a new problem",
+    "Write clean C++ and explain its cost aloud"
+   ],
+   "helps": [
+    "maths"
+   ],
+   "next": "interviews",
+   "topics": [
     3,
     4,
     5,
@@ -31,9 +57,17 @@
   },
   {
    "id": "hardware",
-   "name": "Hardware",
-   "short": "Hardware",
-   "modules": [
+   "name": "How computers work",
+   "slug": "how-computers-work",
+   "about": "From a single gate to a processor, a disk and a GPU, then from your source code to a running program.",
+   "learn": [
+    "Build an adder and follow a tiny CPU step by step",
+    "Explain why sorted data or a different loop order runs faster",
+    "Say what happens between pressing compile and running"
+   ],
+   "helps": [],
+   "next": "os",
+   "topics": [
     7,
     8,
     9,
@@ -43,8 +77,18 @@
   {
    "id": "os",
    "name": "Operating systems",
-   "short": "OS",
-   "modules": [
+   "slug": "operating-systems",
+   "about": "The program that runs your programs: who gets the processor, the memory and the disk.",
+   "learn": [
+    "Explain processes, threads and scheduling with real output",
+    "Follow an address from your program to real memory",
+    "Find and fix race conditions and deadlocks"
+   ],
+   "helps": [
+    "hardware"
+   ],
+   "next": "networks",
+   "topics": [
     11,
     12,
     13
@@ -52,9 +96,17 @@
   },
   {
    "id": "networks",
-   "name": "Networks",
-   "short": "Networks",
-   "modules": [
+   "name": "Computer networks",
+   "slug": "networks",
+   "about": "How bytes find one machine among billions, arrive in order, and stay private.",
+   "learn": [
+    "Follow a packet through IP, TCP and DNS",
+    "Read HTTP status codes and cache headers like a story",
+    "Explain what TLS and a load balancer add"
+   ],
+   "helps": [],
+   "next": "security",
+   "topics": [
     14,
     15
    ]
@@ -62,8 +114,18 @@
   {
    "id": "security",
    "name": "Security",
-   "short": "Security",
-   "modules": [
+   "slug": "security",
+   "about": "How systems are attacked, seen from the side that has to defend them.",
+   "learn": [
+    "Use hashes, keys and signatures for the right job",
+    "Spot injection, XSS, CSRF and broken access checks",
+    "Plan what to do when something leaks"
+   ],
+   "helps": [
+    "networks"
+   ],
+   "next": "web",
+   "topics": [
     16,
     17,
     34,
@@ -73,8 +135,16 @@
   {
    "id": "databases",
    "name": "Databases",
-   "short": "Databases",
-   "modules": [
+   "slug": "databases",
+   "about": "Ask for what you want, get it quickly, and keep it correct when everything happens at once.",
+   "learn": [
+    "Write joins, groups and window functions",
+    "Read a query plan and choose the right index",
+    "Pick an isolation level, and know when NoSQL fits"
+   ],
+   "helps": [],
+   "next": "web",
+   "topics": [
     18,
     19,
     20
@@ -83,21 +153,39 @@
   {
    "id": "coding",
    "name": "Languages and tools",
-   "short": "Coding",
-   "modules": [
-    21,
+   "slug": "languages",
+   "about": "C++, Python, Java and JavaScript in depth, with design patterns, Linux and Git.",
+   "learn": [
+    "Predict what surprising code prints, and say why",
+    "Design classes that are easy to change",
+    "Work on a server and rescue a Git repository calmly"
+   ],
+   "helps": [],
+   "next": "dsa",
+   "topics": [
     22,
     23,
     24,
     25,
+    21,
     26
    ]
   },
   {
    "id": "web",
-   "name": "Web and backend",
-   "short": "Web",
-   "modules": [
+   "name": "Web development",
+   "slug": "web",
+   "about": "From a plain HTML page to a deployed, reliable application with login, a database and React.",
+   "learn": [
+    "Build and document an HTTP API",
+    "Handle login, permissions and sessions safely",
+    "Test, deploy and roll back a real application"
+   ],
+   "helps": [
+    "coding"
+   ],
+   "next": "system-design",
+   "topics": [
     27,
     28,
     29,
@@ -110,8 +198,19 @@
   {
    "id": "system-design",
    "name": "System design",
-   "short": "System design",
-   "modules": [
+   "slug": "system-design",
+   "about": "How large systems are put together, and how to reason about one on a whiteboard.",
+   "learn": [
+    "Estimate load and storage in two minutes",
+    "Choose caches, queues, shards and replicas for a reason",
+    "Work through six classic designs"
+   ],
+   "helps": [
+    "databases",
+    "networks"
+   ],
+   "next": "interviews",
+   "topics": [
     36,
     37,
     38,
@@ -120,77 +219,93 @@
   },
   {
    "id": "interviews",
-   "name": "Interviews",
-   "short": "Interviews",
-   "modules": [
+   "name": "Interview preparation",
+   "slug": "interviews",
+   "about": "Turning what you know into what the interviewer can see.",
+   "learn": [
+    "Think aloud in a coding round",
+    "Tell the story of a project clearly",
+    "Plan one, four or twelve weeks"
+   ],
+   "helps": [],
+   "next": "dsa",
+   "topics": [
     40
    ]
   }
  ],
- "modules": [
+ "topics": [
   {
    "n": 1,
-   "title": "The Map",
-   "slug": "the-map",
-   "about": "The whole of computer science in this series on a few pages: the layers, how they connect, and where to go.",
+   "title": "The big picture",
+   "slug": "the-big-picture",
+   "about": "The layers of a computer system on one page, and the few ideas that come back in all of them.",
    "hours": 3,
-   "subject": "start"
+   "course": "start",
+   "old": "the-map"
   },
   {
    "n": 2,
-   "title": "Maths for CS",
-   "slug": "maths-for-cs",
-   "about": "Proof, counting, growth, chance, numbers and bits: the tools every later module borrows.",
+   "title": "Discrete maths and probability",
+   "slug": "discrete-maths-and-probability",
+   "about": "Proof, counting, growth, chance, numbers and bits, always with the program that needs them.",
    "hours": 12,
-   "subject": "maths"
+   "course": "maths",
+   "old": "maths-for-cs"
   },
   {
    "n": 3,
-   "title": "DSA 1: Complexity and Array Patterns",
-   "slug": "dsa-1-complexity-and-array-patterns",
+   "title": "Arrays, strings and complexity",
+   "slug": "arrays-strings-and-complexity",
    "about": "A handful of patterns solve most array and string questions. Learn the reason each one is correct.",
    "hours": 16,
-   "subject": "dsa"
+   "course": "dsa",
+   "old": "dsa-1-complexity-and-array-patterns"
   },
   {
    "n": 4,
-   "title": "DSA 2: Linear Structures and Trees",
-   "slug": "dsa-2-linear-structures-and-trees",
+   "title": "Linked lists, trees and heaps",
+   "slug": "linked-lists-trees-and-heaps",
    "about": "Choosing a data structure means choosing which operations are cheap.",
    "hours": 16,
-   "subject": "dsa"
+   "course": "dsa",
+   "old": "dsa-2-linear-structures-and-trees"
   },
   {
    "n": 5,
-   "title": "DSA 3: Graphs",
-   "slug": "dsa-3-graphs",
+   "title": "Graphs",
+   "slug": "graphs",
    "about": "Things and the links between them. Once you see the graph, the algorithm is usually standard.",
    "hours": 14,
-   "subject": "dsa"
+   "course": "dsa",
+   "old": "dsa-3-graphs"
   },
   {
    "n": 6,
-   "title": "DSA 4: Recursion, Greedy and DP",
-   "slug": "dsa-4-recursion-greedy-and-dp",
+   "title": "Recursion, greedy and DP",
+   "slug": "recursion-greedy-and-dp",
    "about": "Break the problem into smaller copies of itself; then decide how much you must remember.",
    "hours": 18,
-   "subject": "dsa"
+   "course": "dsa",
+   "old": "dsa-4-recursion-greedy-and-dp"
   },
   {
    "n": 7,
-   "title": "Digital Logic and CPU Design",
+   "title": "Digital logic and CPU design",
    "slug": "digital-logic-and-cpu-design",
    "about": "From a switch to a machine that runs a loop, one layer at a time.",
    "hours": 11,
-   "subject": "hardware"
+   "course": "hardware",
+   "old": "digital-logic-and-cpu-design"
   },
   {
    "n": 8,
-   "title": "Computer Architecture",
+   "title": "Computer architecture",
    "slug": "computer-architecture",
    "about": "Why the same code can run ten times faster or slower on the same machine.",
    "hours": 10,
-   "subject": "hardware"
+   "course": "hardware",
+   "old": "computer-architecture"
   },
   {
    "n": 9,
@@ -198,55 +313,62 @@
    "slug": "storage-i-o-and-gpus",
    "about": "Everything slower than memory, and the processor built for thousands of things at once.",
    "hours": 10,
-   "subject": "hardware"
+   "course": "hardware",
+   "old": "storage-i-o-and-gpus"
   },
   {
    "n": 10,
-   "title": "How Code Runs and Theory",
-   "slug": "how-code-runs-and-theory",
+   "title": "Compilers, runtimes and theory",
+   "slug": "compilers-runtimes-and-theory",
    "about": "From source text to a running process, and the limits of what any program can do.",
    "hours": 12,
-   "subject": "hardware"
+   "course": "hardware",
+   "old": "how-code-runs-and-theory"
   },
   {
    "n": 11,
-   "title": "OS 1: Processes, Threads, Scheduling",
-   "slug": "os-1-processes-threads-scheduling",
+   "title": "Processes and scheduling",
+   "slug": "processes-and-scheduling",
    "about": "The program that runs your programs, and decides who gets the processor.",
    "hours": 10,
-   "subject": "os"
+   "course": "os",
+   "old": "os-1-processes-threads-scheduling"
   },
   {
    "n": 12,
-   "title": "OS 2: Memory, Files and I/O",
-   "slug": "os-2-memory-files-and-i-o",
+   "title": "Memory, files and I/O",
+   "slug": "memory-files-and-i-o",
    "about": "Every program believes it has a huge private memory and simple files. Both are illusions, built carefully.",
    "hours": 11,
-   "subject": "os"
+   "course": "os",
+   "old": "os-2-memory-files-and-i-o"
   },
   {
    "n": 13,
-   "title": "Concurrency and Deadlocks",
-   "slug": "concurrency-and-deadlocks",
+   "title": "Concurrency and deadlock",
+   "slug": "concurrency-and-deadlock",
    "about": "Shared data plus unlucky timing: the bugs that pass every test and fail in production.",
    "hours": 11,
-   "subject": "os"
+   "course": "os",
+   "old": "concurrency-and-deadlocks"
   },
   {
    "n": 14,
-   "title": "Networks 1: IP, TCP, UDP, DNS",
-   "slug": "networks-1-ip-tcp-udp-dns",
+   "title": "IP, TCP, UDP and DNS",
+   "slug": "ip-tcp-udp-and-dns",
    "about": "How bytes find another machine among billions, and arrive in order although the network promises nothing.",
    "hours": 11,
-   "subject": "networks"
+   "course": "networks",
+   "old": "networks-1-ip-tcp-udp-dns"
   },
   {
    "n": 15,
-   "title": "Networks 2: HTTP, TLS, Load Balancing",
-   "slug": "networks-2-http-tls-load-balancing",
+   "title": "HTTP, TLS and load balancing",
+   "slug": "http-tls-and-load-balancing",
    "about": "The protocol of the web, the layer that keeps it private, and the machines that sit between you and the server.",
    "hours": 10,
-   "subject": "networks"
+   "course": "networks",
+   "old": "networks-2-http-tls-load-balancing"
   },
   {
    "n": 16,
@@ -254,71 +376,80 @@
    "slug": "cryptography",
    "about": "The mathematics that lets strangers talk privately over a wire that everyone can read.",
    "hours": 11,
-   "subject": "security"
+   "course": "security",
+   "old": "cryptography"
   },
   {
    "n": 17,
-   "title": "Network Security",
+   "title": "Network security",
    "slug": "network-security",
    "about": "How networks are attacked, seen from the side that has to defend them.",
    "hours": 11,
-   "subject": "security"
+   "course": "security",
+   "old": "network-security"
   },
   {
    "n": 18,
-   "title": "DBMS 1: Relational Model and SQL",
-   "slug": "dbms-1-relational-model-and-sql",
+   "title": "SQL and data modelling",
+   "slug": "sql-and-data-modelling",
    "about": "Ask for what you want, not how to get it.",
    "hours": 12,
-   "subject": "databases"
+   "course": "databases",
+   "old": "dbms-1-relational-model-and-sql"
   },
   {
    "n": 19,
-   "title": "DBMS 2: Storage, Indexes, Query Plans",
-   "slug": "dbms-2-storage-indexes-query-plans",
+   "title": "Indexes and query plans",
+   "slug": "indexes-and-query-plans",
    "about": "Why one query takes a millisecond and another an hour, and how to tell before production does.",
    "hours": 11,
-   "subject": "databases"
+   "course": "databases",
+   "old": "dbms-2-storage-indexes-query-plans"
   },
   {
    "n": 20,
-   "title": "DBMS 3: Transactions and NoSQL",
-   "slug": "dbms-3-transactions-and-nosql",
+   "title": "Transactions and NoSQL",
+   "slug": "transactions-and-nosql",
    "about": "Keeping data correct when programs crash and users collide, and choosing stores beyond tables.",
    "hours": 11,
-   "subject": "databases"
+   "course": "databases",
+   "old": "dbms-3-transactions-and-nosql"
   },
   {
    "n": 21,
-   "title": "OOP, Design Patterns and LLD",
-   "slug": "oop-design-patterns-and-lld",
+   "title": "OOP and design patterns",
+   "slug": "oop-and-design-patterns",
    "about": "Organising code so that it can be changed without fear, and working with others on it.",
    "hours": 12,
-   "subject": "coding"
+   "course": "coding",
+   "old": "oop-design-patterns-and-lld"
   },
   {
    "n": 22,
-   "title": "C++ in Depth",
-   "slug": "cpp-in-depth",
-   "about": "Your main language, from memory up: what the code really does, and how it goes wrong.",
+   "title": "C++",
+   "slug": "cpp",
+   "about": "What the code really does with memory, and how it goes wrong.",
    "hours": 16,
-   "subject": "coding"
+   "course": "coding",
+   "old": "cpp-in-depth"
   },
   {
    "n": 23,
-   "title": "Python in Depth",
-   "slug": "python-in-depth",
+   "title": "Python",
+   "slug": "python",
    "about": "Simple to write, with a model underneath that decides what your code really does.",
    "hours": 13,
-   "subject": "coding"
+   "course": "coding",
+   "old": "python-in-depth"
   },
   {
    "n": 24,
-   "title": "Java in Depth",
-   "slug": "java-in-depth",
+   "title": "Java",
+   "slug": "java",
    "about": "The language of large back ends: typed, garbage collected, and run by a remarkably clever virtual machine.",
    "hours": 14,
-   "subject": "coding"
+   "course": "coding",
+   "old": "java-in-depth"
   },
   {
    "n": 25,
@@ -326,196 +457,165 @@
    "slug": "javascript-and-typescript",
    "about": "The language of the browser and, through Node, much of the server. Small surprises, one powerful idea: the event loop.",
    "hours": 13,
-   "subject": "coding"
+   "course": "coding",
+   "old": "javascript-and-typescript"
   },
   {
    "n": 26,
-   "title": "Linux, Shell and Git",
+   "title": "Linux, shell and Git",
    "slug": "linux-shell-and-git",
    "about": "The tools you use every day, understood well enough that nothing on a server or in a repository frightens you.",
    "hours": 8,
-   "subject": "coding"
+   "course": "coding",
+   "old": "linux-shell-and-git"
   },
   {
    "n": 27,
-   "title": "The Browser: HTML, CSS and DOM",
-   "slug": "the-browser-html-css-and-dom",
+   "title": "HTML, CSS and the DOM",
+   "slug": "html-css-and-the-dom",
    "about": "What the user actually sees: structure, style and behaviour, and how the browser turns them into pixels.",
    "hours": 9,
-   "subject": "web"
+   "course": "web",
+   "old": "the-browser-html-css-and-dom"
   },
   {
    "n": 28,
-   "title": "HTTP APIs with Node and Express",
-   "slug": "http-apis-with-node-and-express",
+   "title": "HTTP APIs",
+   "slug": "http-apis",
    "about": "How a server offers its work to other programs, and how to do it so clients can trust it.",
    "hours": 10,
-   "subject": "web"
+   "course": "web",
+   "old": "http-apis-with-node-and-express"
   },
   {
    "n": 29,
-   "title": "Authentication and Authorisation",
-   "slug": "authentication-and-authorisation",
+   "title": "Login and permissions",
+   "slug": "login-and-permissions",
    "about": "Who is this, and what may they do? Getting it right, and the classic ways it goes wrong.",
    "hours": 8,
-   "subject": "web"
+   "course": "web",
+   "old": "authentication-and-authorisation"
   },
   {
    "n": 30,
-   "title": "Databases in Practice",
-   "slug": "databases-in-practice",
+   "title": "Databases from code",
+   "slug": "databases-from-code",
    "about": "Using databases from application code: connect, model, query safely, change safely, cache.",
    "hours": 12,
-   "subject": "web"
+   "course": "web",
+   "old": "databases-in-practice"
   },
   {
    "n": 31,
-   "title": "Reliable Backends",
+   "title": "Reliable backends",
    "slug": "reliable-backends",
    "about": "Making a backend that keeps working: tests, logs, queues, retries and calm debugging.",
    "hours": 10,
-   "subject": "web"
+   "course": "web",
+   "old": "reliable-backends"
   },
   {
    "n": 32,
-   "title": "Deployment and Cloud",
-   "slug": "deployment-and-cloud",
+   "title": "Docker, deployment and cloud",
+   "slug": "docker-deployment-and-cloud",
    "about": "Getting code onto a server safely and repeatably, and getting it back when it goes wrong.",
    "hours": 9,
-   "subject": "web"
+   "course": "web",
+   "old": "deployment-and-cloud"
   },
   {
    "n": 33,
-   "title": "MERN and React",
-   "slug": "mern-and-react",
+   "title": "React and MERN",
+   "slug": "react-and-mern",
    "about": "React in depth, and how a MERN application carries one click to the database and back.",
    "hours": 14,
-   "subject": "web"
+   "course": "web",
+   "old": "mern-and-react"
   },
   {
    "n": 34,
-   "title": "Web and Application Security",
-   "slug": "web-and-application-security",
+   "title": "Web application security",
+   "slug": "web-application-security",
    "about": "The ways web applications are attacked, seen from the defender's side, and the habits that stop them.",
    "hours": 10,
-   "subject": "security"
+   "course": "security",
+   "old": "web-and-application-security"
   },
   {
    "n": 35,
-   "title": "System and Cloud Security",
+   "title": "System and cloud security",
    "slug": "system-and-cloud-security",
    "about": "Protecting the machines and the cloud your application runs on, and responding when something goes wrong.",
    "hours": 10,
-   "subject": "security"
+   "course": "security",
+   "old": "system-and-cloud-security"
   },
   {
    "n": 36,
-   "title": "Distributed Systems",
+   "title": "Distributed systems",
    "slug": "distributed-systems",
    "about": "One system on many machines: how to copy, split and agree when messages are lost and clocks disagree.",
    "hours": 12,
-   "subject": "system-design"
+   "course": "system-design",
+   "old": "distributed-systems"
   },
   {
    "n": 37,
-   "title": "System Design Building Blocks",
-   "slug": "system-design-building-blocks",
+   "title": "System building blocks",
+   "slug": "system-building-blocks",
    "about": "The parts every large system is built from, when to use each and what it costs.",
    "hours": 13,
-   "subject": "system-design"
+   "course": "system-design",
+   "old": "system-design-building-blocks"
   },
   {
    "n": 38,
-   "title": "System Design: Worked Designs",
-   "slug": "system-design-worked-designs",
+   "title": "Six worked designs",
+   "slug": "six-worked-designs",
    "about": "Six classic designs worked from requirements to trade-offs, and how to run the interview.",
    "hours": 14,
-   "subject": "system-design"
+   "course": "system-design",
+   "old": "system-design-worked-designs"
   },
   {
    "n": 39,
-   "title": "One Request, End to End",
+   "title": "One request, end to end",
    "slug": "one-request-end-to-end",
-   "about": "Follow one click from the address bar to the database and back, and see every volume take part.",
+   "about": "Follow one click from the address bar to the database and back, with every step timed.",
    "hours": 6,
-   "subject": "system-design"
+   "course": "system-design",
+   "old": "one-request-end-to-end"
   },
   {
    "n": 40,
-   "title": "Interview Craft",
+   "title": "Interview craft",
    "slug": "interview-craft",
    "about": "Turning what you know into what the interviewer can see: thinking aloud, stories, plans and résumé.",
    "hours": 5,
-   "subject": "interviews"
+   "course": "interviews",
+   "old": "interview-craft"
   }
  ],
  "paths": [
   {
-   "id": "all",
-   "name": "Everything, in order",
-   "about": "From maths to interviews. The most complete route.",
-   "modules": [
-    1,
-    2,
-    3,
-    4,
-    5,
-    6,
-    7,
-    8,
-    9,
-    10,
-    11,
-    12,
-    13,
-    14,
-    15,
-    16,
-    17,
-    18,
-    19,
-    20,
-    21,
-    22,
-    23,
-    24,
-    25,
-    26,
-    27,
-    28,
-    29,
-    30,
-    31,
-    32,
-    33,
-    34,
-    35,
-    36,
-    37,
-    38,
-    39,
-    40
-   ]
-  },
-  {
    "id": "coding",
    "name": "Coding interviews",
-   "about": "Patterns, data structures and C++.",
-   "modules": [
-    2,
+   "about": "The patterns, the data structures, and how to talk while you solve.",
+   "topics": [
     3,
     4,
     5,
     6,
+    2,
     22,
     40
    ]
   },
   {
    "id": "core",
-   "name": "Core CS rounds",
-   "about": "Operating systems, networks, databases and OOP.",
-   "modules": [
+   "name": "Core computer science rounds",
+   "about": "Operating systems, networks, databases and OOP, the usual theory rounds.",
+   "topics": [
     11,
     12,
     13,
@@ -530,26 +630,26 @@
   },
   {
    "id": "backend",
-   "name": "Backend and full stack",
-   "about": "JavaScript to a deployed, secure application.",
-   "modules": [
+   "name": "Backend and full stack developer",
+   "about": "From JavaScript to an application that is online and safe.",
+   "topics": [
     25,
-    26,
     27,
     28,
-    29,
     30,
+    29,
+    33,
     31,
     32,
-    33,
-    34
+    34,
+    26
    ]
   },
   {
    "id": "design",
-   "name": "System design",
-   "about": "What large systems are made of, then six designs.",
-   "modules": [
+   "name": "System design interviews",
+   "about": "What large systems are made of, then six worked designs.",
+   "topics": [
     14,
     15,
     20,
@@ -562,17 +662,68 @@
   },
   {
    "id": "security",
-   "name": "Security",
-   "about": "Cryptography, networks, web and systems. Defensive.",
-   "modules": [
+   "name": "Security engineer",
+   "about": "Cryptography, networks, web and cloud, from the side that defends.",
+   "topics": [
     14,
     15,
     16,
     17,
-    26,
     34,
-    35
+    35,
+    26
+   ]
+  },
+  {
+   "id": "ground",
+   "name": "From the ground up",
+   "about": "Everything, starting with a single gate. For the patient and the curious.",
+   "topics": [
+    1,
+    2,
+    7,
+    8,
+    9,
+    10,
+    3,
+    4,
+    5,
+    6,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    22,
+    23,
+    24,
+    25,
+    21,
+    26,
+    27,
+    28,
+    30,
+    29,
+    33,
+    31,
+    32,
+    34,
+    35,
+    36,
+    37,
+    38,
+    39,
+    40
    ]
   }
+ ],
+ "nopairs": [
+  1,
+  40
  ]
 }

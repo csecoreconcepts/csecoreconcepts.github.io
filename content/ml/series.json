@@ -1,0 +1,495 @@
+{
+ "id": "ml",
+ "name": "Machine Learning",
+ "courses": [
+  {
+   "id": "mlview",
+   "name": "Machine learning in one view",
+   "slug": "ml-in-one-view",
+   "about": "The whole subject in eight lessons: what a model is, how it learns, and how one idea led to the next.",
+   "learn": [
+    "Explain any model as three parts: model, loss, optimiser",
+    "Say what overfitting is and how you would stop it",
+    "Tell the story from linear regression to language models"
+   ],
+   "helps": [],
+   "next": "classical",
+   "topics": [
+    1
+   ]
+  },
+  {
+   "id": "mlmaths",
+   "name": "Maths and statistics for ML",
+   "slug": "maths-for-ml",
+   "about": "The maths behind the models, each idea with the place where a model uses it.",
+   "learn": [
+    "Read a gradient, a matrix and a probability in a paper without fear",
+    "Derive a loss function from an assumption about the noise",
+    "Plan an A/B test and say what its result does not prove"
+   ],
+   "helps": [
+    "maths"
+   ],
+   "next": "classical",
+   "topics": [
+    2,
+    3
+   ]
+  },
+  {
+   "id": "mlpython",
+   "name": "Python for data",
+   "slug": "python-for-data",
+   "about": "NumPy, pandas and charts, with the reasons why the fast way is fast.",
+   "learn": [
+    "Replace loops by array code, and predict its memory",
+    "Join and group tables without losing or adding rows",
+    "Draw a chart that tells the truth"
+   ],
+   "helps": [
+    "coding"
+   ],
+   "next": "classical",
+   "topics": [
+    5,
+    6,
+    7,
+    8
+   ]
+  },
+  {
+   "id": "classical",
+   "name": "Classical machine learning",
+   "slug": "classical-ml",
+   "about": "Data preparation, linear models, trees, boosting and clustering: still the first choice for tables.",
+   "learn": [
+    "Prepare a messy table without leaking the answer",
+    "Choose between a linear model, a forest and boosting, and defend it",
+    "Explain gradient descent, Adam, ridge and lasso at a whiteboard",
+    "Find groups and odd points when there are no labels"
+   ],
+   "helps": [
+    "mlmaths",
+    "mlpython"
+   ],
+   "next": "evaluation",
+   "topics": [
+    4,
+    9,
+    10,
+    11,
+    13
+   ]
+  },
+  {
+   "id": "evaluation",
+   "name": "Model evaluation and tools",
+   "slug": "model-evaluation",
+   "about": "How to know that a model is good, and the tools that make it routine.",
+   "learn": [
+    "Pick a metric and a threshold from what mistakes cost",
+    "Validate so that the score survives contact with new data",
+    "Tune, explain and track models with the usual tools"
+   ],
+   "helps": [
+    "classical"
+   ],
+   "next": "mlops",
+   "topics": [
+    12,
+    18,
+    19
+   ]
+  },
+  {
+   "id": "deep",
+   "name": "Deep learning",
+   "slug": "deep-learning",
+   "about": "Networks from the first neuron to a tiny GPT, then PyTorch, then learning without labels.",
+   "learn": [
+    "Derive backpropagation and attention, and code both",
+    "Write a PyTorch training loop that can stop and resume",
+    "Find out why a network does not learn"
+   ],
+   "helps": [
+    "mlmaths"
+   ],
+   "next": "genai",
+   "topics": [
+    14,
+    15,
+    16
+   ]
+  },
+  {
+   "id": "rl",
+   "name": "Reinforcement learning",
+   "slug": "reinforcement-learning",
+   "about": "Learning from reward: bandits, Q-learning, policy gradients, PPO and RLHF.",
+   "learn": [
+    "Turn a problem into states, actions and rewards",
+    "Explain Q-learning, SARSA and PPO, and when each fails",
+    "Say how human feedback trains a language model"
+   ],
+   "helps": [
+    "deep"
+   ],
+   "next": "genai",
+   "topics": [
+    17
+   ]
+  },
+  {
+   "id": "mlops",
+   "name": "MLOps and ML system design",
+   "slug": "ml-systems",
+   "about": "Serving, testing, monitoring and retraining, and the design round that asks about all of it.",
+   "learn": [
+    "Take a model from a notebook to a monitored service",
+    "Notice drift, and decide when to retrain",
+    "Lead a 45 minute ML design interview"
+   ],
+   "helps": [
+    "evaluation"
+   ],
+   "next": "interviews",
+   "topics": [
+    20,
+    21
+   ]
+  },
+  {
+   "id": "genai",
+   "name": "Generative AI and RAG",
+   "slug": "generative-ai",
+   "about": "How language models are run and tuned, and how to connect them to your own documents.",
+   "learn": [
+    "Estimate memory, speed and cost of a large model in your head",
+    "Choose between prompting, retrieval and fine-tuning",
+    "Build a RAG system and find out which half fails"
+   ],
+   "helps": [
+    "deep"
+   ],
+   "next": "agents",
+   "topics": [
+    22,
+    23
+   ]
+  },
+  {
+   "id": "agents",
+   "name": "LangChain, LangGraph and agents",
+   "slug": "ai-agents",
+   "about": "Build agents that finish their work, stop when they should, and are hard to trick.",
+   "learn": [
+    "Write a tool-calling agent, with and without a framework",
+    "Add memory, checkpoints and human approval",
+    "Defend an agent against prompt injection, and test it honestly"
+   ],
+   "helps": [
+    "genai"
+   ],
+   "next": "mlops",
+   "topics": [
+    24,
+    25,
+    26
+   ]
+  }
+ ],
+ "topics": [
+  {
+   "n": 1,
+   "title": "Machine learning in one view",
+   "slug": "machine-learning-in-one-view",
+   "about": "The whole field on one map, from the first straight line to language models.",
+   "hours": 16,
+   "course": "mlview"
+  },
+  {
+   "n": 2,
+   "title": "Maths for machine learning",
+   "slug": "maths-for-machine-learning",
+   "about": "Vectors, gradients, probability and information: only the parts that models really use.",
+   "hours": 16,
+   "course": "mlmaths"
+  },
+  {
+   "n": 3,
+   "title": "Statistics and experiments",
+   "slug": "statistics-and-experiments",
+   "about": "How to tell a real effect from luck, and a cause from a coincidence.",
+   "hours": 9,
+   "course": "mlmaths"
+  },
+  {
+   "n": 4,
+   "title": "Data preparation and features",
+   "slug": "data-preparation-and-features",
+   "about": "Most of the score is decided before the model sees the data.",
+   "hours": 9,
+   "course": "classical"
+  },
+  {
+   "n": 5,
+   "title": "Python for ML code",
+   "slug": "python-for-ml-code",
+   "about": "The habits that keep numerical code fast, correct and repeatable.",
+   "hours": 8,
+   "course": "mlpython"
+  },
+  {
+   "n": 6,
+   "title": "NumPy",
+   "slug": "numpy",
+   "about": "Arrays without loops: views, shapes, and speed.",
+   "hours": 8,
+   "course": "mlpython"
+  },
+  {
+   "n": 7,
+   "title": "Pandas",
+   "slug": "pandas",
+   "about": "From messy tables to features that do not know the future.",
+   "hours": 9,
+   "course": "mlpython"
+  },
+  {
+   "n": 8,
+   "title": "Charts with Matplotlib and Seaborn",
+   "slug": "charts-with-matplotlib-and-seaborn",
+   "about": "Charts that show what is there, and nothing else.",
+   "hours": 8,
+   "course": "mlpython"
+  },
+  {
+   "n": 9,
+   "title": "Losses and optimisers",
+   "slug": "losses-and-optimisers",
+   "about": "What the model is told to want, and how it gets there.",
+   "hours": 13,
+   "course": "classical"
+  },
+  {
+   "n": 10,
+   "title": "Linear models, KNN, Naive Bayes and SVM",
+   "slug": "linear-models-knn-naive-bayes-and-svm",
+   "about": "Four classic models that every interview asks about.",
+   "hours": 13,
+   "course": "classical"
+  },
+  {
+   "n": 11,
+   "title": "Trees, forests and boosting",
+   "slug": "trees-forests-and-boosting",
+   "about": "The models that win on tables, and why.",
+   "hours": 13,
+   "course": "classical"
+  },
+  {
+   "n": 12,
+   "title": "scikit-learn",
+   "slug": "scikit-learn",
+   "about": "Pipelines, honest validation and decisions, in the library everybody uses.",
+   "hours": 13,
+   "course": "evaluation"
+  },
+  {
+   "n": 13,
+   "title": "Clustering, PCA and anomalies",
+   "slug": "clustering-pca-and-anomalies",
+   "about": "Structure without labels: groups, maps and strange points.",
+   "hours": 16,
+   "course": "classical"
+  },
+  {
+   "n": 14,
+   "title": "Neural networks to a tiny GPT",
+   "slug": "neural-networks-to-a-tiny-gpt",
+   "about": "From one neuron to a small GPT that you train yourself.",
+   "hours": 16,
+   "course": "deep"
+  },
+  {
+   "n": 15,
+   "title": "PyTorch",
+   "slug": "pytorch",
+   "about": "How the library works, so that its silent bugs cannot fool you.",
+   "hours": 16,
+   "course": "deep"
+  },
+  {
+   "n": 16,
+   "title": "Self-supervised learning",
+   "slug": "self-supervised-learning",
+   "about": "Learning from data that nobody labelled.",
+   "hours": 13,
+   "course": "deep"
+  },
+  {
+   "n": 17,
+   "title": "Reinforcement learning",
+   "slug": "reinforcement-learning",
+   "about": "Learning by trying, from slot machines to human feedback.",
+   "hours": 14,
+   "course": "rl"
+  },
+  {
+   "n": 18,
+   "title": "Metrics and model selection",
+   "slug": "metrics-and-model-selection",
+   "about": "Which number to trust, and how much.",
+   "hours": 16,
+   "course": "evaluation"
+  },
+  {
+   "n": 19,
+   "title": "Boosting libraries, SHAP and MLflow",
+   "slug": "boosting-libraries-shap-and-mlflow",
+   "about": "The tools around the model: boosting, tuning, explaining, tracking.",
+   "hours": 13,
+   "course": "evaluation"
+  },
+  {
+   "n": 20,
+   "title": "MLOps",
+   "slug": "mlops",
+   "about": "Everything that happens after the notebook.",
+   "hours": 14,
+   "course": "mlops"
+  },
+  {
+   "n": 21,
+   "title": "ML system design",
+   "slug": "ml-system-design",
+   "about": "Large systems with models inside, and how to talk about them for 45 minutes.",
+   "hours": 14,
+   "course": "mlops"
+  },
+  {
+   "n": 22,
+   "title": "Language models and generation",
+   "slug": "language-models-and-generation",
+   "about": "How large models are run, tuned and measured.",
+   "hours": 17,
+   "course": "genai"
+  },
+  {
+   "n": 23,
+   "title": "Retrieval-augmented generation",
+   "slug": "retrieval-augmented-generation",
+   "about": "Give a model your documents, and find out where it fails.",
+   "hours": 17,
+   "course": "genai"
+  },
+  {
+   "n": 24,
+   "title": "LangChain",
+   "slug": "langchain",
+   "about": "Chains, tools and memory, with the cost of each measured.",
+   "hours": 16,
+   "course": "agents"
+  },
+  {
+   "n": 25,
+   "title": "LangGraph",
+   "slug": "langgraph",
+   "about": "Agents as graphs with state, pauses and limits.",
+   "hours": 16,
+   "course": "agents"
+  },
+  {
+   "n": 26,
+   "title": "Agents you can trust",
+   "slug": "agents-you-can-trust",
+   "about": "Safety and honest tests for software that acts on its own.",
+   "hours": 17,
+   "course": "agents"
+  }
+ ],
+ "paths": [
+  {
+   "id": "mlbase",
+   "name": "Machine learning from the start",
+   "about": "The full foundation in a sensible order: maths, Python, classic models, evaluation, deep learning.",
+   "topics": [
+    1,
+    2,
+    5,
+    6,
+    7,
+    8,
+    3,
+    4,
+    9,
+    10,
+    11,
+    12,
+    13,
+    18,
+    14
+   ]
+  },
+  {
+   "id": "mlinterview",
+   "name": "ML interviews",
+   "about": "What data scientist and ML rounds ask: the models, the metrics, the statistics.",
+   "topics": [
+    1,
+    9,
+    10,
+    11,
+    4,
+    18,
+    3,
+    14,
+    21
+   ]
+  },
+  {
+   "id": "datasci",
+   "name": "Data scientist",
+   "about": "Tables, experiments and honest answers.",
+   "topics": [
+    5,
+    7,
+    8,
+    3,
+    4,
+    11,
+    12,
+    18,
+    19
+   ]
+  },
+  {
+   "id": "mleng",
+   "name": "ML engineer in production",
+   "about": "From a trained model to a service that stays good.",
+   "topics": [
+    4,
+    12,
+    15,
+    18,
+    19,
+    20,
+    21
+   ]
+  },
+  {
+   "id": "llm",
+   "name": "LLM, RAG and agents",
+   "about": "The road from attention to an agent you can trust.",
+   "topics": [
+    14,
+    22,
+    23,
+    24,
+    25,
+    26
+   ]
+  }
+ ]
+}

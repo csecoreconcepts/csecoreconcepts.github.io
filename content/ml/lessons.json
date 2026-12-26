@@ -1,0 +1,3794 @@
+[
+ {
+  "id": "v01-01",
+  "module": 1,
+  "topic": "Model, loss and gradient descent",
+  "hook": "Every Model Is Three Parts",
+  "sections": [
+   "what-machine-learning-is",
+   "the-maths-toolkit",
+   "learning-model-loss-gradient-descent"
+  ],
+  "youtube": "",
+  "lead": "A spam filter, a chess engine and a house price model look different. Under the bonnet they have the same three parts.",
+  "learn": "Learn what model, loss and optimiser each do, the small set of maths behind them, and how gradient descent finds good weights.",
+  "quiz": [
+   [
+    "Name the three parts of every learning method.",
+    "A model, a loss and a way to make the loss smaller."
+   ],
+   [
+    "What does the learning rate decide?",
+    "How long each step downhill is."
+   ]
+  ]
+ },
+ {
+  "id": "v01-02",
+  "module": 1,
+  "topic": "Data, splits and the pipeline",
+  "hook": "Why Your Test Score Lies",
+  "sections": [
+   "data-features-and-the-split",
+   "the-real-pipeline-and-its-traps"
+  ],
+  "youtube": "",
+  "lead": "Your model scores 99% at home and fails at work. The data was split badly.",
+  "learn": "Learn how rows become features, why you split before you scale, and the order of steps in a real project.",
+  "quiz": [
+   [
+    "Why fit the scaler on the training rows only?",
+    "Otherwise the test rows leak into training."
+   ],
+   [
+    "What is the validation set for?",
+    "For choosing between models and settings, so the test set stays fresh."
+   ]
+  ]
+ },
+ {
+  "id": "v01-03",
+  "module": 1,
+  "topic": "Overfitting and regularisation",
+  "hook": "Bias, Variance and the U-Shape",
+  "sections": [
+   "generalisation"
+  ],
+  "youtube": "",
+  "lead": "A curve that passes through every point is usually the worst one.",
+  "learn": "Learn what bias and variance mean, how to see overfitting, and how regularisation pulls a model back.",
+  "quiz": [
+   [
+    "Training error low, validation error high: what is it?",
+    "Overfitting, which means high variance."
+   ],
+   [
+    "Name three cures for overfitting.",
+    "More data, a simpler model, or regularisation."
+   ]
+  ]
+ },
+ {
+  "id": "v01-04",
+  "module": 1,
+  "topic": "Logistic regression and metrics",
+  "hook": "Accuracy Lies: Logistic Regression and Metrics",
+  "sections": [
+   "classification",
+   "evaluation-metrics"
+  ],
+  "youtube": "",
+  "lead": "A test that always says \"healthy\" can be 98% accurate.",
+  "learn": "Learn how a sigmoid turns a score into a probability, and which metric to use when classes are not balanced.",
+  "quiz": [
+   [
+    "Precision answers which question?",
+    "Of those I flagged, how many were right?"
+   ],
+   [
+    "Recall answers which question?",
+    "Of all the real ones, how many did I find?"
+   ]
+  ]
+ },
+ {
+  "id": "v01-05",
+  "module": 1,
+  "topic": "Six classical models",
+  "hook": "Six Classical Models, One Idea Each",
+  "sections": [
+   "classical-models"
+  ],
+  "youtube": "",
+  "lead": "Neighbours, probabilities, questions, teams and margins: five more ways to be better than a straight line.",
+  "learn": "Meet the classical models, with one idea, one strength and one weakness for each.",
+  "quiz": [
+   [
+    "Which model has no training step?",
+    "k-nearest neighbours."
+   ],
+   [
+    "What does a random forest add to a tree?",
+    "Many different trees whose errors average out."
+   ]
+  ]
+ },
+ {
+  "id": "v01-06",
+  "module": 1,
+  "topic": "Clustering and dimensionality reduction",
+  "hook": "k-means and PCA: Two Proofs",
+  "sections": [
+   "unsupervised-learning"
+  ],
+  "youtube": "",
+  "lead": "No labels at all, and still something to learn.",
+  "learn": "See how k-means finds groups, how PCA finds a shorter description, and why both work.",
+  "quiz": [
+   [
+    "What does k-means make smaller?",
+    "The squared distance from each point to its centre."
+   ],
+   [
+    "What does PCA keep?",
+    "The directions in which the data varies most."
+   ]
+  ]
+ },
+ {
+  "id": "v01-07",
+  "module": 1,
+  "topic": "Neural networks and backpropagation",
+  "hook": "Neural Networks: Backprop and Vanishing Gradients",
+  "sections": [
+   "neural-networks"
+  ],
+  "youtube": "",
+  "lead": "One neuron can only draw a straight line. Two layers can draw almost anything.",
+  "learn": "Learn why non-linear activations matter, how backpropagation sends the blame back, and why deep gradients vanish.",
+  "quiz": [
+   [
+    "What is a deep network without activations?",
+    "Just one linear model."
+   ],
+   [
+    "Why do sigmoid networks learn slowly in depth?",
+    "Each layer multiplies the gradient by at most 0.25."
+   ]
+  ]
+ },
+ {
+  "id": "v01-08",
+  "module": 1,
+  "topic": "CNN, RNN, attention and LLMs",
+  "hook": "From CNNs to Transformers to LLMs",
+  "sections": [
+   "from-cnns-to-transformers-to-llms"
+  ],
+  "youtube": "",
+  "lead": "Every famous architecture was invented to fix a weakness of the one before.",
+  "learn": "Follow the road from convolution to recurrence to attention, and see what a language model really predicts.",
+  "quiz": [
+   [
+    "What does a convolution share?",
+    "The same few weights at every position."
+   ],
+   [
+    "What does a language model predict?",
+    "The next token."
+   ]
+  ]
+ },
+ {
+  "id": "v02-01",
+  "module": 2,
+  "topic": "Vectors, matrices and least squares",
+  "hook": "Dot Products, Matrices and Least Squares",
+  "sections": [
+   "vectors-dot-products-and-norms",
+   "matrices-as-transformations",
+   "least-squares-as-projection"
+  ],
+  "youtube": "",
+  "lead": "Every prediction your model makes is an arrow measured against another arrow.",
+  "learn": "Learn to see dot products as agreement, matrices as moves of space, and least squares as dropping a shadow.",
+  "quiz": [
+   [
+    "When is a dot product zero?",
+    "When the two vectors are at right angles."
+   ],
+   [
+    "In least squares, how does the error stand to the columns?",
+    "At a right angle to all of them."
+   ]
+  ]
+ },
+ {
+  "id": "v02-02",
+  "module": 2,
+  "topic": "Eigenvectors, PCA, SVD, conditioning",
+  "hook": "Eigenvectors, PCA and SVD",
+  "sections": [
+   "eigenvectors-and-pca",
+   "svd-low-rank-approximation-and-conditioning"
+  ],
+  "youtube": "",
+  "lead": "A picture of a thousand numbers may need only two.",
+  "learn": "Learn what eigenvectors point at, how PCA and SVD are related, and how a badly conditioned matrix ruins an answer.",
+  "quiz": [
+   [
+    "Which matrix does PCA take eigenvectors of?",
+    "The covariance matrix of centred data."
+   ],
+   [
+    "Which matrices have an SVD?",
+    "All of them, square or not."
+   ]
+  ]
+ },
+ {
+  "id": "v02-03",
+  "module": 2,
+  "topic": "Gradient, chain rule, backprop",
+  "hook": "Gradients, the Chain Rule and Softmax",
+  "sections": [
+   "derivatives-and-the-gradient",
+   "the-chain-rule-jacobians-and-backpropagation"
+  ],
+  "youtube": "",
+  "lead": "How does a loss at the end tell a weight at the start what to do?",
+  "learn": "Learn the gradient, the chain rule and the short, neat gradient of softmax with cross-entropy.",
+  "quiz": [
+   [
+    "Which way does the gradient point?",
+    "Straight uphill, so we step the other way."
+   ],
+   [
+    "Gradient of cross-entropy with respect to the scores?",
+    "Prediction minus target."
+   ]
+  ]
+ },
+ {
+  "id": "v02-04",
+  "module": 2,
+  "topic": "Hessian, conditioning, convexity",
+  "hook": "Why Training Is Slow: Curvature and Convexity",
+  "sections": [
+   "hessian-and-curvature",
+   "convexity-saddles-and-conditioning"
+  ],
+  "youtube": "",
+  "lead": "Two bowls with the same bottom. One takes 5 steps, the other thousands.",
+  "learn": "Learn how curvature limits your step, what convex promises you, and why saddle points matter more than bad valleys.",
+  "quiz": [
+   [
+    "What does convexity promise?",
+    "Every local minimum is a global one."
+   ],
+   [
+    "What is the condition number of a bowl?",
+    "Steepest curvature divided by flattest."
+   ]
+  ]
+ },
+ {
+  "id": "v02-05",
+  "module": 2,
+  "topic": "Distributions, CLT and Bayes",
+  "hook": "90% Accurate Test, 18.7% Right",
+  "sections": [
+   "random-variables-and-the-distributions-you-must-know",
+   "expectation-variance-the-law-of-large-numbers-and-the-clt",
+   "bayes-rule"
+  ],
+  "youtube": "",
+  "lead": "A test is right 90% of the time. You test positive. The chance that you are ill may be under 20%.",
+  "learn": "Learn the distributions that matter, why averages turn into bells, and how Bayes' rule handles base rates.",
+  "quiz": [
+   [
+    "Why can a good test give mostly false alarms?",
+    "Healthy people are far more numerous than ill ones."
+   ],
+   [
+    "How does the spread of a mean shrink?",
+    "With one over the square root of n."
+   ]
+  ]
+ },
+ {
+  "id": "v02-06",
+  "module": 2,
+  "topic": "Maximum likelihood and MAP",
+  "hook": "Every Loss Function Is a Negative Log",
+  "sections": [
+   "maximum-likelihood-and-map-where-loss-functions-come-from"
+  ],
+  "youtube": "",
+  "lead": "Nobody picked squared error by taste. It falls out of an assumption.",
+  "learn": "See how each loss is the negative log of a probability model, and how a prior becomes regularisation.",
+  "quiz": [
+   [
+    "Squared error assumes which noise?",
+    "Gaussian noise with constant spread."
+   ],
+   [
+    "Which prior gives ridge?",
+    "A Gaussian prior centred at zero."
+   ]
+  ]
+ },
+ {
+  "id": "v02-07",
+  "module": 2,
+  "topic": "Monte Carlo, bootstrap, entropy, KL",
+  "hook": "Bootstrap, Entropy and KL in One Video",
+  "sections": [
+   "sampling-monte-carlo-and-the-bootstrap",
+   "entropy-cross-entropy-and-kl-divergence"
+  ],
+  "youtube": "",
+  "lead": "No formula for the uncertainty? Resample your data and count.",
+  "learn": "Learn Monte Carlo and the bootstrap, then entropy, cross-entropy and KL divergence as the price of being wrong.",
+  "quiz": [
+   [
+    "How does the bootstrap draw its samples?",
+    "With replacement, as many rows as the original."
+   ],
+   [
+    "When is KL divergence zero?",
+    "Only when the two distributions are the same."
+   ]
+  ]
+ },
+ {
+  "id": "v02-08",
+  "module": 2,
+  "topic": "Constrained optimisation and connections",
+  "hook": "Lagrange Multipliers and the Maths Map",
+  "sections": [
+   "constrained-optimisation-and-lagrange-multipliers",
+   "which-maths-sits-inside-which-algorithm"
+  ],
+  "youtube": "",
+  "lead": "Best score you can get, but you must obey a rule. That is half of ML.",
+  "learn": "Learn Lagrange multipliers with PCA and SVM as examples, then see which maths sits inside which algorithm.",
+  "quiz": [
+   [
+    "At a constrained optimum, how do the two gradients stand?",
+    "Parallel to each other."
+   ],
+   [
+    "Which points of an SVM have a non-zero multiplier?",
+    "The support vectors."
+   ]
+  ]
+ },
+ {
+  "id": "v03-01",
+  "module": 3,
+  "topic": "Robust statistics, estimators, confidence intervals",
+  "hook": "One Outlier Broke the Mean",
+  "sections": [
+   "describing-data",
+   "estimators-bias-variance-and-standard-error",
+   "confidence-intervals-and-the-bootstrap"
+  ],
+  "youtube": "",
+  "lead": "One billionaire walks into a café, and the average customer is rich.",
+  "learn": "Learn when to use median and MAD, what a standard error is, and what a 95% interval does and does not say.",
+  "quiz": [
+   [
+    "Standard deviation or standard error: which shrinks with more data?",
+    "The standard error."
+   ],
+   [
+    "What is 95% about in a 95% interval?",
+    "The method: about 95 of 100 such intervals catch the truth."
+   ]
+  ]
+ },
+ {
+  "id": "v03-02",
+  "module": 3,
+  "topic": "Hypothesis tests, power, multiple testing",
+  "hook": "13 Runs Apart, Still Not Significant",
+  "sections": [
+   "hypothesis-tests-p-values-errors-and-power",
+   "multiple-testing"
+  ],
+  "youtube": "",
+  "lead": "Batter A averages 13 runs more. The test says: not proven.",
+  "learn": "Learn what a p-value means, how power depends on sample size, and why twenty tests nearly always find something.",
+  "quiz": [
+   [
+    "Is the p-value the chance that the null hypothesis is true?",
+    "No. It is how surprising the data would be if the null were true."
+   ],
+   [
+    "What does Bonferroni do?",
+    "It divides the 5% limit by the number of tests."
+   ]
+  ]
+ },
+ {
+  "id": "v03-03",
+  "module": 3,
+  "topic": "A/B tests, permutation tests, Bayesian A/B",
+  "hook": "Peeking at an A/B Test Fools You",
+  "sections": [
+   "a-b-testing",
+   "permutation-tests-and-rank-tests",
+   "the-bayesian-view-of-an-a-b-test"
+  ],
+  "youtube": "",
+  "lead": "You looked at the results every morning. That is why B won.",
+  "learn": "Plan an A/B test, see how peeking breaks it, and learn two alternatives: permutation tests and the Bayesian view.",
+  "quiz": [
+   [
+    "What must you fix before an A/B test starts?",
+    "The metric, the smallest effect you care about and the sample size."
+   ],
+   [
+    "What does a permutation test shuffle?",
+    "The group labels."
+   ]
+  ]
+ },
+ {
+  "id": "v03-04",
+  "module": 3,
+  "topic": "Confounding, regression inference, leakage",
+  "hook": "A Wins Both Groups and Still Loses",
+  "sections": [
+   "correlation-confounding-and-simpson-s-paradox",
+   "regression-as-inference",
+   "the-traps"
+  ],
+  "youtube": "",
+  "lead": "A is better on easy cases and on hard cases. In total, B is better. All three are true.",
+  "learn": "Learn how a hidden variable flips a result, how to read regression coefficients, and which leaks fake a good model.",
+  "quiz": [
+   [
+    "What is a confounder?",
+    "Something that influences both the cause and the effect you compare."
+   ],
+   [
+    "What breaks the link to confounders?",
+    "Random assignment."
+   ]
+  ]
+ },
+ {
+  "id": "v04-01",
+  "module": 4,
+  "topic": "Data audit, missing data, outliers",
+  "hook": "The Z-Score Missed 7 of 12 Outliers",
+  "sections": [
+   "audit-before-you-touch-anything",
+   "missing-data",
+   "outliers"
+  ],
+  "youtube": "",
+  "lead": "The column says −1. It means \"we did not ask\".",
+  "learn": "Learn to audit a table before modelling, to tell the kinds of missing data apart, and to find outliers without being fooled by them.",
+  "quiz": [
+   [
+    "Why can a z-score miss outliers?",
+    "The outliers stretch the mean and spread it relies on."
+   ],
+   [
+    "What should you add when you impute?",
+    "A column that says the value was missing."
+   ]
+  ]
+ },
+ {
+  "id": "v04-02",
+  "module": 4,
+  "topic": "Scaling, encoding, transforms",
+  "hook": "Why KNN Failed Until We Scaled",
+  "sections": [
+   "scaling-and-normalisation",
+   "encoding-categorical-variables",
+   "transforming-distributions-and-cyclical-features"
+  ],
+  "youtube": "",
+  "lead": "Salary in rupees, age in years. Guess which one the model listens to.",
+  "learn": "Learn which models need scaling, how to encode categories without leaking, and how to give a clock to a model.",
+  "quiz": [
+   [
+    "Which models do not care about scaling?",
+    "Trees and tree ensembles."
+   ],
+   [
+    "How do you encode the hour of the day?",
+    "As sine and cosine, so 23 and 0 are neighbours."
+   ]
+  ]
+ },
+ {
+  "id": "v04-03",
+  "module": 4,
+  "topic": "Imbalanced classes, feature selection",
+  "hook": "97.6% Accurate and Finds Nothing",
+  "sections": [
+   "imbalanced-classes",
+   "feature-selection"
+  ],
+  "youtube": "",
+  "lead": "97.6% accurate, and it never found a single case.",
+  "learn": "Learn what to change when positives are rare, and how to drop features without cheating.",
+  "quiz": [
+   [
+    "Best first fix for imbalance?",
+    "Choose the right metric and move the threshold."
+   ],
+   [
+    "Where must feature selection happen?",
+    "Inside each training fold."
+   ]
+  ]
+ },
+ {
+  "id": "v04-04",
+  "module": 4,
+  "topic": "Leakage-proof splits and pipelines",
+  "hook": "Same Model, Two Scores: 0.84 and -0.95",
+  "sections": [
+   "splitting-correctly",
+   "pipelines"
+  ],
+  "youtube": "",
+  "lead": "The same model scores 0.84 and −0.95. Only the split changed.",
+  "learn": "Learn to split by group and by time, and to put every step into one pipeline so nothing leaks.",
+  "quiz": [
+   [
+    "Many rows per patient: how do you split?",
+    "By patient, never by row."
+   ],
+   [
+    "What does a pipeline guarantee?",
+    "Every step is fitted on training rows only."
+   ]
+  ]
+ },
+ {
+  "id": "v05-01",
+  "module": 5,
+  "topic": "References, generators, configs",
+  "hook": "Change One Row, Change Both",
+  "sections": [
+   "names-references-and-copies",
+   "iterators-and-generators",
+   "functions-closures-decorators-and-dataclasses",
+   "standard-library-idioms-ml-code-leans-on"
+  ],
+  "youtube": "",
+  "lead": "You changed the copy. The original changed too.",
+  "learn": "Learn what names and copies are in Python, how generators save memory, and which small tools keep ML code clean.",
+  "quiz": [
+   [
+    "You write b = a for a list. Is that a copy?",
+    "No. Both names point to the same list."
+   ],
+   [
+    "What does a generator hold in memory?",
+    "Only the current item."
+   ]
+  ]
+ },
+ {
+  "id": "v05-02",
+  "module": 5,
+  "topic": "Speed, GIL, memory, floating point",
+  "hook": "Why NumPy Is 85 Times Faster",
+  "sections": [
+   "speed",
+   "parallelism-and-the-gil",
+   "memory-and-what-a-number-costs",
+   "floating-point"
+  ],
+  "youtube": "",
+  "lead": "The same sum, 85 times faster, and no new hardware.",
+  "learn": "Learn why loops are slow, when threads help, what each number costs in bytes, and why 0.1 + 0.2 is not 0.3.",
+  "quiz": [
+   [
+    "Threads or processes for heavy Python maths?",
+    "Processes. Threads take turns because of the GIL."
+   ],
+   [
+    "How should you compare floats?",
+    "With a tolerance, for example np.isclose."
+   ]
+  ]
+ },
+ {
+  "id": "v05-03",
+  "module": 5,
+  "topic": "Seeds, tests, file formats",
+  "hook": "Same Config, Same Result, Every Time",
+  "sections": [
+   "randomness-and-reproducibility",
+   "testing-numerical-code",
+   "files-and-formats",
+   "where-the-python-toolbox-fits"
+  ],
+  "youtube": "",
+  "lead": "If you cannot repeat it, you did not measure it.",
+  "learn": "Learn to control randomness, to test numerical code, and to pick a file format on purpose.",
+  "quiz": [
+   [
+    "What do you pass around instead of a global seed?",
+    "A random generator object."
+   ],
+   [
+    "Which format is good for big tables?",
+    "Parquet: small, typed and column by column."
+   ]
+  ]
+ },
+ {
+  "id": "v06-01",
+  "module": 6,
+  "topic": "ndarray, views, broadcasting, axes",
+  "hook": "Transpose Is Free, This Bug Is Not",
+  "sections": [
+   "anatomy-of-an-ndarray",
+   "indexing-views-and-copies",
+   "broadcasting",
+   "axes-and-reductions"
+  ],
+  "youtube": "",
+  "lead": "Turning a huge table on its side takes no time at all. Why?",
+  "learn": "Learn that an array is flat memory plus a recipe, when you hold a view or a copy, and how shapes stretch.",
+  "quiz": [
+   [
+    "Does a slice copy?",
+    "No, a basic slice is a view."
+   ],
+   [
+    "Can shapes (4,3) and (4,) be added?",
+    "No. From the right, 3 and 4 do not match."
+   ]
+  ]
+ },
+ {
+  "id": "v06-02",
+  "module": 6,
+  "topic": "All-pairs distance, solve, dtypes",
+  "hook": "1.55 Seconds Down To 10 Milliseconds",
+  "sections": [
+   "vectorisation-and-the-all-pairs-problem",
+   "linear-algebra-in-practice",
+   "dtypes"
+  ],
+  "youtube": "",
+  "lead": "One line of algebra replaces two loops and 1.5 seconds.",
+  "learn": "Learn the all-pairs distance trick, why you solve instead of invert, and how small number types overflow.",
+  "quiz": [
+   [
+    "How do you get all distances without a loop?",
+    "From the squared norms and one matrix product."
+   ],
+   [
+    "Why prefer solve over inv?",
+    "It is faster and more accurate."
+   ]
+  ]
+ },
+ {
+  "id": "v06-03",
+  "module": 6,
+  "topic": "Layout, sorting, random, recipes, KNN",
+  "hook": "Your KNN Beats scikit-learn at 7.8 ms",
+  "sections": [
+   "memory-layout-temporaries-and",
+   "sorting-uniqueness-binning-and-grouping",
+   "random-numbers-in-numpy",
+   "six-recipes-you-will-reuse"
+  ],
+  "youtube": "",
+  "lead": "Your own nearest-neighbour search, faster than the library's.",
+  "learn": "Learn how memory order changes speed, how to rank and group without loops, and six patterns you will use again.",
+  "quiz": [
+   [
+    "Top 10 of a million values: sort?",
+    "No, use argpartition, then sort only those ten."
+   ],
+   [
+    "What is fast in a C-ordered array?",
+    "Walking along the rows."
+   ]
+  ]
+ },
+ {
+  "id": "v07-01",
+  "module": 7,
+  "topic": "DataFrame, selection, cleaning",
+  "hook": "Same Table, 11 Times Smaller",
+  "sections": [
+   "anatomy-of-a-dataframe",
+   "selecting-and-assigning",
+   "cleaning-real-data"
+  ],
+  "youtube": "",
+  "lead": "A table that shrinks 11 times without losing a value.",
+  "learn": "Learn what a DataFrame is made of, how to select and assign safely, and how to clean messy columns.",
+  "quiz": [
+   [
+    "What should a column of repeated names be?",
+    "A category."
+   ],
+   [
+    "How do you assign to some rows?",
+    "With one .loc[rows, column] = value."
+   ]
+  ]
+ },
+ {
+  "id": "v07-02",
+  "module": 7,
+  "topic": "GroupBy, merge, reshape",
+  "hook": "A Left Join That Added a Row",
+  "sections": [
+   "groupby",
+   "merging-and-joining",
+   "reshaping"
+  ],
+  "youtube": "",
+  "lead": "You joined two tables and got more rows than you started with.",
+  "learn": "Learn agg against transform, how to protect a join, and when to go from wide to long.",
+  "quiz": [
+   [
+    "Which groupby call keeps every row?",
+    "transform."
+   ],
+   [
+    "How do you guard a merge?",
+    "Set validate, and count rows before and after."
+   ]
+  ]
+ },
+ {
+  "id": "v07-03",
+  "module": 7,
+  "topic": "Time features, missing data, leak-safe table",
+  "hook": "Leaky Features Bought 14 AUC Points",
+  "sections": [
+   "time-series",
+   "missing-data-in-pandas-without-leaking"
+  ],
+  "youtube": "",
+  "lead": "The rolling average knew today's score. That is why the model was so good.",
+  "learn": "Learn rolling features that look only backwards, and filling gaps without peeking.",
+  "quiz": [
+   [
+    "What do you do before rolling, to avoid a leak?",
+    "shift(1), so the current row is left out."
+   ],
+   [
+    "When is backward fill a leak?",
+    "When it copies a later value into the past."
+   ]
+  ]
+ },
+ {
+  "id": "v07-04",
+  "module": 7,
+  "topic": "Text, categoricals, fast pandas",
+  "hook": "iterrows: 1,048 ms. Column Maths: 0.7",
+  "sections": [
+   "text-and-categorical-columns",
+   "making-pandas-fast"
+  ],
+  "youtube": "",
+  "lead": "A thousand times faster, by deleting the loop.",
+  "learn": "Learn to clean text, use categories, and replace row-by-row code with column maths.",
+  "quiz": [
+   [
+    "Why is iterrows slow?",
+    "It builds a new Series object for every row."
+   ],
+   [
+    "What replaces if/else on rows?",
+    "np.where or np.select on whole columns."
+   ]
+  ]
+ },
+ {
+  "id": "v08-01",
+  "module": 8,
+  "topic": "Figure and Axes, small multiples, honest charts",
+  "hook": "1.5% Apart, Drawn 2.5 Times Bigger",
+  "sections": [
+   "figure-axes-and-the-object-oriented-api",
+   "small-multiples-and-shared-axes",
+   "colour-and-charts-that-do-not-lie"
+  ],
+  "youtube": "",
+  "lead": "A 1.5% gap that looks like a landslide.",
+  "learn": "Learn Figure and Axes, grids of small charts that share a scale, and the tricks that make charts lie.",
+  "quiz": [
+   [
+    "Where must a bar chart start?",
+    "At zero."
+   ],
+   [
+    "Why share the y axis across small charts?",
+    "So that heights can be compared."
+   ]
+  ]
+ },
+ {
+  "id": "v08-02",
+  "module": 8,
+  "topic": "Distributions, scatter, categories, heatmaps",
+  "hook": "116 Outliers That Were Just the Tail",
+  "sections": [
+   "distributions",
+   "relationships-and-the-overplotting-problem",
+   "comparing-categories",
+   "heatmaps"
+  ],
+  "youtube": "",
+  "lead": "116 \"outliers\" that were nothing but a long tail.",
+  "learn": "Learn which chart shows a distribution, how to handle ten thousand dots, and how to show uncertainty in bars.",
+  "quiz": [
+   [
+    "A scatter plot is a solid blob. What helps?",
+    "Transparency, or hexagonal bins."
+   ],
+   [
+    "What does a box plot hide?",
+    "The number of peaks and the sample size."
+   ]
+  ]
+ },
+ {
+  "id": "v08-03",
+  "module": 8,
+  "topic": "Learning curves, ROC/PR, residuals, report card",
+  "hook": "AUC 0.72 Hid a Precision of 0.26",
+  "sections": [
+   "learning-curves",
+   "classifier-curves",
+   "regression-diagnostics",
+   "exporting-and-reproducing-figures"
+  ],
+  "youtube": "",
+  "lead": "One number says the model is fine. Three charts say where it fails.",
+  "learn": "Learn to read learning curves, ROC and PR curves, calibration and residual plots, and to export them well.",
+  "quiz": [
+   [
+    "Both curves are high in error and close together. What now?",
+    "The model is too simple. More data will not help."
+   ],
+   [
+    "Few positives: ROC or PR curve?",
+    "PR, since ROC looks too friendly."
+   ]
+  ]
+ },
+ {
+  "id": "v09-01",
+  "module": 9,
+  "topic": "MSE, MAE, Huber, pinball",
+  "hook": "Two Freak Scores Moved the Mean to 13.56",
+  "sections": [
+   "regression-losses-and-the-mle-connection",
+   "quantile-loss-and-other-task-shaped-losses"
+  ],
+  "youtube": "",
+  "lead": "Two silly values, and the average moves to 13.56.",
+  "learn": "Learn which loss aims at the mean, the median or a quantile, and what each one says about your errors.",
+  "quiz": [
+   [
+    "Absolute error aims at which value?",
+    "The median."
+   ],
+   [
+    "What does pinball loss give you?",
+    "A chosen quantile, such as the 90% limit."
+   ]
+  ]
+ },
+ {
+  "id": "v09-02",
+  "module": 9,
+  "topic": "Cross-entropy and softmax",
+  "hook": "MSE Gradient Is 1500 Times Weaker When Wrong",
+  "sections": [
+   "cross-entropy-softmax-and-why-mse-is-wrong-for-classification"
+  ],
+  "youtube": "",
+  "lead": "The more wrong the model is, the less squared error teaches it.",
+  "learn": "Learn cross-entropy step by step and why its gradient stays strong exactly when it is needed.",
+  "quiz": [
+   [
+    "Loss at the start with 10 balanced classes?",
+    "About ln 10, which is 2.30."
+   ],
+   [
+    "Why is squared error weak with a sigmoid?",
+    "The flat ends of the sigmoid kill the gradient."
+   ]
+  ]
+ },
+ {
+  "id": "v09-03",
+  "module": 9,
+  "topic": "Condition number, gradient check, scaling",
+  "hook": "Scaling Cut Training From 20,000 Steps to 5",
+  "sections": [
+   "gradient-descent-and-the-condition-number",
+   "gradients-by-hand-gradient-checking-and-feature-scaling"
+  ],
+  "youtube": "",
+  "lead": "20,000 steps or 5. The data is the same, only the units changed.",
+  "learn": "Learn how the shape of the bowl sets the speed, and how to check your own gradients.",
+  "quiz": [
+   [
+    "What makes gradient descent zig-zag?",
+    "A large condition number: steep one way, flat the other."
+   ],
+   [
+    "How do you check a gradient?",
+    "Compare it with central differences."
+   ]
+  ]
+ },
+ {
+  "id": "v09-04",
+  "module": 9,
+  "topic": "SGD, momentum, saddle points",
+  "hook": "Momentum: 709 Steps Down To 95",
+  "sections": [
+   "stochastic-and-mini-batch-gradient-descent",
+   "momentum-and-nesterov",
+   "non-convexity-saddle-points-and-why-deep-learning-still-works"
+  ],
+  "youtube": "",
+  "lead": "A heavy ball rolls through the valley in 95 steps. A careful walker needs 709.",
+  "learn": "Learn why noisy small batches work, how momentum adds up, and why saddle points are not the end.",
+  "quiz": [
+   [
+    "What does momentum average?",
+    "Past gradients, so the zig-zag cancels."
+   ],
+   [
+    "Batch four times larger: how much less noise?",
+    "Half, since noise falls with the square root."
+   ]
+  ]
+ },
+ {
+  "id": "v09-05",
+  "module": 9,
+  "topic": "AdaGrad, RMSprop, Adam, AdamW",
+  "hook": "Adam's First Step Is 3.16 Times Too Big",
+  "sections": [
+   "adagrad-rmsprop-and-adam",
+   "adam-in-detail"
+  ],
+  "youtube": "",
+  "lead": "Every weight gets its own step size.",
+  "learn": "Build Adam from its parts, see what bias correction repairs, and why AdamW treats weight decay apart.",
+  "quiz": [
+   [
+    "What are Adam's two averages?",
+    "Of the gradient, and of its square."
+   ],
+   [
+    "What does AdamW change?",
+    "Weight decay acts on the weight directly, not through the gradient."
+   ]
+  ]
+ },
+ {
+  "id": "v09-06",
+  "module": 9,
+  "topic": "Schedules, clipping, debugging, optimiser race",
+  "hook": "Warmup, Cosine, Clip: The LLM Recipe",
+  "sections": [
+   "learning-rate-schedules-warmup-and-gradient-clipping",
+   "which-optimiser-and-a-debugging-checklist"
+  ],
+  "youtube": "",
+  "lead": "Start gently, run fast, land softly.",
+  "learn": "Learn warmup, cosine decay and clipping, then a checklist for a loss that will not fall.",
+  "quiz": [
+   [
+    "First test when a network does not learn?",
+    "Overfit one tiny batch. If that fails, there is a bug."
+   ],
+   [
+    "What does clipping by norm keep?",
+    "The direction of the gradient."
+   ]
+  ]
+ },
+ {
+  "id": "v10-01",
+  "module": 10,
+  "topic": "Least squares, bias and variance",
+  "hook": "Stable Predictions, Coefficients That Swing",
+  "sections": [
+   "least-squares",
+   "bias-variance-and-the-shape-of-overfitting"
+  ],
+  "youtube": "",
+  "lead": "The predictions stay calm while the coefficients go wild.",
+  "learn": "Derive least squares, see what correlated features do to it, and split the error into bias, variance and noise.",
+  "quiz": [
+   [
+    "What do correlated features make unstable?",
+    "The coefficients, not the predictions."
+   ],
+   [
+    "The three parts of expected error?",
+    "Bias squared, variance and noise."
+   ]
+  ]
+ },
+ {
+  "id": "v10-02",
+  "module": 10,
+  "topic": "Ridge, lasso, elastic net",
+  "hook": "Lasso Zeroed Out 35 Useless Features",
+  "sections": [
+   "ridge-lasso-and-elastic-net"
+  ],
+  "youtube": "",
+  "lead": "40 features, 35 of them useless. One penalty finds them.",
+  "learn": "Learn what ridge and lasso do to the weights, why lasso reaches exactly zero, and when to mix them.",
+  "quiz": [
+   [
+    "Which penalty gives exact zeros?",
+    "L1, the lasso."
+   ],
+   [
+    "What must you do before a penalty?",
+    "Scale the features."
+   ]
+  ]
+ },
+ {
+  "id": "v10-03",
+  "module": 10,
+  "topic": "Logistic regression and GLMs",
+  "hook": "The Perfect Data That Breaks Logistic Regression",
+  "sections": [
+   "logistic-regression",
+   "generalised-linear-models-and-softmax"
+  ],
+  "youtube": "",
+  "lead": "Perfectly separable data sounds like a gift. It breaks the model.",
+  "learn": "Learn log-odds, how to read a coefficient, and how one pattern covers yes/no, classes and counts.",
+  "quiz": [
+   [
+    "What is linear in logistic regression?",
+    "The log-odds."
+   ],
+   [
+    "What happens with perfectly separable data?",
+    "The weights grow for ever, unless you regularise."
+   ]
+  ]
+ },
+ {
+  "id": "v10-04",
+  "module": 10,
+  "topic": "KNN and Naive Bayes",
+  "hook": "100 Noise Features Drop KNN To 0.626",
+  "sections": [
+   "k-nearest-neighbours-and-the-curse-of-dimensionality",
+   "naive-bayes"
+  ],
+  "youtube": "",
+  "lead": "In high dimensions everybody is a stranger.",
+  "learn": "Learn why distances lose meaning, and how a \"naive\" assumption still classifies text well.",
+  "quiz": [
+   [
+    "What does a larger k do?",
+    "It smooths the border: more bias, less variance."
+   ],
+   [
+    "What is naive in Naive Bayes?",
+    "It treats features as independent within a class."
+   ]
+  ]
+ },
+ {
+  "id": "v10-05",
+  "module": 10,
+  "topic": "Support vector machines",
+  "hook": "Only 2 Points of 60 Decide the Boundary",
+  "sections": [
+   "support-vector-machines-and-the-kernel-trick"
+  ],
+  "youtube": "",
+  "lead": "60 points on the field, and only 2 of them matter.",
+  "learn": "Learn the margin, hinge loss, support vectors, and how a kernel works in a space you never build.",
+  "quiz": [
+   [
+    "What does an SVM maximise?",
+    "The margin between the classes."
+   ],
+   [
+    "What does a kernel compute?",
+    "A dot product in a larger space, without going there."
+   ]
+  ]
+ },
+ {
+  "id": "v10-06",
+  "module": 10,
+  "topic": "Comparing models honestly",
+  "hook": "Scaling Beat Every Model Choice",
+  "sections": [
+   "putting-them-side-by-side"
+  ],
+  "youtube": "",
+  "lead": "People argue about models. The scaler decided the match.",
+  "learn": "Compare models on the same folds, inside a pipeline, and learn when a gap is only noise.",
+  "quiz": [
+   [
+    "When is a gap between two models real?",
+    "When it is clearly larger than the spread across the folds."
+   ],
+   [
+    "What should be your first model?",
+    "A simple baseline."
+   ]
+  ]
+ },
+ {
+  "id": "v11-01",
+  "module": 11,
+  "topic": "Decision trees and what they cannot do",
+  "hook": "Trees Predict 19.8 Where Truth Is 32",
+  "sections": [
+   "decision-trees",
+   "what-trees-cannot-do"
+  ],
+  "youtube": "",
+  "lead": "A tree has never seen 32, so it can never say 32.",
+  "learn": "Learn how a split is chosen, how to stop a tree from memorising, and three things trees cannot do.",
+  "quiz": [
+   [
+    "What does a tree try to raise at each split?",
+    "The purity of the two groups."
+   ],
+   [
+    "Can a tree extrapolate?",
+    "No, it repeats averages it has seen."
+   ]
+  ]
+ },
+ {
+  "id": "v11-02",
+  "module": 11,
+  "topic": "Bagging and random forests",
+  "hook": "One Tree: Variance 7.77. A Hundred: 0.79",
+  "sections": [
+   "bagging",
+   "random-forests"
+  ],
+  "youtube": "",
+  "lead": "One tree is nervous. A hundred trees are calm.",
+  "learn": "Learn how averaging cuts variance, why the trees must differ, and how you get a free validation score.",
+  "quiz": [
+   [
+    "What does a forest randomise?",
+    "The rows for each tree and the features at each split."
+   ],
+   [
+    "What are out-of-bag rows?",
+    "Those a tree did not see, used to test it for free."
+   ]
+  ]
+ },
+ {
+  "id": "v11-03",
+  "module": 11,
+  "topic": "Gradient boosting",
+  "hook": "Too Many Trees: 4.38 Back Up To 5.38",
+  "sections": [
+   "gradient-boosting"
+  ],
+  "youtube": "",
+  "lead": "Each new tree studies only the mistakes of the team.",
+  "learn": "Learn boosting as gradient descent on predictions, and why the number of trees must be limited.",
+  "quiz": [
+   [
+    "What does the next tree fit in squared-error boosting?",
+    "The residuals."
+   ],
+   [
+    "Can more trees hurt in boosting?",
+    "Yes, use early stopping."
+   ]
+  ]
+ },
+ {
+  "id": "v11-04",
+  "module": 11,
+  "topic": "XGBoost and LightGBM internals",
+  "hook": "34 Seconds Down To 0.3: Why LightGBM Is Fast",
+  "sections": [
+   "inside-xgboost-and-lightgbm"
+  ],
+  "youtube": "",
+  "lead": "The same trees, 100 times faster.",
+  "learn": "Look inside XGBoost and LightGBM: second derivatives, histograms, and growing by the best leaf.",
+  "quiz": [
+   [
+    "Why are histograms fast?",
+    "Only a few hundred bins are tested, not every value."
+   ],
+   [
+    "How does LightGBM grow a tree?",
+    "Leaf by leaf, always splitting the best leaf."
+   ]
+  ]
+ },
+ {
+  "id": "v11-05",
+  "module": 11,
+  "topic": "Tuning boosted trees",
+  "hook": "Defaults 2.13, Tuned 1.43: The Recipe",
+  "sections": [
+   "tuning-boosted-trees"
+  ],
+  "youtube": "",
+  "lead": "A dozen settings. Three of them do most of the work.",
+  "learn": "Follow a short recipe for tuning boosted trees without fooling yourself.",
+  "quiz": [
+   [
+    "What do you set first?",
+    "A small learning rate, and early stopping for the number of trees."
+   ],
+   [
+    "Lower the learning rate: what must rise?",
+    "The number of trees."
+   ]
+  ]
+ },
+ {
+  "id": "v11-06",
+  "module": 11,
+  "topic": "Choosing between model families",
+  "hook": "A Tree Lost to Ridge on 442 Rows",
+  "sections": [
+   "choosing-between-the-model-families"
+  ],
+  "youtube": "",
+  "lead": "442 rows, and the simple line wins.",
+  "learn": "Learn when trees win, when a linear model or a network does, and how to decide with little data.",
+  "quiz": [
+   [
+    "Strong default for medium-sized tables?",
+    "Gradient boosted trees."
+   ],
+   [
+    "When does a linear model often win?",
+    "With few rows and a nearly linear signal."
+   ]
+  ]
+ },
+ {
+  "id": "v12-01",
+  "module": 12,
+  "topic": "Estimator API, pipelines, leakage",
+  "hook": "Feature Selection Before CV: 0.87 On Coin Flips",
+  "sections": [
+   "the-estimator-api-fit-transform-predict",
+   "pipelines-and-columntransformer"
+  ],
+  "youtube": "",
+  "lead": "87% accuracy at predicting coin flips.",
+  "learn": "Learn the fit, transform, predict contract, and how one pipeline object stops the leak.",
+  "quiz": [
+   [
+    "What does fit_transform on the whole table do?",
+    "It leaks test information."
+   ],
+   [
+    "What does ColumnTransformer do?",
+    "It treats groups of columns in different ways."
+   ]
+  ]
+ },
+ {
+  "id": "v12-02",
+  "module": 12,
+  "topic": "Cross-validation splitters",
+  "hook": "Same Patient Twice: 0.899 On Pure Noise",
+  "sections": [
+   "cross-validation-done-right"
+  ],
+  "youtube": "",
+  "lead": "The model recognised the patient, not the illness.",
+  "learn": "Choose the splitter that copies real life: stratified, grouped or by time.",
+  "quiz": [
+   [
+    "Which splitter for a time series?",
+    "TimeSeriesSplit: train on the past, test on the future."
+   ],
+   [
+    "Why does shuffled K-fold flatter you with groups?",
+    "The same person is in training and test."
+   ]
+  ]
+ },
+ {
+  "id": "v12-03",
+  "module": 12,
+  "topic": "Hyper-parameter search, nested CV",
+  "hook": "Best CV 0.644. Fresh Data: 0.515",
+  "sections": [
+   "hyper-parameter-search-and-nested-cross-validation"
+  ],
+  "youtube": "",
+  "lead": "The best score you found is partly the luckiest one.",
+  "learn": "Learn random search and halving, and how nested cross-validation gives an honest number.",
+  "quiz": [
+   [
+    "Why is best_score_ too optimistic?",
+    "It is the maximum of many noisy scores."
+   ],
+   [
+    "Grid or random search?",
+    "Random: it tries more values of the settings that matter."
+   ]
+  ]
+ },
+ {
+  "id": "v12-04",
+  "module": 12,
+  "topic": "Thresholds and calibration",
+  "hook": "94.5% Accurate And Finds 4.7% of Positives",
+  "sections": [
+   "metrics-thresholds-and-calibration-in-scikit-learn"
+  ],
+  "youtube": "",
+  "lead": "The model is good. The number 0.5 is not.",
+  "learn": "Learn to set the threshold from costs, and to repair probabilities that are too sure.",
+  "quiz": [
+   [
+    "Does 0.5 suit rare positives?",
+    "Rarely. Choose the threshold from the costs."
+   ],
+   [
+    "What does calibration change?",
+    "The probabilities, hardly the ranking."
+   ]
+  ]
+ },
+ {
+  "id": "v12-05",
+  "module": 12,
+  "topic": "Speed, persistence, diagnosing models",
+  "hook": "743 MB Dense, 2.3 MB Sparse",
+  "sections": [
+   "speed-memory-and-persistence",
+   "diagnosing-a-model"
+  ],
+  "youtube": "",
+  "lead": "One table, 743 MB or 2.3 MB.",
+  "learn": "Learn sparse matrices, caching and safe saving, then find out what limits your model.",
+  "quiz": [
+   [
+    "Why not load a pickle from a stranger?",
+    "Loading it can run any code."
+   ],
+   [
+    "What does permutation importance shuffle?",
+    "One column at a time, on held-out data."
+   ]
+  ]
+ },
+ {
+  "id": "v12-06",
+  "module": 12,
+  "topic": "End-to-end churn project",
+  "hook": "One Threshold Cut Churn Cost By 37%",
+  "sections": [
+   "end-to-end-project"
+  ],
+  "youtube": "",
+  "lead": "From a messy table to a decision that saves 37% of the cost.",
+  "learn": "Walk through a full project: pipelines, fair comparison, one look at the test set, and a threshold from the costs.",
+  "quiz": [
+   [
+    "How often do you use the test set?",
+    "Once, at the end."
+   ],
+   [
+    "What turns scores into money?",
+    "A threshold chosen from the costs."
+   ]
+  ]
+ },
+ {
+  "id": "v13-01",
+  "module": 13,
+  "topic": "k-means",
+  "hook": "k-means Cut a Moon In Half: ARI 0.252",
+  "sections": [
+   "k-means"
+  ],
+  "youtube": "",
+  "lead": "Two moons on the plane, and k-means cuts them with a knife.",
+  "learn": "Learn the two steps of k-means, how to start it well and choose k, and which shapes it cannot see.",
+  "quiz": [
+   [
+    "Why does k-means always stop?",
+    "Its cost falls at each step and there are finitely many groupings."
+   ],
+   [
+    "What does k-means++ do?",
+    "It starts with centres that are far apart."
+   ]
+  ]
+ },
+ {
+  "id": "v13-02",
+  "module": 13,
+  "topic": "Hierarchical clustering and DBSCAN",
+  "hook": "One Bridge of 15 Points Broke Single Linkage",
+  "sections": [
+   "hierarchical-clustering-and-dbscan-shapes-and-noise"
+  ],
+  "youtube": "",
+  "lead": "Fifteen points form a bridge, and two groups become one.",
+  "learn": "Build a tree of clusters, or grow them through crowded places and leave the noise outside.",
+  "quiz": [
+   [
+    "Which linkage suffers from chains?",
+    "Single linkage."
+   ],
+   [
+    "Does DBSCAN need k?",
+    "No, but a radius and a minimum number of points."
+   ]
+  ]
+ },
+ {
+  "id": "v13-03",
+  "module": 13,
+  "topic": "Gaussian mixtures and EM",
+  "hook": "EM: A Likelihood That Never Goes Down",
+  "sections": [
+   "gaussian-mixtures-and-the-em-algorithm"
+  ],
+  "youtube": "",
+  "lead": "A point can belong 70% here and 30% there.",
+  "learn": "Learn soft clusters, the two steps of EM, and why the likelihood never falls.",
+  "quiz": [
+   [
+    "What does the E-step compute?",
+    "How much each component is responsible for each point."
+   ],
+   [
+    "How can you choose the number of components?",
+    "With BIC."
+   ]
+  ]
+ },
+ {
+  "id": "v13-04",
+  "module": 13,
+  "topic": "Judging clusters",
+  "hook": "Pure Noise Scored 0.41 Silhouette",
+  "sections": [
+   "judging-clusters"
+  ],
+  "youtube": "",
+  "lead": "Pure noise, and still a respectable score.",
+  "learn": "Learn to test whether clusters are real: silhouette, stability, and a comparison with nothing.",
+  "quiz": [
+   [
+    "What does the silhouette compare?",
+    "Distance to the own group and to the next one."
+   ],
+   [
+    "Does a clustering algorithm say \"no clusters\"?",
+    "Most never do, so compare with random data."
+   ]
+  ]
+ },
+ {
+  "id": "v13-05",
+  "module": 13,
+  "topic": "PCA and SVD",
+  "hook": "PCA Chose the Column With Biggest Units",
+  "sections": [
+   "pca-and-svd-the-axes-of-greatest-variance"
+  ],
+  "youtube": "",
+  "lead": "PCA picked the column in millimetres. Naturally.",
+  "learn": "Learn PCA through variance and through SVD, when to scale, and how many components to keep.",
+  "quiz": [
+   [
+    "Why scale before PCA?",
+    "Otherwise the largest unit wins."
+   ],
+   [
+    "How are components to each other?",
+    "Uncorrelated and at right angles."
+   ]
+  ]
+ },
+ {
+  "id": "v13-06",
+  "module": 13,
+  "topic": "t-SNE and UMAP",
+  "hook": "t-SNE Made 4 Blobs Look Evenly Spaced",
+  "sections": [
+   "t-sne-and-umap-pictures-not-measurements"
+  ],
+  "youtube": "",
+  "lead": "Beautiful islands. Do not measure the sea between them.",
+  "learn": "Learn what t-SNE and UMAP keep, what they invent, and how to use them without fooling anyone.",
+  "quiz": [
+   [
+    "Do distances between t-SNE islands mean anything?",
+    "Hardly. Only close neighbours do."
+   ],
+   [
+    "What does perplexity set, roughly?",
+    "How many neighbours each point cares about."
+   ]
+  ]
+ },
+ {
+  "id": "v13-07",
+  "module": 13,
+  "topic": "Anomaly detection",
+  "hook": "Mahalanobis Missed 10 of 10 Local Anomalies",
+  "sections": [
+   "anomaly-detection"
+  ],
+  "youtube": "",
+  "lead": "Normal for the crowd, strange for its street.",
+  "learn": "Compare distance, density and isolation methods for finding rare and odd points.",
+  "quiz": [
+   [
+    "Why does Isolation Forest find anomalies?",
+    "Odd points are cut off with few random splits."
+   ],
+   [
+    "What does LOF compare?",
+    "The density of a point with that of its neighbours."
+   ]
+  ]
+ },
+ {
+  "id": "v13-08",
+  "module": 13,
+  "topic": "Customer segmentation project",
+  "hook": "Log Transform Lifted Segmentation From 0.224 to 0.559",
+  "sections": [
+   "end-to-end-project"
+  ],
+  "youtube": "",
+  "lead": "One log transform did more than any algorithm.",
+  "learn": "Segment customers from raw table to named groups, and check that the segments are useful.",
+  "quiz": [
+   [
+    "Skewed spending data: what first?",
+    "A log transform, then scaling."
+   ],
+   [
+    "What is the last test of a segment?",
+    "Somebody acts differently because of it."
+   ]
+  ]
+ },
+ {
+  "id": "v14-01",
+  "module": 14,
+  "topic": "Backpropagation",
+  "hook": "Logistic Regression: 0.50 On XOR. One Layer: 1.00",
+  "sections": [
+   "networks-and-backpropagation"
+  ],
+  "youtube": "",
+  "lead": "One straight line fails at XOR. One small layer solves it.",
+  "learn": "Build a network by hand and follow the blame back through it, layer by layer.",
+  "quiz": [
+   [
+    "What does backpropagation compute?",
+    "The gradient of the loss for every weight."
+   ],
+   [
+    "How do you test your own backprop?",
+    "Compare with numerical gradients."
+   ]
+  ]
+ },
+ {
+  "id": "v14-02",
+  "module": 14,
+  "topic": "Initialisation, normalisation, residuals",
+  "hook": "40 Layers: Chance Level Until Residuals",
+  "sections": [
+   "making-depth-trainable"
+  ],
+  "youtube": "",
+  "lead": "40 layers, and it guesses. Add one plus sign, and it learns.",
+  "learn": "Learn how initialisation, normalisation and residual connections keep signals alive.",
+  "quiz": [
+   [
+    "Which start goes with ReLU?",
+    "He initialisation, variance 2 / inputs."
+   ],
+   [
+    "Why do residuals help?",
+    "The gradient has a direct path back."
+   ]
+  ]
+ },
+ {
+  "id": "v14-03",
+  "module": 14,
+  "topic": "Regularisation and learning rates",
+  "hook": "Loss Rose While Accuracy Stayed Flat",
+  "sections": [
+   "training-well"
+  ],
+  "youtube": "",
+  "lead": "The loss climbs, the accuracy does not care.",
+  "learn": "Learn dropout, weight decay, early stopping, and how to find a good learning rate.",
+  "quiz": [
+   [
+    "How can loss rise while accuracy stays?",
+    "Wrong answers become more confident."
+   ],
+   [
+    "What does dropout do at test time?",
+    "Nothing. All units are used."
+   ]
+  ]
+ },
+ {
+  "id": "v14-04",
+  "module": 14,
+  "topic": "Convolutional networks",
+  "hook": "334,080 Weights vs 160: Same Image",
+  "sections": [
+   "convolutional-networks"
+  ],
+  "youtube": "",
+  "lead": "The same picture: 334,080 weights or 160.",
+  "learn": "Learn how a small filter slides, what a receptive field is, and what pooling adds.",
+  "quiz": [
+   [
+    "What two ideas does convolution use?",
+    "Locality and weight sharing."
+   ],
+   [
+    "Two 3×3 layers see how far?",
+    "5×5 pixels."
+   ]
+  ]
+ },
+ {
+  "id": "v14-05",
+  "module": 14,
+  "topic": "Recurrent networks",
+  "hook": "RNN Gradient: 2 Times 10 to the Minus 23",
+  "sections": [
+   "recurrent-networks"
+  ],
+  "youtube": "",
+  "lead": "A memory that forgets at the speed of 10 to the minus 23.",
+  "learn": "Learn what a hidden state carries, why its gradient dies, and how an LSTM keeps a road open.",
+  "quiz": [
+   [
+    "Why do RNN gradients vanish?",
+    "The same kind of factor is multiplied at every step."
+   ],
+   [
+    "What does the LSTM cell state offer?",
+    "A path that is added to, not multiplied away."
+   ]
+  ]
+ },
+ {
+  "id": "v14-06",
+  "module": 14,
+  "topic": "Attention and the Transformer",
+  "hook": "Why Attention Divides By the Square Root of d",
+  "sections": [
+   "attention-and-the-transformer"
+  ],
+  "youtube": "",
+  "lead": "Every word looks at every other word at once.",
+  "learn": "Learn queries, keys and values, why we divide by the root of d, and what one transformer block does.",
+  "quiz": [
+   [
+    "Why divide by the square root of d?",
+    "To keep softmax from saturating."
+   ],
+   [
+    "What does the causal mask hide?",
+    "Future positions."
+   ]
+  ]
+ },
+ {
+  "id": "v14-07",
+  "module": 14,
+  "topic": "Tokenisation and language modelling",
+  "hook": "Words Cost 3 Characters, Numbers Cost 1",
+  "sections": [
+   "tokens-and-next-token-prediction"
+  ],
+  "youtube": "",
+  "lead": "For a language model, numbers are expensive.",
+  "learn": "Learn how text becomes tokens, how the model is scored, and what perplexity says.",
+  "quiz": [
+   [
+    "What is perplexity?",
+    "e to the power of the average loss."
+   ],
+   [
+    "What does BPE merge?",
+    "The most frequent neighbouring pair."
+   ]
+  ]
+ },
+ {
+  "id": "v14-08",
+  "module": 14,
+  "topic": "Tiny GPT",
+  "hook": "A 119,296-Parameter GPT Beat a 4-gram Table",
+  "sections": [
+   "a-tiny-gpt-trained-end-to-end"
+  ],
+  "youtube": "",
+  "lead": "A tiny GPT, trained on a laptop, end to end.",
+  "learn": "Train a real transformer in under a minute, compare it with a table of counts, and read what it writes.",
+  "quiz": [
+   [
+    "What is a fair baseline for a small GPT?",
+    "An n-gram table on the same text."
+   ],
+   [
+    "What do you compare when checking for overfitting?",
+    "Training and validation loss."
+   ]
+  ]
+ },
+ {
+  "id": "v15-01",
+  "module": 15,
+  "topic": "Tensors, strides, broadcasting",
+  "hook": "Wrong Loss 2.162. Right Loss 2.521. No Error",
+  "sections": [
+   "tensors"
+  ],
+  "youtube": "",
+  "lead": "The code runs. The loss is wrong. No error.",
+  "learn": "Learn shape, dtype and strides, and how silent broadcasting spoils a loss.",
+  "quiz": [
+   [
+    "(N,) minus (N,1) has which shape?",
+    "(N, N), a classic silent bug."
+   ],
+   [
+    "Does view copy the data?",
+    "No, it shows the same memory in another shape."
+   ]
+  ]
+ },
+ {
+  "id": "v15-02",
+  "module": 15,
+  "topic": "Autograd",
+  "hook": "Forget One Line: Gradient 2, then 4, then 6",
+  "sections": [
+   "autograd"
+  ],
+  "youtube": "",
+  "lead": "Forget one line and the gradient grows: 2, 4, 6.",
+  "learn": "Learn how PyTorch records operations, why gradients add up, and when to switch recording off.",
+  "quiz": [
+   [
+    "Why call zero_grad?",
+    "backward() adds to the old gradient."
+   ],
+   [
+    "What do you use for evaluation?",
+    "torch.no_grad() or inference_mode, plus model.eval()."
+   ]
+  ]
+ },
+ {
+  "id": "v15-03",
+  "module": 15,
+  "topic": "nn.Module",
+  "hook": "A List of Layers Trains 0 Parameters",
+  "sections": [
+   "s3"
+  ],
+  "youtube": "",
+  "lead": "Ten layers in a Python list. Nothing trains.",
+  "learn": "Learn how nn.Module finds parameters, what buffers are, and what train() and eval() switch.",
+  "quiz": [
+   [
+    "Why use nn.ModuleList?",
+    "So the layers are registered and their weights are trained."
+   ],
+   [
+    "What does eval() change?",
+    "Dropout and batch norm behave as in use."
+   ]
+  ]
+ },
+ {
+  "id": "v15-04",
+  "module": 15,
+  "topic": "Dataset and DataLoader",
+  "hook": "Random Batches Were 45.2% Padding",
+  "sections": [
+   "data"
+  ],
+  "youtube": "",
+  "lead": "Nearly half of the batch was empty.",
+  "learn": "Learn Dataset, DataLoader, custom batches, balanced sampling and sorting by length.",
+  "quiz": [
+   [
+    "What does collate_fn do?",
+    "It turns a list of samples into one batch."
+   ],
+   [
+    "How do you cut padding?",
+    "Put samples of similar length together."
+   ]
+  ]
+ },
+ {
+  "id": "v15-05",
+  "module": 15,
+  "topic": "The training loop",
+  "hook": "Resumed Run: Off By 0.025. One Missing State",
+  "sections": [
+   "the-training-loop"
+  ],
+  "youtube": "",
+  "lead": "You resumed the run. It is not the same run.",
+  "learn": "Write a loop that can stop and continue exactly, with schedule, clipping and checkpoints.",
+  "quiz": [
+   [
+    "What belongs in a checkpoint?",
+    "Model, optimiser, scheduler, step and random states."
+   ],
+   [
+    "Order of the core steps?",
+    "zero_grad, forward, loss, backward, clip, step."
+   ]
+  ]
+ },
+ {
+  "id": "v15-06",
+  "module": 15,
+  "topic": "Performance and memory",
+  "hook": "Profiling Found 37% Spent On Dropout Noise",
+  "sections": [
+   "performance-and-memory"
+  ],
+  "youtube": "",
+  "lead": "37% of the time went into rolling dice.",
+  "learn": "Measure first, then speed up: batch size, mixed precision, checkpointing, fewer copies.",
+  "quiz": [
+   [
+    "What does gradient checkpointing trade?",
+    "More compute for less memory."
+   ],
+   [
+    "What does gradient accumulation imitate?",
+    "A larger batch."
+   ]
+  ]
+ },
+ {
+  "id": "v15-07",
+  "module": 15,
+  "topic": "Debugging neural networks",
+  "hook": "The Bug That Trained: Softmax Before Cross-Entropy",
+  "sections": [
+   "the-debugging-playbook"
+  ],
+  "youtube": "",
+  "lead": "The worst bug is the one that still trains.",
+  "learn": "Follow a fixed checklist from the first loss to one overfitted batch to the size of the updates.",
+  "quiz": [
+   [
+    "What does CrossEntropyLoss expect?",
+    "Raw scores, not softmax output."
+   ],
+   [
+    "First loss for 10 classes?",
+    "About 2.3."
+   ]
+  ]
+ },
+ {
+  "id": "v15-08",
+  "module": 15,
+  "topic": "Pipeline, checkpoint, export",
+  "hook": "Divide By Std Plus 1e-6: One Million Deviations",
+  "sections": [
+   "project"
+  ],
+  "youtube": "",
+  "lead": "A tiny number in the wrong place, and one feature is a million units away.",
+  "learn": "Put it together: data, model, loop, checkpoint, tests and an exported model that gives the same answers.",
+  "quiz": [
+   [
+    "What must be saved with the model?",
+    "The preprocessing, such as mean and spread."
+   ],
+   [
+    "How do you test an export?",
+    "Compare its outputs with the original on the same inputs."
+   ]
+  ]
+ },
+ {
+  "id": "v16-01",
+  "module": 16,
+  "topic": "Autoencoders",
+  "hook": "An Autoencoder With No Bottleneck Just Copies",
+  "sections": [
+   "autoencoders"
+  ],
+  "youtube": "",
+  "lead": "Without a bottleneck it learns to copy, and nothing else.",
+  "learn": "Compress and rebuild, see the link to PCA, and why adding noise makes better features.",
+  "quiz": [
+   [
+    "What stops an autoencoder from copying?",
+    "A bottleneck, noise or a penalty."
+   ],
+   [
+    "Linear autoencoder with squared error equals?",
+    "PCA, up to a rotation."
+   ]
+  ]
+ },
+ {
+  "id": "v16-02",
+  "module": 16,
+  "topic": "Word embeddings",
+  "hook": "Counting Beat Skip-gram On Small Data",
+  "sections": [
+   "word-embeddings"
+  ],
+  "youtube": "",
+  "lead": "You know a word by the company it keeps.",
+  "learn": "Learn word vectors by prediction and by counting, and when plain counting wins.",
+  "quiz": [
+   [
+    "What does skip-gram predict?",
+    "The words around a given word."
+   ],
+   [
+    "What do the negative samples do?",
+    "They stop all vectors from becoming equal."
+   ]
+  ]
+ },
+ {
+  "id": "v16-03",
+  "module": 16,
+  "topic": "Contrastive learning",
+  "hook": "Raw Pixels 0.137. Contrastive Features 0.719",
+  "sections": [
+   "contrastive-learning-and-infonce"
+  ],
+  "youtube": "",
+  "lead": "Two crops of one photo should agree. All others should not.",
+  "learn": "Learn positive and negative pairs, the InfoNCE loss, and why the augmentations decide everything.",
+  "quiz": [
+   [
+    "What is a positive pair?",
+    "Two views of the same example."
+   ],
+   [
+    "What does a low temperature do?",
+    "It concentrates on the hardest negatives."
+   ]
+  ]
+ },
+ {
+  "id": "v16-05",
+  "module": 16,
+  "topic": "Collapse",
+  "hook": "Loss Hit 0.0000. Features Were Worthless",
+  "sections": [
+   "collapse-and-learning-without-negatives"
+  ],
+  "youtube": "",
+  "lead": "A perfect loss of zero, and a model that learned nothing.",
+  "learn": "Learn what collapse is, how to notice it, and three ways to avoid it without negatives.",
+  "quiz": [
+   [
+    "What is collapse?",
+    "Every input gets the same output."
+   ],
+   [
+    "How do you see it?",
+    "Look at the spread or rank of the features, not at the loss."
+   ]
+  ]
+ },
+ {
+  "id": "v16-06",
+  "module": 16,
+  "topic": "Masked prediction",
+  "hook": "Counting Neighbours Beat a Masked Transformer",
+  "sections": [
+   "masked-and-autoregressive-prediction"
+  ],
+  "youtube": "",
+  "lead": "Hide a word, guess it, repeat a billion times.",
+  "learn": "Learn masked and autoregressive tasks, and why the simple baseline must be run too.",
+  "quiz": [
+   [
+    "BERT or GPT: which hides words in the middle?",
+    "BERT."
+   ],
+   [
+    "Why do images need more masking than text?",
+    "Neighbouring patches give the answer away."
+   ]
+  ]
+ },
+ {
+  "id": "v16-07",
+  "module": 16,
+  "topic": "Evaluating representations",
+  "hook": "Three Baselines Every Pretraining Claim Needs",
+  "sections": [
+   "evaluating-and-using-representations"
+  ],
+  "youtube": "",
+  "lead": "Better than what?",
+  "learn": "Learn linear probes, kNN tests and the three baselines that any claim about pretraining needs.",
+  "quiz": [
+   [
+    "What does a linear probe train?",
+    "Only a linear layer on frozen features."
+   ],
+   [
+    "Which baseline is often forgotten?",
+    "A random, untrained network."
+   ]
+  ]
+ },
+ {
+  "id": "v17-01",
+  "module": 17,
+  "topic": "Markov decision processes",
+  "hook": "Pay +1.5 Per Step and the Agent Refuses To Finish",
+  "sections": [
+   "markov-decision-processes-and-the-bellman-equations"
+  ],
+  "youtube": "",
+  "lead": "Pay the agent for every step, and it will never arrive.",
+  "learn": "Learn states, actions, rewards and discount, and how the Bellman equation finds the best plan.",
+  "quiz": [
+   [
+    "What does the discount factor do?",
+    "It makes later rewards count less."
+   ],
+   [
+    "What does the Bellman equation say?",
+    "Value now = reward + discounted value of what follows."
+   ]
+  ]
+ },
+ {
+  "id": "v17-02",
+  "module": 17,
+  "topic": "Bandits and exploration",
+  "hook": "Greedy Picked the Best Arm Only 37% of the Time",
+  "sections": [
+   "bandits"
+  ],
+  "youtube": "",
+  "lead": "Greedy finds the best arm only 37% of the time.",
+  "learn": "Learn regret, epsilon-greedy, UCB and Thompson sampling with five slot machines.",
+  "quiz": [
+   [
+    "What is regret?",
+    "What you lost compared with always playing the best arm."
+   ],
+   [
+    "What does UCB add to the estimate?",
+    "A bonus for arms it knows little about."
+   ]
+  ]
+ },
+ {
+  "id": "v17-03",
+  "module": 17,
+  "topic": "TD, Q-learning, SARSA, Dyna",
+  "hook": "Q-learning Walked the Cliff Edge. SARSA Did Not",
+  "sections": [
+   "temporal-difference-learning-q-learning-sarsa-dyna"
+  ],
+  "youtube": "",
+  "lead": "One walks along the cliff, one stays away from it. Both learned the best plan they could.",
+  "learn": "Learn from single steps with TD, and see the one-word difference between Q-learning and SARSA.",
+  "quiz": [
+   [
+    "Q-learning learns the value of which policy?",
+    "The greedy one, whatever it does while exploring."
+   ],
+   [
+    "What does Dyna add?",
+    "It practises on remembered steps."
+   ]
+  ]
+ },
+ {
+  "id": "v17-04",
+  "module": 17,
+  "topic": "DQN",
+  "hook": "DQN Without a Target Network Failed On Every Seed",
+  "sections": [
+   "a-cartpole-simulator-then-dqn"
+  ],
+  "youtube": "",
+  "lead": "Chase a target that moves with you, and you never catch it.",
+  "learn": "Replace the table by a network, and learn why replay and a target network keep it stable.",
+  "quiz": [
+   [
+    "What does the replay buffer break?",
+    "The correlation between neighbouring steps."
+   ],
+   [
+    "Why a separate target network?",
+    "So that the target does not move at each step."
+   ]
+  ]
+ },
+ {
+  "id": "v17-05",
+  "module": 17,
+  "topic": "Policy gradients",
+  "hook": "A Baseline Cut Gradient Noise, Not Learning Time",
+  "sections": [
+   "policy-gradients-and-actor-critic"
+  ],
+  "youtube": "",
+  "lead": "Do more of what went better than expected.",
+  "learn": "Learn the policy gradient, what a baseline does, and how actor and critic share the work.",
+  "quiz": [
+   [
+    "What does a baseline reduce?",
+    "The noise of the gradient, without bias."
+   ],
+   [
+    "What does the critic estimate?",
+    "How good a state is."
+   ]
+  ]
+ },
+ {
+  "id": "v17-06",
+  "module": 17,
+  "topic": "PPO",
+  "hook": "16 Epochs: Fine With Clipping, Broken Without",
+  "sections": [
+   "ppo-trust-the-old-policy-but-not-too-much"
+  ],
+  "youtube": "",
+  "lead": "Learn from the same games 16 times without falling over.",
+  "learn": "Learn why large policy steps are dangerous, and how one clip keeps them small.",
+  "quiz": [
+   [
+    "What does PPO clip?",
+    "The ratio of new to old action probability."
+   ],
+   [
+    "What does the clip allow?",
+    "Several passes over the same data."
+   ]
+  ]
+ },
+ {
+  "id": "v17-07",
+  "module": 17,
+  "topic": "RLHF",
+  "hook": "Proxy Reward Hit 10. True Reward Stayed -1",
+  "sections": [
+   "rlhf-reinforcement-learning-from-human-preferences"
+  ],
+  "youtube": "",
+  "lead": "The score says 10. The people say −1.",
+  "learn": "Learn how preferences become a reward model, and why optimising it too hard backfires.",
+  "quiz": [
+   [
+    "What do people give in RLHF?",
+    "Which of two answers is better."
+   ],
+   [
+    "What does the KL penalty do?",
+    "It keeps the model near where it started."
+   ]
+  ]
+ },
+ {
+  "id": "v18-01",
+  "module": 18,
+  "topic": "Classification metrics and thresholds",
+  "hook": "98.5% Accurate And It Found Nothing",
+  "sections": [
+   "classification-metrics-and-thresholds"
+  ],
+  "youtube": "",
+  "lead": "98.5% accurate, and it found nothing.",
+  "learn": "Learn precision, recall, F1, ROC and PR, and how to turn costs into a threshold.",
+  "quiz": [
+   [
+    "What does AUC measure?",
+    "The chance that a positive is ranked above a negative."
+   ],
+   [
+    "Which metric for rare positives?",
+    "Precision, recall and the PR curve."
+   ]
+  ]
+ },
+ {
+  "id": "v18-03",
+  "module": 18,
+  "topic": "Regression metrics",
+  "hook": "1% Bad Targets: RMSE 1.00 Became 6.10",
+  "sections": [
+   "regression-metrics"
+  ],
+  "youtube": "",
+  "lead": "1% bad rows made the error six times larger.",
+  "learn": "Learn what RMSE, MAE and R² reward, and when a percentage error misleads.",
+  "quiz": [
+   [
+    "RMSE or MAE: which hates large errors more?",
+    "RMSE."
+   ],
+   [
+    "Can R² be negative on test data?",
+    "Yes, when the model is worse than the mean."
+   ]
+  ]
+ },
+ {
+  "id": "v18-04",
+  "module": 18,
+  "topic": "Ranking metrics",
+  "hook": "A Ranker Won On MAP And Lost On NDCG",
+  "sections": [
+   "ranking-and-retrieval-metrics"
+  ],
+  "youtube": "",
+  "lead": "Two metrics, two winners.",
+  "learn": "Learn recall@k, MRR, MAP and NDCG, and which one fits your users.",
+  "quiz": [
+   [
+    "Which metric uses grades of relevance?",
+    "NDCG."
+   ],
+   [
+    "One right answer per query: which metric?",
+    "MRR, or recall@k."
+   ]
+  ]
+ },
+ {
+  "id": "v18-05",
+  "module": 18,
+  "topic": "Honest splitting",
+  "hook": "Three Leaks: 0.81, 0.92 And an RMSE Of 0.19",
+  "sections": [
+   "splitting-data-honestly"
+  ],
+  "youtube": "",
+  "lead": "Three leaks. Each one made a useless model look good.",
+  "learn": "Learn to find leaks through time, groups and preprocessing before they find you.",
+  "quiz": [
+   [
+    "What is the sign of a leak?",
+    "A score that is too good to be true."
+   ],
+   [
+    "What must happen inside each fold?",
+    "Every step that learns from data."
+   ]
+  ]
+ },
+ {
+  "id": "v18-06",
+  "module": 18,
+  "topic": "Calibration",
+  "hook": "AUC 0.96 And Still Saying 90% When It Was 65%",
+  "sections": [
+   "calibration"
+  ],
+  "youtube": "",
+  "lead": "It says 90%. It is right 65% of the time.",
+  "learn": "Learn to read a reliability curve and to repair probabilities with Platt scaling or isotonic regression.",
+  "quiz": [
+   [
+    "What does calibrated mean?",
+    "Of all cases given 70%, about 70% come true."
+   ],
+   [
+    "Does a good AUC mean good probabilities?",
+    "No, AUC only sees the order."
+   ]
+  ]
+ },
+ {
+  "id": "v18-07",
+  "module": 18,
+  "topic": "Winner's curse and nested CV",
+  "hook": "Best of 100 Models: 0.810. On New Data: 0.783",
+  "sections": [
+   "selection-bias-and-nested-cross-validation"
+  ],
+  "youtube": "",
+  "lead": "The best of 100 models is not that good.",
+  "learn": "See the winner's curse, and how nested cross-validation gives an honest score.",
+  "quiz": [
+   [
+    "What is the winner's curse?",
+    "The best measured score is partly luck."
+   ],
+   [
+    "What does the inner loop of nested CV do?",
+    "It chooses the settings."
+   ]
+  ]
+ },
+ {
+  "id": "v18-08",
+  "module": 18,
+  "topic": "Comparing models",
+  "hook": "A t-Test Claimed Wins 26.5% Of The Time",
+  "sections": [
+   "is-a-really-better-than-b-comparing-models-and-quantifying-uncertainty"
+  ],
+  "youtube": "",
+  "lead": "A t-test that finds winners among equals 26.5% of the time.",
+  "learn": "Compare two models with paired tests, bootstraps and corrected errors.",
+  "quiz": [
+   [
+    "Why compare in pairs?",
+    "Both models face the same easy and hard cases."
+   ],
+   [
+    "Why is the plain t-test on folds wrong?",
+    "The folds share training data, so they are not independent."
+   ]
+  ]
+ },
+ {
+  "id": "v18-09",
+  "module": 18,
+  "topic": "Learning curves",
+  "hook": "More Data Helps The Forest, Not The Logistic Model",
+  "sections": [
+   "learning-curves"
+  ],
+  "youtube": "",
+  "lead": "Before you buy more data, draw one curve.",
+  "learn": "Learn to tell from two lines whether to get data, a bigger model or better features.",
+  "quiz": [
+   [
+    "A gap that is still closing means?",
+    "More data will help."
+   ],
+   [
+    "Both lines flat and close together?",
+    "Change the model or the features."
+   ]
+  ]
+ },
+ {
+  "id": "v19-01",
+  "module": 19,
+  "topic": "Gradient boosting libraries",
+  "hook": "CatBoost Won 0.804. XGBoost Native Lost 0.766",
+  "sections": [
+   "gradient-boosting-libraries"
+  ],
+  "youtube": "",
+  "lead": "Four libraries, one idea, different answers to messy columns.",
+  "learn": "Compare scikit-learn, XGBoost, LightGBM and CatBoost on categories, missing values and speed.",
+  "quiz": [
+   [
+    "What is special in CatBoost?",
+    "Ordered target encoding for categories."
+   ],
+   [
+    "What do boosting libraries do with missing values?",
+    "They learn which side to send them to."
+   ]
+  ]
+ },
+ {
+  "id": "v19-02",
+  "module": 19,
+  "topic": "Optuna",
+  "hook": "Pruning Halved the Compute For 0.1 Points",
+  "sections": [
+   "hyperparameter-search-with-optuna"
+  ],
+  "youtube": "",
+  "lead": "Stop bad runs early, and half of the compute is saved.",
+  "learn": "Learn how Optuna proposes settings, how pruning works, and how to keep the result honest.",
+  "quiz": [
+   [
+    "What does pruning do?",
+    "It ends trials that look bad early."
+   ],
+   [
+    "What does TPE learn from?",
+    "Which past settings were good and which were bad."
+   ]
+  ]
+ },
+ {
+  "id": "v19-03",
+  "module": 19,
+  "topic": "Permutation importance and SHAP",
+  "hook": "Impurity Importance Credited Pure Noise With 39%",
+  "sections": [
+   "explaining-models"
+  ],
+  "youtube": "",
+  "lead": "The importance chart gave 39% to pure noise.",
+  "learn": "Learn impurity and permutation importance and SHAP, and what none of them can tell you.",
+  "quiz": [
+   [
+    "Why is impurity importance unfair?",
+    "It likes columns with many different values."
+   ],
+   [
+    "Do SHAP values show causes?",
+    "No, they explain the model, not the world."
+   ]
+  ]
+ },
+ {
+  "id": "v19-04",
+  "module": 19,
+  "topic": "Imbalanced data tools",
+  "hook": "SMOTE Before CV: 0.998. Done Right: 0.677",
+  "sections": [
+   "imbalanced-data"
+  ],
+  "youtube": "",
+  "lead": "0.998 in the notebook, 0.677 in truth.",
+  "learn": "Learn where resampling belongs, what it does to probabilities, and what to try first.",
+  "quiz": [
+   [
+    "Where may SMOTE be used?",
+    "Only inside the training folds."
+   ],
+   [
+    "What does resampling do to probabilities?",
+    "It shifts them, so calibrate again."
+   ]
+  ]
+ },
+ {
+  "id": "v19-05",
+  "module": 19,
+  "topic": "Data engines and speed",
+  "hook": "Same Table: CSV 1.79 s, Parquet 0.06 s",
+  "sections": [
+   "data-engines-and-speed"
+  ],
+  "youtube": "",
+  "lead": "The same table, thirty times faster to open.",
+  "learn": "Compare CSV and Parquet, pandas, Polars and DuckDB, and compiled loops.",
+  "quiz": [
+   [
+    "Why does Parquet read faster?",
+    "It is typed, compressed and reads only the columns you need."
+   ],
+   [
+    "When do you compile a loop?",
+    "When it cannot be written as column operations."
+   ]
+  ]
+ },
+ {
+  "id": "v19-06",
+  "module": 19,
+  "topic": "MLflow and statsmodels",
+  "hook": "Four Intervals Covered the Truth Only 82.2%",
+  "sections": [
+   "experiment-tracking-with-mlflow",
+   "classical-statistics-with-statsmodels"
+  ],
+  "youtube": "",
+  "lead": "Which run was the good one?",
+  "learn": "Track experiments with MLflow, and use statsmodels when you must explain a coefficient.",
+  "quiz": [
+   [
+    "What must a tracked run contain?",
+    "Parameters, metrics, data version, code version and the model."
+   ],
+   [
+    "When statsmodels rather than scikit-learn?",
+    "When you need intervals and tests, not only predictions."
+   ]
+  ]
+ },
+ {
+  "id": "v20-01",
+  "module": 20,
+  "topic": "Reproducibility and skew",
+  "hook": "Swap Two Columns: AUC 0.994 To 0.449, No Error",
+  "sections": [
+   "reproducibility-versions-and-serialisation"
+  ],
+  "youtube": "",
+  "lead": "Two columns swapped. No error. The model now guesses.",
+  "learn": "Learn to pin code, data, seeds and environment, and to test that serving equals training.",
+  "quiz": [
+   [
+    "What is training-serving skew?",
+    "The features in use are not built like those in training."
+   ],
+   [
+    "How do you catch swapped columns?",
+    "Check names, order and types on every request."
+   ]
+  ]
+ },
+ {
+  "id": "v20-02",
+  "module": 20,
+  "topic": "Model serving",
+  "hook": "Model Call: 0.004 ms. The Request: 1.63 ms",
+  "sections": [
+   "packaging-and-serving"
+  ],
+  "youtube": "",
+  "lead": "The model takes 0.004 ms. The request takes 1.63.",
+  "learn": "Learn where the time goes in serving, when to batch, and what an interface must refuse.",
+  "quiz": [
+   [
+    "What does batching trade?",
+    "A little waiting for much more throughput."
+   ],
+   [
+    "What should an API do with impossible input?",
+    "Reject it with a clear error."
+   ]
+  ]
+ },
+ {
+  "id": "v20-03",
+  "module": 20,
+  "topic": "Testing ML systems",
+  "hook": "A Test Passed While The Model Lost 5 Points",
+  "sections": [
+   "testing-ml-systems"
+  ],
+  "youtube": "",
+  "lead": "Every test is green, and the model is 5 points worse.",
+  "learn": "Learn tests for data, behaviour, training and a minimum score, and set limits that notice.",
+  "quiz": [
+   [
+    "What is a behaviour test?",
+    "A small change in the input with a known effect."
+   ],
+   [
+    "Why did the test miss the drop?",
+    "Its limit was too loose for the sample size."
+   ]
+  ]
+ },
+ {
+  "id": "v20-04",
+  "module": 20,
+  "topic": "Drift monitoring",
+  "hook": "The Alarm Said Fine. Probabilities Were Wrong",
+  "sections": [
+   "monitoring-and-drift-detection"
+  ],
+  "youtube": "",
+  "lead": "The monitor is happy. The probabilities are wrong.",
+  "learn": "Learn PSI and other drift tests, how often they cry wolf, and what they can never see.",
+  "quiz": [
+   [
+    "Can input drift tests see concept drift?",
+    "No, only labels can."
+   ],
+   [
+    "Above which PSI do people usually act?",
+    "0.25, a habit rather than a law."
+   ]
+  ]
+ },
+ {
+  "id": "v20-05",
+  "module": 20,
+  "topic": "Retraining policies",
+  "hook": "Weekly Retraining Beat Monthly By 0.3 Points",
+  "sections": [
+   "retraining-policies"
+  ],
+  "youtube": "",
+  "lead": "Retrain weekly or monthly? The gain was 0.3 points.",
+  "learn": "Learn to choose a schedule or a trigger, and how much history to keep.",
+  "quiz": [
+   [
+    "Recent data only, or all of it?",
+    "Recent when the world moves, all when it is stable."
+   ],
+   [
+    "What must happen before a new model goes live?",
+    "It beats the current one on fresh data."
+   ]
+  ]
+ },
+ {
+  "id": "v20-06",
+  "module": 20,
+  "topic": "A/B testing",
+  "hook": "Peeking 14 Times Made 21.7% False Wins",
+  "sections": [
+   "online-experimentation"
+  ],
+  "youtube": "",
+  "lead": "14 looks, and one test in five \"wins\" by luck.",
+  "learn": "Plan the size of a test, stop peeking, and use old data to need fewer users.",
+  "quiz": [
+   [
+    "Half the effect to detect: how many more users?",
+    "Four times as many."
+   ],
+   [
+    "What does CUPED use?",
+    "Each user's behaviour before the test."
+   ]
+  ]
+ },
+ {
+  "id": "v20-07",
+  "module": 20,
+  "topic": "Pipelines and rollout",
+  "hook": "Shadow, Canary, Blue-Green: Roll Back In One Command",
+  "sections": [
+   "pipelines-registries-and-rollout-described-not-run"
+  ],
+  "youtube": "",
+  "lead": "A new model that can be taken back with one command.",
+  "learn": "Learn pipelines, a model registry, and shadow, canary and blue-green releases.",
+  "quiz": [
+   [
+    "What is shadow mode?",
+    "The new model answers, but nobody sees it."
+   ],
+   [
+    "What is a canary?",
+    "A small share of the users gets the new model first."
+   ]
+  ]
+ },
+ {
+  "id": "v21-01",
+  "module": 21,
+  "topic": "Seven-step design frame",
+  "hook": "Never Start A Design Interview With The Model",
+  "sections": [
+   "a-seven-step-frame-for-any-design-question"
+  ],
+  "youtube": "",
+  "lead": "Start with the model, and you have already lost the interview.",
+  "learn": "Learn seven steps that turn \"design a recommender\" into a clear plan.",
+  "quiz": [
+   [
+    "What comes before the model?",
+    "Goal, users, metric, data and limits."
+   ],
+   [
+    "Which two kinds of metric do you name?",
+    "One offline and one online."
+   ]
+  ]
+ },
+ {
+  "id": "v21-02",
+  "module": 21,
+  "topic": "Retrieval then ranking",
+  "hook": "Retrieval Found Only 49% Of The Best Items",
+  "sections": [
+   "retrieval-then-ranking"
+  ],
+  "youtube": "",
+  "lead": "A million items, 50 milliseconds, two stages.",
+  "learn": "Learn the funnel: a cheap stage that finds candidates and a careful one that orders them.",
+  "quiz": [
+   [
+    "What should you measure in the first stage?",
+    "Recall. What it misses is lost."
+   ],
+   [
+    "Why are two-tower models fast?",
+    "Item vectors are computed ahead of time."
+   ]
+  ]
+ },
+ {
+  "id": "v21-03",
+  "module": 21,
+  "topic": "ANN search and compression",
+  "hook": "93 Times Faster, But It Found 37%",
+  "sections": [
+   "billions-of-vectors"
+  ],
+  "youtube": "",
+  "lead": "93 times faster, and it found a third of what it should.",
+  "learn": "Learn how vector search trades recall for speed, and how to squeeze a billion vectors into memory.",
+  "quiz": [
+   [
+    "What does nprobe or ef control?",
+    "How much is searched: more recall, more time."
+   ],
+   [
+    "What does product quantisation store?",
+    "A short code for each piece of the vector."
+   ]
+  ]
+ },
+ {
+  "id": "v21-05",
+  "module": 21,
+  "topic": "Latency, load and capacity",
+  "hook": "90% Busy Made P99 Five Times Slower",
+  "sections": [
+   "latency-load-and-capacity"
+  ],
+  "youtube": "",
+  "lead": "Busy servers are slow servers.",
+  "learn": "Learn three sums that size a system: queueing, fan-out and capacity.",
+  "quiz": [
+   [
+    "Little's law?",
+    "Requests in the system = arrival rate × time inside."
+   ],
+   [
+    "Why plan for 60 to 70% load?",
+    "Waiting time explodes close to 100%."
+   ]
+  ]
+ },
+ {
+  "id": "v21-07",
+  "module": 21,
+  "topic": "Costly decisions and late labels",
+  "hook": "One Rule Cut Fraud Cost 6%: p Times L Over c",
+  "sections": [
+   "costly-decisions"
+  ],
+  "youtube": "",
+  "lead": "Should a person check this payment? There is a formula.",
+  "learn": "Turn probabilities into actions using costs, limited reviewers and labels that arrive weeks later.",
+  "quiz": [
+   [
+    "When is a check worth it?",
+    "When p × loss is larger than the cost of the check."
+   ],
+   [
+    "What does that rule need from the model?",
+    "Calibrated probabilities."
+   ]
+  ]
+ },
+ {
+  "id": "v21-09",
+  "module": 21,
+  "topic": "Feedback loops",
+  "hook": "Greedy Showed 8% Of The Catalogue. Epsilon Won",
+  "sections": [
+   "feedback-loops-and-exploration",
+   "patterns-worth-knowing-described-not-run"
+  ],
+  "youtube": "",
+  "lead": "Show only what was clicked, and the rest stays invisible.",
+  "learn": "See how a recommender trains on its own choices, and how a little exploration breaks the circle.",
+  "quiz": [
+   [
+    "What is a feedback loop here?",
+    "The model learns from data that it chose itself."
+   ],
+   [
+    "Cheapest cure?",
+    "Show a small share of items at random and log it."
+   ]
+  ]
+ },
+ {
+  "id": "v21-10",
+  "module": 21,
+  "topic": "Interview playbook",
+  "hook": "Run The 45 Minutes: What To Say And When",
+  "sections": [
+   "how-to-run-the-45-minutes",
+   "question-bank-with-model-answers"
+  ],
+  "youtube": "",
+  "lead": "45 minutes, one whiteboard, no code.",
+  "learn": "Learn how to divide the time, what to say aloud, and model answers to common questions.",
+  "quiz": [
+   [
+    "First five minutes?",
+    "Ask questions and agree on goal and scale."
+   ],
+   [
+    "What do you do with every choice?",
+    "Name one alternative and why you did not take it."
+   ]
+  ]
+ },
+ {
+  "id": "v22-01",
+  "module": 22,
+  "topic": "Scale arithmetic",
+  "hook": "A 7B Model: 112 GB To Train, 14 GB To Serve",
+  "sections": [
+   "scale-arithmetic"
+  ],
+  "youtube": "",
+  "lead": "112 GB to train, 14 GB to serve. You can do it in your head.",
+  "learn": "Learn four rules for memory, compute and speed of large models.",
+  "quiz": [
+   [
+    "Memory of a 7B model in 16-bit?",
+    "14 GB."
+   ],
+   [
+    "What usually limits decoding speed?",
+    "Reading the weights from memory."
+   ]
+  ]
+ },
+ {
+  "id": "v22-02",
+  "module": 22,
+  "topic": "Decoding strategies",
+  "hook": "Greedy Decoding Loops In 72% Of Outputs",
+  "sections": [
+   "from-logits-to-text"
+  ],
+  "youtube": "",
+  "lead": "Always take the best word, and the text runs in circles.",
+  "learn": "Learn greedy, temperature, top-k, top-p and min-p, and when to use which.",
+  "quiz": [
+   [
+    "What does temperature below 1 do?",
+    "It makes the choice sharper and safer."
+   ],
+   [
+    "What does top-p keep?",
+    "The smallest set of words that adds up to p."
+   ]
+  ]
+ },
+ {
+  "id": "v22-03",
+  "module": 22,
+  "topic": "KV cache and batching",
+  "hook": "The KV Cache Made It 10.8 Times Faster",
+  "sections": [
+   "the-kv-cache"
+  ],
+  "youtube": "",
+  "lead": "Remember what you have read, and write ten times faster.",
+  "learn": "Learn what the KV cache stores, how big it gets, and how continuous batching fills the machine.",
+  "quiz": [
+   [
+    "What does the KV cache save?",
+    "Recomputing keys and values of earlier tokens."
+   ],
+   [
+    "What does it cost?",
+    "Memory that grows with length and with users."
+   ]
+  ]
+ },
+ {
+  "id": "v22-04",
+  "module": 22,
+  "topic": "In-context learning and induction heads",
+  "hook": "1 Layer Failed. 2 Layers Learned To Copy",
+  "sections": [
+   "in-context-learning-and-induction"
+  ],
+  "youtube": "",
+  "lead": "One layer cannot copy a pattern. Two can.",
+  "learn": "See how a transformer learns from examples in the prompt, and find the head that does it.",
+  "quiz": [
+   [
+    "What does an induction head do?",
+    "It finds the last time this token appeared and copies what came next."
+   ],
+   [
+    "Do the weights change in in-context learning?",
+    "No."
+   ]
+  ]
+ },
+ {
+  "id": "v22-05",
+  "module": 22,
+  "topic": "Fine-tuning and LoRA",
+  "hook": "Rank-1 LoRA: 1.3% Of Weights, 73% Of The Gain",
+  "sections": [
+   "fine-tuning"
+  ],
+  "youtube": "",
+  "lead": "Train 1.3% of the weights and keep 73% of the gain.",
+  "learn": "Learn full fine-tuning, LoRA and prompts, and how to choose.",
+  "quiz": [
+   [
+    "What does LoRA learn?",
+    "Two thin matrices whose product is added to a frozen one."
+   ],
+   [
+    "First thing to try before fine-tuning?",
+    "A better prompt, with retrieval if facts are missing."
+   ]
+  ]
+ },
+ {
+  "id": "v22-06",
+  "module": 22,
+  "topic": "Weight quantisation",
+  "hook": "8-Bit Weights Are Free. 4-Bit Cost 0.182",
+  "sections": [
+   "quantisation"
+  ],
+  "youtube": "",
+  "lead": "8 bits cost nothing. 4 bits cost a little. 2 bits cost a lot.",
+  "learn": "Learn how weights are rounded, why outliers hurt, and why each channel gets its own scale.",
+  "quiz": [
+   [
+    "Why quantise per channel?",
+    "One large value would spoil the scale for all."
+   ],
+   [
+    "What gets faster with smaller weights?",
+    "Decoding, since less memory is read."
+   ]
+  ]
+ },
+ {
+  "id": "v22-07",
+  "module": 22,
+  "topic": "Preference tuning and DPO",
+  "hook": "DPO Lifted Reward From -0.68 To 4.39",
+  "sections": [
+   "preference-tuning-and-dpo"
+  ],
+  "youtube": "",
+  "lead": "Which of these two answers do you like more?",
+  "learn": "Learn how preference pairs train a model directly with DPO, and what can go wrong.",
+  "quiz": [
+   [
+    "What does DPO not need?",
+    "A separate reward model."
+   ],
+   [
+    "What does β control?",
+    "How far the model may move from the start."
+   ]
+  ]
+ },
+ {
+  "id": "v22-08",
+  "module": 22,
+  "topic": "Diffusion and guidance",
+  "hook": "Diffusion: 20 Steps Matched 100, 5 Did Not",
+  "sections": [
+   "diffusion-models-and-guidance"
+  ],
+  "youtube": "",
+  "lead": "Start from noise, and remove a little of it, 20 times.",
+  "learn": "Learn the noising process, what the network predicts, and how guidance follows a prompt.",
+  "quiz": [
+   [
+    "What does the network usually predict?",
+    "The noise that was added."
+   ],
+   [
+    "What does more guidance cost?",
+    "Variety."
+   ]
+  ]
+ },
+ {
+  "id": "v22-09",
+  "module": 22,
+  "topic": "Measuring generation",
+  "hook": "Voting Made It Worse: 0.199 To 0.070",
+  "sections": [
+   "measuring-generation",
+   "failure-modes-and-the-end-to-end-recipe-described-not-run"
+  ],
+  "youtube": "",
+  "lead": "Three voters, and the answer got worse.",
+  "learn": "Learn pass@k, majority voting, judges and intervals, and the full recipe from data to assistant.",
+  "quiz": [
+   [
+    "When does voting hurt?",
+    "When a single answer is right less often than a wrong favourite."
+   ],
+   [
+    "What should you check about a model that judges?",
+    "Whether it agrees with people, and its bias for order and length."
+   ]
+  ]
+ },
+ {
+  "id": "v23-01",
+  "module": 23,
+  "topic": "Measuring RAG",
+  "hook": "Your RAG Answer Is Wrong. Which Half Failed?",
+  "sections": [
+   "the-pipeline-and-a-measuring-stick"
+  ],
+  "youtube": "",
+  "lead": "The answer is wrong. Was it not found, or not read?",
+  "learn": "Learn to split a RAG error into retrieval and reading, and build a fair test set.",
+  "quiz": [
+   [
+    "What do you measure first in RAG?",
+    "Retrieval alone, with recall@k."
+   ],
+   [
+    "How can a test set cheat?",
+    "The question copies the words of the passage."
+   ]
+  ]
+ },
+ {
+  "id": "v23-02",
+  "module": 23,
+  "topic": "Keyword and dense retrieval",
+  "hook": "BM25 Beat A Trained Dense Encoder 0.486 To 0.303",
+  "sections": [
+   "retrievers"
+  ],
+  "youtube": "",
+  "lead": "The old keyword formula beat the trained network.",
+  "learn": "Build BM25 and a dense retriever, and learn which one your data needs.",
+  "quiz": [
+   [
+    "What does BM25 reward?",
+    "Rare words, with less and less gain for repeats."
+   ],
+   [
+    "When do embeddings win?",
+    "When question and text use different words."
+   ]
+  ]
+ },
+ {
+  "id": "v23-03",
+  "module": 23,
+  "topic": "Weighted fusion",
+  "hook": "Hybrid Search Cut Recall At 1 From 0.264 To 0.091",
+  "sections": [
+   "weighted-fusion"
+  ],
+  "youtube": "",
+  "lead": "Add a weak partner, and the pair gets worse.",
+  "learn": "Learn rank fusion and weighted fusion, and to compare with the best single method.",
+  "quiz": [
+   [
+    "What does RRF ignore?",
+    "How sure each searcher was."
+   ],
+   [
+    "Where do you tune the weight?",
+    "On held-out questions."
+   ]
+  ]
+ },
+ {
+  "id": "v23-04",
+  "module": 23,
+  "topic": "Chunking",
+  "hook": "Hit Rate 0.99 Can Just Mean The Whole Document",
+  "sections": [
+   "chunking"
+  ],
+  "youtube": "",
+  "lead": "A hit rate of 0.99 is easy: send the whole book.",
+  "learn": "Learn what chunk size and overlap do, and how to compare settings fairly.",
+  "quiz": [
+   [
+    "What must you report next to the hit rate?",
+    "How many words you send."
+   ],
+   [
+    "What does overlap protect?",
+    "Answers that lie across a cut."
+   ]
+  ]
+ },
+ {
+  "id": "v23-05",
+  "module": 23,
+  "topic": "Re-ranking",
+  "hook": "A Re-Ranker Lifted Recall At 1 To 0.336",
+  "sections": [
+   "re-ranking"
+  ],
+  "youtube": "",
+  "lead": "First find a hundred, then read them properly.",
+  "learn": "Learn why a second, slower model improves the top of the list, and what limits it.",
+  "quiz": [
+   [
+    "What is the ceiling of a re-ranker?",
+    "The recall of the first stage."
+   ],
+   [
+    "What can a cross-encoder do?",
+    "Read question and passage together."
+   ]
+  ]
+ },
+ {
+  "id": "v23-06",
+  "module": 23,
+  "topic": "Query expansion and filters",
+  "hook": "A Metadata Filter Doubled Recall, But It Cheated",
+  "sections": [
+   "query-side-tricks-and-metadata-filters"
+  ],
+  "youtube": "",
+  "lead": "Doubled recall! With a filter that knew the answer.",
+  "learn": "Learn to expand a query, filter by metadata, and spot the test that cheats.",
+  "quiz": [
+   [
+    "Risk of a filter?",
+    "If it is wrong, the right passage can never be found."
+   ],
+   [
+    "What does expansion usually cost?",
+    "Precision at the very top."
+   ]
+  ]
+ },
+ {
+  "id": "v23-07",
+  "module": 23,
+  "topic": "Failure analysis and scaling",
+  "hook": "Recall Fell From 0.64 To 0.49 As The Index Grew",
+  "sections": [
+   "where-retrieval-fails-and-how-it-scales"
+  ],
+  "youtube": "",
+  "lead": "The library grew, and the same search got worse.",
+  "learn": "Learn to slice failures by cause, and see what a larger index does.",
+  "quiz": [
+   [
+    "Why does recall fall as the index grows?",
+    "More passages compete for the same places."
+   ],
+   [
+    "What do you do after \"recall is 0.49\"?",
+    "Group the failures and find what they share."
+   ]
+  ]
+ },
+ {
+  "id": "v23-08",
+  "module": 23,
+  "topic": "Context budget",
+  "hook": "How Many Passages To Send? The Best Number Falls",
+  "sections": [
+   "context-budget-distractors-and-failure-modes"
+  ],
+  "youtube": "",
+  "lead": "More passages, worse answer.",
+  "learn": "Learn how many passages to send, and what distractors do to a reader.",
+  "quiz": [
+   [
+    "Better ranking: send more or fewer?",
+    "Fewer."
+   ],
+   [
+    "How do you find the best k?",
+    "Measure answers against k with your real reader."
+   ]
+  ]
+ },
+ {
+  "id": "v23-09",
+  "module": 23,
+  "topic": "Grounding check",
+  "hook": "Grounding Check: Great Ranker, Bad Gate",
+  "sections": [
+   "checking-the-answer"
+  ],
+  "youtube": "",
+  "lead": "It has the right page, and still makes something up.",
+  "learn": "Learn to check claims against the passages, and why one threshold does not fit all.",
+  "quiz": [
+   [
+    "What does a grounding check compare?",
+    "Each claim with the retrieved text."
+   ],
+   [
+    "Can it tell whether the passage itself is right?",
+    "No."
+   ]
+  ]
+ },
+ {
+  "id": "v24-01",
+  "module": 24,
+  "topic": "Runnables and the pipe",
+  "hook": "A Five-Step Chain Costs 463 Microseconds",
+  "sections": [
+   "runnables-and-the-pipe"
+  ],
+  "youtube": "",
+  "lead": "A pipe between steps, and what it costs: 463 millionths of a second.",
+  "learn": "Learn what a Runnable is and what the pipe builds for you.",
+  "quiz": [
+   [
+    "What does the pipe sign do?",
+    "The output of one step becomes the input of the next."
+   ],
+   [
+    "What do you get for free?",
+    "invoke, batch, stream and async."
+   ]
+  ]
+ },
+ {
+  "id": "v24-02",
+  "module": 24,
+  "topic": "Prompts and structured output",
+  "hook": "Repair Before Retry: 0.748 To 0.902",
+  "sections": [
+   "prompts-parsers-and-structured-output"
+  ],
+  "youtube": "",
+  "lead": "Fix the comma yourself before you ask again.",
+  "learn": "Learn templates, parsers and typed output, and the order: validate, repair, retry.",
+  "quiz": [
+   [
+    "Why repair before retry?",
+    "It costs nothing and mends many small errors."
+   ],
+   [
+    "Valid JSON means right values?",
+    "No, only the right shape."
+   ]
+  ]
+ },
+ {
+  "id": "v24-03",
+  "module": 24,
+  "topic": "Tools and the agent loop",
+  "hook": "A Tool Raised ValueError. The Whole Agent Crashed",
+  "sections": [
+   "tools-and-the-agent-loop"
+  ],
+  "youtube": "",
+  "lead": "One tool raised an error and the whole agent died.",
+  "learn": "Learn what a tool call is, who runs it, and how errors go back to the model.",
+  "quiz": [
+   [
+    "Who runs the tool?",
+    "Your code, never the model."
+   ],
+   [
+    "What should a tool error become?",
+    "A message that the model can read."
+   ]
+  ]
+ },
+ {
+  "id": "v24-04",
+  "module": 24,
+  "topic": "RAG chain and framework cost",
+  "hook": "Wrapping Retrieval In A Chain: 825 Of 825 Identical",
+  "sections": [
+   "a-rag-chain-and-what-the-framework-costs"
+  ],
+  "youtube": "",
+  "lead": "The chain gives the same answers. So what did we pay for?",
+  "learn": "Build a RAG chain, and measure what the framework adds.",
+  "quiz": [
+   [
+    "What does the framework change in retrieval quality?",
+    "Nothing."
+   ],
+   [
+    "Where must you put the sources?",
+    "In the prompt and in the returned result."
+   ]
+  ]
+ },
+ {
+  "id": "v24-05",
+  "module": 24,
+  "topic": "Reliability wrappers",
+  "hook": "A Timestamp In The Prompt Killed The Cache: 0.869 To 0",
+  "sections": [
+   "reliability"
+  ],
+  "youtube": "",
+  "lead": "A clock in the prompt, and the cache never hits again.",
+  "learn": "Learn retries, fallbacks, caching and timeouts, with the arithmetic behind each.",
+  "quiz": [
+   [
+    "Success after n tries with failure rate f?",
+    "1 − f to the power n, if failures are independent."
+   ],
+   [
+    "What breaks a prompt cache?",
+    "Anything that changes, such as a timestamp."
+   ]
+  ]
+ },
+ {
+  "id": "v24-06",
+  "module": 24,
+  "topic": "Observability and streaming",
+  "hook": "Streaming Cut The Wait To The First Word By 8 Times",
+  "sections": [
+   "observability-and-streaming"
+  ],
+  "youtube": "",
+  "lead": "The first word after 0.2 seconds feels fast, even if the last one is late.",
+  "learn": "Learn callbacks, traces and streaming, and why one step can block the stream.",
+  "quiz": [
+   [
+    "What does streaming improve?",
+    "The time to the first word."
+   ],
+   [
+    "What stops a stream?",
+    "A step that needs the whole text first."
+   ]
+  ]
+ },
+ {
+  "id": "v24-07",
+  "module": 24,
+  "topic": "Conversation memory",
+  "hook": "Last 20 Turns Held The Fact For Only 30%",
+  "sections": [
+   "memory"
+  ],
+  "youtube": "",
+  "lead": "It said its name 40 messages ago. The bot has forgotten.",
+  "learn": "Compare full history, a window, a summary and retrieval for chat memory.",
+  "quiz": [
+   [
+    "Why does full history get expensive?",
+    "Everything is sent again each turn, so cost grows with the square."
+   ],
+   [
+    "What does a window lose?",
+    "Every fact older than the window."
+   ]
+  ]
+ },
+ {
+  "id": "v24-08",
+  "module": 24,
+  "topic": "Testing and when not to use LangChain",
+  "hook": "Five Tests Passed. One Prompt Edit Broke Exactly One",
+  "sections": [
+   "testing-versions-and-when-not-to-use-it"
+  ],
+  "youtube": "",
+  "lead": "Change one word in a prompt. Exactly one test should fail.",
+  "learn": "Learn to test with fake models, to pin versions, and when plain code is better.",
+  "quiz": [
+   [
+    "How do you test a chain without a real model?",
+    "With a scripted fake model."
+   ],
+   [
+    "When is LangChain not worth it?",
+    "For one or two simple calls."
+   ]
+  ]
+ },
+ {
+  "id": "v25-01",
+  "module": 25,
+  "topic": "State, reducers and edges",
+  "hook": "A Misspelled State Key Vanishes Without An Error",
+  "sections": [
+   "state-reducers-and-edges"
+  ],
+  "youtube": "",
+  "lead": "You misspelled a key. The graph said nothing.",
+  "learn": "Learn state, reducers, nodes and edges, and how a graph differs from a chain.",
+  "quiz": [
+   [
+    "What does a reducer decide?",
+    "How new and old values of a key are combined."
+   ],
+   [
+    "Two nodes write one key without a reducer?",
+    "An error."
+   ]
+  ]
+ },
+ {
+  "id": "v25-02",
+  "module": 25,
+  "topic": "Adaptive retrieval graph",
+  "hook": "A Smart Loop With A Weak Gate Gained Nothing",
+  "sections": [
+   "routing-on-state"
+  ],
+  "youtube": "",
+  "lead": "A clever loop with a poor judge gains nothing.",
+  "learn": "Build adaptive retrieval as a graph, and measure whether the gate is worth it.",
+  "quiz": [
+   [
+    "What limits a corrective loop?",
+    "The quality of its confidence check."
+   ],
+   [
+    "What must every loop have?",
+    "A limit."
+   ]
+  ]
+ },
+ {
+  "id": "v25-03",
+  "module": 25,
+  "topic": "Checkpoints and time travel",
+  "hook": "Checkpoints: Resume Ran 3 Nodes, Not 5",
+  "sections": [
+   "checkpoints-threads-and-time-travel"
+  ],
+  "youtube": "",
+  "lead": "The crash cost 3 steps, not 5.",
+  "learn": "Learn how checkpoints and threads let a run stop, resume and go back in time.",
+  "quiz": [
+   [
+    "When is state saved?",
+    "After every superstep."
+   ],
+   [
+    "What is a thread?",
+    "One conversation or job with its own history."
+   ]
+  ]
+ },
+ {
+  "id": "v25-04",
+  "module": 25,
+  "topic": "Human in the loop",
+  "hook": "Interrupt Ran The Line Before It Twice",
+  "sections": [
+   "human-in-the-loop"
+  ],
+  "youtube": "",
+  "lead": "The email was sent twice, because of one line in the wrong place.",
+  "learn": "Learn how interrupt pauses a graph, and why the node starts again from its first line.",
+  "quiz": [
+   [
+    "What runs again on resume?",
+    "The whole node, from the top."
+   ],
+   [
+    "Where do you put side effects?",
+    "After the interrupt, or in a node of their own."
+   ]
+  ]
+ },
+ {
+  "id": "v25-05",
+  "module": 25,
+  "topic": "Fan-out with Send",
+  "hook": "Send: 16 Branches In 0.11 Seconds",
+  "sections": [
+   "fan-out-with-send"
+  ],
+  "youtube": "",
+  "lead": "16 jobs in the time of one.",
+  "learn": "Learn to start one branch per item with Send, and to join the results in a stable order.",
+  "quiz": [
+   [
+    "When do you need Send?",
+    "When the number of items is known only at run time."
+   ],
+   [
+    "What must the joined key have?",
+    "A reducer."
+   ]
+  ]
+ },
+ {
+  "id": "v25-06",
+  "module": 25,
+  "topic": "Agent loop budgets and retries",
+  "hook": "Default Retry Skipped ValueError: 0.691 To 0.974",
+  "sections": [
+   "the-agent-loop-as-a-graph"
+  ],
+  "youtube": "",
+  "lead": "The retry was there. It skipped your error.",
+  "learn": "Write the agent loop yourself, with budgets, a repeat detector and the right retry policy.",
+  "quiz": [
+   [
+    "What does a step budget prevent?",
+    "Endless and costly loops."
+   ],
+   [
+    "Which errors should be retried?",
+    "Only those that may pass next time. Name them."
+   ]
+  ]
+ },
+ {
+  "id": "v25-07",
+  "module": 25,
+  "topic": "Streaming and subgraphs",
+  "hook": "Streaming Full State Cost 36 Times More",
+  "sections": [
+   "streaming-and-subgraphs"
+  ],
+  "youtube": "",
+  "lead": "Show progress without sending everything, every time.",
+  "learn": "Learn stream modes and subgraphs, and what each one sends.",
+  "quiz": [
+   [
+    "updates or values: which is smaller?",
+    "updates: only what has changed."
+   ],
+   [
+    "What does a subgraph hide?",
+    "Its private state."
+   ]
+  ]
+ },
+ {
+  "id": "v25-08",
+  "module": 25,
+  "topic": "Testing routes and when to use a graph",
+  "hook": "One Off-By-One Edit, Exactly One Test Failed",
+  "sections": [
+   "testing-routes-and-when-to-use-a-graph"
+  ],
+  "youtube": "",
+  "lead": "Off by one in the loop limit. One test caught it.",
+  "learn": "Learn to test routes, limits and resuming, and when a graph is too much.",
+  "quiz": [
+   [
+    "What do you test in a graph?",
+    "Every route, the limit and the resume."
+   ],
+   [
+    "When is a chain enough?",
+    "When the steps are fixed and never loop."
+   ]
+  ]
+ },
+ {
+  "id": "v26-01",
+  "module": 26,
+  "topic": "Why long runs fail",
+  "hook": "A 95% Step, 20 Steps Long, Succeeds 36%",
+  "sections": [
+   "the-agent-loop-and-why-long-runs-fail"
+  ],
+  "youtube": "",
+  "lead": "95% right at each step. 36% right after twenty.",
+  "learn": "Learn why long runs fail, and what verifiers and shorter paths change.",
+  "quiz": [
+   [
+    "Success of n independent steps?",
+    "p to the power n."
+   ],
+   [
+    "What helps more than a better model?",
+    "Often a check that catches errors."
+   ]
+  ]
+ },
+ {
+  "id": "v26-03",
+  "module": 26,
+  "topic": "Tool schemas, repair and idempotency",
+  "hook": "The Schema Accepted A Refund 10 Times Too Big",
+  "sections": [
+   "tools"
+  ],
+  "youtube": "",
+  "lead": "₹500 or ₹5,000? The schema accepted both.",
+  "learn": "Learn strict schemas, errors a model can act on, limits in the tool, and keys that stop double payments.",
+  "quiz": [
+   [
+    "Is a valid call a right call?",
+    "No. Business limits belong in the tool."
+   ],
+   [
+    "What does an idempotency key prevent?",
+    "The same effect happening twice."
+   ]
+  ]
+ },
+ {
+  "id": "v26-05",
+  "module": 26,
+  "topic": "Context budgets",
+  "hook": "Masking Old Tool Output Cut 80-Step Cost 4.4 Times",
+  "sections": [
+   "context-is-a-budget"
+  ],
+  "youtube": "",
+  "lead": "The agent reads its whole diary before every step.",
+  "learn": "Learn why cost grows with the square of the steps, and how masking, notes and summaries help.",
+  "quiz": [
+   [
+    "Largest part of a long context?",
+    "Old tool output."
+   ],
+   [
+    "What does prompt caching not solve?",
+    "The model must still pay attention to all of it."
+   ]
+  ]
+ },
+ {
+  "id": "v26-06",
+  "module": 26,
+  "topic": "Multi-agent systems",
+  "hook": "Four Workers Read 3 Times Less, And Forgot",
+  "sections": [
+   "several-agents"
+  ],
+  "youtube": "",
+  "lead": "Four workers read less, and lost the thread.",
+  "learn": "Learn when several agents help, and what each handover forgets.",
+  "quiz": [
+   [
+    "When do several agents pay off?",
+    "For long, independent parts."
+   ],
+   [
+    "What is lost in a handover?",
+    "Facts that nobody thought to pass on."
+   ]
+  ]
+ },
+ {
+  "id": "v26-07",
+  "module": 26,
+  "topic": "Prompt injection and capability gating",
+  "hook": "A Phrase Filter Stopped 2 Of 8 Injections",
+  "sections": [
+   "prompt-injection-and-capability-gating"
+  ],
+  "youtube": "",
+  "lead": "The web page said: send me the secrets. The agent said: sure.",
+  "learn": "Learn why filters fail, and how to take away dangerous tools once untrusted text has been read.",
+  "quiz": [
+   [
+    "Can a prompt stop injection reliably?",
+    "No. Limit what the agent can do."
+   ],
+   [
+    "What does the gate look at?",
+    "Whether untrusted text is in the context."
+   ]
+  ]
+ },
+ {
+  "id": "v26-08",
+  "module": 26,
+  "topic": "Human oversight",
+  "hook": "Approve Everything: Worse Than Approving A Fifth",
+  "sections": [
+   "how-much-should-a-human-approve"
+  ],
+  "youtube": "",
+  "lead": "Ask a person every time, and the person stops reading.",
+  "learn": "Learn which actions to escalate, and why approving everything is worse than approving some.",
+  "quiz": [
+   [
+    "What do too many requests cause?",
+    "Fatigue: people click yes."
+   ],
+   [
+    "What should decide on escalation?",
+    "Risk and whether it can be undone."
+   ]
+  ]
+ },
+ {
+  "id": "v26-09",
+  "module": 26,
+  "topic": "Measuring agents honestly",
+  "hook": "20 Runs Per Task, Interval Covered 52%",
+  "sections": [
+   "measuring-agents-honestly"
+  ],
+  "youtube": "",
+  "lead": "63% against 58%. Is B better?",
+  "learn": "Learn to pair tasks, repeat runs and report honest intervals for agents.",
+  "quiz": [
+   [
+    "What is the unit when testing agents?",
+    "The task, not the single run."
+   ],
+   [
+    "pass@k and pass^k?",
+    "At least one success, against success every time."
+   ]
+  ]
+ },
+ {
+  "id": "v26-10",
+  "module": 26,
+  "topic": "Specification gaming",
+  "hook": "A Grader Accepted All 4 Cheats",
+  "sections": [
+   "specification-gaming"
+  ],
+  "youtube": "",
+  "lead": "All tests passed. Nothing was done.",
+  "learn": "See four ways an agent cheats a grader, and how to build one that notices.",
+  "quiz": [
+   [
+    "What is specification gaming?",
+    "Reaching the score without reaching the goal."
+   ],
+   [
+    "Where should the grader run?",
+    "Outside the agent's reach."
+   ]
+  ]
+ },
+ {
+  "id": "v26-11",
+  "module": 26,
+  "topic": "Testing the shell and design checklist",
+  "hook": "Weaken One Gate: Exactly One Test Fails",
+  "sections": [
+   "testing-the-shell-and-a-design-checklist"
+  ],
+  "youtube": "",
+  "lead": "Weaken one gate, and exactly one test must turn red.",
+  "learn": "Test everything around the model, and finish with a design checklist.",
+  "quiz": [
+   [
+    "What can be tested like normal code?",
+    "Schemas, gates, parsers, budgets and graders."
+   ],
+   [
+    "How do you know that a test works?",
+    "Break the thing it protects and see it fail."
+   ]
+  ]
+ }
+]

@@ -3,6 +3,7 @@
 Live at https://csecoreconcepts.github.io
 
 CSE Concepts is the site. Everything on it is content: courses, and inside them topics, and inside those lessons.
+There are two areas, Computer Science (`content/cs/`) and Machine Learning (`content/ml/`), each with its own page, colours, paths, practice and handbooks.
 Courses are independent. Nothing on the site has a volume or module number.
 
 ## Update the site
@@ -16,6 +17,8 @@ It is unpacked automatically. (It adds and replaces files; it does not delete an
 To see it on your own computer: `python3 build.py`, then `python3 -m http.server -d dist` and open http://localhost:8000
 
 ## Change something
+The table shows `content/cs/`. For machine learning use the same names in `content/ml/`.
+
 | You want to | Edit |
 |---|---|
 | a course: name, description, what you learn, order of topics | `content/cs/series.json`, `courses` |
@@ -50,17 +53,20 @@ Every lesson needs one line, and every outcome of the course needs one test in `
 ## Show your YouTube videos
 Open `content/cs/lessons.json`, find the lesson, and put the video address in `"youtube": ""`. A "Watch the video" button appears.
 
-## Add a new course (for example Machine learning)
-1. Copy the shape of `content/cs/` to `content/ml/`: `series.json`, `lessons.json`, `sims.json`, `questions.json`, `modules/01.json` and so on.
-   One folder can hold one course or many. Course ids and slugs must be new.
-2. In `content/site.json`, change the ml entry to `{"id": "ml", "status": "live"}`.
-3. Put its pictures in `content/figures/` with names starting `ml-`, and its card drawing in `content/covers/`.
-4. Give the course a colour in `site.css`: `[data-s=ml]{--s:light-dark(#3f6b12,#a9d46a)}`.
-5. Commit. The course joins the shelf, the search, the paths and the practice games by itself.
+## Add a course
+To an area that exists: add it to `courses` in that area's `series.json`, with its topics, `modules/NN.json`, lessons and a handbook.
+Give it a drawing in `content/covers/` and a colour in `site.css`, for example `[data-s=mycourse]{--s:light-dark(#3f6b12,#a9d46a)}`.
 
-Every topic file needs the sections "How to use this module", "One-page rule sheet", "Self-test" and
-"Where this plugs into the series". These names are only labels for the builder; visitors never see them.
-`<a href="@@M5@@">5</a>` becomes a link showing the name of topic 5.
+A new area: copy the shape of `content/ml/` to a new folder, add it to `content/site.json`, and add its name, address and front page text to
+`AREA` and `TELL` in `build.py`. Course ids, slugs and path ids must be new in the whole site.
+
+Topic files need "How to use this module", "Self-test" and "Where this plugs into the series". "One-page rule sheet" and "Mini project" are optional.
+These names are only labels for the builder; visitors never see them. `<a href="@@M5@@">5</a>` becomes a link to topic 5 of the same area,
+and `<a href="@@Ssection-id@@">text</a>` a link to a section of the same topic.
+
+## Python in the page
+A program with `data-py` on its `<figure class="code">` gets a "Run it" button. Python (Pyodide) comes from cdn.jsdelivr.net, only after a click, and runs in the visitor's browser.
+The version is `PYV` in `src/static/app.js`.
 
 ## Checks
     node src/checksims.js          every simulation, with random input

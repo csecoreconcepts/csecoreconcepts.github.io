@@ -9,10 +9,9 @@
   },
   {
    "id": "ml",
-   "name": "Machine learning",
-   "status": "planned"
+   "status": "live"
   }
  ],
  "repo": "https://github.com/csecoreconcepts/csecoreconcepts.github.io",
- "tagline": "Computer science you can see"
+ "tagline": "Computer science and machine learning you can see"
 }

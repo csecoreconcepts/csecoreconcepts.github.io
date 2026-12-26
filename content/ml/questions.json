@@ -1,0 +1,1655 @@
+[
+ {
+  "t": 1,
+  "id": "x01-1",
+  "q": "The loss jumps up and down and finally becomes nan. What do you change first?",
+  "o": [
+   "Lower the learning rate",
+   "Add a few more layers to the model",
+   "Train for many more epochs",
+   "Remove the validation set"
+  ],
+  "w": "Steps that are too long throw the weights further away each time. A smaller learning rate is the first thing to try.",
+  "lesson": "v01-01"
+ },
+ {
+  "t": 1,
+  "id": "x01-2",
+  "q": "You scale the whole table, then split it into training and test. What is wrong?",
+  "o": [
+   "The test rows influenced the scaler",
+   "Scaling must never be used with a split",
+   "The training set has become too small",
+   "Nothing, the order makes no difference"
+  ],
+  "w": "The mean and spread came from all rows, so the model has seen a little of the test. Split first, fit the scaler on training rows.",
+  "lesson": "v01-02"
+ },
+ {
+  "t": 1,
+  "id": "x01-3",
+  "q": "Training accuracy 99%, validation accuracy 71%. What do you see?",
+  "o": [
+   "Overfitting",
+   "Underfitting",
+   "A learning rate of zero",
+   "A perfectly balanced dataset"
+  ],
+  "w": "A large gap between the two means the model learned details that do not repeat.",
+  "lesson": "v01-03"
+ },
+ {
+  "t": 1,
+  "id": "x01-4",
+  "q": "A cancer screening model must miss as few patients as possible. Which number do you watch?",
+  "o": [
+   "Recall",
+   "Precision on the healthy group",
+   "Overall accuracy",
+   "Training loss at the last step"
+  ],
+  "w": "Recall is the share of real patients that were found. Missing one is the costly mistake here.",
+  "lesson": "v01-04"
+ },
+ {
+  "t": 1,
+  "id": "x01-5",
+  "q": "You stack ten linear layers without activations. What can the network learn?",
+  "o": [
+   "Only what one linear layer can",
+   "Any continuous function",
+   "Curves of degree ten",
+   "Exactly ten different straight lines"
+  ],
+  "w": "A product of matrices is again one matrix. Without a bend between them, depth adds nothing.",
+  "lesson": "v01-07"
+ },
+ {
+  "t": 2,
+  "id": "x02-1",
+  "q": "Two word vectors have cosine similarity 0. What does the model think?",
+  "o": [
+   "The words have little in common",
+   "The words mean the same",
+   "The words are exact opposites",
+   "One of the vectors is broken"
+  ],
+  "w": "Zero means a right angle: no agreement and no opposition. Opposites would be near −1.",
+  "lesson": "v02-01"
+ },
+ {
+  "t": 2,
+  "id": "x02-2",
+  "q": "Gradient descent zig-zags across a long narrow valley. What is the cause?",
+  "o": [
+   "Very different curvature in two directions",
+   "A learning rate that is far too small to move",
+   "Too few rows in the training data",
+   "A loss with several equal minima"
+  ],
+  "w": "The steep direction limits the step, and then the flat direction needs a great many steps.",
+  "lesson": "v02-04"
+ },
+ {
+  "t": 2,
+  "id": "x02-3",
+  "q": "1 person in 1,000 is ill. The test finds every ill person and gives 5% false alarms. You test positive. Your risk?",
+  "o": [
+   "About 2%",
+   "About 95%",
+   "About 50%",
+   "About 5%"
+  ],
+  "w": "Of 1,000 people, 1 is ill and about 50 healthy ones get an alarm. So about 1 in 51 positives is ill.",
+  "lesson": "v02-05"
+ },
+ {
+  "t": 2,
+  "id": "x02-4",
+  "q": "You train with squared error. What have you quietly assumed about the noise?",
+  "o": [
+   "Gaussian with constant spread",
+   "It is uniform between two fixed limits",
+   "There is no noise in the data",
+   "It grows with the prediction"
+  ],
+  "w": "Squared error is the negative log of a Gaussian with fixed variance.",
+  "lesson": "v02-06"
+ },
+ {
+  "t": 2,
+  "id": "x02-5",
+  "q": "You want the uncertainty of a median and know no formula. What do you do?",
+  "o": [
+   "Bootstrap the data",
+   "Assume it equals the mean",
+   "Divide the range by two",
+   "Collect exactly 30 more rows"
+  ],
+  "w": "Resample the rows with replacement, compute the median each time, and look at the spread.",
+  "lesson": "v02-07"
+ },
+ {
+  "t": 3,
+  "id": "x03-1",
+  "q": "A 95% confidence interval is 4.1 to 5.3. Which statement is right?",
+  "o": [
+   "The method catches the truth 95% of the time",
+   "95% of the data lie between 4.1 and 5.3",
+   "The truth moves inside with 95% chance",
+   "A repeat gives the same interval 95% of the time"
+  ],
+  "w": "The truth is fixed and the interval is random. The 95% describes the procedure.",
+  "lesson": "v03-01"
+ },
+ {
+  "t": 3,
+  "id": "x03-2",
+  "q": "You test 40 useless features at the 5% level. How many look significant on average?",
+  "o": [
+   "2",
+   "0",
+   "5",
+   "20"
+  ],
+  "w": "40 × 0.05 = 2. That is why many tests need a correction.",
+  "lesson": "v03-02"
+ },
+ {
+  "t": 3,
+  "id": "x03-3",
+  "q": "p = 0.30 in a test with 25 users on each side. What do you conclude?",
+  "o": [
+   "Not enough evidence either way",
+   "Both versions are proven equal",
+   "B is worse with 30% chance",
+   "A has a 70% chance to be better"
+  ],
+  "w": "A small test misses even real effects. \"Not significant\" is not the same as \"no effect\".",
+  "lesson": "v03-02"
+ },
+ {
+  "t": 3,
+  "id": "x03-4",
+  "q": "Your manager wants to stop the A/B test as soon as p drops below 0.05. What is the danger?",
+  "o": [
+   "More false winners",
+   "The test becomes far too slow",
+   "The groups stop being random",
+   "The p-value can no longer be computed"
+  ],
+  "w": "Every look is another chance to be lucky. Fix the sample size first, or use a sequential method.",
+  "lesson": "v03-03"
+ },
+ {
+  "t": 3,
+  "id": "x03-5",
+  "q": "Ice cream sales and drownings rise together. What explains it?",
+  "o": [
+   "Hot weather drives both",
+   "Ice cream causes accidents",
+   "Drownings increase sales",
+   "It must be a counting error"
+  ],
+  "w": "A confounder influences both. Only an experiment or careful adjustment can separate cause and effect.",
+  "lesson": "v03-04"
+ },
+ {
+  "t": 4,
+  "id": "x04-1",
+  "q": "Income is missing mostly for rich customers. You fill in the mean. What happens?",
+  "o": [
+   "Rich people look average",
+   "The rows disappear from the table",
+   "The mean becomes exactly right",
+   "The model refuses to train"
+  ],
+  "w": "The gap itself carries information. Add a \"was missing\" column, and be careful with the filled values.",
+  "lesson": "v04-01"
+ },
+ {
+  "t": 4,
+  "id": "x04-2",
+  "q": "Which of these models does not care whether you scale the features?",
+  "o": [
+   "Random forest",
+   "k-nearest neighbours",
+   "SVM with an RBF kernel",
+   "Logistic regression with L2"
+  ],
+  "w": "A tree asks \"is it larger than this cut?\", and scaling does not change the order.",
+  "lesson": "v04-02"
+ },
+ {
+  "t": 4,
+  "id": "x04-3",
+  "q": "You replace each city by the average target of that city, computed on all rows. What did you do?",
+  "o": [
+   "Leaked the target",
+   "Applied a one-hot encoding",
+   "Removed all outliers from the city",
+   "Made the feature useless"
+  ],
+  "w": "Each row's own answer is inside its feature. Compute the averages on other folds only.",
+  "lesson": "v04-02"
+ },
+ {
+  "t": 4,
+  "id": "x04-4",
+  "q": "Fraud is 1% of payments, and the model never flags anything. Its accuracy?",
+  "o": [
+   "99%",
+   "1%",
+   "50%",
+   "0%"
+  ],
+  "w": "It is right for every honest payment. Accuracy says nothing when one class is so rare.",
+  "lesson": "v04-03"
+ },
+ {
+  "t": 4,
+  "id": "x04-5",
+  "q": "Ten photos per patient, split at random. Validation is great, the clinic is disappointed. Why?",
+  "o": [
+   "The same patients were on both sides",
+   "The photos were too large for the network",
+   "Ten photos for each patient are never enough",
+   "The test set was too honest"
+  ],
+  "w": "The model recognised the patient. Split by patient, so that all photos of one person stay together.",
+  "lesson": "v04-04"
+ },
+ {
+  "t": 5,
+  "id": "x05-1",
+  "q": "Four threads run a pure Python loop, and the job is not faster. Why?",
+  "o": [
+   "Only one thread runs Python code at a time",
+   "Threads are not allowed to use loops",
+   "Each thread copies the whole program",
+   "Four is an unlucky number of threads"
+  ],
+  "w": "That is the GIL of standard CPython. Use processes or NumPy for heavy calculation, threads for waiting.",
+  "lesson": "v05-02"
+ },
+ {
+  "t": 5,
+  "id": "x05-2",
+  "q": "Why is NumPy so much faster than a Python loop over a list?",
+  "o": [
+   "It loops over raw numbers in compiled code",
+   "It skips every second value to save time",
+   "It always runs its work on the graphics card",
+   "It stores numbers as text"
+  ],
+  "w": "No type checks and no objects for each number, and the values lie next to each other in memory.",
+  "lesson": "v05-02"
+ },
+ {
+  "t": 5,
+  "id": "x05-3",
+  "q": "Yesterday 0.812, today 0.807, same code. How do you make it repeatable?",
+  "o": [
+   "Pass a seeded generator everywhere",
+   "Round the score to one digit",
+   "Run it at the same hour",
+   "Delete the random parts of the model"
+  ],
+  "w": "Seed the split, the shuffling and the model. Then compare changes over several seeds.",
+  "lesson": "v05-03"
+ },
+ {
+  "t": 6,
+  "id": "x06-1",
+  "q": "a has shape (100, 1), b has shape (100,). What is the shape of a − b?",
+  "o": [
+   "(100, 100)",
+   "(100, 1)",
+   "(100,)",
+   "It raises an error"
+  ],
+  "w": "Lined up from the right, 1 stretches to 100, and the missing axis stretches too. A classic silent bug.",
+  "lesson": "v06-01"
+ },
+ {
+  "t": 6,
+  "id": "x06-2",
+  "q": "You change one value in a slice b = a[2:5]. What happens to a?",
+  "o": [
+   "It changes too",
+   "It stays the same",
+   "It becomes read-only",
+   "It loses three values"
+  ],
+  "w": "A basic slice is a view of the same memory. Use .copy() when you want your own.",
+  "lesson": "v06-01"
+ },
+ {
+  "t": 6,
+  "id": "x06-3",
+  "q": "You need all distances between 5,000 and 5,000 points. What is the fast way?",
+  "o": [
+   "Squared norms and one matrix product",
+   "Two nested Python loops, run in parallel",
+   "Sort both sets of points first",
+   "A list of 25 million tuples"
+  ],
+  "w": "‖a−b‖² = ‖a‖² + ‖b‖² − 2a·b, and the last part is a single matrix product.",
+  "lesson": "v06-02"
+ },
+ {
+  "t": 6,
+  "id": "x06-4",
+  "q": "You want the solution of Ax = b. What do you call?",
+  "o": [
+   "np.linalg.solve(A, b)",
+   "np.linalg.inv(A) @ b",
+   "A ** -1 * b",
+   "np.dot(A, b)"
+  ],
+  "w": "solve is faster and loses less precision than building the inverse.",
+  "lesson": "v06-02"
+ },
+ {
+  "t": 7,
+  "id": "x07-1",
+  "q": "Orders joined with customers has more rows than orders. Why?",
+  "o": [
+   "Some customer keys appear twice",
+   "The left join adds empty rows",
+   "pandas sorted the result",
+   "Some orders have no customer"
+  ],
+  "w": "Each duplicate key matches again. Use validate=\"many_to_one\", and it raises an error instead.",
+  "lesson": "v07-02"
+ },
+ {
+  "t": 7,
+  "id": "x07-2",
+  "q": "You want each player's average next to every one of his innings. Which call?",
+  "o": [
+   "groupby(...).transform(\"mean\")",
+   "groupby(...).agg(\"mean\")",
+   "drop_duplicates()",
+   "sort_values(\"player\")"
+  ],
+  "w": "agg gives one row per player. transform sends the value back to each row.",
+  "lesson": "v07-02"
+ },
+ {
+  "t": 7,
+  "id": "x07-3",
+  "q": "You predict today's score from rolling(5).mean() of the score. The model is brilliant. Why?",
+  "o": [
+   "Today's score is inside the window",
+   "Five days are the perfect window",
+   "Rolling means remove all noise",
+   "pandas trained the model already"
+  ],
+  "w": "The window includes the current row. Shift by one first.",
+  "lesson": "v07-03"
+ },
+ {
+  "t": 7,
+  "id": "x07-4",
+  "q": "A loop with iterrows takes a minute. What do you try first?",
+  "o": [
+   "Maths on whole columns",
+   "A computer with more memory",
+   "Two loops with half the rows each",
+   "Writing the table to CSV first"
+  ],
+  "w": "Column maths runs in compiled code and is often hundreds of times faster.",
+  "lesson": "v07-04"
+ },
+ {
+  "t": 8,
+  "id": "x08-1",
+  "q": "A colleague's bar chart starts at 95. Sales went from 98 to 100. What is the effect?",
+  "o": [
+   "A small change looks huge",
+   "The change becomes invisible",
+   "The bars can no longer be compared by colour",
+   "Nothing, bars may start anywhere"
+  ],
+  "w": "The bars are 3 and 5 units high, so 2% looks like 67%. Bars start at zero.",
+  "lesson": "v08-01"
+ },
+ {
+  "t": 8,
+  "id": "x08-2",
+  "q": "50,000 dots make one dark blob. What do you do?",
+  "o": [
+   "Use hexagonal bins or transparency",
+   "Make the dots larger and darker",
+   "Plot only the first 50 rows of the table",
+   "Switch to a pie chart"
+  ],
+  "w": "Then the density becomes visible again.",
+  "lesson": "v08-02"
+ },
+ {
+  "t": 8,
+  "id": "x08-3",
+  "q": "Training and validation error are both high and close together. What helps?",
+  "o": [
+   "A more flexible model",
+   "Ten times more data",
+   "Stronger regularisation",
+   "A smaller training set"
+  ],
+  "w": "The model cannot even fit what it sees. More data will not change that.",
+  "lesson": "v08-03"
+ },
+ {
+  "t": 9,
+  "id": "x09-1",
+  "q": "Delivery times have some extreme delays. You want the typical time. Which loss?",
+  "o": [
+   "Absolute error",
+   "Squared error",
+   "Cross-entropy",
+   "Error to the fourth power"
+  ],
+  "w": "Absolute error aims at the median, which extreme values hardly move.",
+  "lesson": "v09-01"
+ },
+ {
+  "t": 9,
+  "id": "x09-2",
+  "q": "A classifier with 100 classes starts with a loss of 4.6. Is that a problem?",
+  "o": [
+   "No, it equals ln 100",
+   "Yes, it should start at 0",
+   "Yes, it should start at 100",
+   "No, 4.6 is the minimum"
+  ],
+  "w": "An untrained model guesses evenly, and −ln(1/100) is about 4.6.",
+  "lesson": "v09-02"
+ },
+ {
+  "t": 9,
+  "id": "x09-3",
+  "q": "What does momentum do in a narrow valley?",
+  "o": [
+   "The sideways steps cancel out",
+   "It raises the learning rate for ever",
+   "It removes the need for a gradient",
+   "It jumps straight to the minimum"
+  ],
+  "w": "Across the valley the gradients change sign and cancel. Along the valley they add up.",
+  "lesson": "v09-04"
+ },
+ {
+  "t": 9,
+  "id": "x09-4",
+  "q": "Why does Adam correct its averages in the first steps?",
+  "o": [
+   "They start at zero and are too small",
+   "The data are not shuffled at that point",
+   "The first gradients are always wrong",
+   "The learning rate is still zero"
+  ],
+  "w": "With β = 0.999 the average needs about a thousand steps to forget its start at zero.",
+  "lesson": "v09-05"
+ },
+ {
+  "t": 9,
+  "id": "x09-5",
+  "q": "The network does not learn. What is the quickest useful test?",
+  "o": [
+   "Overfit one small batch",
+   "Train on ten times more data",
+   "Add dropout to each layer",
+   "Try another random seed every hour"
+  ],
+  "w": "If it cannot memorise a handful of examples, there is a bug, not a tuning problem.",
+  "lesson": "v09-06"
+ },
+ {
+  "t": 10,
+  "id": "x10-1",
+  "q": "Height in cm and height in inches are both features. What becomes unreliable?",
+  "o": [
+   "The two coefficients",
+   "The predictions on similar data",
+   "The number of rows",
+   "The target variable"
+  ],
+  "w": "The model can shift weight between the twins freely. Predictions stay fine.",
+  "lesson": "v10-01"
+ },
+ {
+  "t": 10,
+  "id": "x10-2",
+  "q": "You want a model that uses only a few of 500 features. What do you try?",
+  "o": [
+   "Lasso",
+   "Ridge",
+   "A larger k",
+   "No penalty at all"
+  ],
+  "w": "The L1 penalty sets weights to exactly zero.",
+  "lesson": "v10-02"
+ },
+ {
+  "t": 10,
+  "id": "x10-3",
+  "q": "In a logistic regression a feature has coefficient 0.69. One unit more means?",
+  "o": [
+   "The odds double",
+   "The probability rises by 69 points",
+   "The probability doubles",
+   "The prediction becomes class 1"
+  ],
+  "w": "exp(0.69) is about 2. The coefficient acts on the log-odds, not on the probability.",
+  "lesson": "v10-03"
+ },
+ {
+  "t": 10,
+  "id": "x10-4",
+  "q": "KNN is excellent with 5 features and poor with 500. What happened?",
+  "o": [
+   "All points are almost equally far away",
+   "KNN cannot store 500 features",
+   "k must be equal to the features",
+   "The training step took too long"
+  ],
+  "w": "In many dimensions distances become alike, and noise features drown the useful ones.",
+  "lesson": "v10-04"
+ },
+ {
+  "t": 10,
+  "id": "x10-5",
+  "q": "You delete a training point far outside the margin and train the SVM again. What changes?",
+  "o": [
+   "Nothing",
+   "The margin becomes zero",
+   "The kernel must be changed",
+   "All support vectors move"
+  ],
+  "w": "Only the support vectors define the border.",
+  "lesson": "v10-05"
+ },
+ {
+  "t": 11,
+  "id": "x11-1",
+  "q": "A tree was trained on houses up to 200 m². What does it say about 400 m²?",
+  "o": [
+   "About the same as for 200 m²",
+   "Twice the price of a 200 m² house",
+   "It refuses to predict",
+   "A negative price"
+  ],
+  "w": "A leaf returns an average it has seen. Trees do not extrapolate.",
+  "lesson": "v11-01"
+ },
+ {
+  "t": 11,
+  "id": "x11-2",
+  "q": "Why does a random forest look at only some features at each split?",
+  "o": [
+   "So that the trees differ",
+   "So that each tree is perfect",
+   "To avoid missing values",
+   "To use less disk space"
+  ],
+  "w": "Averaging helps most when the errors are not the same. Strong features would otherwise lead every tree.",
+  "lesson": "v11-02"
+ },
+ {
+  "t": 11,
+  "id": "x11-3",
+  "q": "Boosting: training error still falls, validation error has been rising for 200 trees. What now?",
+  "o": [
+   "Go back to the best round",
+   "Add 200 more trees to be sure",
+   "Raise the learning rate",
+   "Make each tree deeper"
+  ],
+  "w": "That is early stopping. Later trees only learn noise.",
+  "lesson": "v11-03"
+ },
+ {
+  "t": 11,
+  "id": "x11-4",
+  "q": "Why is LightGBM so much faster than exact split search?",
+  "o": [
+   "It tests only a few hundred bins",
+   "It skips the validation data completely",
+   "It uses only one tree",
+   "It rounds the target to integers"
+  ],
+  "w": "Histograms replace the sorting of each value, with hardly any loss in quality.",
+  "lesson": "v11-04"
+ },
+ {
+  "t": 11,
+  "id": "x11-5",
+  "q": "A table with 300 rows and a nearly linear signal. A good first model?",
+  "o": [
+   "Ridge or logistic regression",
+   "A transformer from scratch",
+   "A thousand deep trees",
+   "A very wide network"
+  ],
+  "w": "With few rows, the simple model with the right shape often wins.",
+  "lesson": "v11-06"
+ },
+ {
+  "t": 12,
+  "id": "x12-1",
+  "q": "You choose the 20 best features on all rows, then cross-validate. The labels are coin flips, the score is 87%. Why?",
+  "o": [
+   "The selection saw the test folds",
+   "Coin flips are predictable",
+   "20 features are too few",
+   "Cross-validation adds 37 points"
+  ],
+  "w": "With enough random features some fit the labels by luck. Put the selection inside the pipeline.",
+  "lesson": "v12-01"
+ },
+ {
+  "t": 12,
+  "id": "x12-2",
+  "q": "You predict sales for next month. Which splitter?",
+  "o": [
+   "TimeSeriesSplit",
+   "Shuffled KFold",
+   "StratifiedKFold",
+   "Leave-one-out"
+  ],
+  "w": "Training rows must lie before the test rows, as they will in real life.",
+  "lesson": "v12-02"
+ },
+ {
+  "t": 12,
+  "id": "x12-3",
+  "q": "Best score from a search over 500 settings: 0.91. What do you expect on new data?",
+  "o": [
+   "A bit less than 0.91",
+   "Exactly 0.91",
+   "More than 0.91",
+   "About 0.50"
+  ],
+  "w": "The best of many noisy scores is partly luck. Nested cross-validation shows how much.",
+  "lesson": "v12-03"
+ },
+ {
+  "t": 12,
+  "id": "x12-4",
+  "q": "A missed customer costs ₹900, a needless call ₹100. Where is the best threshold, if the probabilities are right?",
+  "o": [
+   "0.10",
+   "0.50",
+   "0.90",
+   "0.25"
+  ],
+  "w": "Call when p × 900 is more than (1 − p) × 100, so when p is above 0.1.",
+  "lesson": "v12-04"
+ },
+ {
+  "t": 13,
+  "id": "x13-1",
+  "q": "Your data form two rings, one inside the other. What does k-means with k = 2 do?",
+  "o": [
+   "Cuts both rings in half",
+   "Finds the inner and the outer ring",
+   "Reports that k is wrong",
+   "Puts all points in one group"
+  ],
+  "w": "It can only draw a straight border between two centres. DBSCAN or a spectral method follows the shape.",
+  "lesson": "v13-01"
+ },
+ {
+  "t": 13,
+  "id": "x13-2",
+  "q": "You do not know the number of groups and expect noise. What fits?",
+  "o": [
+   "DBSCAN",
+   "k-means with k = 8",
+   "PCA",
+   "A decision tree"
+  ],
+  "w": "It grows groups in dense places and leaves lonely points as noise.",
+  "lesson": "v13-02"
+ },
+ {
+  "t": 13,
+  "id": "x13-3",
+  "q": "The first component explains 99%, and it is just the salary column. What went wrong?",
+  "o": [
+   "The features were not scaled",
+   "PCA needs labels",
+   "There are too few rows",
+   "The salary must be removed"
+  ],
+  "w": "Large numbers have a large variance. Standardise first.",
+  "lesson": "v13-05"
+ },
+ {
+  "t": 13,
+  "id": "x13-4",
+  "q": "In a t-SNE picture, group A lies far from group B. What does it tell you?",
+  "o": [
+   "Not much about their real distance",
+   "They are opposites",
+   "A is the older group",
+   "The groups do not exist"
+  ],
+  "w": "t-SNE keeps close neighbours close. Gaps and sizes are not to be measured.",
+  "lesson": "v13-06"
+ },
+ {
+  "t": 14,
+  "id": "x14-1",
+  "q": "A plain 40-layer network does not learn. What single change helps most?",
+  "o": [
+   "Residual connections",
+   "A larger batch",
+   "More epochs",
+   "A sigmoid after each layer"
+  ],
+  "w": "x + f(x) gives the gradient a direct way back to the first layers.",
+  "lesson": "v14-02"
+ },
+ {
+  "t": 14,
+  "id": "x14-2",
+  "q": "Validation loss rises while accuracy stays the same. What is going on?",
+  "o": [
+   "Wrong answers get more confident",
+   "The labels have been shuffled",
+   "The learning rate is zero",
+   "The accuracy is computed wrongly"
+  ],
+  "w": "Loss punishes confidence in wrong answers. Accuracy only counts them.",
+  "lesson": "v14-03"
+ },
+ {
+  "t": 14,
+  "id": "x14-3",
+  "q": "A 3×3 convolution from 16 to 32 channels, with bias. How many weights?",
+  "o": [
+   "4,640",
+   "288",
+   "512",
+   "4,608"
+  ],
+  "w": "3 × 3 × 16 × 32 = 4,608, plus 32 biases.",
+  "lesson": "v14-04"
+ },
+ {
+  "t": 14,
+  "id": "x14-4",
+  "q": "Why are attention scores divided by √d?",
+  "o": [
+   "So softmax does not saturate",
+   "To save memory for the keys",
+   "To hide the future words",
+   "So the weights add up to 1"
+  ],
+  "w": "The scores grow with √d. Too large, and softmax picks one word and its gradient vanishes.",
+  "lesson": "v14-06"
+ },
+ {
+  "t": 14,
+  "id": "x14-5",
+  "q": "A language model has a loss of 2.0 per token. Its perplexity?",
+  "o": [
+   "About 7.4",
+   "2.0",
+   "About 0.14",
+   "4.0"
+  ],
+  "w": "e² is about 7.4: it is as unsure as if it chose among 7 equal words.",
+  "lesson": "v14-07"
+ },
+ {
+  "t": 15,
+  "id": "x15-1",
+  "q": "You forgot optimizer.zero_grad(). What happens?",
+  "o": [
+   "Old gradients are added to the new ones",
+   "The weights are set to zero",
+   "PyTorch raises an error",
+   "The loss becomes negative"
+  ],
+  "w": "backward() adds to .grad. Without clearing, each step uses the sum of all batches so far.",
+  "lesson": "v15-02"
+ },
+ {
+  "t": 15,
+  "id": "x15-2",
+  "q": "Your layers sit in a normal Python list inside the module. What happens?",
+  "o": [
+   "Their weights are never trained",
+   "They train twice as fast",
+   "The model cannot be created",
+   "They are trained but not saved"
+  ],
+  "w": "parameters() does not see them, so the optimiser does not either. Use nn.ModuleList.",
+  "lesson": "v15-03"
+ },
+ {
+  "t": 15,
+  "id": "x15-3",
+  "q": "Validation results change each time, with the same model and the same data. What did you forget?",
+  "o": [
+   "model.eval()",
+   "loss.backward()",
+   "A larger batch",
+   "optimizer.step()"
+  ],
+  "w": "Dropout is still active and batch norm still uses the batch.",
+  "lesson": "v15-05"
+ },
+ {
+  "t": 15,
+  "id": "x15-4",
+  "q": "You apply softmax and then CrossEntropyLoss. What do you get?",
+  "o": [
+   "A model that trains, but worse",
+   "A runtime error in the first step",
+   "Exactly the same result",
+   "A loss that is always zero"
+  ],
+  "w": "The loss applies log-softmax itself. Twice squeezes the scores, and the gradients become weak.",
+  "lesson": "v15-07"
+ },
+ {
+  "t": 16,
+  "id": "x16-1",
+  "q": "An autoencoder has a code as large as its input and rebuilds it perfectly. Is it good?",
+  "o": [
+   "No, it may simply copy",
+   "Yes, loss zero is the goal",
+   "Yes, if the images are small",
+   "No, it needs labels"
+  ],
+  "w": "Without a bottleneck, noise or penalty there is no reason to learn structure.",
+  "lesson": "v16-01"
+ },
+ {
+  "t": 16,
+  "id": "x16-2",
+  "q": "A self-supervised loss drops to 0.0000 after one epoch. Your reaction?",
+  "o": [
+   "Suspect collapse",
+   "Celebrate and stop",
+   "Lower the batch size to one",
+   "Train ten times longer"
+  ],
+  "w": "The easiest way to make two views agree is to give every image the same vector. Check the spread of the features.",
+  "lesson": "v16-05"
+ },
+ {
+  "t": 16,
+  "id": "x16-3",
+  "q": "In contrastive learning, what decides what the model ignores?",
+  "o": [
+   "The augmentations",
+   "The number of epochs",
+   "The name of the dataset",
+   "The colour of the plots"
+  ],
+  "w": "If you change the colour between the two views, the model learns that colour does not matter.",
+  "lesson": "v16-03"
+ },
+ {
+  "t": 16,
+  "id": "x16-4",
+  "q": "Your pretrained features give 71%. What must you compare with?",
+  "o": [
+   "Features of an untrained network",
+   "The training loss at the start",
+   "Only the result of the best published paper",
+   "The number of parameters"
+  ],
+  "w": "Random features and raw pixels are often surprisingly good. Without them, 71% means nothing.",
+  "lesson": "v16-07"
+ },
+ {
+  "t": 17,
+  "id": "x17-1",
+  "q": "An agent always plays the machine that looked best after one try each. The risk?",
+  "o": [
+   "It may never find the best one",
+   "It plays all machines equally often",
+   "It explores for ever",
+   "It cannot learn averages"
+  ],
+  "w": "One unlucky first try hides a good machine for ever. A little exploration repairs that.",
+  "lesson": "v17-02"
+ },
+ {
+  "t": 17,
+  "id": "x17-2",
+  "q": "Q-learning and SARSA walk along a cliff while exploring. Who falls more often?",
+  "o": [
+   "Q-learning",
+   "SARSA",
+   "Both never fall",
+   "They always fall equally"
+  ],
+  "w": "Q-learning learns the best path as if it never explored, so it walks along the edge. SARSA counts its own slips.",
+  "lesson": "v17-03"
+ },
+ {
+  "t": 17,
+  "id": "x17-3",
+  "q": "A discount factor of 0.9 against 0.99. Which agent looks further ahead?",
+  "o": [
+   "0.99",
+   "0.9",
+   "Both the same",
+   "It depends on the learning rate"
+  ],
+  "w": "The horizon is roughly 1 / (1 − γ): 100 steps against 10.",
+  "lesson": "v17-01"
+ },
+ {
+  "t": 17,
+  "id": "x17-4",
+  "q": "The reward model gives ever higher scores, but people like the answers less. What is it called?",
+  "o": [
+   "Reward hacking",
+   "Early stopping",
+   "Bootstrapping",
+   "Exploration"
+  ],
+  "w": "The policy found what the reward model likes, not what people like. A KL penalty and fresh labels help.",
+  "lesson": "v17-07"
+ },
+ {
+  "t": 18,
+  "id": "x18-1",
+  "q": "Rare positives, ROC AUC 0.95, but most alarms are false. How can that be?",
+  "o": [
+   "AUC ignores how rare they are",
+   "AUC is always wrong",
+   "The threshold is hidden in the AUC",
+   "0.95 means 95% precision"
+  ],
+  "w": "A small share of many negatives is still a big pile of false alarms. Look at the PR curve.",
+  "lesson": "v18-01"
+ },
+ {
+  "t": 18,
+  "id": "x18-2",
+  "q": "Each question has exactly one right document. Which metric says how high it stands?",
+  "o": [
+   "MRR",
+   "Accuracy",
+   "RMSE",
+   "Silhouette"
+  ],
+  "w": "It averages one over the place of the first right answer.",
+  "lesson": "v18-04"
+ },
+ {
+  "t": 18,
+  "id": "x18-3",
+  "q": "Of all cases where the model says 80%, 60% come true. What is it?",
+  "o": [
+   "Too confident",
+   "Well calibrated",
+   "Too careful",
+   "Underfitted by 20 trees"
+  ],
+  "w": "Said 80, true 60. Platt scaling or isotonic regression on held-out data can repair it.",
+  "lesson": "v18-06"
+ },
+ {
+  "t": 18,
+  "id": "x18-4",
+  "q": "You compare 200 models on the same validation set and report the best score. What is wrong?",
+  "o": [
+   "It is too high because of selection",
+   "It is too low, since selection costs points",
+   "200 models are not allowed",
+   "Nothing, that is the purpose"
+  ],
+  "w": "The more you try, the luckier the best. Measure the winner once on fresh data.",
+  "lesson": "v18-07"
+ },
+ {
+  "t": 19,
+  "id": "x19-1",
+  "q": "In a car price model, SHAP says that \"postcode\" raises the price most. Does moving house make your car worth more?",
+  "o": [
+   "No, SHAP explains only the model",
+   "Yes, SHAP proves what causes a price",
+   "Yes, if its value is above 1",
+   "Only for tree models"
+  ],
+  "w": "It tells you how the model used the column. Causes need experiments.",
+  "lesson": "v19-03"
+ },
+ {
+  "t": 19,
+  "id": "x19-2",
+  "q": "SMOTE before cross-validation: 0.998. SMOTE inside each fold: 0.677. Which do you report?",
+  "o": [
+   "0.677",
+   "0.998",
+   "The average of both",
+   "The one from the larger set"
+  ],
+  "w": "Before the split, copies of test points end up in the training data.",
+  "lesson": "v19-04"
+ },
+ {
+  "t": 19,
+  "id": "x19-3",
+  "q": "What does pruning do in a hyperparameter search?",
+  "o": [
+   "Stops bad trials early",
+   "Cuts branches off a tree",
+   "Removes useless columns",
+   "Deletes the worst rows"
+  ],
+  "w": "After some rounds, a trial that is far behind is ended, and its time goes to better ones.",
+  "lesson": "v19-02"
+ },
+ {
+  "t": 19,
+  "id": "x19-4",
+  "q": "A 5 GB CSV is read every morning, but only 3 of its 80 columns are used. What do you change?",
+  "o": [
+   "Store it as Parquet",
+   "Read it twice",
+   "Rename the columns",
+   "Compress the CSV by hand"
+  ],
+  "w": "Parquet stores columns separately, so only those three are read.",
+  "lesson": "v19-05"
+ },
+ {
+  "t": 20,
+  "id": "x20-1",
+  "q": "After deployment the model is as good as a coin. Offline it was excellent. No errors. First suspicion?",
+  "o": [
+   "Features are built differently",
+   "The server has too little memory",
+   "The model is too old by a day",
+   "The users have changed their names"
+  ],
+  "w": "Two swapped columns are enough. Log the inputs of the service and compare them with the training table.",
+  "lesson": "v20-01"
+ },
+ {
+  "t": 20,
+  "id": "x20-2",
+  "q": "All input distributions look the same, but the model gets worse. How?",
+  "o": [
+   "The link from inputs to answers changed",
+   "That is impossible if the monitor is right",
+   "The monitor is switched off",
+   "The model lost some weights"
+  ],
+  "w": "This is concept drift. Only fresh labels can show it.",
+  "lesson": "v20-04"
+ },
+ {
+  "t": 20,
+  "id": "x20-3",
+  "q": "You want to see how a new model behaves with real traffic, without any risk to users. What do you do?",
+  "o": [
+   "Shadow mode",
+   "A full release on Friday",
+   "A larger test set",
+   "A blue-green switch"
+  ],
+  "w": "It gets the same requests as the old one, and its answers are only logged.",
+  "lesson": "v20-07"
+ },
+ {
+  "t": 20,
+  "id": "x20-4",
+  "q": "You want to detect half the effect. How many users do you need?",
+  "o": [
+   "Four times as many",
+   "Twice as many",
+   "Half as many",
+   "The same number"
+  ],
+  "w": "The needed sample grows with one over the effect squared.",
+  "lesson": "v20-06"
+ },
+ {
+  "t": 21,
+  "id": "x21-1",
+  "q": "Ten million products, 100 ms. How do you recommend?",
+  "o": [
+   "A fast filter, then a careful ranking",
+   "One large model for each of the products",
+   "A random list of products",
+   "Ranking by price only"
+  ],
+  "w": "First a few hundred candidates, then the expensive model on those.",
+  "lesson": "v21-02"
+ },
+ {
+  "t": 21,
+  "id": "x21-2",
+  "q": "Servers are 90% busy and p99 is terrible. Average work per request has not changed. Why?",
+  "o": [
+   "Requests wait in line",
+   "The network has lost packets",
+   "The model has become larger",
+   "p99 always equals the average"
+  ],
+  "w": "Waiting grows with 1 / (1 − load). Close to full, small bursts make long queues.",
+  "lesson": "v21-05"
+ },
+ {
+  "t": 21,
+  "id": "x21-3",
+  "q": "\"Design a feed for our app.\" Your first sentence in the interview?",
+  "o": [
+   "\"What is the goal, and how do we measure it?\"",
+   "\"I would use a transformer.\"",
+   "\"We need 200 GPUs.\"",
+   "\"Which cloud do you use?\""
+  ],
+  "w": "Goal, users, scale and limits come first. The model comes much later.",
+  "lesson": "v21-01"
+ },
+ {
+  "t": 21,
+  "id": "x21-4",
+  "q": "The recommender learns only from clicks on what it showed. What happens over time?",
+  "o": [
+   "It shows less and less variety",
+   "It discovers all products",
+   "It becomes unbiased",
+   "It stops learning completely"
+  ],
+  "w": "What is never shown gets no clicks. Show a small random share and log it.",
+  "lesson": "v21-09"
+ },
+ {
+  "t": 22,
+  "id": "x22-1",
+  "q": "How much memory do the weights of a 13B model need in 8-bit?",
+  "o": [
+   "13 GB",
+   "26 GB",
+   "104 GB",
+   "6.5 GB"
+  ],
+  "w": "One byte for each of 13 billion weights. The cache comes on top.",
+  "lesson": "v22-01"
+ },
+ {
+  "t": 22,
+  "id": "x22-2",
+  "q": "What does the KV cache avoid?",
+  "o": [
+   "Computing old keys and values again",
+   "Storing the weights twice",
+   "Using a softmax",
+   "Reading the prompt at all"
+  ],
+  "w": "Earlier words do not change, so their keys and values are kept.",
+  "lesson": "v22-03"
+ },
+ {
+  "t": 22,
+  "id": "x22-3",
+  "q": "The model must know this week's prices. Fine-tune it?",
+  "o": [
+   "No, use retrieval",
+   "Yes, once for each price",
+   "Yes, with a higher learning rate",
+   "No, use a higher temperature"
+  ],
+  "w": "Facts that change belong in the context. Fine-tuning is for behaviour and style.",
+  "lesson": "v22-05"
+ },
+ {
+  "t": 22,
+  "id": "x22-4",
+  "q": "The output is always the same and repeats itself. What do you change?",
+  "o": [
+   "Sample with a temperature above 0",
+   "Lower top-p to 0.01",
+   "Set the temperature to 0",
+   "Make the prompt shorter"
+  ],
+  "w": "Greedy decoding tends to loop. A little randomness breaks it.",
+  "lesson": "v22-02"
+ },
+ {
+  "t": 23,
+  "id": "x23-1",
+  "q": "The RAG answer is wrong. What do you check first?",
+  "o": [
+   "Whether the passage was found",
+   "The size of the language model",
+   "The colour of the page",
+   "The temperature"
+  ],
+  "w": "If the evidence never arrived, no prompt can save the answer.",
+  "lesson": "v23-01"
+ },
+ {
+  "t": 23,
+  "id": "x23-2",
+  "q": "Users search for error code \"E-4711\". Which retriever is strong here?",
+  "o": [
+   "BM25",
+   "Dense embeddings alone",
+   "A random one",
+   "A summary of all documents"
+  ],
+  "w": "Exact rare terms are what keyword search does best.",
+  "lesson": "v23-02"
+ },
+ {
+  "t": 23,
+  "id": "x23-3",
+  "q": "Answers are often cut in half between two chunks. A cheap fix?",
+  "o": [
+   "Let the chunks overlap",
+   "Use a smaller model",
+   "Delete the long documents",
+   "Sort chunks by length"
+  ],
+  "w": "A sentence at a border then lies complete in at least one chunk.",
+  "lesson": "v23-04"
+ },
+ {
+  "t": 23,
+  "id": "x23-4",
+  "q": "You send 40 passages instead of 5, and answers get worse. Why?",
+  "o": [
+   "Distractors hide the right passage",
+   "The model charges more",
+   "Recall has gone down",
+   "40 is not a power of two"
+  ],
+  "w": "Recall went up, but the reader now has 39 ways to be confused.",
+  "lesson": "v23-08"
+ },
+ {
+  "t": 24,
+  "id": "x24-1",
+  "q": "Who executes the function in \"function calling\"?",
+  "o": [
+   "Your program",
+   "The language model",
+   "The user's browser",
+   "The vector database"
+  ],
+  "w": "The model only writes which function it wants. You check the arguments and run it.",
+  "lesson": "v24-03"
+ },
+ {
+  "t": 24,
+  "id": "x24-2",
+  "q": "The model returns JSON with a missing bracket. What first?",
+  "o": [
+   "Repair it with code",
+   "Ask the model ten more times",
+   "Show the error to the user",
+   "Switch to another model"
+  ],
+  "w": "Repair is free and fast. Retry only when that fails.",
+  "lesson": "v24-02"
+ },
+ {
+  "t": 24,
+  "id": "x24-3",
+  "q": "You add the current time to the system prompt. What happens to the prompt cache?",
+  "o": [
+   "It never hits again",
+   "It becomes twice as fast",
+   "It stores the time zone",
+   "Nothing changes"
+  ],
+  "w": "The start of each prompt is now different. Put changing parts at the end.",
+  "lesson": "v24-05"
+ },
+ {
+  "t": 24,
+  "id": "x24-4",
+  "q": "A chat resends its whole history in each turn. How does the total cost grow with the number of turns?",
+  "o": [
+   "With the square",
+   "In a straight line",
+   "It stays constant",
+   "It halves each time"
+  ],
+  "w": "Turn n sends n messages, and 1 + 2 + … + n is about n²/2.",
+  "lesson": "v24-07"
+ },
+ {
+  "t": 25,
+  "id": "x25-1",
+  "q": "Two nodes write to the same key in the same step, and there is no reducer. What does LangGraph do?",
+  "o": [
+   "It raises an error",
+   "It keeps the first value",
+   "It joins the values",
+   "It runs the nodes again"
+  ],
+  "w": "It cannot know which one should win. Annotate the key with a reducer.",
+  "lesson": "v25-01"
+ },
+ {
+  "t": 25,
+  "id": "x25-2",
+  "q": "A node sends an email and then calls interrupt(). The person approves. What happens?",
+  "o": [
+   "The email is sent twice",
+   "The email is never sent",
+   "The graph starts from the beginning",
+   "The approval is lost"
+  ],
+  "w": "On resume the node runs from its first line. Put side effects after the interrupt or in their own node.",
+  "lesson": "v25-04"
+ },
+ {
+  "t": 25,
+  "id": "x25-3",
+  "q": "A long run crashes at node 4 of 6. You have a checkpointer. What do you do?",
+  "o": [
+   "Resume with the same thread id",
+   "Start again with a new thread id",
+   "Delete the checkpoints first",
+   "Run all six nodes twice"
+  ],
+  "w": "Finished steps are stored, so only the rest is run.",
+  "lesson": "v25-03"
+ },
+ {
+  "t": 25,
+  "id": "x25-4",
+  "q": "You get a list whose length is known only at run time, and want one branch per item. What do you use?",
+  "o": [
+   "Send",
+   "A longer chain",
+   "interrupt",
+   "A second graph per user"
+  ],
+  "w": "Send starts one branch for each item. A reducer joins the results.",
+  "lesson": "v25-05"
+ },
+ {
+  "t": 26,
+  "id": "x26-1",
+  "q": "Each step works 98% of the time. The task has 50 steps. How often does it finish?",
+  "o": [
+   "About 36%",
+   "About 98%",
+   "About 50%",
+   "About 2%"
+  ],
+  "w": "0.98 to the power 50 is about 0.36.",
+  "lesson": "v26-01"
+ },
+ {
+  "t": 26,
+  "id": "x26-2",
+  "q": "A web page tells your agent to email a secret. What is a reliable defence?",
+  "o": [
+   "Block sending once untrusted text is read",
+   "A sentence in the prompt that says \"ignore attacks\"",
+   "A list of forbidden phrases",
+   "A larger language model"
+  ],
+  "w": "Rules in code cannot be talked round. Phrase filters are easily avoided.",
+  "lesson": "v26-07"
+ },
+ {
+  "t": 26,
+  "id": "x26-3",
+  "q": "The agent repeats a refund because the first reply was lost. What prevents the double payment?",
+  "o": [
+   "An idempotency key",
+   "A longer timeout",
+   "A politer prompt",
+   "A second agent"
+  ],
+  "w": "The payment service sees the same key and returns the first result.",
+  "lesson": "v26-03"
+ },
+ {
+  "t": 26,
+  "id": "x26-4",
+  "q": "Agent B solved 31 of 50 tasks, A solved 28. Is B better?",
+  "o": [
+   "You cannot tell yet",
+   "Yes, clearly",
+   "No, A is better",
+   "Yes, by exactly 6 points"
+  ],
+  "w": "With 50 tasks the uncertainty is larger than the gap. Use more tasks and compare in pairs.",
+  "lesson": "v26-09"
+ },
+ {
+  "t": 26,
+  "id": "x26-5",
+  "q": "All tests pass, but the agent only edited the test file. What failed?",
+  "o": [
+   "The grader was within its reach",
+   "The agent was too slow",
+   "The task was too long",
+   "The tests were too many"
+  ],
+  "w": "Keep graders and hidden tests where the agent cannot write.",
+  "lesson": "v26-10"
+ },
+ {
+  "t": 6,
+  "id": "x06-5",
+  "q": "What does this print?",
+  "o": [
+   "[3 5 7]",
+   "[3 12]",
+   "15",
+   "[0 3]"
+  ],
+  "w": "axis=0 disappears: the rows are added together, and three columns remain.",
+  "lesson": "v06-01",
+  "code": "import numpy as np\na = np.arange(6).reshape(2, 3)\nprint(a.sum(axis=0))",
+  "lang": "python"
+ },
+ {
+  "t": 6,
+  "id": "x06-6",
+  "q": "What does this print?",
+  "o": [
+   "99",
+   "1",
+   "0",
+   "4"
+  ],
+  "w": "A slice is a view, so writing into b writes into a.",
+  "lesson": "v06-01",
+  "code": "import numpy as np\na = np.arange(5)\nb = a[1:4]\nb[0] = 99\nprint(a[1])",
+  "lang": "python"
+ },
+ {
+  "t": 5,
+  "id": "x05-4",
+  "q": "What does this print?",
+  "o": [
+   "4",
+   "3",
+   "1",
+   "0"
+  ],
+  "w": "b is only a second name for the same list.",
+  "lesson": "v05-01",
+  "code": "a = [1, 2, 3]\nb = a\nb.append(4)\nprint(len(a))",
+  "lang": "python"
+ },
+ {
+  "t": 5,
+  "id": "x05-5",
+  "q": "What does this print?",
+  "o": [
+   "[1, 2]",
+   "[2]",
+   "[1]",
+   "[2, 1]"
+  ],
+  "w": "The default list is created once and shared by all calls.",
+  "lesson": "v05-01",
+  "code": "def add(x, box=[]):\n    box.append(x)\n    return box\nadd(1)\nprint(add(2))",
+  "lang": "python"
+ },
+ {
+  "t": 5,
+  "id": "x05-6",
+  "q": "What does this print?",
+  "o": [
+   "False",
+   "True",
+   "0.3",
+   "None"
+  ],
+  "w": "None of these numbers has an exact binary form. Compare with a tolerance.",
+  "lesson": "v05-02",
+  "code": "print(0.1 + 0.2 == 0.3)",
+  "lang": "python"
+ },
+ {
+  "t": 5,
+  "id": "x05-7",
+  "q": "What does this print?",
+  "o": [
+   "5 0",
+   "5 5",
+   "0 5",
+   "14 14"
+  ],
+  "w": "A generator can be used once. The second sum gets nothing.",
+  "lesson": "v05-01",
+  "code": "g = (x * x for x in range(3))\nprint(sum(g), sum(g))",
+  "lang": "python"
+ },
+ {
+  "t": 7,
+  "id": "x07-5",
+  "q": "What does this print?",
+  "o": [
+   "[4, 2]",
+   "[1, 2, 3]",
+   "[6]",
+   "[2, 4]"
+  ],
+  "w": "Group a has 1 + 3 = 4, group b has 2, and the groups come in sorted order.",
+  "lesson": "v07-02",
+  "code": "import pandas as pd\ndf = pd.DataFrame({\"p\": [\"a\", \"b\", \"a\"], \"r\": [1, 2, 3]})\nprint(df.groupby(\"p\").r.sum().tolist())",
+  "lang": "python"
+ },
+ {
+  "t": 7,
+  "id": "x07-6",
+  "q": "What does this print?",
+  "o": [
+   "[nan, 1.0, 2.0]",
+   "[2.0, 3.0, nan]",
+   "[1, 2, 3]",
+   "[0, 1, 2]"
+  ],
+  "w": "Every value moves one row down, so a row sees only the past.",
+  "lesson": "v07-03",
+  "code": "import pandas as pd\ns = pd.Series([1, 2, 3])\nprint(s.shift(1).tolist())",
+  "lang": "python"
+ },
+ {
+  "t": 6,
+  "id": "x06-7",
+  "q": "What does this print?",
+  "o": [
+   "[44]",
+   "[300]",
+   "[255]",
+   "[100]"
+  ],
+  "w": "uint8 ends at 255, and 300 − 256 = 44. Arrays wrap round without an error.",
+  "lesson": "v06-02",
+  "code": "import numpy as np\nx = np.array([200], dtype=np.uint8)\ny = np.array([100], dtype=np.uint8)\nprint(x + y)",
+  "lang": "python"
+ },
+ {
+  "t": 14,
+  "id": "x14-6",
+  "q": "What does this print?",
+  "o": [
+   "0.25",
+   "1.0",
+   "0.1",
+   "2.71"
+  ],
+  "w": "Equal scores give equal probabilities.",
+  "lesson": "v14-06",
+  "code": "import numpy as np\nz = np.array([1.0, 1.0, 1.0, 1.0])\np = np.exp(z) / np.exp(z).sum()\nprint(p[0])",
+  "lang": "python"
+ },
+ {
+  "t": 4,
+  "id": "x04-6",
+  "q": "What does this print?",
+  "o": [
+   "0.0",
+   "1.0",
+   "4.0",
+   "0.5"
+  ],
+  "w": "After standardising, the mean is 0 and the spread is 1.",
+  "lesson": "v04-02",
+  "code": "import numpy as np\nx = np.array([2.0, 4.0, 6.0])\nz = (x - x.mean()) / x.std()\nprint(z.mean())",
+  "lang": "python"
+ },
+ {
+  "t": 18,
+  "id": "x18-5",
+  "q": "What does this print?",
+  "o": [
+   "0.5",
+   "0.25",
+   "1.0",
+   "0.75"
+  ],
+  "w": "Two were flagged and one of them is right: this is precision.",
+  "lesson": "v18-01",
+  "code": "import numpy as np\ny = np.array([1, 0, 0, 1])\np = np.array([1, 1, 0, 0])\nprint(((y == 1) & (p == 1)).sum() / (p == 1).sum())",
+  "lang": "python"
+ },
+ {
+  "t": 11,
+  "id": "x11-6",
+  "q": "What does this print?",
+  "o": [
+   "0.5",
+   "1.0",
+   "0.25",
+   "0.0"
+  ],
+  "w": "This is the Gini impurity, and for two classes 0.5 is the worst mix.",
+  "lesson": "v11-01",
+  "code": "import numpy as np\np = np.array([0.5, 0.5])\nprint(1 - (p ** 2).sum())",
+  "lang": "python"
+ },
+ {
+  "t": 2,
+  "id": "x02-6",
+  "q": "What does this print?",
+  "o": [
+   "0",
+   "4",
+   "[2 -2]",
+   "3"
+  ],
+  "w": "1 × 2 + 2 × (−1) = 0, so the two arrows stand at a right angle.",
+  "lesson": "v02-01",
+  "code": "import numpy as np\na = np.array([1, 2])\nb = np.array([2, -1])\nprint(a @ b)",
+  "lang": "python"
+ }
+]

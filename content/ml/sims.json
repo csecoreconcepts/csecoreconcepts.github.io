@@ -1,0 +1,184 @@
+{
+"v01-01": [
+"gd"
+],
+"v01-03": [
+"fit"
+],
+"v01-04": [
+"imbalance"
+],
+"v02-01": [
+"dotp"
+],
+"v02-02": [
+"pca"
+],
+"v02-04": [
+"valley"
+],
+"v02-05": [
+"bayes",
+"clt>expectation-variance-the-law-of-large-numbers-and-the-clt"
+],
+"v02-06": [
+"mle"
+],
+"v02-07": [
+"entropy>entropy-cross-entropy-and-kl-divergence"
+],
+"v03-01": [
+"outlier"
+],
+"v03-02": [
+"abtest"
+],
+"v03-03": [
+"peek"
+],
+"v03-04": [
+"simpson"
+],
+"v04-02": [
+"scale"
+],
+"v04-04": [
+"kfold"
+],
+"v06-01": [
+"broadcast>broadcasting"
+],
+"v07-02": [
+"groupby"
+],
+"v08-01": [
+"axis>colour-and-charts-that-do-not-lie"
+],
+"v09-02": [
+"softmax"
+],
+"v09-04": [
+"valley"
+],
+"v09-06": [
+"sched"
+],
+"v10-01": [
+"fit>bias-variance-and-the-shape-of-overfitting"
+],
+"v10-02": [
+"shrink"
+],
+"v10-04": [
+"knn"
+],
+"v11-01": [
+"split"
+],
+"v11-02": [
+"bagging"
+],
+"v11-03": [
+"boost"
+],
+"v12-02": [
+"kfold"
+],
+"v12-04": [
+"thresh"
+],
+"v13-01": [
+"kmeans"
+],
+"v13-02": [
+"dbscan"
+],
+"v13-05": [
+"pca"
+],
+"v14-01": [
+"backprop"
+],
+"v14-02": [
+"vanish"
+],
+"v14-04": [
+"conv"
+],
+"v14-06": [
+"attention"
+],
+"v14-07": [
+"bpe"
+],
+"v15-02": [
+"autograd"
+],
+"v17-01": [
+"gridworld"
+],
+"v17-02": [
+"bandit"
+],
+"v18-01": [
+"thresh"
+],
+"v18-04": [
+"rank"
+],
+"v18-07": [
+"curse"
+],
+"v20-04": [
+"drift"
+],
+"v20-06": [
+"peek"
+],
+"v21-05": [
+"queue",
+"fanout>latency-load-and-capacity"
+],
+"v21-07": [
+"cutoff"
+],
+"v22-01": [
+"llmmem"
+],
+"v22-02": [
+"decode"
+],
+"v22-03": [
+"kvcache"
+],
+"v22-05": [
+"lora"
+],
+"v22-06": [
+"quant"
+],
+"v23-03": [
+"rrf"
+],
+"v23-04": [
+"chunk"
+],
+"v24-03": [
+"agentloop"
+],
+"v25-01": [
+"reducer"
+],
+"v25-04": [
+"interrupt"
+],
+"v26-01": [
+"agentp"
+],
+"v26-03": [
+"lostreply"
+],
+"v26-07": [
+"inject"
+]
+}

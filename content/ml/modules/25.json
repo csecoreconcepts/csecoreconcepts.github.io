@@ -169,7 +169,7 @@
 {
 "id": "where-this-plugs-into-the-series",
 "title": "Where this plugs into the series",
-"html": "<div class=\"scroll\"><table><thead><tr><th>Next topic</th><th>Uses from here</th></tr></thead><tbody><tr><td>26 Agentic AI</td><td>the agent loop as a graph, budgets and limits, approvals before actions, checkpointed long tasks, fan-out for multi-agent work, scripted tests of agent behaviour</td></tr><tr><td>01 Overview</td><td>where state machines and durable execution sit between a model and an application</td></tr></tbody></table></div>",
+"html": "<div class=\"scroll\"><table><thead><tr><th>Next topic</th><th>Uses from here</th></tr></thead><tbody><tr><td><a href=\"@@M26@@\">26</a></td><td>the agent loop as a graph, budgets and limits, approvals before actions, checkpointed long tasks, fan-out for multi-agent work, scripted tests of agent behaviour</td></tr><tr><td><a href=\"@@M1@@\">1</a></td><td>where state machines and durable execution sit between a model and an application</td></tr></tbody></table></div>",
 "interview": [],
 "subs": [],
 "lists": []

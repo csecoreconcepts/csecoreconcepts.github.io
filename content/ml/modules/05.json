@@ -216,7 +216,7 @@
 {
 "id": "where-this-plugs-into-the-series",
 "title": "Where this plugs into the series",
-"html": "<div class=\"scroll\"><table><thead><tr><th>Next topic</th><th>Uses from here</th></tr></thead><tbody><tr><td>06 NumPy</td><td>views vs copies, vectorisation, dtypes, memory</td></tr><tr><td>07 Pandas</td><td>references and copies (SettingWithCopy), vectorised operations</td></tr><tr><td>09 Loss &amp; optimisers</td><td>floating-point stability, log-sum-exp, gradient checks</td></tr><tr><td>12 scikit-learn</td><td>estimator objects as configured, fitted closures; <code>n_jobs</code></td></tr><tr><td>15 PyTorch</td><td>generators and data loaders, seeds, mixed precision</td></tr><tr><td>18 Evaluation</td><td>multiple seeds, reproducible splits</td></tr><tr><td>20 MLOps</td><td>environments, logging, configs, tests</td></tr></tbody></table></div>",
+"html": "<div class=\"scroll\"><table><thead><tr><th>Next topic</th><th>Uses from here</th></tr></thead><tbody><tr><td><a href=\"@@M6@@\">6</a></td><td>views vs copies, vectorisation, dtypes, memory</td></tr><tr><td><a href=\"@@M7@@\">7</a></td><td>references and copies (SettingWithCopy), vectorised operations</td></tr><tr><td><a href=\"@@M9@@\">9</a></td><td>floating-point stability, log-sum-exp, gradient checks</td></tr><tr><td><a href=\"@@M12@@\">12</a></td><td>estimator objects as configured, fitted closures; <code>n_jobs</code></td></tr><tr><td><a href=\"@@M15@@\">15</a></td><td>generators and data loaders, seeds, mixed precision</td></tr><tr><td><a href=\"@@M18@@\">18</a></td><td>multiple seeds, reproducible splits</td></tr><tr><td><a href=\"@@M20@@\">20</a></td><td>environments, logging, configs, tests</td></tr></tbody></table></div>",
 "interview": [],
 "subs": [],
 "lists": []

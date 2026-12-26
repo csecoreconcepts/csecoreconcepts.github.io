@@ -182,7 +182,7 @@
 {
 "id": "where-this-plugs-into-the-series",
 "title": "Where this plugs into the series",
-"html": "<div class=\"scroll\"><table><thead><tr><th>Next topic</th><th>Uses from here</th></tr></thead><tbody><tr><td>01 Overview</td><td>where agents sit in the whole ML story: models, tools, retrieval, graphs, agents, and the evaluation, safety and operations habits that make them usable</td></tr></tbody></table></div>",
+"html": "<div class=\"scroll\"><table><thead><tr><th>Next topic</th><th>Uses from here</th></tr></thead><tbody><tr><td><a href=\"@@M1@@\">1</a></td><td>where agents sit in the whole ML story: models, tools, retrieval, graphs, agents, and the evaluation, safety and operations habits that make them usable</td></tr></tbody></table></div>",
 "interview": [],
 "subs": [],
 "lists": []

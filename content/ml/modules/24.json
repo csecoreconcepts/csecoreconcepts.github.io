@@ -169,7 +169,7 @@
 {
 "id": "where-this-plugs-into-the-series",
 "title": "Where this plugs into the series",
-"html": "<div class=\"scroll\"><table><thead><tr><th>Next topic</th><th>Uses from here</th></tr></thead><tbody><tr><td>25 LangGraph</td><td>Runnables as nodes, the agent loop that <code>create_agent</code> builds, persistence in place of message-history classes, limits and error handling as graph behaviour</td></tr><tr><td>26 Agentic AI</td><td>the tool loop, its failure modes and limits, memory, reliability wrappers, scripted tests of long tasks</td></tr><tr><td>01 Overview</td><td>where an orchestration layer sits between a model and an application</td></tr></tbody></table></div>",
+"html": "<div class=\"scroll\"><table><thead><tr><th>Next topic</th><th>Uses from here</th></tr></thead><tbody><tr><td><a href=\"@@M25@@\">25</a></td><td>Runnables as nodes, the agent loop that <code>create_agent</code> builds, persistence in place of message-history classes, limits and error handling as graph behaviour</td></tr><tr><td><a href=\"@@M26@@\">26</a></td><td>the tool loop, its failure modes and limits, memory, reliability wrappers, scripted tests of long tasks</td></tr><tr><td><a href=\"@@M1@@\">1</a></td><td>where an orchestration layer sits between a model and an application</td></tr></tbody></table></div>",
 "interview": [],
 "subs": [],
 "lists": []

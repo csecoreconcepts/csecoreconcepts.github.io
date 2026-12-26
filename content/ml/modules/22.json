@@ -190,7 +190,7 @@
 {
 "id": "where-this-plugs-into-the-series",
 "title": "Where this plugs into the series",
-"html": "<div class=\"scroll\"><table><thead><tr><th>Next topic</th><th>Uses from here</th></tr></thead><tbody><tr><td>23 RAG</td><td>decoding settings, context-window and cache costs, hallucination remedies, evaluation with pass@<span class=\"mi\"><i>k</i></span>-style statistics</td></tr><tr><td>24 LangChain</td><td>prompts and in-context examples, structured outputs, cost and latency of each call</td></tr><tr><td>25 LangGraph</td><td>stateful flows, retries and checks around a stochastic generator</td></tr><tr><td>26 Agentic AI</td><td>sampling and voting, preference tuning and reward over-optimisation, evaluation of long tasks</td></tr><tr><td>01 Overview</td><td>the place of generative models in the whole machine-learning story</td></tr></tbody></table></div>",
+"html": "<div class=\"scroll\"><table><thead><tr><th>Next topic</th><th>Uses from here</th></tr></thead><tbody><tr><td><a href=\"@@M23@@\">23</a></td><td>decoding settings, context-window and cache costs, hallucination remedies, evaluation with pass@<span class=\"mi\"><i>k</i></span>-style statistics</td></tr><tr><td><a href=\"@@M24@@\">24</a></td><td>prompts and in-context examples, structured outputs, cost and latency of each call</td></tr><tr><td><a href=\"@@M25@@\">25</a></td><td>stateful flows, retries and checks around a stochastic generator</td></tr><tr><td><a href=\"@@M26@@\">26</a></td><td>sampling and voting, preference tuning and reward over-optimisation, evaluation of long tasks</td></tr><tr><td><a href=\"@@M1@@\">1</a></td><td>the place of generative models in the whole machine-learning story</td></tr></tbody></table></div>",
 "interview": [],
 "subs": [],
 "lists": []

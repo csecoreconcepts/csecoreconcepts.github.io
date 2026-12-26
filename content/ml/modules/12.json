@@ -172,7 +172,7 @@
 {
 "id": "where-this-plugs-into-the-series",
 "title": "Where this plugs into the series",
-"html": "<div class=\"scroll\"><table><thead><tr><th>Next topic</th><th>Uses from here</th></tr></thead><tbody><tr><td>13 Unsupervised</td><td><code>KMeans</code>, <code>PCA</code>, <code>GaussianMixture</code> follow the same API and sit in pipelines</td></tr><tr><td>15 PyTorch</td><td><code>Dataset</code>, loaders and training loops mirror fit and transform; skorch wraps networks as estimators</td></tr><tr><td>18 Evaluation</td><td>nested CV, calibration, significance; the metrics used here in depth</td></tr><tr><td>19 ML ecosystem</td><td>XGBoost, LightGBM and Optuna all plug into the estimator API</td></tr><tr><td>20 MLOps</td><td>saving, versioning and serving the pipeline; monitoring drift</td></tr></tbody></table></div>",
+"html": "<div class=\"scroll\"><table><thead><tr><th>Next topic</th><th>Uses from here</th></tr></thead><tbody><tr><td><a href=\"@@M13@@\">13</a></td><td><code>KMeans</code>, <code>PCA</code>, <code>GaussianMixture</code> follow the same API and sit in pipelines</td></tr><tr><td><a href=\"@@M15@@\">15</a></td><td><code>Dataset</code>, loaders and training loops mirror fit and transform; skorch wraps networks as estimators</td></tr><tr><td><a href=\"@@M18@@\">18</a></td><td>nested CV, calibration, significance; the metrics used here in depth</td></tr><tr><td><a href=\"@@M19@@\">19</a></td><td>XGBoost, LightGBM and Optuna all plug into the estimator API</td></tr><tr><td><a href=\"@@M20@@\">20</a></td><td>saving, versioning and serving the pipeline; monitoring drift</td></tr></tbody></table></div>",
 "interview": [],
 "subs": [],
 "lists": []

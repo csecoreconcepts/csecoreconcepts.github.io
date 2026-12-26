@@ -220,7 +220,7 @@
 {
 "id": "where-this-plugs-into-the-series",
 "title": "Where this plugs into the series",
-"html": "<div class=\"scroll\"><table><thead><tr><th>Next topic</th><th>Uses from here</th></tr></thead><tbody><tr><td>07 Pandas</td><td>NumPy underneath: dtypes, views vs copies, vectorised column operations, NaN</td></tr><tr><td>08 Matplotlib</td><td>plotting arrays; shapes for images and grids</td></tr><tr><td>09 Loss &amp; optimisers</td><td>vectorised gradients, stable softmax, <code>@</code></td></tr><tr><td>10 Supervised I</td><td><code>lstsq</code>, normal equations, KNN distances</td></tr><tr><td>13 Unsupervised</td><td>distances, <code>svd</code>/<code>eigh</code> for PCA, k-means assignments</td></tr><tr><td>14–15 Deep learning, PyTorch</td><td>broadcasting, <code>einsum</code>, shapes, batches (the same rules)</td></tr></tbody></table></div>",
+"html": "<div class=\"scroll\"><table><thead><tr><th>Next topic</th><th>Uses from here</th></tr></thead><tbody><tr><td><a href=\"@@M7@@\">7</a></td><td>NumPy underneath: dtypes, views vs copies, vectorised column operations, NaN</td></tr><tr><td><a href=\"@@M8@@\">8</a></td><td>plotting arrays; shapes for images and grids</td></tr><tr><td><a href=\"@@M9@@\">9</a></td><td>vectorised gradients, stable softmax, <code>@</code></td></tr><tr><td><a href=\"@@M10@@\">10</a></td><td><code>lstsq</code>, normal equations, KNN distances</td></tr><tr><td><a href=\"@@M13@@\">13</a></td><td>distances, <code>svd</code>/<code>eigh</code> for PCA, k-means assignments</td></tr><tr><td><a href=\"@@M14@@\">14</a>, <a href=\"@@M15@@\">15</a></td><td>broadcasting, <code>einsum</code>, shapes, batches (the same rules)</td></tr></tbody></table></div>",
 "interview": [],
 "subs": [],
 "lists": []

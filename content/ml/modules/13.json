@@ -190,7 +190,7 @@
 {
 "id": "where-this-plugs-into-the-series",
 "title": "Where this plugs into the series",
-"html": "<div class=\"scroll\"><table><thead><tr><th>Next topic</th><th>Uses from here</th></tr></thead><tbody><tr><td>14 Deep learning &amp; LLMs</td><td>autoencoders as non-linear PCA; embeddings visualised with t-SNE or UMAP</td></tr><tr><td>16 Self-supervised learning</td><td>contrastive learning builds the embeddings you would cluster; k-means on embeddings</td></tr><tr><td>18 Evaluation</td><td>ARI, stability and baselines for judging structure without labels</td></tr><tr><td>20 MLOps</td><td>drift in segments and anomaly detectors; monitoring with density scores</td></tr><tr><td>23 RAG</td><td>clustering and dimensionality reduction on text embeddings; approximate neighbour search</td></tr></tbody></table></div>",
+"html": "<div class=\"scroll\"><table><thead><tr><th>Next topic</th><th>Uses from here</th></tr></thead><tbody><tr><td><a href=\"@@M14@@\">14</a></td><td>autoencoders as non-linear PCA; embeddings visualised with t-SNE or UMAP</td></tr><tr><td><a href=\"@@M16@@\">16</a></td><td>contrastive learning builds the embeddings you would cluster; k-means on embeddings</td></tr><tr><td><a href=\"@@M18@@\">18</a></td><td>ARI, stability and baselines for judging structure without labels</td></tr><tr><td><a href=\"@@M20@@\">20</a></td><td>drift in segments and anomaly detectors; monitoring with density scores</td></tr><tr><td><a href=\"@@M23@@\">23</a></td><td>clustering and dimensionality reduction on text embeddings; approximate neighbour search</td></tr></tbody></table></div>",
 "interview": [],
 "subs": [],
 "lists": []

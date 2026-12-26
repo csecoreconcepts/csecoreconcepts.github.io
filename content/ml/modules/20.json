@@ -152,7 +152,7 @@
 {
 "id": "where-this-plugs-into-the-series",
 "title": "Where this plugs into the series",
-"html": "<div class=\"scroll\"><table><thead><tr><th>Next topic</th><th>Uses from here</th></tr></thead><tbody><tr><td>21 System design</td><td>latency and cost budgets, serving patterns, monitoring and retraining as part of every design, rollout plans</td></tr><tr><td>22 Generative AI</td><td>evaluating and monitoring generated output, versioning prompts and models, guardrails, cost per request</td></tr><tr><td>23 RAG</td><td>versioned indexes and embeddings, monitoring retrieval quality and drift, test sets for retrieval</td></tr><tr><td>24 to 26 LangChain, LangGraph, agents</td><td>tracing and logging every step, regression tests for chains and agents, staged rollout of prompt or tool changes</td></tr></tbody></table></div>",
+"html": "<div class=\"scroll\"><table><thead><tr><th>Next topic</th><th>Uses from here</th></tr></thead><tbody><tr><td><a href=\"@@M21@@\">21</a></td><td>latency and cost budgets, serving patterns, monitoring and retraining as part of every design, rollout plans</td></tr><tr><td><a href=\"@@M22@@\">22</a></td><td>evaluating and monitoring generated output, versioning prompts and models, guardrails, cost per request</td></tr><tr><td><a href=\"@@M23@@\">23</a></td><td>versioned indexes and embeddings, monitoring retrieval quality and drift, test sets for retrieval</td></tr><tr><td><a href=\"@@M24@@\">24</a>, <a href=\"@@M25@@\">25</a>, <a href=\"@@M26@@\">26</a></td><td>tracing and logging every step, regression tests for chains and agents, staged rollout of prompt or tool changes</td></tr></tbody></table></div>",
 "interview": [],
 "subs": [],
 "lists": []

@@ -215,7 +215,7 @@
 {
 "id": "where-this-plugs-into-the-series",
 "title": "Where this plugs into the series",
-"html": "<div class=\"scroll\"><table><thead><tr><th>Next topic</th><th>Uses from here</th></tr></thead><tbody><tr><td>04 Data preprocessing</td><td>robust statistics, outliers, leakage-safe pipelines</td></tr><tr><td>10–12 Supervised learning, scikit-learn</td><td>regression inference, pipelines, cross-validation without leakage</td></tr><tr><td>18 Evaluation &amp; model selection</td><td>intervals on metrics, paired tests, multiple comparisons, base rates</td></tr><tr><td>20 MLOps</td><td>A/B tests, monitoring, drift tests, sample-ratio checks</td></tr></tbody></table></div>",
+"html": "<div class=\"scroll\"><table><thead><tr><th>Next topic</th><th>Uses from here</th></tr></thead><tbody><tr><td><a href=\"@@M4@@\">4</a></td><td>robust statistics, outliers, leakage-safe pipelines</td></tr><tr><td><a href=\"@@M10@@\">10</a>, <a href=\"@@M11@@\">11</a>, <a href=\"@@M12@@\">12</a></td><td>regression inference, pipelines, cross-validation without leakage</td></tr><tr><td><a href=\"@@M18@@\">18</a></td><td>intervals on metrics, paired tests, multiple comparisons, base rates</td></tr><tr><td><a href=\"@@M20@@\">20</a></td><td>A/B tests, monitoring, drift tests, sample-ratio checks</td></tr></tbody></table></div>",
 "interview": [],
 "subs": [],
 "lists": []

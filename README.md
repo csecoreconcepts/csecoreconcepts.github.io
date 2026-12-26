@@ -25,6 +25,7 @@ To see it on your own computer: `python3 build.py`, then `python3 -m http.server
 | practice questions | `content/cs/questions.json` |
 | which simulation is in which lesson | `content/cs/sims.json` (`"name>section-id"` puts it inside a section) |
 | a simulation | `src/static/sims/*.js` |
+| a revision handbook | `content/cs/handbook/<course id>.json` |
 | the drawing on a course card | `content/covers/<course id>.svg` |
 | colours, themes and fonts | `src/static/site.css` |
 | site name and planned courses | `content/site.json` |
@@ -39,6 +40,12 @@ Add to the end of `content/cs/questions.json`:
 `t` is the topic number (`n` in series.json). The right answer comes first; the site shuffles them. For a "What does it print?" question
 add `"code"` and `"lang"`. It appears in Practice, in the daily challenge, and in the best matching lesson; `"lesson": "v05-01"` chooses the lesson yourself.
 Ask about a situation, a decision or an output. Never ask where something is covered.
+
+## Change a revision handbook
+Text changes in `content/cs/handbook/` go live with a normal commit. Two parts are made on a computer first:
+- a formula: change its `tex`, then run `npm i katex` once and `node src/formulas.js`
+- the PDFs: `python3 build.py`, `python3 src/handbook_pdf.py`, `python3 build.py`
+Every lesson needs one line, and every outcome of the course needs one test in `prove`. The build tells you if one is missing.
 
 ## Show your YouTube videos
 Open `content/cs/lessons.json`, find the lesson, and put the video address in `"youtube": ""`. A "Watch the video" button appears.

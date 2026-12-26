@@ -1,0 +1,156 @@
+{
+ "line": "Know who owns the memory, when the code runs, and how to change it without fear.",
+ "cricket": "Every language has its own pitch. C++ gives you full control and punishes a loose shot. Python is quick to set up. Java is steady over five days. JavaScript never stops running between the wickets.",
+ "story": [
+  [
+   "Own",
+   "C++: the owner frees it."
+  ],
+  [
+   "Name",
+   "Python: names point at objects."
+  ],
+  [
+   "Same",
+   "Java: == is identity, equals is value."
+  ],
+  [
+   "Loop",
+   "JavaScript: one thread, never block it."
+  ],
+  [
+   "Design",
+   "Small parts, joined by interfaces."
+  ],
+  [
+   "Shell",
+   "Pipes, permissions, processes."
+  ],
+  [
+   "Commit",
+   "Git keeps snapshots, branches only point."
+  ]
+ ],
+ "lessons": {
+  "v22-01": "RAII: the destructor cleans up. unique_ptr by default, shared_ptr only when ownership is truly shared.",
+  "v22-02": "std::move is a cast that permits stealing. Let members manage themselves and write no destructor.",
+  "v22-03": "Undefined behaviour can do anything, even look right. Test with sanitizers.",
+  "v23-01": "Assignment never copies. Default arguments are created once. is is identity, == is value.",
+  "v23-02": "One thread runs Python code at a time in standard CPython. Use processes for calculation, threads for waiting.",
+  "v24-01": "Equal objects need equal hash codes, and map keys must not change. Java always passes by value.",
+  "v24-02": "volatile gives visibility, not atomic updates. A Spring self-call skips the proxy and its transaction.",
+  "v25-01": "A closure keeps its variables, not a copy of their values. let gives each loop turn its own.",
+  "v25-02": "Synchronous code, then microtasks (promises), then the next task (timers). Types are gone at run time.",
+  "v21-01": "Encapsulation protects rules. Prefer composition. Inject what you depend on.",
+  "v21-02": "Strategy swaps an algorithm, observer announces, factory creates, decorator wraps, adapter translates.",
+  "v26-01": "Streams are 0, 1 and 2, and exit code 0 is success. Always quote \"$var\".",
+  "v26-02": "A commit is a snapshot with parents. Undo shared history with revert, find lost work with reflog."
+ },
+ "formulas": [
+  {
+   "name": "Array element",
+   "tex": "\\text{addr}(a[i]) = \\text{base} + i \\times \\text{sizeof}(T)",
+   "note": "Why access by index is O(1).",
+   "html": "<span class=\"katex\"><span class=\"katex-mathml\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mstyle scriptlevel=\"0\" displaystyle=\"true\"><mtext>addr</mtext><mo stretchy=\"false\">(</mo><mi>a</mi><mo stretchy=\"false\">[</mo><mi>i</mi><mo stretchy=\"false\">]</mo><mo stretchy=\"false\">)</mo><mo>=</mo><mtext>base</mtext><mo>+</mo><mi>i</mi><mo>×</mo><mtext>sizeof</mtext><mo stretchy=\"false\">(</mo><mi>T</mi><mo stretchy=\"false\">)</mo></mstyle></mrow><annotation encoding=\"application/x-tex\">\\displaystyle \\text{addr}(a[i]) = \\text{base} + i \\times \\text{sizeof}(T)</annotation></semantics></math></span><span class=\"katex-html\" aria-hidden=\"true\"><span class=\"katex-base\"><span class=\"katex-strut\" style=\"height:1em;vertical-align:-0.25em;\"></span><span class=\"mord text\"><span class=\"mord\">addr</span></span><span class=\"mopen\">(</span><span class=\"mord mathnormal\">a</span><span class=\"mopen\">[</span><span class=\"mord mathnormal\">i</span><span class=\"mclose\">])</span><span class=\"mspace\" style=\"margin-right:0.2778em;\"></span><span class=\"mrel\">=</span><span class=\"mspace\" style=\"margin-right:0.2778em;\"></span></span><span class=\"katex-base\"><span class=\"katex-strut\" style=\"height:0.7778em;vertical-align:-0.0833em;\"></span><span class=\"mord text\"><span class=\"mord\">base</span></span><span class=\"mspace\" style=\"margin-right:0.2222em;\"></span><span class=\"mbin\">+</span><span class=\"mspace\" style=\"margin-right:0.2222em;\"></span></span><span class=\"katex-base\"><span class=\"katex-strut\" style=\"height:0.7429em;vertical-align:-0.0833em;\"></span><span class=\"mord mathnormal\">i</span><span class=\"mspace\" style=\"margin-right:0.2222em;\"></span><span class=\"mbin\">×</span><span class=\"mspace\" style=\"margin-right:0.2222em;\"></span></span><span class=\"katex-base\"><span class=\"katex-strut\" style=\"height:1em;vertical-align:-0.25em;\"></span><span class=\"mord text\"><span class=\"mord\">sizeof</span></span><span class=\"mopen\">(</span><span class=\"mord mathnormal\" style=\"margin-right:0.1389em;\">T</span><span class=\"mclose\">)</span></span></span></span>"
+  },
+  {
+   "name": "Struct size",
+   "tex": "\\text{sizeof} \\equiv 0 \\pmod{\\text{alignment}}",
+   "note": "Padding is added. Order members from large to small.",
+   "html": "<span class=\"katex\"><span class=\"katex-mathml\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mstyle scriptlevel=\"0\" displaystyle=\"true\"><mtext>sizeof</mtext><mo>≡</mo><mn>0</mn><mspace></mspace><mspace width=\"1em\"/><mo stretchy=\"false\">(</mo><mrow><mi mathvariant=\"normal\">m</mi><mi mathvariant=\"normal\">o</mi><mi mathvariant=\"normal\">d</mi></mrow><mspace width=\"0.3333em\"/><mtext>alignment</mtext><mo stretchy=\"false\">)</mo></mstyle></mrow><annotation encoding=\"application/x-tex\">\\displaystyle \\text{sizeof} \\equiv 0 \\pmod{\\text{alignment}}</annotation></semantics></math></span><span class=\"katex-html\" aria-hidden=\"true\"><span class=\"katex-base\"><span class=\"katex-strut\" style=\"height:0.6944em;\"></span><span class=\"mord text\"><span class=\"mord\">sizeof</span></span><span class=\"mspace\" style=\"margin-right:0.2778em;\"></span><span class=\"mrel\">≡</span><span class=\"mspace\" style=\"margin-right:0.2778em;\"></span></span><span class=\"katex-base\"><span class=\"katex-strut\" style=\"height:0.6444em;\"></span><span class=\"mord\">0</span><span class=\"mspace allowbreak\"></span><span class=\"mspace\" style=\"margin-right:1em;\"></span></span><span class=\"katex-base\"><span class=\"katex-strut\" style=\"height:1em;vertical-align:-0.25em;\"></span><span class=\"mopen\">(</span><span class=\"mord\"><span class=\"mord\"><span class=\"mord mathrm\">mod</span></span></span><span class=\"mspace\" style=\"margin-right:0.3333em;\"></span><span class=\"mord text\"><span class=\"mord\">alignment</span></span><span class=\"mclose\">)</span></span></span></span>"
+  },
+  {
+   "name": "Vector growth",
+   "tex": "1 + 2 + 4 + \\dots + n < 2n",
+   "note": "Copies for n pushes when capacity doubles. So push is O(1) on average.",
+   "html": "<span class=\"katex\"><span class=\"katex-mathml\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mstyle scriptlevel=\"0\" displaystyle=\"true\"><mn>1</mn><mo>+</mo><mn>2</mn><mo>+</mo><mn>4</mn><mo>+</mo><mo>⋯</mo><mo>+</mo><mi>n</mi><mo>&lt;</mo><mn>2</mn><mi>n</mi></mstyle></mrow><annotation encoding=\"application/x-tex\">\\displaystyle 1 + 2 + 4 + \\dots + n &lt; 2n</annotation></semantics></math></span><span class=\"katex-html\" aria-hidden=\"true\"><span class=\"katex-base\"><span class=\"katex-strut\" style=\"height:0.7278em;vertical-align:-0.0833em;\"></span><span class=\"mord\">1</span><span class=\"mspace\" style=\"margin-right:0.2222em;\"></span><span class=\"mbin\">+</span><span class=\"mspace\" style=\"margin-right:0.2222em;\"></span></span><span class=\"katex-base\"><span class=\"katex-strut\" style=\"height:0.7278em;vertical-align:-0.0833em;\"></span><span class=\"mord\">2</span><span class=\"mspace\" style=\"margin-right:0.2222em;\"></span><span class=\"mbin\">+</span><span class=\"mspace\" style=\"margin-right:0.2222em;\"></span></span><span class=\"katex-base\"><span class=\"katex-strut\" style=\"height:0.7278em;vertical-align:-0.0833em;\"></span><span class=\"mord\">4</span><span class=\"mspace\" style=\"margin-right:0.2222em;\"></span><span class=\"mbin\">+</span><span class=\"mspace\" style=\"margin-right:0.2222em;\"></span></span><span class=\"katex-base\"><span class=\"katex-strut\" style=\"height:0.6667em;vertical-align:-0.0833em;\"></span><span class=\"minner\">⋯</span><span class=\"mspace\" style=\"margin-right:0.2222em;\"></span><span class=\"mbin\">+</span><span class=\"mspace\" style=\"margin-right:0.2222em;\"></span></span><span class=\"katex-base\"><span class=\"katex-strut\" style=\"height:0.5782em;vertical-align:-0.0391em;\"></span><span class=\"mord mathnormal\">n</span><span class=\"mspace\" style=\"margin-right:0.2778em;\"></span><span class=\"mrel\">&lt;</span><span class=\"mspace\" style=\"margin-right:0.2778em;\"></span></span><span class=\"katex-base\"><span class=\"katex-strut\" style=\"height:0.6444em;\"></span><span class=\"mord\">2</span><span class=\"mord mathnormal\">n</span></span></span></span>"
+  },
+  {
+   "name": "Hash rule",
+   "tex": "a.equals(b) \\Rightarrow h(a) = h(b)",
+   "note": "Never the other way round.",
+   "html": "<span class=\"katex\"><span class=\"katex-mathml\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mstyle scriptlevel=\"0\" displaystyle=\"true\"><mi>a</mi><mi mathvariant=\"normal\">.</mi><mi>e</mi><mi>q</mi><mi>u</mi><mi>a</mi><mi>l</mi><mi>s</mi><mo stretchy=\"false\">(</mo><mi>b</mi><mo stretchy=\"false\">)</mo><mo>⇒</mo><mi>h</mi><mo stretchy=\"false\">(</mo><mi>a</mi><mo stretchy=\"false\">)</mo><mo>=</mo><mi>h</mi><mo stretchy=\"false\">(</mo><mi>b</mi><mo stretchy=\"false\">)</mo></mstyle></mrow><annotation encoding=\"application/x-tex\">\\displaystyle a.equals(b) \\Rightarrow h(a) = h(b)</annotation></semantics></math></span><span class=\"katex-html\" aria-hidden=\"true\"><span class=\"katex-base\"><span class=\"katex-strut\" style=\"height:1em;vertical-align:-0.25em;\"></span><span class=\"mord mathnormal\">a</span><span class=\"mord\">.</span><span class=\"mord mathnormal\">e</span><span class=\"mord mathnormal\" style=\"margin-right:0.0359em;\">q</span><span class=\"mord mathnormal\">u</span><span class=\"mord mathnormal\">a</span><span class=\"mord mathnormal\" style=\"margin-right:0.0197em;\">l</span><span class=\"mord mathnormal\">s</span><span class=\"mopen\">(</span><span class=\"mord mathnormal\">b</span><span class=\"mclose\">)</span><span class=\"mspace\" style=\"margin-right:0.2778em;\"></span><span class=\"mrel\">⇒</span><span class=\"mspace\" style=\"margin-right:0.2778em;\"></span></span><span class=\"katex-base\"><span class=\"katex-strut\" style=\"height:1em;vertical-align:-0.25em;\"></span><span class=\"mord mathnormal\">h</span><span class=\"mopen\">(</span><span class=\"mord mathnormal\">a</span><span class=\"mclose\">)</span><span class=\"mspace\" style=\"margin-right:0.2778em;\"></span><span class=\"mrel\">=</span><span class=\"mspace\" style=\"margin-right:0.2778em;\"></span></span><span class=\"katex-base\"><span class=\"katex-strut\" style=\"height:1em;vertical-align:-0.25em;\"></span><span class=\"mord mathnormal\">h</span><span class=\"mopen\">(</span><span class=\"mord mathnormal\">b</span><span class=\"mclose\">)</span></span></span></span>"
+  },
+  {
+   "name": "Python slice",
+   "tex": "a[i:j:k]",
+   "note": "Starts at i, stops before j, in steps of k. a[::-1] is reversed.",
+   "html": "<span class=\"katex\"><span class=\"katex-mathml\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mstyle scriptlevel=\"0\" displaystyle=\"true\"><mi>a</mi><mo stretchy=\"false\">[</mo><mi>i</mi><mo>:</mo><mi>j</mi><mo>:</mo><mi>k</mi><mo stretchy=\"false\">]</mo></mstyle></mrow><annotation encoding=\"application/x-tex\">\\displaystyle a[i:j:k]</annotation></semantics></math></span><span class=\"katex-html\" aria-hidden=\"true\"><span class=\"katex-base\"><span class=\"katex-strut\" style=\"height:1em;vertical-align:-0.25em;\"></span><span class=\"mord mathnormal\">a</span><span class=\"mopen\">[</span><span class=\"mord mathnormal\">i</span><span class=\"mspace\" style=\"margin-right:0.2778em;\"></span><span class=\"mrel\">:</span><span class=\"mspace\" style=\"margin-right:0.2778em;\"></span></span><span class=\"katex-base\"><span class=\"katex-strut\" style=\"height:0.854em;vertical-align:-0.1944em;\"></span><span class=\"mord mathnormal\" style=\"margin-right:0.0572em;\">j</span><span class=\"mspace\" style=\"margin-right:0.2778em;\"></span><span class=\"mrel\">:</span><span class=\"mspace\" style=\"margin-right:0.2778em;\"></span></span><span class=\"katex-base\"><span class=\"katex-strut\" style=\"height:1em;vertical-align:-0.25em;\"></span><span class=\"mord mathnormal\" style=\"margin-right:0.0315em;\">k</span><span class=\"mclose\">]</span></span></span></span>"
+  },
+  {
+   "name": "Event loop",
+   "tex": "\\text{sync} \\to \\text{all microtasks} \\to \\text{one task} \\to \\text{repeat}",
+   "note": "Print-order questions fall to this line.",
+   "html": "<span class=\"katex\"><span class=\"katex-mathml\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mstyle scriptlevel=\"0\" displaystyle=\"true\"><mtext>sync</mtext><mo>→</mo><mtext>all microtasks</mtext><mo>→</mo><mtext>one task</mtext><mo>→</mo><mtext>repeat</mtext></mstyle></mrow><annotation encoding=\"application/x-tex\">\\displaystyle \\text{sync} \\to \\text{all microtasks} \\to \\text{one task} \\to \\text{repeat}</annotation></semantics></math></span><span class=\"katex-html\" aria-hidden=\"true\"><span class=\"katex-base\"><span class=\"katex-strut\" style=\"height:0.625em;vertical-align:-0.1944em;\"></span><span class=\"mord text\"><span class=\"mord\">sync</span></span><span class=\"mspace\" style=\"margin-right:0.2778em;\"></span><span class=\"mrel\">→</span><span class=\"mspace\" style=\"margin-right:0.2778em;\"></span></span><span class=\"katex-base\"><span class=\"katex-strut\" style=\"height:0.6944em;\"></span><span class=\"mord text\"><span class=\"mord\">all microtasks</span></span><span class=\"mspace\" style=\"margin-right:0.2778em;\"></span><span class=\"mrel\">→</span><span class=\"mspace\" style=\"margin-right:0.2778em;\"></span></span><span class=\"katex-base\"><span class=\"katex-strut\" style=\"height:0.6944em;\"></span><span class=\"mord text\"><span class=\"mord\">one task</span></span><span class=\"mspace\" style=\"margin-right:0.2778em;\"></span><span class=\"mrel\">→</span><span class=\"mspace\" style=\"margin-right:0.2778em;\"></span></span><span class=\"katex-base\"><span class=\"katex-strut\" style=\"height:0.8095em;vertical-align:-0.1944em;\"></span><span class=\"mord text\"><span class=\"mord\">repeat</span></span></span></span></span>"
+  },
+  {
+   "name": "Permissions",
+   "tex": "754 = rwx\\ r\\text{-}x\\ r\\text{-}\\text{-}",
+   "note": "4 read, 2 write, 1 run. Owner, group, others.",
+   "html": "<span class=\"katex\"><span class=\"katex-mathml\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mstyle scriptlevel=\"0\" displaystyle=\"true\"><mn>754</mn><mo>=</mo><mi>r</mi><mi>w</mi><mi>x</mi><mtext> </mtext><mi>r</mi><mtext>-</mtext><mi>x</mi><mtext> </mtext><mi>r</mi><mtext>--</mtext></mstyle></mrow><annotation encoding=\"application/x-tex\">\\displaystyle 754 = rwx\\ r\\text{-}x\\ r\\text{-}\\text{-}</annotation></semantics></math></span><span class=\"katex-html\" aria-hidden=\"true\"><span class=\"katex-base\"><span class=\"katex-strut\" style=\"height:0.6444em;\"></span><span class=\"mord\">754</span><span class=\"mspace\" style=\"margin-right:0.2778em;\"></span><span class=\"mrel\">=</span><span class=\"mspace\" style=\"margin-right:0.2778em;\"></span></span><span class=\"katex-base\"><span class=\"katex-strut\" style=\"height:0.4306em;\"></span><span class=\"mord mathnormal\" style=\"margin-right:0.0278em;\">r</span><span class=\"mord mathnormal\" style=\"margin-right:0.0269em;\">w</span><span class=\"mord mathnormal\">x</span><span class=\"mspace\"> </span><span class=\"mord mathnormal\" style=\"margin-right:0.0278em;\">r</span><span class=\"mord text\"><span class=\"mord\">-</span></span><span class=\"mord mathnormal\">x</span><span class=\"mspace\"> </span><span class=\"mord mathnormal\" style=\"margin-right:0.0278em;\">r</span><span class=\"mord text\"><span class=\"mord\">-</span></span><span class=\"mord text\"><span class=\"mord\">-</span></span></span></span></span>"
+  },
+  {
+   "name": "git bisect",
+   "tex": "\\approx \\log_2 n",
+   "note": "1,000 commits need about 10 tests.",
+   "html": "<span class=\"katex\"><span class=\"katex-mathml\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mstyle scriptlevel=\"0\" displaystyle=\"true\"><mo>≈</mo><msub><mrow><mi>log</mi><mo>⁡</mo></mrow><mn>2</mn></msub><mi>n</mi></mstyle></mrow><annotation encoding=\"application/x-tex\">\\displaystyle \\approx \\log_2 n</annotation></semantics></math></span><span class=\"katex-html\" aria-hidden=\"true\"><span class=\"katex-base\"><span class=\"katex-strut\" style=\"height:0.4831em;\"></span><span class=\"mrel\">≈</span><span class=\"mspace\" style=\"margin-right:0.2778em;\"></span></span><span class=\"katex-base\"><span class=\"katex-strut\" style=\"height:0.9386em;vertical-align:-0.2441em;\"></span><span class=\"mop\"><span class=\"mop\">lo<span style=\"margin-right:0.0139em;\">g</span></span><span class=\"msupsub\"><span class=\"vlist-t vlist-t2\"><span class=\"vlist-r\"><span class=\"vlist\" style=\"height:0.207em;\"><span style=\"top:-2.4559em;margin-right:0.05em;\"><span class=\"pstrut\" style=\"height:2.7em;\"></span><span class=\"katex-sizing reset-size6 size3 mtight\"><span class=\"mord mtight\">2</span></span></span></span><span class=\"vlist-s\">​</span></span><span class=\"vlist-r\"><span class=\"vlist\" style=\"height:0.2441em;\"><span></span></span></span></span></span></span><span class=\"mspace\" style=\"margin-right:0.1667em;\"></span><span class=\"mord mathnormal\">n</span></span></span></span>"
+  }
+ ],
+ "use": [
+  [
+   "Base class deleted through a pointer",
+   "Virtual destructor"
+  ],
+  [
+   "Derived object passed by value",
+   "Slicing. Pass a reference"
+  ],
+  [
+   "Waiting on many things at once",
+   "async, or threads"
+  ],
+  [
+   "Heavy calculation",
+   "Processes, native code or a worker"
+  ],
+  [
+   "New case every month in a long if",
+   "Strategy"
+  ],
+  [
+   "The letters SOLID",
+   "One job, open to extension, substitutable, small interfaces, dependencies inverted"
+  ],
+  [
+   "Commit already pushed",
+   "git revert"
+  ],
+  [
+   "Port already in use",
+   "ss -ltnp"
+  ]
+ ],
+ "traps": [
+  [
+   "def f(x, box=[])",
+   "Use None and create the list inside"
+  ],
+  [
+   "unsigned i >= 0",
+   "Always true. Loop another way"
+  ],
+  [
+   "forEach with await",
+   "It does not wait. Use for…of or Promise.all"
+  ],
+  [
+   "Integer == Integer in Java",
+   "equals"
+  ]
+ ],
+ "prove": [
+  "Do ten \"What does it print?\" questions in Practice and explain each answer aloud.",
+  "Design a parking lot in 20 minutes: nouns, what varies, which pattern, what is shared between threads.",
+  "Lose a commit with reset --hard in a test repository, then bring it back."
+ ]
+}

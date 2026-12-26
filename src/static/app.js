@@ -1,7 +1,7 @@
 /* Progress, spaced review, search, code buttons. Everything the learner saves stays in this browser. */
 {
 const root=document.documentElement.dataset.root||'',$=(q,e=document)=>e.querySelector(q),$$=(q,e=document)=>[...e.querySelectorAll(q)];
-const KEY='blueprint-for-cs';let P={done:{},cards:{},notes:{},log:{},days:{},str:{},best:{},last:null};
+const KEY='blueprint-for-cs';let P={done:{},cards:{},notes:{},log:{},days:{},str:{},best:{},plan:{},can:{},last:null};
 try{P={...P,...JSON.parse(localStorage.getItem(KEY)||'{}')}}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(P))}catch(e){}};
 const today=()=>{const d=new Date();return Math.floor((d-d.getTimezoneOffset()*6e4)/864e5)};
@@ -48,6 +48,16 @@ const oh=$('#onehome');if(oh)load('questions.js').then(()=>{const[q]=daily(windo
 const tabs=$('.tabs');if(tabs)tabs.onclick=async e=>{const b=e.target.closest('button');if(!b)return;$$('button',tabs).forEach(x=>x.setAttribute('aria-pressed',x===b));if(!$(`script[src$="${b.dataset.f}"]`))await load('sims/'+b.dataset.f);const o=$('.demo .sim'),n=document.createElement('div');n.className='sim';n.dataset.sim=b.dataset.demo;n.dataset.auto='';n.innerHTML=`<header><h3>${b.dataset.t}</h3><p>${b.dataset.d}</p></header>`;o.replaceWith(n);mountSim(n)};
 $$('.qa[data-i]').forEach(e=>wire(e,e.dataset.i));
 const an=$('#allnotes');if(an){const N=Object.values(P.notes);an.innerHTML=N.length?'':'<p class="muted">Notes you write at the end of a lesson are collected here.</p>';N.forEach(x=>{const d=document.createElement('div'),a=document.createElement('a'),t=document.createElement('p');d.className='qa';a.href=root+(/^[\w\-/.]+$/.test(x.u)?x.u:'');a.textContent=x.n;t.style.whiteSpace='pre-wrap';t.textContent=x.t;d.append(a,t);an.append(d)})}
+/* handbooks: five revisions after 1, 3, 7, 16 and 35 days, recall mode, outcomes */
+const RD=[1,3,7,16,35],dstr=(d,o={day:'numeric',month:'short'})=>new Date(d*864e5).toLocaleDateString('en-IN',{...o,timeZone:'UTC'}),due=c=>{const p=P.plan[c];return p&&p.n<5&&p.s+RD[p.n]<=today()};
+const drawPlan=(ol,c)=>{const p=P.plan[c];[...ol.children].forEach((e,i)=>{e.className=p?(i<p.n?'ok':i===p.n?'head':''):'';if(!ol.classList.contains('mini'))e.innerHTML=p?`<span>${dstr(p.s+RD[i])}</span>`:`<span>day ${RD[i]}</span>`})};
+$$('[data-plan]').forEach(o=>drawPlan(o,o.dataset.plan));
+const pl=$('#plan5');if(pl){const c=pl.dataset.c,go=$('#pgo'),f=()=>{const p=P.plan[c];drawPlan($('.days',pl),c);go.hidden=false;if(!p){go.textContent='Start my plan today';$('#pmsg').textContent='Read it today, then return after 1, 3, 7, 16 and 35 days.'}else if(p.n>=5){$('#pmsg').textContent='All five done. A look every few months will keep it.';go.textContent='Start again'}else if(due(c)){$('#pmsg').textContent=`Revision ${p.n+1} is due. Hide the answers and go through it once.`;go.textContent='I revised it today'}else{$('#pmsg').textContent=`Next revision: ${dstr(p.s+RD[p.n],{weekday:'long',day:'numeric',month:'long'})}.`;go.hidden=true}};
+  go.onclick=()=>{const p=P.plan[c],t=today();if(!p||p.n>=5)P.plan[c]={s:t,n:0};else{const late=t-(p.s+RD[p.n]);if(late>0)p.s+=late;p.n++}save();f()};f()}
+const hd=$('#hbdue');if(hd){const N={};$$('.hbl').forEach(a=>N[a.parentNode.dataset.s]=a);const show=()=>{const A=Object.keys(P.plan).filter(due);if(!A.length)return;const nm=c=>window.COURSES?.[c]||$('b',N[c])?.textContent;hd.hidden=false;hd.textContent='Due today: ';A.filter(nm).forEach((c,i)=>{const a=document.createElement('a');a.href=N[c]?N[c].getAttribute('href'):root+'handbooks.html';a.textContent=nm(c);hd.append(i?', ':'',a)});hd.append('. Ten minutes each.')};window.practice&&$('#lobby')?load('questions.js').then(show):show()}
+const rc=$('#recall');if(rc){const hb=$('.hb');const A=$$('.a',hb);rc.onclick=()=>{const on=hb.classList.toggle('hide');rc.setAttribute('aria-pressed',on);rc.textContent=on?'Show the answers':'Hide the answers';A.forEach(a=>{a.classList.remove('seen');if(on){a.tabIndex=0;a.setAttribute('role','button');a.setAttribute('aria-label','Hidden answer. Press to show.')}else for(const k of['tabindex','role','aria-label'])a.removeAttribute(k)})};
+  const see=e=>{const a=e.target.closest('.a');if(a&&hb.classList.contains('hide')&&!a.classList.contains('seen')){a.classList.add('seen');a.removeAttribute('aria-label');a.removeAttribute('role');e.preventDefault()}};hb.addEventListener('click',see);hb.addEventListener('keydown',e=>(e.key==='Enter'||e.key===' ')&&see(e))}
+$$('[data-can]').forEach(x=>{x.checked=!!P.can[x.dataset.can];x.onchange=()=>{if(x.checked)P.can[x.dataset.can]=today();else delete P.can[x.dataset.can];save()}});
 /* the practice page builds on these */
 window.KIT={P,save,today,rate,card,choice,mix,daily,load,esc,paint,root,$,$$};if($('#lobby'))window.practice?.();
 /* paths: goal and planner */

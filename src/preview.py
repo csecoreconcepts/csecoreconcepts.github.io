@@ -20,7 +20,7 @@ for p in pages:
         if re.match(r'https?:|#',u): return m[0]
         f,_,s=u.partition('#'); q=posixpath.normpath(posixpath.join(base,f))
         return f'href="#{rid(q)}"'+(f' data-sec="{s}"' if s else '') if q in pages else m[0]
-    h=re.sub(r'href="([^"]*)"',ln,body[2]); h=re.sub(r'src="[^"]*assets/fig/([^"]+)"',r'data-fig="\1"',h); h=re.sub(r'(src|href)="(?:\.\./)+assets/',r'\1="assets/',h)
+    h=re.sub(r'<a [^>]*data-pdf.*?</a>','',body[2]); h=re.sub(r'href="([^"]*)"',ln,h); h=re.sub(r'src="[^"]*assets/fig/([^"]+)"',r'data-fig="\1"',h); h=re.sub(r'(src|href)="(?:\.\./)+assets/',r'\1="assets/',h)
     k='core' if '/' not in p else re.search(r'data-s="([\w-]+)"',body[1])[1]
     G.setdefault(k,[]).append(dict(id=rid(p),path=p,title=title,attrs=dict(re.findall(r'(data-[\w-]+)="([^"]*)"',body[1])),html=h))
 for k,v in G.items(): (O/f'assets/pages-{k}.json').write_text(line(v),encoding='utf-8')

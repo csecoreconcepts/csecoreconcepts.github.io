@@ -50,5 +50,5 @@ $('#import').onclick=()=>{try{const x=JSON.parse($('#code').value),ok=/^[\w\-]+$
   for(const i in x.cards){const c=x.cards[i];if(ok.test(i)&&(!P.cards[i]||c.b>P.cards[i].b))P.cards[i]={b:Math.min(5,I(c.b)),d:I(c.d)}}
   for(const i in x.notes||{}){const n=x.notes[i];if(ok.test(i)&&n&&typeof n.t==='string'&&!P.notes[i])P.notes[i]={t:n.t.slice(0,20000),u:String(n.u),n:String(n.n)}}
   for(const d in x.log||{})if(/^\d+$/.test(d))P.log[d]=Math.max(P.log[d]||0,I(x.log[d]));for(const d in x.days||{})if(/^\d+$/.test(d)&&!P.days[d]&&Array.isArray(x.days[d]))P.days[d]=[I(x.days[d][0]),I(x.days[d][1])];
-  for(const c in x.str||{})if(ok.test(c)&&Array.isArray(x.str[c])&&(P.str[c]?.[1]||0)<x.str[c][1])P.str[c]=[I(x.str[c][0]),I(x.str[c][1])];save();home();$('#moved').textContent='Progress added.'}catch(e){$('#moved').textContent='That text is not a progress code.'}};
+  for(const c in x.str||{})if(ok.test(c)&&Array.isArray(x.str[c])&&(P.str[c]?.[1]||0)<x.str[c][1])P.str[c]=[I(x.str[c][0]),I(x.str[c][1])];for(const c in x.plan||{}){const p=x.plan[c];if(ok.test(c)&&p&&(!P.plan[c]||I(p.n)>P.plan[c].n))P.plan[c]={s:I(p.s),n:Math.min(5,I(p.n))}}for(const c in x.can||{})if(ok.test(c))P.can[c]=I(x.can[c]);save();home();$('#moved').textContent='Progress added.'}catch(e){$('#moved').textContent='That text is not a progress code.'}};
 };

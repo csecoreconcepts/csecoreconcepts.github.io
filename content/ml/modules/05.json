@@ -175,7 +175,7 @@
 {
 "id": "ten-self-test-questions",
 "title": "Self-test",
-"html": "<ol><li>What does <code>b = a</code> do for a list? For an integer? Explain mutable vs immutable.</li><li>Why is a mutable default argument a bug? Show the fix.</li><li>Difference between a shallow and a deep copy; when does each matter in ML code?</li><li>Why are generators memory-eﬀicient, and why might a second epoch be empty?</li><li>What is a closure and how does a fitted scaler resemble one? What does a decorator do?</li><li>Rank by usual speed-up: comprehension vs loop, NumPy vs loop, list vs set lookup. Why?</li><li>What is the GIL? When do threads help and when do you need processes?</li><li>Why is <code>0.1+0.2 != 0.3</code>? Why does a naive softmax overflow and how do you fix it?</li><li>Why use <code>default_rng</code> and <code>SeedSequence.spawn</code> rather than one global seed?</li><li>Name three properties you would test on a standardiser.</li></ol>",
+"html": "<ol><li>What does <code>b = a</code> do for a list? For an integer? Explain mutable vs immutable.</li><li>Why is a mutable default argument a bug? Show the fix.</li><li>Difference between a shallow and a deep copy; when does each matter in ML code?</li><li>Why are generators memory-efficient, and why might a second epoch be empty?</li><li>What is a closure and how does a fitted scaler resemble one? What does a decorator do?</li><li>Rank by usual speed-up: comprehension vs loop, NumPy vs loop, list vs set lookup. Why?</li><li>What is the GIL? When do threads help and when do you need processes?</li><li>Why is <code>0.1+0.2 != 0.3</code>? Why does a naive softmax overflow and how do you fix it?</li><li>Why use <code>default_rng</code> and <code>SeedSequence.spawn</code> rather than one global seed?</li><li>Name three properties you would test on a standardiser.</li></ol>",
 "interview": [],
 "subs": [],
 "lists": [
@@ -183,7 +183,7 @@
 "What does <code>b = a</code> do for a list? For an integer? Explain mutable vs immutable.",
 "Why is a mutable default argument a bug? Show the fix.",
 "Difference between a shallow and a deep copy; when does each matter in ML code?",
-"Why are generators memory-eﬀicient, and why might a second epoch be empty?",
+"Why are generators memory-efficient, and why might a second epoch be empty?",
 "What is a closure and how does a fitted scaler resemble one? What does a decorator do?",
 "Rank by usual speed-up: comprehension vs loop, NumPy vs loop, list vs set lookup. Why?",
 "What is the GIL? When do threads help and when do you need processes?",

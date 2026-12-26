@@ -683,7 +683,7 @@
   "topic": "Layout, sorting, random, recipes, KNN",
   "hook": "Your KNN Beats scikit-learn at 7.8 ms",
   "sections": [
-   "memory-layout-temporaries-and",
+   "memory-layout-temporaries-and-out",
    "sorting-uniqueness-binning-and-grouping",
    "random-numbers-in-numpy",
    "six-recipes-you-will-reuse"
@@ -1813,7 +1813,7 @@
   "topic": "nn.Module",
   "hook": "A List of Layers Trains 0 Parameters",
   "sections": [
-   "s3"
+   "nn-module"
   ],
   "youtube": "",
   "lead": "Ten layers in a Python list. Nothing trains.",

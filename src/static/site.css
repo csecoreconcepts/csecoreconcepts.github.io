@@ -151,3 +151,4 @@ svg.mx{fill:currentColor;overflow:visible}svg.md{display:block;fill:currentColor
 .cov .t{fill:none}
 svg.mx{max-width:100%}
 [data-area=ml] .lessons li.is-done[data-l] .cellm{background:radial-gradient(circle at 50% 25px,var(--gold) 0 8px,transparent 8.5px),linear-gradient(var(--s),var(--s)) 50% 0/2px 100% no-repeat}
+@media(max-width:640px){.mi{white-space:normal}}

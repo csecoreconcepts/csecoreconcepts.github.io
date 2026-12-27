@@ -119,7 +119,7 @@ create or replace function public.find_chunks(p_vec extensions.vector(384),p_tex
 returns table(id text,lesson text,area text,course text,topic text,section text,url text,body text,near real,score real)
 language sql stable security definer set search_path='public','extensions' as $$
   with q as (select nullif(array_to_string(array(select quote_literal(lexeme)||':*' from unnest(to_tsvector('english',p_text)) limit 12),' | '),'')::tsquery t),
-  v as (select c.id,row_number() over(order by c.embedding <#> p_vec) r from chunks c order by c.embedding <#> p_vec limit 30),
+  v as (select c.id,row_number() over(order by c.embedding <#> p_vec) r from chunks c where p_vec is not null order by c.embedding <#> p_vec limit 30),
   w as (select c.id,row_number() over(order by ts_rank_cd(c.words,q.t,1) desc) r from chunks c,q where c.words @@ q.t order by ts_rank_cd(c.words,q.t,1) desc limit 30),
   f as (select coalesce(v.id,w.id) id,coalesce(1.0/(50+v.r),0)+coalesce(0.8/(50+w.r),0) s from v full join w using(id))
   select c.id,c.lesson,c.area,c.course,c.topic,c.section,c.url,c.body,(-(c.embedding <#> p_vec))::real,(f.s+case when p_lesson<>'' and c.lesson=p_lesson then 0.006 else 0 end)::real

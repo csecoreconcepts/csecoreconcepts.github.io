@@ -137,6 +137,7 @@ YT=(site.get('youtube_channel') or '').rstrip('/')
 def pic(v,root=''): return f'<img src="{root}assets/vid/{v["id"]}.webp" width="480" height="270" alt="" loading="lazy">' if (H/'src/static/vid'/(v['id']+'.webp')).exists() else ''
 def watch(v,x):
     """The video of a lesson. Nothing loads from YouTube until it is pressed."""
+    if x and x.get('embed') is False: return f'<a class="watch" href="https://www.youtube.com/watch?v={v}" target="_blank" rel="noopener"><span class="th">{pic(x,"../")}</span><span><b>Watch on YouTube</b><small>{E(x["title"])}, {x["minutes"]} minutes</small></span></a>'
     return f'<button type="button" class="watch" id="watch" data-v="{v}"><span class="th">{pic(x,"../") if x else ""}</span><span><b>Watch the video</b><small>{E(x["title"])+", "+str(x["minutes"])+" minutes" if x else "Opens here on the page"}</small></span></button>'
 def vcard(v): return f'<li><a href="{v["url"]}"><span class="th">{pic(v)}</span><b>{E(v["title"])}</b></a><small>{v["minutes"]} minutes. <a href="https://www.youtube.com/watch?v={v["id"]}" rel="noopener">Watch on YouTube</a></small></li>'
 NAV=[(AREA[k]['name'],AREA[k]['url'],AREA[k]['short']) for k in SER]+[('Paths','paths.html',''),('Practice','practice.html',''),('Revise','handbooks.html','')]+([('Videos','videos.html','')] if VIDS else [])

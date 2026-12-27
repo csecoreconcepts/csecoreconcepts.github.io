@@ -3,174 +3,203 @@
   "id": "4Ead7RzrmGE",
   "title": "Introduction: how a computer fits together",
   "minutes": 7,
-  "lesson": "cs/v01-01"
+  "lesson": "cs/v01-01",
+  "embed": true
  },
  {
   "id": "0vFhKBlAhIc",
   "title": "Logic and Proof",
   "minutes": 12,
-  "lesson": "cs/v02-01"
+  "lesson": "cs/v02-01",
+  "embed": true
  },
  {
   "id": "09Ih0R7tPws",
   "title": "Counting",
   "minutes": 7,
-  "lesson": "cs/v02-02"
+  "lesson": "cs/v02-02",
+  "embed": true
  },
  {
   "id": "on-QRmlVvz4",
   "title": "Probability for Programmers",
   "minutes": 11,
-  "lesson": "cs/v02-04"
+  "lesson": "cs/v02-04",
+  "embed": true
  },
  {
   "id": "iKRD2HoGQEE",
   "title": "Bits, Overflow and C++ Under the Hood",
   "minutes": 9,
-  "lesson": "cs/v02-05"
+  "lesson": "cs/v02-05",
+  "embed": true
  },
  {
   "id": "l4jTZOKAHi0",
   "title": "Build a Bloom Filter: All the Maths in One Project",
   "minutes": 8,
-  "lesson": "cs/v02-06"
+  "lesson": "cs/v02-06",
+  "embed": true
  },
  {
   "id": "lKqNsJEapVA",
   "title": "Why Is push_back O(1)? Arrays and Hash Tables",
   "minutes": 9,
-  "lesson": "cs/v03-01"
+  "lesson": "cs/v03-01",
+  "embed": false
  },
  {
   "id": "sxhgrHEeKA4",
   "title": "Prefix Sums and Two Sum",
   "minutes": 9,
-  "lesson": "cs/v03-02"
+  "lesson": "cs/v03-02",
+  "embed": false
  },
  {
   "id": "nnMTxKodCmw",
   "title": "Two Pointers: Which One Moves?",
   "minutes": 8,
-  "lesson": "cs/v03-03"
+  "lesson": "cs/v03-03",
+  "embed": false
  },
  {
   "id": "xnl0jUXhk-8",
   "title": "Sliding Window: Never Restart",
   "minutes": 9,
-  "lesson": "cs/v03-04"
+  "lesson": "cs/v03-04",
+  "embed": false
  },
  {
   "id": "CMnz0FlXaTY",
   "title": "Kadane and Other One-Pass Tricks",
   "minutes": 13,
-  "lesson": "cs/v03-05"
+  "lesson": "cs/v03-05",
+  "embed": false
  },
  {
   "id": "lY17bxYo228",
   "title": "Binary Search Without an Array",
   "minutes": 10,
-  "lesson": "cs/v03-06"
+  "lesson": "cs/v03-06",
+  "embed": false
  },
  {
   "id": "xVhFJ1_7wmo",
   "title": "Rotate, Spiral, Palindrome: Matrices and Strings",
   "minutes": 8,
-  "lesson": "cs/v03-07"
+  "lesson": "cs/v03-07",
+  "embed": false
  },
  {
   "id": "119ppyVDnUc",
   "title": "Sorting: Pick a Pivot",
   "minutes": 8,
-  "lesson": "cs/v03-08"
+  "lesson": "cs/v03-08",
+  "embed": false
  },
  {
   "id": "90gAgx1ghvg",
   "title": "Intervals: How Many Rooms?",
   "minutes": 7,
-  "lesson": "cs/v03-09"
+  "lesson": "cs/v03-09",
+  "embed": false
  },
  {
   "id": "Mg61nABC1JQ",
   "title": "Solve a Problem You Have Never Seen",
   "minutes": 8,
-  "lesson": "cs/v03-10"
+  "lesson": "cs/v03-10",
+  "embed": false
  },
  {
   "id": "QJpoiBevUMA",
   "title": "Linked Lists: Same Big-O, 40x Slower",
   "minutes": 8,
-  "lesson": "cs/v04-01"
+  "lesson": "cs/v04-01",
+  "embed": false
  },
  {
   "id": "KBrMafcuyfs",
   "title": "Stacks and the Monotonic Stack Trick",
   "minutes": 8,
-  "lesson": "cs/v04-02"
+  "lesson": "cs/v04-02",
+  "embed": false
  },
  {
   "id": "qGYYk7uqbeI",
   "title": "Queues and Trees: Four Ways to Walk a Tree",
   "minutes": 7,
-  "lesson": "cs/v04-03"
+  "lesson": "cs/v04-03",
+  "embed": false
  },
  {
   "id": "n-dxID8AY6Y",
   "title": "Sorted Input Breaks Your Tree: BST and AVL",
   "minutes": 9,
-  "lesson": "cs/v04-04"
+  "lesson": "cs/v04-04",
+  "embed": false
  },
  {
   "id": "EjidX6Gx7Yo",
   "title": "Heaps: Top K, Running Median and Priority Queues",
   "minutes": 11,
-  "lesson": "cs/v04-05"
+  "lesson": "cs/v04-05",
+  "embed": false
  },
  {
   "id": "ZYtCiAO0xM4",
   "title": "Tries, Fenwick Trees and the LRU Cache",
   "minutes": 6,
-  "lesson": "cs/v04-06"
+  "lesson": "cs/v04-06",
+  "embed": false
  },
  {
   "id": "mnz6-1xa0Zk",
   "title": "Every Model Is Three Parts",
   "minutes": 9,
-  "lesson": "ml/v01-01"
+  "lesson": "ml/v01-01",
+  "embed": false
  },
  {
   "id": "RtDJDeRW6rs",
   "title": "Why Your Test Score Lies",
   "minutes": 10,
-  "lesson": "ml/v01-02"
+  "lesson": "ml/v01-02",
+  "embed": false
  },
  {
   "id": "IIiSYHBMSxI",
   "title": "Bias, Variance and the U-Shape",
   "minutes": 7,
-  "lesson": "ml/v01-03"
+  "lesson": "ml/v01-03",
+  "embed": false
  },
  {
   "id": "SdrhrM4ZQec",
   "title": "Accuracy Lies: Logistic Regression and Metrics",
   "minutes": 7,
-  "lesson": "ml/v01-04"
+  "lesson": "ml/v01-04",
+  "embed": false
  },
  {
   "id": "yRNUhAsI-gU",
   "title": "Six Classical Models, One Idea Each",
   "minutes": 8,
-  "lesson": "ml/v01-05"
+  "lesson": "ml/v01-05",
+  "embed": false
  },
  {
   "id": "d3A7LDfRVqM",
   "title": "k-means and PCA: Two Proofs",
   "minutes": 7,
-  "lesson": "ml/v01-06"
+  "lesson": "ml/v01-06",
+  "embed": false
  },
  {
   "id": "5RNwxAKA4kw",
   "title": "Neural Networks: Backprop and Vanishing Gradients",
   "minutes": 8,
-  "lesson": "ml/v01-07"
+  "lesson": "ml/v01-07",
+  "embed": false
  }
 ]

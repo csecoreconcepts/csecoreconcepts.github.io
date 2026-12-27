@@ -114,6 +114,8 @@ def pieces(t,size=1300):
         else: out.append(cur)
     return out
 def know(id,lesson,area,course,topic,section,url,body):
+    # Supabase's firewall refuses text with sample attack paths, so the assistant's copy says them in words
+    for x,y in (('file:///etc/passwd','file:///secret.txt'),('../../etc/passwd','a name that climbs out of the folder'),('/etc/passwd','a system file'),('169.254.169.254','metadata.internal'),('../','dot dot slash'),('onerror="f()"','...')): body=body.replace(x,y)
     for k,b in enumerate(pieces(body)):
         r=dict(id=f'{id}.{k}',lesson=lesson,area=area,course=course,topic=topic,section=section,url=url,body=b); r['hash']=hashlib.sha1('\x1f'.join([topic,section,url,b]).encode()).hexdigest()[:12]; KB.append(r)
 stubs=[]

@@ -92,7 +92,7 @@ async function* think(messages: any[], used: { model: string }, signal: AbortSig
           if (!line.startsWith("data:") || line.endsWith("[DONE]")) continue;
           let d: any; try { d = JSON.parse(line.slice(5)); } catch { continue; }
           const s = d.choices?.[0]?.delta?.content;
-          if (s) { if (!any) { any = true; used.model = m; } clearTimeout(timer); timer = setTimeout(off, 20000); yield s as string; }
+          if (s) { if (!any) { any = true; used.model = m; } clearTimeout(timer); timer = setTimeout(off, 20000); yield (s as string).replaceAll("【", "[").replaceAll("】", "]"); }
         }
       }
       if (any) return;
@@ -163,7 +163,7 @@ export async function handler(req: Request): Promise<Response> {
     const shelfNow = await courses().catch(() => [] as Course[]);
     const messages = [{ role: "system", content: RULES + `\n\nCOURSES\nComputer science: ${shelfNow.filter((c) => c.area === "cs").map((c) => c.course).join("; ")}\nMachine learning: ${shelfNow.filter((c) => c.area === "ml").map((c) => c.course).join("; ")}` + (MODE[mode] ? "\n\nThis time: " + MODE[mode] : "") },
       ...past.map((m) => ({ role: m.role, content: String(m.body).slice(0, 1500) })),
-      { role: "user", content: `NOTES\n${notes || "(nothing found)"}\n\nSTUDENT\n${text}` }];
+      { role: "user", content: `NOTES\n${notes || "(nothing found)"}\n\nSTUDENT\n${text}\n\n(Reminder: put the number of the passage, like [1], after every point that comes from NOTES.)` }];
     const enc = new TextEncoder(), stop = new AbortController(), used = { model: "" };
     const body = new ReadableStream({
       async start(ctl) {
@@ -174,6 +174,7 @@ export async function handler(req: Request): Promise<Response> {
           if (!out) throw new Error("stopped");
           const cited = new Set([...out.matchAll(/\[(\d+(?:\s*,\s*\d+)*)\]/g)].flatMap((m) => m[1].split(",").map(Number)));
           const s = hits.map((h, i) => source(h, i + 1)).filter((x) => cited.has(x.n));
+          if (!s.length && lesson && !/^\W*beyond the course/i.test(out)) { const h = hits.find((x) => x.lesson === lesson); if (h) s.push(source(h, 0)); }
           // courses that a plan names in bold become links too
           const bold = [...out.matchAll(/\*\*(.+?)\*\*/g)].map((m) => m[1].toLowerCase().replace(/[^a-z ]/g, "").trim());
           for (const c of shelfNow) if (s.length < 7 && !s.some((x) => x.lesson === c.lesson) && bold.includes(c.course.toLowerCase().replace(/[^a-z ]/g, "").trim())) s.push({ n: 0, lesson: c.lesson, topic: c.course, section: "", url: c.url, area: c.area, video: null });

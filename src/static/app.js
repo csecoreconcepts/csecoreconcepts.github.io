@@ -81,7 +81,7 @@ $$('.code').forEach(c=>{const pre=$('pre',c),cap=$('figcaption',c);if(!cap)retur
     const src=$('.full',c)?.textContent.replace(/<\\\//g,'</')||pre.textContent,s0=c.dataset.lang==='java'?src.replace(/^public class/m,'class'):src,s=JSON.stringify({sessions:[{id:1,language:L[0],source:s0,compilers:[],executors:[{arguments:'',stdin:'',compiler:{id:L[1],libs:[],options:L[2]}}]}]}).replace(/[\u007F-\uFFFF]/g,x=>'\\u'+x.charCodeAt(0).toString(16).padStart(4,'0'));
     a.href='https://godbolt.org/clientstate/'+encodeURIComponent(btoa(s));cap.append(a)}});
 /* video, loaded only when asked */
-$('#watch')?.addEventListener('click',e=>{const f=document.createElement('iframe');f.className='vid';f.allowFullscreen=true;f.allow='autoplay; encrypted-media; picture-in-picture';f.title='Lesson video';f.src='https://www.youtube-nocookie.com/embed/'+e.target.dataset.v+'?autoplay=1';e.target.replaceWith(f)});
+$('#watch')?.addEventListener('click',e=>{const f=document.createElement('iframe');f.className='vid';f.allowFullscreen=true;f.allow='autoplay; encrypted-media; picture-in-picture';f.title='Lesson video';f.src='https://www.youtube-nocookie.com/embed/'+e.currentTarget.dataset.v+'?autoplay=1';e.currentTarget.replaceWith(f);f.focus()});
 /* contents list follows the page */
 const tl=$$('.toc nav a[href^="#"]');if(tl.length&&'IntersectionObserver' in window){const io=new IntersectionObserver(E=>E.forEach(x=>{if(x.isIntersecting)tl.forEach(a=>a.classList.toggle('on',a.hash==='#'+x.target.id))}),{rootMargin:'-15% 0px -75%'});tl.forEach(a=>{const t=document.getElementById(a.hash.slice(1));if(t)io.observe(t)})}
 /* arrow keys turn the page */

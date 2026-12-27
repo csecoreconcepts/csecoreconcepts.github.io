@@ -132,7 +132,14 @@ ALLC=[c for S in SER.values() for c in S['courses']]; CO={c['id']:c for c in ALL
 for k in('id','slug'):
     v=[c[k] for c in ALLC]
     if len(set(v))<len(v): err.append(f'two courses share the same {k}')
-NAV=[(AREA[k]['name'],AREA[k]['url'],AREA[k]['short']) for k in SER]+[('Paths','paths.html',''),('Practice','practice.html',''),('Revise','handbooks.html','')]
+VIDS=[v for v in J(C/'videos.json')] if (C/'videos.json').exists() else []   # newest last
+YT=(site.get('youtube_channel') or '').rstrip('/')
+def pic(v,root=''): return f'<img src="{root}assets/vid/{v["id"]}.webp" width="480" height="270" alt="" loading="lazy">' if (H/'src/static/vid'/(v['id']+'.webp')).exists() else ''
+def watch(v,x):
+    """The video of a lesson. Nothing loads from YouTube until it is pressed."""
+    return f'<button type="button" class="watch" id="watch" data-v="{v}"><span class="th">{pic(x,"../") if x else ""}</span><span><b>Watch the video</b><small>{E(x["title"])+", "+str(x["minutes"])+" minutes" if x else "Opens here on the page"}</small></span></button>'
+def vcard(v): return f'<li><a href="{v["url"]}"><span class="th">{pic(v)}</span><b>{E(v["title"])}</b></a><small>{v["minutes"]} minutes. <a href="https://www.youtube.com/watch?v={v["id"]}" rel="noopener">Watch on YouTube</a></small></li>'
+NAV=[(AREA[k]['name'],AREA[k]['url'],AREA[k]['short']) for k in SER]+[('Paths','paths.html',''),('Practice','practice.html',''),('Revise','handbooks.html','')]+([('Videos','videos.html','')] if VIDS else [])
 if D.exists(): shutil.rmtree(D)
 (D/'assets').mkdir(parents=True); shutil.copytree(H/'src/static',D/'assets',dirs_exist_ok=True); shutil.copytree(C/'figures',D/'assets/fig')
 CARDS=[];INDEX=[];QS=[];PAIRS=[];SIMS=[];TOT=dict(lessons=0,minutes=0,programs=0,online=0)
@@ -232,11 +239,13 @@ def series(sid):
             last=by[n][-1] is l; i=by[n].index(l); tp=c['topics'].index(n)
             pv=(by[n][i-1]['slug']+'.html',by[n][i-1]['topic']) if i else (T[c['topics'][tp-1]]['slug']+'-practice.html','Practice: '+T[c['topics'][tp-1]]['title']) if tp else ('index.html',c['name'])
             nx=(pr,'Practice: '+t['title']) if last else (by[n][i+1]['slug']+'.html',by[n][i+1]['topic'])
-            v=ytid(STATE.get(l['id']) or l.get('youtube')); mins=max(5,round(wc/120)); TOT['minutes']+=mins
+            vv=next((x for x in VIDS if x['lesson']==f"{sid}/{l['id']}"),None); v=vv['id'] if vv else ytid(STATE.get(l['id']) or l.get('youtube'))
+            if vv: vv.update(url=l['url'],topic=l['topic'],c=c)
+            mins=max(5,round(wc/120)); TOT['minutes']+=mins
             sibs=''.join(f'<a href="{q["slug"]}.html"{" aria-current=page" if q is l else ""}>{E(q["topic"])}</a>' for q in by[n])
             body=f"""<div class="learn"><aside class="toc"><nav aria-label="Lessons in this topic"><b>{E(t['title'])}</b>{sibs}<a href="{pr}">Practice</a><b>On this page</b>{''.join(f'<a href="#{a}">{b}</a>' for a,b in toc)}<a href="#check">Check yourself</a><a href="#notes">My notes</a></nav></aside>
 <header class="head">{crumb}<h1>{E(l['hook'])}</h1><p class="lead">{E(l['lead'])} {E(l['learn'])}</p>
-<div class="row"><button type="button" class="btn" id="quick" aria-pressed="false">Short version</button><button type="button" class="btn" id="done" data-id="{l['key']}">Mark as done</button>{f'<button type="button" class="btn" id="watch" data-v="{v}">Watch the video</button>' if v else ''}<span class="meta">{mins} minutes, or 2 for the short version</span></div></header>
+<div class="row"><button type="button" class="btn" id="quick" aria-pressed="false">Short version</button><button type="button" class="btn" id="done" data-id="{l['key']}">Mark as done</button><span class="meta">{mins} minutes, or 2 for the short version</span></div>{watch(v,vv) if v else ''}</header>
 <article class="prose">{''.join(simbox(q[0]) for q in sims if len(q)==1)}{B}
 <section id="check"><h2>Check yourself</h2>{mc}{fl}<p class="muted sm">Anything you miss comes back tomorrow in <a href="../practice.html">Practice</a>.</p></section>
 <section id="notes"><h2>My notes</h2><p><label for="mynotes">Write it in your own words. Saved as you type, only in this browser.</label></p><textarea id="mynotes"></textarea></section>
@@ -339,9 +348,21 @@ for k,S in SER.items():
 def door(k):
     S=SER[k]; nl,ns=nums(k)
     return f"""<section class="door" data-area="{k}"><h2><a href="{AREA[k]['url']}">{AREA[k]['name']}</a></h2><p>{E(TELL[k][0])}</p><ul>{''.join(f'<li><a href="{c["slug"]}/index.html">{E(c["name"])}</a></li>' for c in S['courses'])}</ul><p class="dn">{nl} lessons, {ns} simulations</p><a class="btn" href="{AREA[k]['url']}">Open {AREA[k]['name']}</a></section>"""
+for v in VIDS:
+    if 'url' not in v: err.append(f"video {v['id']} names a lesson that does not exist: {v['lesson']}")
+SUB=f'<a class="btn fill" href="{YT}?sub_confirmation=1" rel="noopener">Subscribe on YouTube</a>' if YT else ''
+HOMEV=f"""<div class="band rule" id="videos"><div class="in"><div class="vtop"><div><h2>Prefer to watch?</h2><p>Short videos, about 6 to 13 minutes each, that follow the lessons one by one. {len(VIDS)} are ready and new ones keep coming on our channel.</p></div><div class="row">{SUB}<a class="btn" href="videos.html">All {len(VIDS)} videos</a></div></div><ul class="vids">{''.join(vcard(v) for v in list({x['c']['id']:x for x in VIDS}.values())[-4:])}</ul></div></div>
+""" if VIDS else ''
+if VIDS:
+    gr=[]
+    for v in VIDS:
+        if not gr or gr[-1][0] is not v['c']: gr.append((v['c'],[]))
+        gr[-1][1].append(v)
+    page('videos.html','Videos',f'{len(VIDS)} short videos on computer science and machine learning, each next to its lesson.',f"""<div class="band"><div class="in"><div class="vtop"><div><h1>Videos</h1><p class="lead">Each video follows one lesson. Watch it, then try the simulation and the questions on the lesson page.</p></div><div class="row">{SUB}{f'<a class="btn" href="{YT}" rel="noopener">Open the channel</a>' if YT else ''}</div></div>
+{''.join(f'<section class="vsec"><h2><a href="{c["slug"]}/index.html">{E(c["name"])}</a></h2><ul class="vids">'+''.join(vcard(v) for v in L)+'</ul></section>' for c,L in gr)}</div></div>""",'','videos.html')
 page('index.html',f"{site['name']}: computer science and machine learning you can see",f"Free courses in computer science and machine learning with {len(SIMS)} interactive simulations, {TOT['lessons']} short lessons, real programs and daily practice.",f"""<div class="band"><div class="in hero"><div><h1>Hard ideas make sense once you see them move</h1><p class="lead">Free courses in computer science and machine learning. Each idea starts with something you can try, then the reason it works, then real code with its real output.</p><div class="row"><a class="btn fill" id="cont" href="#doors">Choose a subject</a><a class="btn" href="practice.html">Today’s challenge</a></div></div>{demo([('grid','Find a path'),('gd','Learn a weight'),('sorting','Sort'),('kmeans','Find groups'),('btree','Database index')])}</div></div>
 <div class="band doors" id="doors"><div class="in">{''.join(door(k) for k in SER)}</div></div>
-<div class="band rule tint"><div class="in ask"><div><h2>One question from today’s challenge</h2><p>There are eight a day for each subject, new every morning. They are situations and small programs, the kind you meet at work or in an interview. What you miss comes back until you know it.</p><a class="btn" href="practice.html">Take today’s challenge</a></div><div id="onehome"></div></div></div>
+{HOMEV}<div class="band rule tint"><div class="in ask"><div><h2>One question from today’s challenge</h2><p>There are eight a day for each subject, new every morning. They are situations and small programs, the kind you meet at work or in an interview. What you miss comes back until you know it.</p><a class="btn" href="practice.html">Take today’s challenge</a></div><div id="onehome"></div></div></div>
 <div class="band rule"><div class="in split"><div><h2>Preparing for something?</h2><p class="muted subt">A path picks topics from several courses and plans them into your week.</p></div><div>{''.join(f'<h3 class="rh">{AREA[k]["name"]}</h3>'+routes(k) for k in SER)}</div></div></div>
 <div class="band rule"><div class="in split"><div><h2>What comes next</h2></div><div class="plain"><p>The aim is one place for every subject around computing, taught the same way: see it, understand it, run it, remember it. New courses join as they are finished.</p><p><a href="{idea}">Suggest a course</a> or read <a href="about.html">how the site works</a>.</p></div></div></div>""",'',scripts=['sim.js','sims/'+SIMT['grid'][2]],head=f'<meta name="claude:search" content="CSE Concepts, a learning platform with two areas, computer science and machine learning, {len(ALLC)} independent courses, {TOT["lessons"]} lessons and {len(SIMS)} interactive simulations of algorithms, operating systems, networks, databases, system design, gradient descent, clustering, neural networks, language models and agents. Learners pick a course, step through visualisations, read lessons with code, run Python in the page, take a daily challenge, match pairs, revise with handbooks and follow goal paths. Navy and gold brand, light reading pages with colour and font settings. Similar to a course platform, tutorial site or algorithm visualiser.">',
   ld={'@context':'https://schema.org','@type':'WebSite','name':site['name'],'url':BASE+'/'} if BASE else None)

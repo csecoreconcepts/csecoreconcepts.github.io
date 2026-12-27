@@ -27,7 +27,7 @@ document.addEventListener('visibilitychange',()=>{if(document.visibilityState===
 const face=$('#acct'),first=()=>(user?.user_metadata?.full_name||user?.user_metadata?.name||user?.email||'?').trim();
 const show=()=>{if(face){face.classList.toggle('in',!!user);face.innerHTML=user?`<b aria-hidden="true">${esc(first()[0].toUpperCase())}</b>`:'<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-5 4-7 8-7s7 2 8 7"/></svg><span>Sign in</span>';face.setAttribute('aria-label',user?'Your account, '+first():'Sign in')}subs.forEach(f=>f(user));page()};
 const google=async()=>{put(sessionStorage,'cse-back',1);const s=await boot(),{error}=await s.auth.signInWithOAuth({provider:'google',options:{redirectTo:here(),queryParams:{prompt:'select_account'}}});if(error)throw error};
-const call=async(f,b)=>{const s=await boot(),{data}=await s.auth.getSession(),t=data.session?.access_token;return fetch(D.url+'/functions/v1/'+f,{method:'POST',headers:{'Content-Type':'application/json',apikey:D.key,Authorization:'Bearer '+(t||'')},body:JSON.stringify(b)})};
+const call=async(f,b)=>{const s=await boot(),{data}=await s.auth.getSession(),t=data.session?.access_token;return fetch(D.url+'/functions/v1/'+f+ACCT.where,{method:'POST',headers:{'Content-Type':'application/json',apikey:D.key,Authorization:'Bearer '+(t||'')},body:JSON.stringify(b)})};
 const out=async wipe=>{await sync();const s=await boot();await s.auth.signOut({scope:'local'});if(wipe){apply({});put(localStorage,BASE,null)}put(sessionStorage,'cse-chat',null)};
 let trouble='';
 const ready=(async()=>{const q=new URLSearchParams(location.search),back=q.has('code')||q.has('error');if(q.get('error'))trouble=q.get('error_description')||'Sign in was cancelled.';if(!back&&!localStorage.getItem(AUTH)){show();return null}
@@ -55,7 +55,7 @@ async function page(){const e=$('#account');if(!e)return;const ld=$('.lead');if(
   $('#dc',e).onclick=async()=>{const{error}=await s.from('chats').delete().eq('user_id',uid);put(sessionStorage,'cse-chat',null);say(error?'That did not work. Please try again.':'Your chats are deleted.')};
   $('#so',e).onclick=()=>out($('#wipe',e).checked);$('#da',e).onclick=()=>{$('#sure',e).hidden=false;$('#sure input',e).focus()};
   $('#sure',e).onsubmit=async v=>{v.preventDefault();if(v.target.d.value.trim()!=='DELETE')return say('Type DELETE in capital letters.');say('Deleting');const r=await call('admin',{do:'delete-me'}).catch(()=>null);if(!r?.ok)return say('That did not work. Please try again.');user=null;clearTimeout(timer);await s.auth.signOut({scope:'local'}).catch(()=>{});put(localStorage,BASE,null);show()}}
-window.ACCT={url:D.url,key:D.key,boot,ready,form,call,sync,user:()=>user,name:()=>first().split(/[ @]/)[0],on:f=>subs.push(f)};
+window.ACCT={url:D.url,where:D.region?'?forceFunctionRegion='+D.region:'',key:D.key,boot,ready,form,call,sync,user:()=>user,name:()=>first().split(/[ @]/)[0],on:f=>subs.push(f)};
 /* the assistant itself is fetched when somebody opens it */
 const ab=document.createElement('button');ab.type='button';ab.id='ask';ab.setAttribute('aria-controls','chat');ab.innerHTML='<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H10l-5 4v-4H4z"/></svg>Ask';
 const go=async x=>{if(!window.ASK){ab.disabled=true;try{await load('chat.js')}finally{ab.disabled=false}}ASK.open(x)};

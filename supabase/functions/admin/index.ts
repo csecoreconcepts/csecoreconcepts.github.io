@@ -49,4 +49,4 @@ export async function handler(req: Request): Promise<Response> {
     return say(400, { error: "Unknown request." });
   } catch (e) { console.error(String(e)); return say(500, { error: "Something went wrong. Please try again." }); }
 }
-if (import.meta.main) Deno.serve(handler);
+if (!env("CSE_TEST")) Deno.serve(handler);

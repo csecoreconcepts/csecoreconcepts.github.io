@@ -15,8 +15,9 @@
  "repo": "https://github.com/csecoreconcepts/csecoreconcepts.github.io",
  "tagline": "Computer science and machine learning you can see",
  "assistant": {
-  "url": "",
-  "key": "",
+  "url": "https://khjgwfmjrcgxspxnaiwa.supabase.co",
+  "key": "sb_publishable_ecTiDq9j5ZVmKeWC1YQsZQ_ZDHiguDV",
+  "region": "eu-west-1",
   "email_login": false
  }
 }

@@ -1,0 +1,18 @@
+# A free Supabase project goes to sleep after a week without visitors. This asks it one small question every day.
+name: Keep the assistant awake
+on:
+  schedule:
+    - cron: "23 3 * * *"
+  workflow_dispatch:
+permissions: {}
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - env:
+          SITE: https://raw.githubusercontent.com/${{ github.repository }}/main/content/site.json
+        run: |
+          curl -sf "$SITE" -o site.json
+          url=$(jq -r '.assistant.url // ""' site.json); key=$(jq -r '.assistant.key // ""' site.json)
+          if [ -z "$url" ]; then echo "The assistant is not set up yet."; exit 0; fi
+          curl -sf "$url/rest/v1/videos?select=id&limit=1" -H "apikey: $key" && echo " awake"

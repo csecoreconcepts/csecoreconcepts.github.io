@@ -1,7 +1,7 @@
 {
  "name": "CSE Concepts",
  "base_url": "https://csecoreconcepts.github.io",
- "youtube_channel": "",
+ "youtube_channel": "https://www.youtube.com/@CSE_Concepts",
  "series": [
   {
    "id": "cs",
@@ -13,5 +13,10 @@
   }
  ],
  "repo": "https://github.com/csecoreconcepts/csecoreconcepts.github.io",
- "tagline": "Computer science and machine learning you can see"
+ "tagline": "Computer science and machine learning you can see",
+ "assistant": {
+  "url": "",
+  "key": "",
+  "email_login": false
+ }
 }

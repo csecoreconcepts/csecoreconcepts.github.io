@@ -3,7 +3,7 @@
 const root=document.documentElement.dataset.root||'',$=(q,e=document)=>e.querySelector(q),$$=(q,e=document)=>[...e.querySelectorAll(q)];
 const KEY='blueprint-for-cs';let P={done:{},cards:{},notes:{},log:{},days:{},str:{},best:{},plan:{},can:{},last:null};
 try{P={...P,...JSON.parse(localStorage.getItem(KEY)||'{}')}}catch(e){}
-const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(P))}catch(e){}};
+const save=q=>{try{localStorage.setItem(KEY,JSON.stringify(P))}catch(e){}if(q!==true)dispatchEvent(new Event('cse-save'))};
 const today=()=>{const d=new Date();return Math.floor((d-d.getTimezoneOffset()*6e4)/864e5)};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const load=f=>new Promise((ok,no)=>{const s=document.createElement('script');s.src=root+'assets/'+f;s.onload=ok;s.onerror=no;document.head.append(s)});
@@ -19,6 +19,7 @@ if(panel){const here=panel;document.addEventListener('click',e=>{if(here.isConne
 const quick=$('#quick');if(quick){const set=()=>{document.body.classList.toggle('quick',!!P.quick);quick.setAttribute('aria-pressed',!!P.quick);quick.textContent=P.quick?'Full lesson':'Short version'};set();quick.onclick=()=>{P.quick=!P.quick;save();set()}}
 /* progress */
 function paint(){
+  const cont=$('#cont');if(cont&&P.last?.u&&/^[\w\-/.]+$/.test(P.last.u)){cont.href=root+P.last.u;cont.textContent='Continue: '+P.last.t}
   $$('[data-l]').forEach(e=>e.classList.toggle('is-done',!!P.done[e.dataset.l]));
   $$('[data-ls]').forEach(e=>{const L=e.dataset.ls.split(' '),n=L.filter(x=>P.done[x]).length;const b=$('.pbar i',e);if(b)b.style.width=100*n/L.length+'%';const t=$('.cnt',e);if(t){t.dataset.t||=t.textContent;t.textContent=n?`${n} of ${L.length} lessons done`:t.dataset.t}e.classList.toggle('begun',n>0);if(e.classList.contains('st'))e.classList.toggle('is-done',n===L.length)});
   const d=$('#done');if(d){const on=!!P.done[d.dataset.id];d.setAttribute('aria-pressed',on);d.textContent=on?'Done':'Mark as done'}
@@ -26,7 +27,6 @@ function paint(){
 }
 $('#done')?.addEventListener('click',e=>{const i=e.target.dataset.id;P.done[i]?delete P.done[i]:P.done[i]=today();save();paint()});
 const page=document.body.dataset.lesson;if(page){P.last={u:document.body.dataset.url,t:document.body.dataset.title,a:document.body.dataset.area};save()}
-const cont=$('#cont');if(cont&&P.last?.u&&/^[\w\-/.]+$/.test(P.last.u)){cont.href=root+P.last.u;cont.textContent='Continue: '+P.last.t}
 const cs=$('#cstart');if(cs){const o=cs.dataset.order.split(' ').map(x=>x.split(':')),n=o.find(x=>!P.done[x[0]]);if(!n)cs.textContent='Read it again';else if(n!==o[0]){cs.href=n[1]+'.html';cs.textContent='Continue the course'}}
 const mn=$('#mynotes');if(mn){mn.value=P.notes[page]?.t||'';mn.oninput=()=>{mn.value.trim()?P.notes[page]={t:mn.value.slice(0,20000),u:P.last.u,n:P.last.t}:delete P.notes[page];save()}}
 /* questions: what you miss returns the next day, what you know after 1, 3, 7, 16 and 35 days */

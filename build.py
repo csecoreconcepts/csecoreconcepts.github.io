@@ -47,7 +47,7 @@ def display():
 <p class="pl">Line spacing</p>{r('lh',[('tight','Tight'),('','Normal'),('loose','Loose')])}
 <p class="pl">Line length</p>{r('wd',[('narrow','Short'),('','Normal'),('wide','Long')])}
 <p class="muted" style="margin:14px 0 0">Kept in this browser. Press <kbd>d</kbd> any time for dark.</p></div>"""
-def page(path,title,desc,body,root,cur='',scripts=(),attrs='',head='',katex=False,ld=None,area=''):
+def page(path,title,desc,body,root,cur='',scripts=(),attrs='',head='',katex=False,ld=None,area='',after=''):
     if area: attrs+=f' data-area="{area}"'
     nav=''.join(f'<a href="{root}{u}"{" aria-current=page" if u==cur else " class=here" if area and u==AREA[area]["url"] else ""}>'+(f'<span class="lg">{t}</span><span class="sm">{k}</span>' if k else t)+'</a>' for t,u,k in NAV)
     up='' if path=='index.html' else path[:-10] if path.endswith('/index.html') else path
@@ -64,12 +64,58 @@ def page(path,title,desc,body,root,cur='',scripts=(),attrs='',head='',katex=Fals
 <link rel="icon" href="{root}assets/icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="{root}assets/icon-192.png"><link rel="manifest" href="{root}manifest.webmanifest"><meta name="theme-color" content="#ffffff">{f'<link rel="stylesheet" href="{root}assets/katex/katex.min.css">' if katex else ''}<link rel="stylesheet" href="{root}assets/site.css">
 {EARLY}</head>
 <body {attrs}><a class="skip" href="#main">Skip to content</a>
-<header class="top"><a class="logo" href="{root}index.html">{LOGO(root,"m")}</a><nav aria-label="Main">{nav}</nav><div class="tools"><button type="button" class="sbtn" aria-label="Search">{ICON['find']}<span>Search</span><kbd>/</kbd></button><button type="button" class="ib" id="mode" aria-label="Switch between light and dark" title="Light or dark (d)">{ICON['sun']}{ICON['moon']}</button><button type="button" class="ib dsp" id="dsp" aria-expanded="false" aria-controls="display"><b>Aa</b><span>Display</span></button></div>{display()}</header>
+<header class="top"><a class="logo" href="{root}index.html">{LOGO(root,"m")}</a><nav aria-label="Main">{nav}</nav><div class="tools"><button type="button" class="sbtn" aria-label="Search">{ICON['find']}<span>Search</span><kbd>/</kbd></button><button type="button" class="ib" id="mode" aria-label="Switch between light and dark" title="Light or dark (d)">{ICON['sun']}{ICON['moon']}</button><button type="button" class="ib dsp" id="dsp" aria-expanded="false" aria-controls="display"><b>Aa</b><span>Display</span></button>{f'<a class="ib" id="acct" href="{root}account.html" aria-label="Sign in"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-5 4-7 8-7s7 2 8 7"/></svg><span>Sign in</span></a>' if ON else ''}</div>{display()}</header>
 <main id="main">{body}</main>
-<footer class="foot"><div class="in"><div>{LOGO(root)}</div>{''.join(f'<div><p><b><a href="{root}{AREA[k]["url"]}">{AREA[k]["name"]}</a></b></p>'+''.join(f'<a href="{root}{c["slug"]}/index.html">{E(c["name"])}</a>' for c in S['courses'])+'</div>' for k,S in SER.items())}<div><p><b>More</b></p>{''.join(f'<a href="{root}{u}">{t}</a>' for t,u in [('All courses','courses.html'),('Paths','paths.html'),('Simulations','simulations.html'),('Practice','practice.html'),('Revise','handbooks.html'),('About','about.html')])}{foot}</div></div></footer>
+<footer class="foot"><div class="in"><div>{LOGO(root)}</div>{''.join(f'<div><p><b><a href="{root}{AREA[k]["url"]}">{AREA[k]["name"]}</a></b></p>'+''.join(f'<a href="{root}{c["slug"]}/index.html">{E(c["name"])}</a>' for c in S['courses'])+'</div>' for k,S in SER.items())}<div><p><b>More</b></p>{''.join(f'<a href="{root}{u}">{t}</a>' for t,u in [('All courses','courses.html'),('Paths','paths.html'),('Simulations','simulations.html'),('Practice','practice.html'),('Revise','handbooks.html'),('About','about.html'),('Privacy','privacy.html')])}{f'<a href="{E(site["youtube_channel"])}" rel="noopener">Videos on YouTube</a>' if site.get('youtube_channel') else ''}{foot}</div></div></footer>
 <dialog id="search" aria-label="Search"><form><input id="si" type="search" placeholder="deadlock, B+ tree, overfitting, attention" aria-label="Search everything" autocomplete="off"><button type="button" id="sx">Close</button></form><div id="hits"></div></dialog>
-{''.join(f'<script src="{root}assets/{s}"></script>' for s in scripts)}<script src="{root}assets/app.js"></script></body></html>"""
+{''.join(f'<script src="{root}assets/{s}"></script>' for s in scripts)}<script src="{root}assets/app.js"></script>{f'<script src="{root}assets/account.js" data-url="{E(SB["url"])}" data-key="{E(SB["key"])}" data-email="{int(bool(SB.get("email_login")))}"></script>' if ON and 'data-plain' not in attrs else ''}{after}</body></html>"""
     p=D/path; p.parent.mkdir(parents=True,exist_ok=True); p.write_text(doc,encoding='utf-8'); pages.append(path)
+# ---- knowledge base for the learning assistant: passages of lesson text, each with its own link ----
+import hashlib,os
+SB=dict(site.get('assistant') or {}); SB['url']=os.environ.get('CSE_SB_URL',SB.get('url','')).rstrip('/'); SB['key']=os.environ.get('CSE_SB_KEY',SB.get('key','')); ON=bool(SB['url'] and SB['key'])
+KB=[]
+def plain(h):
+    """Lesson html to clean text. Formulas become $tex$, programs stay as code."""
+    code=[]
+    def keep(m):
+        t=html.unescape(re.sub(r'<[^>]+>','',re.search(r'<pre[^>]*>(.*?)</pre>',m[0],re.S)[1])) if '<pre' in m[0] else ''; lang=re.search(r'data-lang="(\w+)"',m[0]); t=t.strip()
+        if len(t)>1100: t=t[:1100].rsplit('\n',1)[0]+'\n...'
+        code.append(f"```{lang[1] if lang else ''}\n{t}\n```" if t else ''); return f'\n\n@@{len(code)-1}@@\n\n'
+    h=re.sub(r'<script.*?</script>|<svg.*?</svg>|<style.*?</style>',' ',h,flags=re.S)
+    h=re.sub(r'<figure class="code.*?</figure>',keep,h,flags=re.S); h=re.sub(r'<pre.*?</pre>',keep,h,flags=re.S)
+    out='';i=0
+    for m in re.finditer(r'<span class="katex">',h):       # a formula is a balanced span; keep only its source
+        if m.start()<i: continue
+        d=0
+        for t in re.finditer(r'<span\b|</span>',h[m.start():]):
+            d+=1 if t[0]!='</span>' else -1
+            if not d: break
+        e=m.start()+t.end(); a=re.search(r'<annotation[^>]*>(.*?)</annotation>',h[m.start():e],re.S); out+=h[i:m.start()]+(f'${a[1].strip()}$' if a else ' '); i=e
+    h=out+h[i:]; h=re.sub(r'<figcaption.*?</figcaption>','',h,flags=re.S) if 'alt="' in h else h; h=re.sub(r'<sup>(.*?)</sup>',r'^(\1)',h); h=re.sub(r'<sub>(.*?)</sub>',r'_\1',h); h=re.sub(r'([\w.?!])</b>(?=\s*<(?:p|ul|ol|span)|\w)',r'\1</b>: ',h); h=re.sub(r'([a-z])</(b|th|span)>(?=<|\w)',r'\1</\2> ',h)
+    h=re.sub(r'<img[^>]*alt="([^"]+)"[^>]*>',r' (Figure: \1) ',h); h=re.sub(r'</t[dh]>\s*(?=<t[dh])',' | ',h); h=re.sub(r'</dt>',': ',h); h=re.sub(r'<li[^>]*>','\n- ',h); h=re.sub(r'</(p|div|tr|ul|ol|table|h\d|figcaption|section)>|<br\s*/?>','\n',h)
+    h=html.unescape(re.sub(r'<[^>]+>','',h)); h=re.sub(r'[ \t\xa0]+',' ',h); h=re.sub(r' *\n *','\n',h); h=re.sub(r'\n{2,}','\n\n',h)
+    h=re.sub(r' *\(→[^)]*\)','',h); h=re.sub(r'([.?!:]):',r'\1',h); return re.sub(r'@@(\d+)@@',lambda m:code[int(m[1])],h).strip()
+def pieces(t,size=1300):
+    """Split on paragraphs, never inside a program, into passages of about 200 words."""
+    out=[]; cur=''; parts=[p for p in re.split(r'(```.*?```)|\n\n',t,flags=re.S) if p and p.strip()]
+    flat=[]
+    for p in parts:
+        if p.startswith('```') or len(p)<=size: flat.append(p.strip()); continue
+        x=''
+        for s in re.split(r'(?<=[.?!])\s+|\n',p):
+            if len(x)+len(s)>size and x: flat.append(x.strip()); x=''
+            x+=s[:size]+' '
+        flat.append(x.strip())
+    for p in flat:
+        if cur and len(cur)+len(p)>size: out.append(cur); cur=''
+        cur+=('\n\n' if cur else '')+p
+    if cur:
+        if out and len(cur)<220: out[-1]+='\n\n'+cur
+        else: out.append(cur)
+    return out
+def know(id,lesson,area,course,topic,section,url,body):
+    for k,b in enumerate(pieces(body)):
+        r=dict(id=f'{id}.{k}',lesson=lesson,area=area,course=course,topic=topic,section=section,url=url,body=b); r['hash']=hashlib.sha1('\x1f'.join([topic,section,url,b]).encode()).hexdigest()[:12]; KB.append(r)
 stubs=[]
 def moved(old,new):
     """An address that changed keeps working."""
@@ -172,10 +218,12 @@ def series(sid):
                 h=re.sub(r'<div class="scroll">','<div class="scroll k">',h,count=1)
                 if not re.search(r'class="[^"]*\bk"',h): h=re.sub(r'<p>','<p class="k">',h,count=1)
                 nok='' if re.search(r'class="[^"]*\bk"',h) or extra else ' class="nok"'
+                know(f"{l['key']}.{s}",l['key'],sid,c['name'],l['topic'],strip(x['title']),l['url']+'#'+s,plain(re.sub(r'@@[A-Z]+[^@]*@@','',x['html']))+''.join('\n\nIn an interview: '+strip(a) for a,b in x['interview'] if strip(a)[:60] not in plain(x['html'])))
                 B+=f'<section{nok} id="{s}"><h2>{x["title"]}</h2>{h}{extra}</section>'
                 INDEX.append(dict(t=strip(x['title']),w=f"{l['topic']}, {c['name']}",u=l['url']+'#'+s,x=strip(re.sub(r'<pre.*?</pre>','',x['html'],flags=re.S))[:420]+' '+' '.join(strip(q[1]) for q in x['subs'])))
                 for k,(a,b) in enumerate(x['interview']): CARDS.append(dict(i=f"{l['key']}-{s}-{k}",k='talk',q=x['title'],a='“'+fix(a,n)+'”',n=fix(b,n),s=c['id'],u=l['url']+'#'+s,t=l['topic']))
-            INDEX.append(dict(t=l['topic'],w=f"Lesson, {c['name']}",u=l['url'],x=l['hook']+' '+l['lead']+' '+l['learn'],k=3))
+            know(l['key'],l['key'],sid,c['name'],l['topic'],'What this lesson is about',l['url'],f"Lesson: {l['topic']}, in the course {c['name']}. {l['hook']} {l['lead']} {l['learn']}\n\n"+'\n'.join(f'Q: {a} A: {b}' for a,b in l['quiz']))
+            INDEX.append(dict(t=l['topic'],w=f"Lesson, {c['name']}",u=l['url'],x=l['hook']+' '+l['lead']+' '+l['learn'],k=3,i=l['key'],c=c['id']))
             mc=''.join(f'<div class="mcq" data-q="{E(json.dumps(x,ensure_ascii=False))}"><p class="q">{E(x["q"])}</p></div>' for x in l['qs'])
             fl=''.join(f'<div class="qa" data-i="{l["key"]}-q{k}"><p class="q">{E(a)}</p><div class="ans" hidden><p>{E(b)}</p></div><div class="row"><button type="button" data-a="show">Show answer</button></div></div>' for k,(a,b) in enumerate(l['quiz']))
             for k,(a,b) in enumerate(l['quiz']): CARDS.append(dict(i=f"{l['key']}-q{k}",k='quiz',q=E(a),a=E(b),s=c['id'],u=l['url'],t=l['topic']))
@@ -305,8 +353,20 @@ page('about.html','About','What CSE Concepts is, how lessons are made, and what 
 <section><h2>How a lesson works</h2><p>It opens with a simulation or a puzzle, because a good question makes the answer stick. Then comes the reason, a program with the output it really printed, and what you would say about it in an interview. The short version of each lesson takes about two minutes, for the day before an exam.</p></section>
 <section><h2>Courses are independent</h2><p>You can begin with any course. When a lesson uses an idea from somewhere else, it links to it, and you decide whether to follow. Paths are there for people who want a plan.</p></section>
 <section><h2>Practice that remembers for you</h2><p>Questions you miss return the next day. Those you know come back after 1, 3, 7, 16 and 35 days, just before you would forget them.</p></section>
-<section><h2>What it knows about you</h2><p>There is no account, no advertising and no tracking script. Progress, notes and settings are kept by your own browser, on your device. Clearing the browser’s data removes them, so copy your progress from the Practice page now and then. The site is hosted on GitHub Pages, which keeps ordinary server logs. “Edit and run” opens Compiler Explorer. “Run it” on a Python program downloads Python once from the jsDelivr network and then runs it on your own device. Videos load from YouTube only when you press the button.</p></section>
+<section><h2>What it knows about you</h2><p>There is no advertising and no tracking script. {"You can read, run and practise everything without an account; progress then stays in your own browser. If you sign in, your progress and your chats with the study partner are kept in your account so that they follow you to other devices." if ON else "Progress, notes and settings are kept by your own browser, on your device. Clearing the browser’s data removes them, so copy your progress from the Practice page now and then."} The <a href="privacy.html">privacy page</a> has the details.</p></section>
+{'<section><h2>The study partner</h2><p>Press Ask on any page. It answers from the lessons here and shows which ones it used. When the lessons do not cover something, it says so and gives a general answer. It can also quiz you and tell you what to revise.</p></section>' if ON else ''}
 <section><h2>Mistakes and ideas</h2><p>Found something wrong or unclear? <a href="{E(site.get('repo',''))}/issues">Tell us on GitHub</a>. You can also <a href="{idea}">suggest a course</a>.</p></section></div></div></div>""",'',cur='about.html')
+page('privacy.html','Privacy and rules','What CSE Concepts stores, where it goes, and how to delete it.',f"""<div class="band"><div class="in"><h1>Privacy and rules</h1><div class="prose about">
+<section><h2>Without an account</h2><p>Progress, notes and settings are kept by your own browser, on your device. We cannot see them. There is no advertising and no tracking script.</p></section>
+{f"""<section><h2>With an account</h2><p>You can sign in with Google{" or with an email and password" if SB.get("email_login") else ""}. We then store your name, your email address, your progress and notes, and your chats with the study partner. They are kept in a database at Supabase, and only you can open them. We use them to run the site: to save your progress, to answer you and to count the daily limit. From Google we receive your name, email address and profile picture link, and nothing else from your Google account. We do not sell or share this data, and we do not use it for advertising.</p></section>
+<section><h2>Your questions to the study partner</h2><p>Your question, the last few messages of that chat and matching passages from our lessons are sent to an AI service, which writes the answer. We use free plans of Google Gemini and Groq, and sometimes DeepSeek. Your name and email are not sent. <b>On its free plan Google may use questions to improve its products, and people may read them. So do not write anything private in a question</b>, such as names, phone numbers, passwords or health details.</p><p>The person who runs the site can see questions that were marked “Not right”, or that no lesson could answer, without names, to improve the lessons.</p></section>
+<section><h2>Delete or take your data</h2><p>On the <a href="account.html">account page</a> you can download everything, delete your chats, or delete the account. Deleting the account removes your profile, progress and chats at once. Backups at the hosting company disappear on their own schedule.</p></section>""" if ON else ""}
+<section><h2>Other services the site uses</h2><p>The site is hosted on GitHub Pages, which keeps ordinary server logs. “Run it” on a Python program downloads Python from the jsDelivr network and runs it on your own device. “Edit and run” opens Compiler Explorer. Videos load from YouTube only when you press the button.</p></section>
+<section><h2>Rules</h2><p>Use the site to learn. Do not try to break it, use other people’s accounts, or send automatic questions. AI answers can be wrong: check them against the lesson before an exam or real work. If you are under 18, ask a parent or guardian before you make an account. The lessons are offered as they are, without a guarantee.</p></section>
+<section><h2>Questions</h2><p>Write to us through <a href="{E(site.get('repo',''))}/issues">GitHub</a>. That page is public, so leave out private details.</p></section></div></div></div>""",'')
+if ON:
+    page('account.html','Your account','Sign in to keep your progress on every device and to use the study partner.','<div class="band"><div class="in acct"><h1>Your account</h1><p class="lead">Sign in to ask the study partner and to keep your progress on every device. Lessons and practice stay open without an account.</p><div id="account"><p class="wait">One moment</p></div></div></div>','',attrs='data-quiet="1"',head='<meta name="robots" content="noindex">')
+    page('admin.html','Admin','For the person who runs the site.','<div class="band"><div class="in acct wideacct"><h1>Admin</h1><div id="admin"><p class="wait">One moment</p></div></div></div>','',attrs='data-quiet="1"',head='<meta name="robots" content="noindex">',after='<script src="assets/admin.js"></script>')
 opts=''.join(f'<optgroup label="{AREA[k]["name"]}"><option value="{k}">All of {AREA[k]["name"]}</option>'+''.join(f'<option value="{c["id"]}">{E(c["name"])}</option>' for c in S['courses'])+'</optgroup>' for k,S in SER.items())
 page('practice.html','Practice','A daily challenge, quick quizzes, predict-the-output, matching pairs, spoken interview drills and spaced review.',f"""<div class="band"><div class="in"><div id="lobby"><div class="phead"><div><h1>Practice</h1><p class="lead">Ten minutes a day beats three hours on Sunday.</p></div><div class="streak"><div class="tape" id="week" aria-hidden="true"></div><p id="streak"></p></div></div>
 <h2 class="h4">Today’s challenge</h2><div class="dailies">{''.join(f'<button type="button" class="daily" data-play="daily" data-a="{k}" data-area="{k}"><span><b>{AREA[k]["name"]}</b><small>Eight questions, new every day.</small></span><em>Start</em></button>' for k in SER)}</div>
@@ -321,11 +381,19 @@ if dup: err.append(f'duplicate card ids: {sorted(dup)[:5]}')
 js=lambda n,o:'window.%s=%s;'%(n,json.dumps(o,ensure_ascii=False,separators=(',',':')).replace('</','<\\/').replace('\u2028',' '))
 (D/'assets/cards.js').write_text(js('CARDS',CARDS),encoding='utf-8'); (D/'assets/index.js').write_text(js('INDEX',INDEX),encoding='utf-8'); (D/'assets/questions.js').write_text(js('QS',QS)+js('PAIRS',PAIRS)+js('COURSES',{c['id']:c['name'] for c in ALLC})+js('AREAS',{c['id']:c['sid'] for c in ALLC}),encoding='utf-8')
 page('404.html','Page not found','This page does not exist.','<div class="band"><div class="in"><h1>This page does not exist</h1><p class="lead">It may have moved. Try the <a href="'+(BASE+'/' if BASE else '')+'courses.html">courses</a>, or press / to search.</p></div></div>',BASE+'/' if BASE else '')
+for c in ALLC:
+    ls=[l for n in c['topics'] for l in SER[c['sid']]['_by'][n]]
+    know('course-'+c['id'],'course-'+c['id'],c['sid'],c['name'],c['name']+' (whole course)','What the course teaches',c['slug']+'/index.html',f"The course {c['name']} on CSE Concepts. {c['about']} After it you can: "+'; '.join(c['learn'])+'. Lessons in order: '+'; '.join(l['topic'] for l in ls)+'.')
+for f in sorted((C/'extra').glob('*.json')) if (C/'extra').exists() else []:   # made by tools/pdf_to_kb.py
+    for r in J(f): know(r['id'],r['lesson'],r['area'],r['course'],r['topic'],r['section'],r['url'],r['body'])
+v=[r['id'] for r in KB]
+if len(set(v))<len(v): err.append('two passages of the knowledge base share an id')
+(D/'assets/kb.json').write_text(json.dumps(KB,ensure_ascii=False,separators=(',',':')),encoding='utf-8')
 (D/'manifest.webmanifest').write_text(json.dumps(dict(name=site['name'],short_name='CSE Concepts',start_url='index.html',scope='./',display='standalone',background_color='#ffffff',theme_color='#111827',icons=[dict(src=f'assets/icon-{n}.png',sizes=f'{n}x{n}',type='image/png') for n in (192,512)])),encoding='utf-8')
 (D/'sw.js').write_text((H/'src/sw.js').read_text().replace('@@V@@',datetime.datetime.now().strftime('%Y%m%d%H%M')),encoding='utf-8'); (D/'.nojekyll').write_text('')
 CLEAN=lambda p:re.sub(r'(^|/)index\.html$',r'\1',p)
 if BASE:
-    now=datetime.date.today().isoformat(); (D/'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+''.join(f'<url><loc>{BASE}/{CLEAN(p)}</loc><lastmod>{now}</lastmod></url>' for p in pages if p!='404.html')+'</urlset>'); (D/'robots.txt').write_text(f'User-agent: *\nAllow: /\nSitemap: {BASE}/sitemap.xml\n')
+    now=datetime.date.today().isoformat(); (D/'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+''.join(f'<url><loc>{BASE}/{CLEAN(p)}</loc><lastmod>{now}</lastmod></url>' for p in pages if p not in('404.html','account.html','admin.html'))+'</urlset>'); (D/'robots.txt').write_text(f'User-agent: *\nAllow: /\nSitemap: {BASE}/sitemap.xml\n')
 # checks: every internal link and anchor must exist
 anch={p:set(re.findall(r'\bid="([^"]+)"',(D/p).read_text(encoding='utf-8'))) for p in pages}
 for p in pages:
@@ -338,5 +406,5 @@ for p in pages:
         if not q.exists(): err.append(f'{p}: broken link {u}'); continue
         k=str(q.resolve().relative_to(D.resolve()))
         if a and k in anch and a not in anch[k] and k not in('paths.html','practice.html'): err.append(f'{p}: missing anchor {u}')
-print(json.dumps(TOT),len(SIMS),'simulations,',len(QS),'questions,',len(PAIRS),'pair sets,',len(CARDS),'cards,',len(pages),'pages,',len(stubs),'old addresses kept')
+print(len(KB),'passages for the assistant',end=', '); print(json.dumps(TOT),len(SIMS),'simulations,',len(QS),'questions,',len(PAIRS),'pair sets,',len(CARDS),'cards,',len(pages),'pages,',len(stubs),'old addresses kept')
 print('\n'.join(['PROBLEMS:']+err[:40]) if err else 'No problems found.'); sys.exit(bool(err))

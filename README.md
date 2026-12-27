@@ -6,6 +6,9 @@ CSE Concepts is the site. Everything on it is content: courses, and inside them 
 There are two areas, Computer Science (`content/cs/`) and Machine Learning (`content/ml/`), each with its own page, colours, paths, practice and handbooks.
 Courses are independent. Nothing on the site has a volume or module number.
 
+## Accounts and the study partner
+Off until `assistant` in `content/site.json` is filled in. Steps and explanation: [`supabase/SETUP.md`](supabase/SETUP.md).
+
 ## Update the site
 Change any file here on GitHub and commit it to `main`. GitHub rebuilds the site and puts it online by itself,
 usually within a couple of minutes. Follow it in the **Actions** tab: green means it is live. If something is broken, such as a link,

@@ -1,0 +1,6 @@
+# Used only by the Supabase command line tool.
+project_id = "cse-concepts"
+[functions.ask]
+verify_jwt = false   # the function checks the login itself, which also works with the new signing keys
+[functions.admin]
+verify_jwt = false

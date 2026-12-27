@@ -69,7 +69,7 @@ log.addEventListener('click',e=>{const c=e.target.closest('[data-copy]');if(c)na
 const setQ=t=>{quote=t||'';qt.hidden=!quote;qt.textContent=quote?`About: “${quote.length>120?quote.slice(0,120)+'…':quote}”`:''};qt.onclick=()=>setQ('');qt.title='Press to remove';
 const grow=()=>{ta.style.height='auto';ta.style.height=Math.min(150,ta.scrollHeight+2)+'px'};ta.oninput=grow;
 ta.onkeydown=e=>{if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing&&matchMedia('(hover:hover)').matches){e.preventDefault();f.requestSubmit()}};
-f.onsubmit=e=>{e.preventDefault();if(stop)return stop.abort();let t=ta.value.trim();if(!t&&!quote)return;if(quote)t=`${t||'Explain this part.'}\n\nFrom the lesson: "${quote}"`;t=t.slice(0,2000);ta.value='';setQ('');grow();ask(t)};
+sendB.onclick=e=>{if(stop){e.preventDefault();stop.abort()}};f.onsubmit=e=>{e.preventDefault();if(stop)return;let t=ta.value.trim();if(!t&&!quote)return;if(quote)t=`${t||'Explain this part.'}\n\nFrom the lesson: "${quote}"`;t=t.slice(0,2000);ta.value='';setQ('');grow();ask(t)};
 const enter=()=>{f.hidden=false;$('#cnew',el).hidden=$('#cold',el).hidden=false;st.id?show(st.id):hello()};
 ACCT.on(u=>{if(el.hidden)return;u?enter():gate()});
 let begun=false;window.ASK={ask,md,open(o={}){el.hidden=false;$('#ask').hidden=true;document.body.classList.add('asking');st.open=true;keep();fine.innerHTML=`AI can be wrong, so check the linked lesson. <a href="${root}privacy.html">What happens to my questions?</a>`;if(!ACCT.user())gate();else if(!begun){begun=true;enter()}setQ(o.quote);if(!o.quiet&&ACCT.user())ta.focus();else if(!o.quiet)$('button',log)?.focus()}};

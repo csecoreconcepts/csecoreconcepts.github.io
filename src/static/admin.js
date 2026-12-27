@@ -16,5 +16,5 @@ const draw=async()=>{const u=ACCT.user();if(!u){e.innerHTML='<div class="signin"
     try{say('Comparing');const K=await(await fetch('assets/kb.json',{cache:'no-store'})).json(),{have}=await post({do:'list'}),W=K.filter(k=>have[k.id]!==k.hash),ids=new Set(K.map(k=>k.id)),gone=Object.keys(have).filter(i=>!ids.has(i));bar.hidden=false;bar.max=W.length||1;bar.value=0;let i=0,n=0;const t0=Date.now();
       const work=async()=>{while(i<W.length){const rows=W.slice(i,i+=2);try{const r=await ACCT.call('admin',{do:'add',rows},20000);if(!r.ok)throw 0}catch(x){for(const r of rows)await post({do:'add',rows:[r]})}n+=rows.length;bar.value=n;const m=Math.ceil((Date.now()-t0)/n*(W.length-n)/6e4);say(`${n} of ${W.length} passages${n<W.length?`, about ${m} minute${m===1?'':'s'} left`:''}`)}};await Promise.all([work(),work(),work(),work(),work()]);
       for(let j=0;j<gone.length;j+=100)await post({do:'remove',ids:gone.slice(j,j+100)});say(W.length||gone.length?`Done. ${W.length} updated, ${gone.length} removed.`:'Everything is already up to date.');stats()}catch(x){say('Stopped: '+x.message+' Press Update to continue.')}b.disabled=false}};
-ACCT.ready.then(()=>{draw();ACCT.on(draw)});
+let who;const once=()=>{const id=ACCT.user()?.id||'';if(id===who)return;who=id;draw()};ACCT.ready.then(()=>{once();ACCT.on(once)});
 }
